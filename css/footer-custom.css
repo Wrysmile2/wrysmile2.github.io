@@ -1,0 +1,395 @@
+
+/* ==========================================
+   伟伟超人博客 - 星空蓝色页脚美化
+   Hexo + Butterfly
+   ========================================== */
+
+/* 页脚整体 */
+#footer {
+  position: relative;
+  background: transparent !important;
+  color: #fff !important;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+/* 去掉主题默认遮罩 */
+#footer::before {
+  background: rgba(5, 35, 80, 0.35) !important;
+}
+
+/* 自定义页脚主体 */
+.ww-footer {
+  position: relative;
+  width: 100%;
+  padding: 35px 5% 20px;
+  box-sizing: border-box;
+  color: #fff;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(13, 83, 155, 0.78),
+      rgba(26, 112, 190, 0.65),
+      rgba(8, 49, 111, 0.82)
+    );
+
+  border-top: 2px solid rgba(120, 220, 255, 0.85);
+  border-bottom: 1px solid rgba(120, 220, 255, 0.65);
+
+  box-shadow:
+    0 -5px 30px rgba(40, 170, 255, 0.25),
+    inset 0 1px 15px rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 页脚顶部发光线 */
+.ww-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a7edff,
+    #fff,
+    #a7edff,
+    transparent
+  );
+  box-shadow: 0 0 12px #5bcaff;
+}
+
+
+/* 浅蓝色玻璃拟态页脚 */
+.ww-footer {
+  position: relative;
+  width: 100%;
+  padding: 35px 5% 0;
+  box-sizing: border-box;
+  color: #fff;
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    rgba(110, 175, 225, 0.55),
+    rgba(145, 205, 245, 0.48),
+    rgba(100, 165, 220, 0.58)
+  );
+
+  border-top: 2px solid rgba(210, 245, 255, 0.9);
+  border-bottom: 1px solid rgba(220, 245, 255, 0.7);
+
+  box-shadow:
+    0 -5px 25px rgba(100, 190, 255, 0.22),
+    inset 0 1px 15px rgba(255, 255, 255, 0.25);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+
+/* 四栏布局 */
+.ww-footer-main {
+  position: relative;
+  z-index: 2;
+  max-width: 1450px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr 0.9fr 1.2fr;
+  gap: 35px;
+  align-items: center;
+}
+
+/* 个人介绍 */
+.ww-footer-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ww-footer-avatar {
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 42px;
+  color: #fff;
+
+  background: linear-gradient(
+    135deg,
+    #70dfff,
+    #397ddc,
+    #806bdb
+  );
+
+  border: 3px solid rgba(255,255,255,0.85);
+
+  box-shadow:
+    0 0 15px rgba(112, 220, 255, 0.9),
+    inset 0 0 15px rgba(255,255,255,0.3);
+}
+
+.ww-footer-name {
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(140, 220, 255, 0.7);
+}
+
+.ww-footer-intro p {
+  margin: 5px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.92);
+}
+
+.ww-footer-motto {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #a9eaff;
+  letter-spacing: 1px;
+}
+
+/* 中间导航栏目 */
+.ww-footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ww-footer-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  padding-bottom: 10px;
+
+  color: #fff;
+  border-bottom: 1px solid rgba(190, 235, 255, 0.45);
+
+  text-shadow: 0 0 8px rgba(130, 220, 255, 0.6);
+}
+
+.ww-footer-column a,
+.ww-footer-column > div:not(.ww-footer-title) {
+  color: rgba(255,255,255,0.9) !important;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.ww-footer-column a:hover {
+  color: #8ff1ff !important;
+  transform: translateX(5px);
+  text-shadow: 0 0 10px #7deaff;
+}
+
+/* 网站状态 */
+.ww-footer-status {
+  margin-top: 5px;
+  font-size: 12px !important;
+  color: #b8efff !important;
+}
+
+.ww-footer-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #62ffb0;
+  box-shadow: 0 0 10px #62ffb0;
+  animation: ww-breath 1.8s infinite;
+}
+
+@keyframes ww-breath {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px #62ffb0;
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 3px #62ffb0;
+  }
+}
+
+/* 装饰元素 */
+.ww-footer-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ww-footer-decoration span {
+  position: absolute;
+  color: rgba(195, 239, 255, 0.8);
+  text-shadow: 0 0 12px #7bdfff;
+  animation: ww-float 4s ease-in-out infinite;
+}
+
+.ww-footer-decoration span:nth-child(1) {
+  left: 3%;
+  bottom: 10px;
+  font-size: 35px;
+}
+
+.ww-footer-decoration span:nth-child(2) {
+  left: 20%;
+  top: 20px;
+  font-size: 20px;
+}
+
+.ww-footer-decoration span:nth-child(3) {
+  left: 48%;
+  bottom: 15px;
+  font-size: 24px;
+  animation-delay: 1s;
+}
+
+.ww-footer-decoration span:nth-child(4) {
+  right: 25%;
+  top: 15px;
+  font-size: 25px;
+  animation-delay: 2s;
+}
+
+.ww-footer-decoration span:nth-child(5) {
+  right: 3%;
+  bottom: 10px;
+  font-size: 65px;
+  filter: drop-shadow(0 0 12px #9ceaff);
+}
+
+@keyframes ww-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-9px);
+    opacity: 1;
+  }
+}
+
+/* 版权区域 */
+#footer-wrap {
+  position: relative;
+  z-index: 2;
+  color: #fff !important;
+  background: rgba(4, 30, 75, 0.42);
+  padding: 15px 10px;
+  border-top: 1px solid rgba(150, 225, 255, 0.6);
+}
+
+#footer-wrap a {
+  color: #d2f5ff !important;
+}
+
+#footer-wrap a:hover {
+  color: #fff !important;
+  text-shadow: 0 0 8px #7deaff;
+}
+
+/* 移动端适配 */
+@media screen and (max-width: 900px) {
+  .ww-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .ww-footer-profile {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .ww-footer {
+    padding: 30px 20px 20px;
+  }
+
+  .ww-footer-main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .ww-footer-profile {
+    grid-column: auto;
+    align-items: center;
+  }
+
+  .ww-footer-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    font-size: 32px;
+  }
+
+  .ww-footer-name {
+    font-size: 21px;
+  }
+
+  .ww-footer-decoration span:nth-child(5) {
+    font-size: 40px;
+  }
+}
+
+
+/* 底部版权信息 */
+.ww-footer-bottom {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin: 30px -5.56% 0;
+  padding: 17px 12px;
+
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+
+  background: rgba(105, 165, 220, 0.35);
+  border-top: 1px solid rgba(220, 245, 255, 0.75);
+
+  text-shadow: 0 1px 5px rgba(20, 70, 120, 0.45);
+}
+
+.ww-footer-separator {
+  color: rgba(220, 245, 255, 0.8);
+}
+
+/* 页脚整体文字阴影，保证浅色背景上清晰 */
+.ww-footer-name,
+.ww-footer-title {
+  text-shadow: 0 1px 8px rgba(30, 90, 150, 0.45);
+}
+
+/* 手机端版权布局 */
+@media screen and (max-width: 600px) {
+  .ww-footer-bottom {
+    gap: 7px;
+    margin-top: 25px;
+    padding: 16px 8px;
+    font-size: 12px;
+  }
+}
+
