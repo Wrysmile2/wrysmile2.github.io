@@ -274,7 +274,7 @@ body {
 
 /* 侧边栏头像卡片 */
 #aside-content .card-info {
-  background: url("/img/demo1.png") center / cover no-repeat !important;
+  background: url("/img/demo2.jpg") center / cover no-repeat !important;
   backdrop-filter: none !important;
   background-color: transparent !important;
 }
