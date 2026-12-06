@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>ssh服务 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="网络服务-SSH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ssh服务">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="网络服务-SSH">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/ssh.png">
+<meta property="article:published_time" content="2026-12-06T07:33:15.000Z">
+<meta property="article:modified_time" content="2026-12-06T10:50:13.606Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="网络服务">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/ssh.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ssh服务",
+  "url": "https://github.com/Wrysmile2/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/",
+  "image": "https://github.com/Wrysmile2/img/ssh.png",
+  "datePublished": "2026-12-06T07:33:15.000Z",
+  "dateModified": "2026-12-06T10:50:13.606Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'ssh服务',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/ssh.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">ssh服务</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">ssh服务</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-06T07:33:15.000Z" title="发表于 2026-12-06 15:33:15">2026-12-06</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-06T10:50:13.606Z" title="更新于 2026-12-06 18:50:13">2026-12-06</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/SSH/">SSH</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="SSH服务"><a href="#SSH服务" class="headerlink" title="SSH服务"></a>SSH服务</h1><h2 id="0-如何挂载虚拟机"><a href="#0-如何挂载虚拟机" class="headerlink" title="0. 如何挂载虚拟机"></a>0. 如何挂载虚拟机</h2><h3 id="0-1-如何删除原有的虚拟机"><a href="#0-1-如何删除原有的虚拟机" class="headerlink" title="0.1 如何删除原有的虚拟机"></a>0.1 如何删除原有的虚拟机</h3><p>方式一： 直接删除：</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923900835-86b8db09-bd66-4e6f-b63e-e8dd6ac0c87f-584323.png" alt="1762923900835-86b8db09-bd66-4e6f-b63e-e8dd6ac0c87f.png"></p>
+<p>方式二：先移除，然后择机删除</p>
+<p>在移除前， 可以先查看一下，该虚拟机的所在位置：</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923900860-d0484c01-be45-4d61-9e11-18107a439302-333268.png" alt="1762923900860-d0484c01-be45-4d61-9e11-18107a439302.png"></p>
+<p>说明： 如果位置是在一个磁盘根路径， 并没有单独放置到某一个文件中，建议直接选择方式一， 直接删除即可</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923900892-d0f5987e-1c2f-49e7-8480-58748b1bbdb3-553207.png" alt="1762923900892-d0f5987e-1c2f-49e7-8480-58748b1bbdb3.png"></p>
+<p>移除后，可以进入到该虚拟机的对应目录下</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923900957-aa6991e5-49fb-44a6-8d94-9c43adb8c03e-672590.png" alt="1762923900957-aa6991e5-49fb-44a6-8d94-9c43adb8c03e.png"></p>
+<p>此时可以选择， 直接将这些目录删除， 既删除了虚拟机， 如果想要保留， 可以将这些移动到需要备份的地方即可</p>
+<h3 id="0-2-挂载新的提供虚拟机"><a href="#0-2-挂载新的提供虚拟机" class="headerlink" title="0.2 挂载新的提供虚拟机"></a>0.2 挂载新的提供虚拟机</h3><p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923900949-029b21de-e90d-4b54-b5dc-95951faa534f-825035.png" alt="1762923900949-029b21de-e90d-4b54-b5dc-95951faa534f.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923901831-85130a78-0dc7-4435-9b0c-eddd3f4e830d-065537.png" alt="1762923901831-85130a78-0dc7-4435-9b0c-eddd3f4e830d.png"></p>
+<p>接下来， 打开VMware： </p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923901653-cb5db4c3-7b3a-4169-b4df-b583f9789512-886977.png" alt="1762923901653-cb5db4c3-7b3a-4169-b4df-b583f9789512.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923901667-b1d86e11-286a-42dd-b8d6-f7bb05bd22e1-252133.png" alt="1762923901667-b1d86e11-286a-42dd-b8d6-f7bb05bd22e1.png"></p>
+<p>同理， 另一个服务器也是类似的</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923901733-5fa36463-cf35-4259-b56f-d92bdf14ca78-054325.png" alt="1762923901733-5fa36463-cf35-4259-b56f-d92bdf14ca78.png"></p>
+<p>接下来， 直接开机了： </p>
+<p>此时， 会弹出一个框框， 框框中有三个选项： 我以移动该虚拟机、我以复制该虚拟机、取消</p>
+<p>请注意：此时务必选择，我以移动该虚拟机【思考：这是从你自己的虚拟机复制出来的吗？不是，所以选择我以移动】</p>
+<h3 id="0-3-尝试使用MX工具连接服务器"><a href="#0-3-尝试使用MX工具连接服务器" class="headerlink" title="0.3 尝试使用MX工具连接服务器"></a>0.3 尝试使用MX工具连接服务器</h3><p>由于，我们提供的虚拟机，与大家的所处的网段都是一致的， 所以开机后， 即可使用MX工具连接， 但是如果在后续， 大家拿到是其他人的虚拟机， 有可能网络环境与你当前的网络环境不一致， 此时需要先修改虚拟机的网络环境【静态IP地址、网关、子网掩码、DNS地址 】</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923901746-279b42a4-28d5-4ac6-aaac-e3aed770a48f-153100.png" alt="1762923901746-279b42a4-28d5-4ac6-aaac-e3aed770a48f.png"></p>
+<p>重新连接：</p>
+<ul>
+<li>连接centos stream 9</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923902148-116912fc-87db-4dcc-ab36-3477ea96c6c2-107676.png" alt="1762923902148-116912fc-87db-4dcc-ab36-3477ea96c6c2.png"></p>
+<ul>
+<li>Ubuntu Server 24.04</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923902358-a8a383c0-f2e9-4d7d-9e17-4722597a5b3b-399689.png" alt="1762923902358-a8a383c0-f2e9-4d7d-9e17-4722597a5b3b.png"></p>
+<h3 id="0-4-常见问题"><a href="#0-4-常见问题" class="headerlink" title="0.4 常见问题"></a>0.4 常见问题</h3><ul>
+<li>版本不兼容</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923902532-2dc62950-cda3-45e7-80b7-9bad9f01c00f-111197.png" alt="1762923902532-2dc62950-cda3-45e7-80b7-9bad9f01c00f.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">原因： 虚拟机在创建的时候，对应VMware版本， 和当前你需要挂载虚拟机对应VMware版本不一致导致， 一般都是由于虚拟机创建所对应VMware版本过高导致</span><br><span class="line"></span><br><span class="line">VMware一般是可以向上兼容，但是无法进行向下兼容</span><br></pre></td></tr></table></figure>
+
+<p>解决方案： 修改虚拟机的配置文件， 将其对应默认VMware版本号修改为与当前VMware版本一致</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923902314-583680ba-af51-45ef-b55b-ed4b96b215af-564528.png" alt="1762923902314-583680ba-af51-45ef-b55b-ed4b96b215af.png"></p>
+<p>如果你的电脑不显示后缀：手动开启后缀显示</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923902412-8dde8087-9f85-488f-b7d7-dbdd94895a7a-224065.png" alt="1762923902412-8dde8087-9f85-488f-b7d7-dbdd94895a7a.png"></p>
+<p>使用notepad++或其他的文件编辑器，但是不能是记事本，打开这个文件</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923902681-d203e162-991b-450e-97c9-37006a28900d-839993.png" alt="1762923902681-d203e162-991b-450e-97c9-37006a28900d.png"></p>
+<p>更改完成后， 保存文件， 然后即可在VMware中开启虚拟机</p>
+<p>说明2：</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923902973-184027a0-dfdd-44fa-9769-69f2117d6c4c-921981.png" alt="1762923902973-184027a0-dfdd-44fa-9769-69f2117d6c4c.png"></p>
+<p>直接选择， 第一个选项， 接受即可</p>
+<h2 id="1-克隆虚拟机"><a href="#1-克隆虚拟机" class="headerlink" title="1. 克隆虚拟机"></a>1. 克隆虚拟机</h2><h3 id="1-1-什么是克隆"><a href="#1-1-什么是克隆" class="headerlink" title="1.1 什么是克隆"></a>1.1 什么是克隆</h3><p>克隆是创建一个虚拟机的完整副本，包括虚拟机的所有数据、配置和操作系统。克隆可以分为完整克隆和链接克隆两种：</p>
+<ul>
+<li><strong>完整克隆</strong>：虚拟机的独立副本，克隆后与原始虚拟机无关联，适合需要长期使用的场景。</li>
+<li>链接克隆：依赖于原始虚拟机，仅复制其差异部分，适合节省存储空间和快速创建测试环境，但需要保留原虚拟机。</li>
+</ul>
+<p>克隆通常用于快速部署相同配置的多个虚拟机。</p>
+<h3 id="1-2-创建完整克隆"><a href="#1-2-创建完整克隆" class="headerlink" title="1.2 创建完整克隆"></a>1.2 创建完整克隆</h3><p>第一步：关闭当前操作系统</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903025-aea8c1e2-c388-407d-8a6f-ea075f3f1ebe-264417.png" alt="1762923903025-aea8c1e2-c388-407d-8a6f-ea075f3f1ebe.png"></p>
+<p>第二步：创建完整克隆</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903080-63d2be27-459e-4383-b899-051826f4e29c-083292.png" alt="1762923903080-63d2be27-459e-4383-b899-051826f4e29c.png"></p>
+<p>进入克隆设置向导</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903177-f0a9a4d2-5065-4c14-aa51-86c7ee38db52-774313.png" alt="1762923903177-f0a9a4d2-5065-4c14-aa51-86c7ee38db52.png"></p>
+<p>单击下一步，选择克隆源</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903289-73ff4869-5834-40db-8219-3a0955c617f1-520454.png" alt="1762923903289-73ff4869-5834-40db-8219-3a0955c617f1.png"></p>
+<p>单击下一步，选择克隆类型 &#x3D;&gt; 【完整克隆】</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903605-73a1dbf3-0aaa-4df3-b813-4300b44b917b-953489.png" alt="1762923903605-73a1dbf3-0aaa-4df3-b813-4300b44b917b.png"></p>
+<p>设置克隆后虚拟机的名称及存储位置</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903545-e1b38c24-b637-4b61-ba79-094f1f73ad31-557492.png" alt="1762923903545-e1b38c24-b637-4b61-ba79-094f1f73ad31.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903737-92ccd4b8-5ca3-438b-a675-8c3e622fbb24-636744.png" alt="1762923903737-92ccd4b8-5ca3-438b-a675-8c3e622fbb24.png"></p>
+<p>等待克隆完成：</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903708-e68bf44f-878c-4623-a975-0025e9a240fd-792082.png" alt="1762923903708-e68bf44f-878c-4623-a975-0025e9a240fd.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923903865-863fc033-8fca-4051-9818-b4b9f8bbc7ea-847402.png" alt="1762923903865-863fc033-8fca-4051-9818-b4b9f8bbc7ea.png"></p>
+<h3 id="1-3-修改服务器配置"><a href="#1-3-修改服务器配置" class="headerlink" title="1.3 修改服务器配置"></a>1.3 修改服务器配置</h3><ul>
+<li>1- 修改主机名：node2</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hostnamectl set-hostname node2.itcast.cn</span><br><span class="line"></span><br><span class="line">关闭会话， 重新连接即可</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904131-1e7e0383-485c-4aa9-9191-276604159af3-960896.png" alt="1762923904131-1e7e0383-485c-4aa9-9191-276604159af3.png"></p>
+<ul>
+<li>2- 设置静态IP地址： 192.168.88.102&#x2F;24</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/NetworkManager/system-connections/ens160.nmconnection</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904253-47707d84-7861-46ef-bd51-dc50263a9138-829726.png" alt="1762923904253-47707d84-7861-46ef-bd51-dc50263a9138.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart NetworkManager</span><br><span class="line">nmcli connection down ens160 &amp;&amp; nmcli connection up ens160</span><br><span class="line"></span><br><span class="line">查看IP：</span><br><span class="line">ip a</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904376-9579ecb9-bafd-41c8-a75b-858d679deff9-769149.png" alt="1762923904376-9579ecb9-bafd-41c8-a75b-858d679deff9.png"></p>
+<ul>
+<li>3- 对新服务器拍摄快照【先将服务器关机】</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904261-723248d1-375e-4256-888a-8e4cf1f199e6-000667.png" alt="1762923904261-723248d1-375e-4256-888a-8e4cf1f199e6.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904420-afbba029-b2c7-4576-a9ee-3e9eabcf80a2-550362.png" alt="1762923904420-afbba029-b2c7-4576-a9ee-3e9eabcf80a2.png"></p>
+<h2 id="2-SSH基本概念"><a href="#2-SSH基本概念" class="headerlink" title="2. SSH基本概念"></a>2. SSH基本概念</h2><p> SSH（Secure Shell，安全外壳）是一种<strong>网络安全协议</strong>，旨在通过加密和认证机制实现安全的<strong>远程访问</strong>和<strong>文件传输</strong>等业务。</p>
+<p> SSH支持多种身份验证方法，包括**<font style="color:rgb(216,57,49);">密码认证</font><strong>和</strong><font style="color:rgb(216,57,49);">密钥认证</font><strong>。密码认证是将用户名和密码发送给服务器进行认证，【重要】而密钥认证则使用</strong>公钥<strong>和</strong>私钥**对进行身份验证，实现安全的免密登录。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">公钥： </span><br><span class="line">    公钥是可以公开分享的密钥，用于加密信息和验证数字签名。</span><br><span class="line">    公钥需要被放置在远程服务器上用户账号的~/.ssh/authorized_keys文件中。</span><br><span class="line"></span><br><span class="line">私钥：</span><br><span class="line">    私钥是必须保密的密钥，用于解密信息和创建数字签名。</span><br><span class="line">    私钥保存在客户端，通常位于用户主目录下的隐藏文件夹中，如~/.ssh/id_rsa。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">注意：私钥非常重要，不能泄露或分享给其他人。一旦私钥被泄露，任何人都可以使用它来冒充你进行SSH连接。</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904771-4acf7a7e-8f5c-49fb-b83f-f48eb357e66f-118270.png" alt="1762923904771-4acf7a7e-8f5c-49fb-b83f-f48eb357e66f.png"></p>
+<h2 id="3-SSH工作原理"><a href="#3-SSH工作原理" class="headerlink" title="3. SSH工作原理"></a>3. SSH工作原理</h2><ul>
+<li>基本流程：</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">1- 密钥对生成：</span><br><span class="line">    用户在本地机器上使用ssh-keygen命令生成一对密钥，即公钥和私钥。</span><br><span class="line">    私钥必须保密，并存储在本地机器的~/.ssh/id_rsa文件中（或其他用户指定的位置）。</span><br><span class="line">    公钥则可以公开，并存储在本地机器的~/.ssh/id_rsa.pub文件中。</span><br><span class="line"></span><br><span class="line">2- 公钥分发：</span><br><span class="line">    用户需要将生成的公钥文件（id_rsa.pub）的内容复制到远程服务器的~/.ssh/authorized_keys文件中。</span><br><span class="line">    这通常通过使用ssh-copy-id命令或其他安全方式完成。</span><br><span class="line"></span><br><span class="line">3- 身份验证过程：</span><br><span class="line">    3.1 当用户尝试通过SSH登录到远程服务器时，SSH客户端会向远程服务器发起连接请求。</span><br><span class="line">    3.2 远程服务器接收到连接请求后，会生成一个随机字符串（称为“挑战”），并使用用户的公钥对其进行加密，然后将加密后的字符串发送给客户端。</span><br><span class="line">    3.3 客户端接收到加密后的字符串后，使用本地存储的私钥对其进行解密，得到原始的随机字符串。</span><br><span class="line">    3.4 客户端将解密后的随机字符串发送回远程服务器。</span><br><span class="line">    3.5 远程服务器接收到客户端发送的解密后的字符串后，会与之前生成的随机字符串进行比对。如果两者一致，说明客户端拥有与公钥对应的私钥，验证通过，允许用户登录。</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904899-43a26524-8b13-422b-ac7f-6aa07a598859-059835.png" alt="1762923904899-43a26524-8b13-422b-ac7f-6aa07a598859.png"></p>
+<p>课程中图：</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904924-9bcd4363-dda0-4821-9fd3-5d96fea1573c-139545.png" alt="1762923904924-9bcd4363-dda0-4821-9fd3-5d96fea1573c.png"></p>
+<h2 id="4-SSH配置实战"><a href="#4-SSH配置实战" class="headerlink" title="4. SSH配置实战"></a>4. SSH配置实战</h2><h3 id="4-1-安装SSH服务并配置"><a href="#4-1-安装SSH服务并配置" class="headerlink" title="4.1 安装SSH服务并配置"></a>4.1 安装SSH服务并配置</h3><ul>
+<li>1- 检查SSH服务是否已安装</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh -V : 检查SSH客户端版本，如果安装会显示版本信息</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923904965-8b5cf305-2f0a-4d2a-a8d9-336adfc8ab84-372623.png" alt="1762923904965-8b5cf305-2f0a-4d2a-a8d9-336adfc8ab84.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl status sshd： 检查SSH服务状态，如果服务正在运行则说明已安装SSH服务器</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923905013-f3e4eefb-514b-4041-bc01-1e0a58bb8f30-089503.png" alt="1762923905013-f3e4eefb-514b-4041-bc01-1e0a58bb8f30.png"></p>
+<p>如果提示： command not found或类似的， 说明SSH服务未安装， 需要安装服务</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923905452-7250ea19-58fb-4db7-b566-e6fc74f18665-556217.png" alt="1762923905452-7250ea19-58fb-4db7-b566-e6fc74f18665.png"></p>
+<ul>
+<li>2- 安装SSH服务</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">dnf install -y openssh-server </span><br><span class="line">dnf install -y openssh-clients</span><br><span class="line"></span><br><span class="line">请注意，CentOS Stream 9使用的是dnf包管理器，而不是CentOS中的yum。因此，在安装软件包时，应使用dnf命令。</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923905525-1e0f5d47-cc5d-4ed4-b749-3d1e209327f9-130062.png" alt="1762923905525-1e0f5d47-cc5d-4ed4-b749-3d1e209327f9.png"></p>
+<ul>
+<li>3- 启动SSH相关服务</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">systemctl start sshd   -- 启动服务</span><br><span class="line">systemctl enable sshd  -- 将服务添加到自启动项，下次开机就自动启动了</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923905598-320540a9-1656-4a68-99b2-a0ebbbd14913-458427.png" alt="1762923905598-320540a9-1656-4a68-99b2-a0ebbbd14913.png"></p>
+<hr>
+<p>关于SSH配置文档相关参数：</p>
+<p>SSH配置文件所在路径：&#x2F;etc&#x2F;ssh&#x2F;sshd_config</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/ssh/sshd_config</span><br><span class="line"></span><br><span class="line">核心配置说明：</span><br><span class="line">Port: 指定SSH服务监听的端口号，默认为22，可以修改为其他端口以增强安全性</span><br><span class="line">PermitRootLogin: 控制是否允许root用户通过SSH登录，建议设置为no以提高安全性</span><br><span class="line">PasswordAuthentication: 控制是否允许使用密码进行认证，如果启用了密钥认证，可以将其设置为no</span><br><span class="line">ChallengeResponseAuthentication 和UsePAM: 通常与密码认证相关，如果禁用了密码认证，可以将其设置为no</span><br><span class="line">AllowUsers 和 DenyUsers: 分别指定允许和拒绝通过SSH登录的用户列表</span><br><span class="line"></span><br><span class="line">如果修改了相关配置， 需要重新加载SSH服务配置，使其生效：</span><br><span class="line"></span><br><span class="line">命令: systemctl reload sshd</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-2-如何配置SSH免密登录"><a href="#4-2-如何配置SSH免密登录" class="headerlink" title="4.2 如何配置SSH免密登录"></a>4.2 如何配置SSH免密登录</h3><p>场景说明： 目前有node1和node2二台服务器，需要实现node2访问node1时，可以免密访问</p>
+<ul>
+<li>1- 在node2中生成秘钥对</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -f ~/.ssh/id_rsa -P &#x27;&#x27; -q</span><br><span class="line"></span><br><span class="line">说明：</span><br><span class="line">-f ： 指定私钥文件的保存位置 （默认为 ~/.ssh/id_rsa ）</span><br><span class="line">-P ： 指定设置私钥的密码 （一般为空，不设置）</span><br><span class="line">-q ： 表示静默执行，此时大部分的信息不回显示，仅必要信息才会输出</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923905503-77ea438d-a326-45ea-836d-140342add46a-329261.png" alt="1762923905503-77ea438d-a326-45ea-836d-140342add46a.png"></p>
+<ul>
+<li>2- 发送公钥到node1节点</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-copy-id 192.168.88.101</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923905629-9bcb2bd5-ee6d-4099-9811-faa52ba17c86-576039.png" alt="1762923905629-9bcb2bd5-ee6d-4099-9811-faa52ba17c86.png"></p>
+<p>如果不希望提示是否继续连接</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-copy-id -o StrictHostKeyChecking=no 192.168.88.101</span><br></pre></td></tr></table></figure>
+
+<p>在node1节点，查看是否发送成功</p>
+<p>默认位置： ~&#x2F;.ssh&#x2F;authorized_keys</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906062-0150df9a-a099-4ae7-a0cc-6964ed5db201-782123.png" alt="1762923906062-0150df9a-a099-4ae7-a0cc-6964ed5db201.png"></p>
+<ul>
+<li>3- 在node2 通过 ssh命令连接node1，尝试是否可以免密码访问成功</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">ssh 192.168.88.101</span><br><span class="line"></span><br><span class="line">或者</span><br><span class="line">ssh root@192.168.88.101</span><br><span class="line"></span><br><span class="line">说明：</span><br><span class="line">root@192.168.88.101</span><br><span class="line">用户名@连接主机</span><br><span class="line"></span><br><span class="line">如果省略了用户名，默认使用当前服务器所登录的用户来连接目标服务器</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906134-fdb508aa-9b8b-4da7-94b2-23c6f52163e7-092723.png" alt="1762923906134-fdb508aa-9b8b-4da7-94b2-23c6f52163e7.png"></p>
+<p>思考： 如果node1访问node2是否可以呢？</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906325-53a64582-ddc7-41cf-bf5f-2c56d1cf8ea5-269838.png" alt="1762923906325-53a64582-ddc7-41cf-bf5f-2c56d1cf8ea5.png"></p>
+<p>作业： 尝试完成 node1免密访问node2操作</p>
+<p>注意事项： 尝试通过SSH 自己访问自己，观察会有什么现象</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906230-07ba1d59-0989-4cc9-b7e9-a0b70af33b0f-007317.png" alt="1762923906230-07ba1d59-0989-4cc9-b7e9-a0b70af33b0f.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">原因： 因为并没有把公钥信息添加到自己节点中专门用于放置公钥的授权文件中</span><br><span class="line"></span><br><span class="line">操作：在node2执行， 将公钥发送到自己的授权文件中</span><br><span class="line">ssh-copy-id 192.168.88.102</span><br><span class="line"></span><br><span class="line">操作：在node1执行， 将公钥发送到自己的授权文件中</span><br><span class="line">ssh-copy-id 192.168.88.101</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906464-66eb4c3c-afdb-4c40-9968-e13a58e3c89f-527366.png" alt="1762923906464-66eb4c3c-afdb-4c40-9968-e13a58e3c89f.png"></p>
+<h2 id="5-基于SSH实现发送命令到远程服务器"><a href="#5-基于SSH实现发送命令到远程服务器" class="headerlink" title="5. 基于SSH实现发送命令到远程服务器"></a>5. 基于SSH实现发送命令到远程服务器</h2><p>SSH远程执行命令是通过SSH协议连接到远程服务器，并在远程服务器上执行指定的命令或脚本，而无需直接登录到服务器的终端。</p>
+<p>有什么价值呢？</p>
+<ol>
+<li><strong>高效管理</strong>：无需登录每台服务器，即可快速执行命令，特别适合管理多台服务器。</li>
+<li><strong>自动化运维</strong>：结合脚本或工具，实现批量操作、定时任务和自动化部署。</li>
+<li><strong>快速故障排查</strong>：实时查看日志、监控状态，快速定位和解决问题。</li>
+<li><strong>安全性</strong>：通过加密通信执行命令，避免敏感信息泄露。</li>
+<li><strong>节省时间</strong>：无需物理接触服务器，即可完成维护任务，特别适合分布式或云环境。</li>
+</ol>
+<hr>
+<ul>
+<li>基本语法</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">ssh [选项] username@remote_host &quot;command [&amp;]&quot;</span><br><span class="line"></span><br><span class="line">说明：</span><br><span class="line">username：远程服务器的用户名。</span><br><span class="line">remote_host：远程服务器的IP地址或域名。</span><br><span class="line">command：要在远程服务器上执行的命令</span><br><span class="line"></span><br><span class="line">&amp; ： 异步执行， 在远程服务器后台运行， SSH不会等待命令完成，会立即返回并关闭连接</span><br><span class="line"></span><br><span class="line">选项：</span><br><span class="line">-t： 如果远程命令需要交互式终端（例如 sudo 命令），可以使用 -t 选项</span><br><span class="line">-p： 如果远程服务器的SSH服务运行在非默认端口（默认是22），可以使用 -p 选项指定端口</span><br><span class="line">-o： 使用 -o 选项来指定SSH配置选项，例如禁用主机密钥检查（StrictHostKeyChecking=no）</span><br><span class="line">-A： 需要转发认证代理连接（例如使用SSH密钥进行跳板机连接），可以使用 -A 选项</span><br></pre></td></tr></table></figure>
+
+<p>相关操作</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">需求一： 在node1中远程查看node2的主机名</span><br><span class="line">ssh root@192.168.88.102 &quot;hostname&quot;</span><br><span class="line"></span><br><span class="line">需求二： 在node1中，远程执行进入root用户家目录，并在此目录下创建 a.txt文件</span><br><span class="line">说明：如果是执行多个命令，可以使用分号 或 &amp;&amp; 来分隔命令</span><br><span class="line">    分号： 仅分隔命令， 不管前面得命令是否执行成功， 后面的命令依然会执行</span><br><span class="line">    &amp;&amp; ： 将多个命令合并为一个命令， 前面得命令如果执行失败， 后面的命令就无法执行</span><br><span class="line"></span><br><span class="line">ssh root@192.168.88.102 &quot;cd ~ &amp;&amp; touch a.txt&quot;</span><br></pre></td></tr></table></figure>
+
+<h2 id="6-基于SSH进行免密数据传输（SCP）"><a href="#6-基于SSH进行免密数据传输（SCP）" class="headerlink" title="6. 基于SSH进行免密数据传输（SCP）"></a>6. 基于SSH进行免密数据传输（SCP）</h2><p><strong>SCP</strong>（Secure Copy Protocol）是基于 SSH 协议的安全文件传输工具，可用于在本地和远程服务器之间传输文件或目录。通过 SCP，数据在传输过程中会被加密，确保安全性。</p>
+<p>SCP的基本语法结构：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">scp [选项] [源文件路径] [目标路径]</span><br><span class="line"></span><br><span class="line">源文件路径：本地文件或远程服务器上的文件。</span><br><span class="line">目标路径：本地路径或远程服务器上的路径。</span><br><span class="line"></span><br><span class="line">常用选项：</span><br><span class="line">-r        递归复制整个目录（传输目录时必用）</span><br><span class="line">-P        指定 SSH 连接的端口号（默认是 22）</span><br><span class="line">-i        指定 SSH 使用的私钥文件（用于免密登录）</span><br><span class="line">-q        静默模式，不显示进度条和调试信息</span><br><span class="line">-C        开启压缩传输，提高传输速度（适合大文件或低速网络）</span><br><span class="line">-l        限制传输速度（单位为 Kbit/s，例如 -l 1000 表示限制为 1Mbps）</span><br></pre></td></tr></table></figure>
+
+<p>SCP的基本用法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">1. 从本地传输到远程</span><br><span class="line">    scp /local/path/file.txt user@remote:/remote/path/</span><br><span class="line">2. 从远程传输到本地</span><br><span class="line">    scp user@remote:/remote/path/file.txt /local/path/</span><br><span class="line"></span><br><span class="line">3. 递归传输整个目录</span><br><span class="line">    scp -r /local/path/dir user@remote:/remote/path/</span><br></pre></td></tr></table></figure>
+
+<p>相关案例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">1- 在node1 /root目录下，构建 ssh_test目录，并在此目录下创建a.txt b.txt文件，向文件中随机添加一些数据</span><br><span class="line">cd ~</span><br><span class="line">mkdir -p ./ssh_test</span><br><span class="line">cd /root/ssh_test</span><br><span class="line">touch a.txt b.txt</span><br><span class="line">echo &quot;a.txt 11111111&quot; &gt; a.txt</span><br><span class="line">echo &quot;b.txt 22222222&quot; &gt; b.txt</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">2- 通过SCP命令， 在node1完成将该目录拷贝到 node2的 / 目录下</span><br><span class="line">scp -r /root/ssh_test/ root@192.168.88.102:/</span><br><span class="line"></span><br><span class="line">3- 通过SCP命令， 在node2的家目录完成将远端/root/ssh_test/a.txt 拷贝到当前目录操作</span><br><span class="line">cd ~</span><br><span class="line">scp root@192.168.88.101:/root/ssh_test/a.txt ./</span><br></pre></td></tr></table></figure>
+
+<h2 id="7-综合案例"><a href="#7-综合案例" class="headerlink" title="7. 综合案例"></a>7. 综合案例</h2><p>要求， 在node1节点中安装JDK， 完成安装后， 基于SCP快速完成node2节点的JDK安装操作</p>
+<ul>
+<li>第一步： 完成在node1安装JDK</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line">以下操作均在node1节点执行：</span><br><span class="line"># 1- 创建目录 并切换至目录下</span><br><span class="line">mkdir -p /export/software</span><br><span class="line">cd /export/software</span><br><span class="line"></span><br><span class="line"># 2- 上传JDK的压缩包</span><br><span class="line">使用 mx工具， 将提供jdk的安装包上传到/export/software</span><br><span class="line"></span><br><span class="line"># 4- 解压JDK压缩包</span><br><span class="line">cd /export/software</span><br><span class="line">tar -xzf jdk-8u241-linux-x64.tar.gz -C /opt</span><br><span class="line"></span><br><span class="line"># 5- 验证是否ok</span><br><span class="line">cd /opt/jdk1.8.0_241/bin</span><br><span class="line"></span><br><span class="line">./java -version</span><br><span class="line">./javac</span><br><span class="line"></span><br><span class="line">测试是否正常， 正常是可以看到jdk1.8版本的字样， 同时javac执行也可以看到一些相关的参数提示</span><br><span class="line"></span><br><span class="line">#6- 配置环境变量</span><br><span class="line">vim /etc/profile</span><br><span class="line"></span><br><span class="line">输入G，跳转文件末尾， 然后输入o 在下一行输入内容</span><br><span class="line"></span><br><span class="line">#将以下内容，包含注释， 全部拷贝到文件中</span><br><span class="line"># JAVA_HOME</span><br><span class="line">export JAVA_HOME=/opt/jdk1.8.0_241</span><br><span class="line">export PATH=$JAVA_HOME/bin:$PATH</span><br><span class="line">export CLASSPATH=$JAVA_HOME/lib:$CLASSPATH</span><br><span class="line"></span><br><span class="line">按下ecs键， 输入 :x 保存退出</span><br><span class="line"></span><br><span class="line">最后，执行重新加载配置文件</span><br><span class="line">source /etc/profile</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">最终校验： 在任意的路径下执行</span><br><span class="line">java -version</span><br><span class="line">javac</span><br><span class="line"></span><br><span class="line">测试是否正常， 正常是可以看到jdk1.8版本的字样， 同时javac执行也可以看到一些相关的参数提示</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">额外注意：关于在修改环境变量的时候， 请注意， java的路径地址是否正确， 需要校验</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>第二步：通过scp命令 快速完成node2的JDK安装操作</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">在node1执行：</span><br><span class="line">cd /opt</span><br><span class="line">scp -r jdk1.8.0_241/ root@192.168.88.102:$PWD</span><br><span class="line"></span><br><span class="line">说明： $PWD 常量值  表示当前所在的路径</span><br><span class="line"></span><br><span class="line">所以上述的命令等同于：  scp -r jdk1.8.0_241/ root@192.168.88.102:/opt</span><br><span class="line"></span><br><span class="line">SCP /etc/profile root@192.168.88.102:/etc/</span><br><span class="line"></span><br><span class="line">在node2执行：</span><br><span class="line">source /etc/profile</span><br><span class="line"></span><br><span class="line">测试：在任意的路径下执行</span><br><span class="line">java -version</span><br><span class="line">javac</span><br><span class="line"></span><br><span class="line">测试是否正常， 正常是可以看到jdk1.8版本的字样， 同时javac执行也可以看到一些相关的参数提示</span><br></pre></td></tr></table></figure>
+
+<h2 id="8-【实战】基于Ubuntu完成SSH服务配置"><a href="#8-【实战】基于Ubuntu完成SSH服务配置" class="headerlink" title="8. 【实战】基于Ubuntu完成SSH服务配置"></a>8. 【实战】基于Ubuntu完成SSH服务配置</h2><p>需求：node1（centos stream）、node2（centos stream）、Ubuntu Server01（Ubuntu）之间的SSH免密配置操作</p>
+<p>要求: 分别为node1和node2构建itheima用户,设置密码为123456, 然后三台服务器全部基于此账号完成SSH配置操作</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">第一步： 需要让三个服务器全部都使用itheima用户登录服务器 </span><br><span class="line">1.1 开启三台服务器（node1 node2  ubuntu server）</span><br><span class="line">1.2 node1和node2在默认情况下，只有root用户， 没有其他用户， 此时需要先创建用户</span><br><span class="line">   1.2.1：node1和node2先使用root用户登录执行以下命令</span><br><span class="line">       useradd itheima</span><br><span class="line">       passwd itheima</span><br><span class="line">       设置密码为：123456</span><br><span class="line">       设置完成后， 使用su命令，测试使用可以正常切换至itheima</span><br><span class="line">   1.2.2 在MX工具上， 将原有二个会话关闭， 然后创建新的使用itheima账号的会话窗口，同时使用itheima连接Ubuntu server</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906702-3bc4a118-3b33-473e-8a9d-400a60cb17d5-450900.png" alt="1762923906702-3bc4a118-3b33-473e-8a9d-400a60cb17d5.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">第二步: 需要让三台服务器都要配置免密操作</span><br><span class="line">    分析：</span><br><span class="line">        node1 连接 node1 node2 Ubuntu 不需要输入密码</span><br><span class="line">        node2 连接 node1 node2 Ubuntu 不需要输入密码</span><br><span class="line">        Ubuntu 连接 node1 node2 Ubuntu 不需要输入密码</span><br><span class="line">    发现， 每一个节点都要连接三个服务器节点， 意味每个节点都应该有三个节点公钥</span><br><span class="line">    </span><br><span class="line">    结论： 只需要让每一个节点都拥有三个节点公钥信息即可</span><br><span class="line">    </span><br><span class="line">2.1 三个节点统一生成在itheima账号下， 生成公钥和私钥</span><br><span class="line"># 三个节点都要执行</span><br><span class="line">ssh-keygen -f ~/.ssh/id_rsa -P &#x27;&#x27; -q </span><br><span class="line"></span><br><span class="line">2.2 校验每个节点的itheima用户下的.ssh目录中是否已经有了公钥和私钥</span><br><span class="line"># 三个节点</span><br><span class="line">ll ~/.ssh</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906705-50fb510f-8344-4a2c-a0f4-40e2f26b84cf-526771.png" alt="1762923906705-50fb510f-8344-4a2c-a0f4-40e2f26b84cf.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">2.3 将自己的公钥发送给三个节点：</span><br><span class="line"># 以下命令三个节点都要执行【一行一行执行】</span><br><span class="line">ssh-copy-id 192.168.88.101</span><br><span class="line">ssh-copy-id 192.168.88.102</span><br><span class="line">ssh-copy-id 192.168.88.130</span><br><span class="line"></span><br><span class="line">2.4 校验： 查看每个节点公钥授权文件， 观察是否有三个节点的公钥</span><br><span class="line"># 以下命令三个节点都要执行</span><br><span class="line">cat ~/.ssh/authorized_keys</span><br></pre></td></tr></table></figure>
+
+<p>node1节点</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906777-027e431f-415d-4579-9d3e-8accbaa2a744-925259.png" alt="1762923906777-027e431f-415d-4579-9d3e-8accbaa2a744.png"></p>
+<p>node2节点</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906946-7dcc45be-8087-48c8-a647-bbe638690c95-447704.png" alt="1762923906946-7dcc45be-8087-48c8-a647-bbe638690c95.png"></p>
+<p>node3节点</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/7R23X3xgJ_2eR1ui/1762923906983-1ef1ce11-aec2-408e-90a7-cd9e60988489-828293.png" alt="1762923906983-1ef1ce11-aec2-408e-90a7-cd9e60988489.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">最后， 依次通过： ssh 主机地址 连接各个服务器， 观察是否需要输入密码</span><br><span class="line"></span><br><span class="line">建议方案， 一个节点 一个节点依次测试， 确保不漏测</span><br><span class="line"></span><br><span class="line">以node1为例：</span><br><span class="line">ssh 192.168.88.101 </span><br><span class="line">通过exit退回 --&gt; node1</span><br><span class="line">ssh 192.168.88.102</span><br><span class="line">通过exit退回 --&gt; node1</span><br><span class="line">ssh 192.168.88.130</span><br><span class="line">通过exit退回 --&gt; node1</span><br></pre></td></tr></table></figure>
+
+<p>如何恢复原状呢？ </p>
+<p>方式一： 全部使用快照， 直接恢复为初始化状态（centos stream） 【解决根本问题】</p>
+<p>方式二： 删除所有用户下的 .ssh目录</p>
+<p>rm -rf ~&#x2F;.ssh 【Ubuntu server适用，其他服务器也可以使用， 但是建议直接快照方式】</p>
+<blockquote>
+<p>更新: 2025-11-12 13:05:51<br>原文: <a target="_blank" rel="noopener" href="https://www.yuque.com/zerd-xinghai/cloud/gvsvqeyxgwg5dgu4">https://www.yuque.com/zerd-xinghai/cloud/gvsvqeyxgwg5dgu4</a></p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/">https://github.com/Wrysmile2/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BD%91%E7%BB%9C%E6%9C%8D%E5%8A%A1/">网络服务</a></div><div class="post-share"><div class="social-share" data-image="/img/ssh.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/05/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/" title="Linux运维核心命令"><img class="cover" src="/img/../img/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/linux.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Linux运维核心命令</div></div><div class="info-2"><div class="info-item-1">Linux运维核心命令今日内容： 1- Linux网络服务： centos stream网络服务 和 ubuntu网络服务 【归纳整理笔记， 熟悉命令】 2- 系统核心命令： 进程管理、查看系统状态命令、程序挂载后台的命令、设置主机名 【归纳整理笔记， 熟悉命令】 3- 云平台：基本介绍 和 如何使用 【能够在云平台中完成申领服务器，对服务器进行配置，并能进行远程连接】 1. Linux的目录结构Linux的目录结构是一个树型结构，没有盘符这个概念, 只有一个根目录 &#x2F;, 所有文件都在它下面，而不像Windows可以拥有多个盘符, 如 C盘、D盘、E盘   Linux常见目录结构（高亮部分的要格外注意）     目录 作用    &#x2F;bin 二进制命令所在的目录(普通命令 &#x3D;&gt; 普通用户和超级管理员root)   &#x2F;boot 系统引导程序所需要的文件目录，相当于Windows中的C盘   &#x2F;dev &#x2F;device缩写，设备文件目录，磁盘，光驱 &#x3D;&gt; &#x2F;dev&#x2F;sr0   &#x2F...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#SSH%E6%9C%8D%E5%8A%A1"><span class="toc-number">1.</span> <span class="toc-text">SSH服务</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#0-%E5%A6%82%E4%BD%95%E6%8C%82%E8%BD%BD%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">1.1.</span> <span class="toc-text">0. 如何挂载虚拟机</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#0-1-%E5%A6%82%E4%BD%95%E5%88%A0%E9%99%A4%E5%8E%9F%E6%9C%89%E7%9A%84%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">1.1.1.</span> <span class="toc-text">0.1 如何删除原有的虚拟机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#0-2-%E6%8C%82%E8%BD%BD%E6%96%B0%E7%9A%84%E6%8F%90%E4%BE%9B%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">1.1.2.</span> <span class="toc-text">0.2 挂载新的提供虚拟机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#0-3-%E5%B0%9D%E8%AF%95%E4%BD%BF%E7%94%A8MX%E5%B7%A5%E5%85%B7%E8%BF%9E%E6%8E%A5%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-number">1.1.3.</span> <span class="toc-text">0.3 尝试使用MX工具连接服务器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#0-4-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.1.4.</span> <span class="toc-text">0.4 常见问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%85%8B%E9%9A%86%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">1.2.</span> <span class="toc-text">1. 克隆虚拟机</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E4%BB%80%E4%B9%88%E6%98%AF%E5%85%8B%E9%9A%86"><span class="toc-number">1.2.1.</span> <span class="toc-text">1.1 什么是克隆</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%88%9B%E5%BB%BA%E5%AE%8C%E6%95%B4%E5%85%8B%E9%9A%86"><span class="toc-number">1.2.2.</span> <span class="toc-text">1.2 创建完整克隆</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E4%BF%AE%E6%94%B9%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE"><span class="toc-number">1.2.3.</span> <span class="toc-text">1.3 修改服务器配置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-SSH%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-number">1.3.</span> <span class="toc-text">2. SSH基本概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-SSH%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="toc-number">1.4.</span> <span class="toc-text">3. SSH工作原理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-SSH%E9%85%8D%E7%BD%AE%E5%AE%9E%E6%88%98"><span class="toc-number">1.5.</span> <span class="toc-text">4. SSH配置实战</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E5%AE%89%E8%A3%85SSH%E6%9C%8D%E5%8A%A1%E5%B9%B6%E9%85%8D%E7%BD%AE"><span class="toc-number">1.5.1.</span> <span class="toc-text">4.1 安装SSH服务并配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%A6%82%E4%BD%95%E9%85%8D%E7%BD%AESSH%E5%85%8D%E5%AF%86%E7%99%BB%E5%BD%95"><span class="toc-number">1.5.2.</span> <span class="toc-text">4.2 如何配置SSH免密登录</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E5%9F%BA%E4%BA%8ESSH%E5%AE%9E%E7%8E%B0%E5%8F%91%E9%80%81%E5%91%BD%E4%BB%A4%E5%88%B0%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-number">1.6.</span> <span class="toc-text">5. 基于SSH实现发送命令到远程服务器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%9F%BA%E4%BA%8ESSH%E8%BF%9B%E8%A1%8C%E5%85%8D%E5%AF%86%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93%EF%BC%88SCP%EF%BC%89"><span class="toc-number">1.7.</span> <span class="toc-text">6. 基于SSH进行免密数据传输（SCP）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B"><span class="toc-number">1.8.</span> <span class="toc-text">7. 综合案例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E3%80%90%E5%AE%9E%E6%88%98%E3%80%91%E5%9F%BA%E4%BA%8EUbuntu%E5%AE%8C%E6%88%90SSH%E6%9C%8D%E5%8A%A1%E9%85%8D%E7%BD%AE"><span class="toc-number">1.9.</span> <span class="toc-text">8. 【实战】基于Ubuntu完成SSH服务配置</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/" title="ssh服务"><img src="/img/ssh.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ssh服务"/></a><div class="content"><a class="title" href="/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/" title="ssh服务">ssh服务</a><time datetime="2026-12-06T07:33:15.000Z" title="发表于 2026-12-06 15:33:15">2026-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/05/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/" title="Linux运维核心命令"><img src="/img/../img/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/linux.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Linux运维核心命令"/></a><div class="content"><a class="title" href="/2026/12/05/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/" title="Linux运维核心命令">Linux运维核心命令</a><time datetime="2026-12-05T10:42:30.000Z" title="发表于 2026-12-05 18:42:30">2026-12-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/04/hello-world/" title="Hello World"><img src="/img/posts/hello-world.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hello World"/></a><div class="content"><a class="title" href="/2026/12/04/hello-world/" title="Hello World">Hello World</a><time datetime="2026-12-04T15:02:59.046Z" title="发表于 2026-12-04 23:02:59">2026-12-04</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
