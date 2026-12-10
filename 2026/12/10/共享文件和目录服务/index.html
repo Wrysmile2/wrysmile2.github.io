@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>共享文件和目录服务 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="网络服务-NFS&amp;&amp;Samba">
+<meta property="og:type" content="article">
+<meta property="og:title" content="共享文件和目录服务">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="网络服务-NFS&amp;&amp;Samba">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/NFS%E5%92%8CSamba.png">
+<meta property="article:published_time" content="2026-12-10T14:06:24.000Z">
+<meta property="article:modified_time" content="2026-12-10T14:15:30.187Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="NFS_Samba">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/NFS%E5%92%8CSamba.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "共享文件和目录服务",
+  "url": "https://github.com/Wrysmile2/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/",
+  "image": "https://github.com/Wrysmile2/img/NFS%E5%92%8CSamba.png",
+  "datePublished": "2026-12-10T14:06:24.000Z",
+  "dateModified": "2026-12-10T14:15:30.187Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '共享文件和目录服务',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">6</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/NFS%E5%92%8CSamba.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">共享文件和目录服务</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">共享文件和目录服务</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-10T14:06:24.000Z" title="发表于 2026-12-10 22:06:24">2026-12-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-10T14:15:30.187Z" title="更新于 2026-12-10 22:15:30">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%BD%91%E7%BB%9C%E6%9C%8D%E5%8A%A1/">网络服务</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="共享文件和目录服务"><a href="#共享文件和目录服务" class="headerlink" title="共享文件和目录服务"></a>共享文件和目录服务</h1><h2 id="1-NFS共享文件和目录"><a href="#1-NFS共享文件和目录" class="headerlink" title="1. NFS共享文件和目录"></a>1. NFS共享文件和目录</h2><h3 id="1-1-NFS基本介绍"><a href="#1-1-NFS基本介绍" class="headerlink" title="1.1 NFS基本介绍"></a>1.1 NFS基本介绍</h3><p>CentOS Stream 9中的NFS（网络文件系统）是一种允许不同计算机通过网络共享文件和目录的协议，使得远程主机能够像本地磁盘一样访问和操作文件。</p>
+<p>它基于客户端-服务器架构，NFS服务器将本地文件系统共享给客户端，客户端可以通过网络挂载这些共享目录，像访问本地文件一样进行操作。</p>
+<p>NFS主要应用于Linux&#x2F;Unix系统之间的文件共享，虽然也支持跨操作系统，但其兼容性一般较差</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924670495-4b7abb2e-e0e7-4eb0-b9c6-83ccd5dedf16-901039.png" alt="1762924670495-4b7abb2e-e0e7-4eb0-b9c6-83ccd5dedf16.png"></p>
+<h3 id="1-2-NFS相关配置"><a href="#1-2-NFS相关配置" class="headerlink" title="1.2 NFS相关配置"></a>1.2 NFS相关配置</h3><p>需求：在 node2服务器中的根目录下，有一个&#x2F;export&#x2F;software目录，该目录下存储了大量的软件包，由于各个服务器都需要解压使用，为了节省空间，需要将此目录共享出来，提供给各个服务器进行使用，同时也方便各个服务器放置共享的安装包</p>
+<p>服务器规划：</p>
+<p>node2 作为 NFS服务端</p>
+<p>node1 作为客户端，获取共享目录信息</p>
+<h4 id="1-2-1-安装NFS服务器"><a href="#1-2-1-安装NFS服务器" class="headerlink" title="1.2.1 安装NFS服务器"></a>1.2.1 安装NFS服务器</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">客户端安装：</span><br><span class="line">dnf install nfs-utils</span><br><span class="line"></span><br><span class="line">服务端安装：</span><br><span class="line">dnf install nfs-utils</span><br></pre></td></tr></table></figure>
+
+<p>注意说明:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">执行开放端口:</span><br><span class="line">firewall-cmd --add-service=nfs --permanent  # 核心, 有了这个, NFS即可使用共享操作</span><br><span class="line">firewall-cmd --reload</span><br></pre></td></tr></table></figure>
+
+<h4 id="1-2-2-在node2创建共享目录"><a href="#1-2-2-在node2创建共享目录" class="headerlink" title="1.2.2 在node2创建共享目录"></a>1.2.2 在node2创建共享目录</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">第一步：创建需要共享的目录</span><br><span class="line">mkdir -p /export/software</span><br><span class="line"></span><br><span class="line">第二步：NFS中设置指定需要共享的目录</span><br><span class="line">vi  /etc/exports</span><br><span class="line"></span><br><span class="line">添加以下内容：</span><br><span class="line">/export/software   *(rw,sync,no_root_squash)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">参数说明：</span><br><span class="line">/export/software : 这是要共享的目录路径，意味着 NFS 服务器将 /export/software 这个目录导出，允许客户端访问</span><br><span class="line"></span><br><span class="line">*  : 表示所有客户端都可以访问这个共享目录。它相当于一个通配符，代表任何 IP 地址或主机名。通常，* 用于允许整个网络中的所有主机访问此共享。也可以指定特定的 IP 地址或子网来限制访问权限，比如 192.168.1.0/24</span><br><span class="line">    192.168.0.0/24：代表共享给某个网段</span><br><span class="line">    192.168.0.0/24 192.168.1.0/24 :代表共享给不同网段,表示给192.168.0网段和192.168.1网段共享</span><br><span class="line">    192.168.0.254：共享给某个IP</span><br><span class="line">    *.itcast.cn:代表共享给某个域下的所有主机</span><br><span class="line"></span><br><span class="line">rw  : 表示客户端可以对共享目录进行读写操作，若没有指定 rw，默认是只读权限 (ro)</span><br><span class="line">sync :  表示 NFS 服务器会同步写入数据，即客户端写入的数据必须被立即写入到磁盘，才能认为是完成,如果选择async异步，先缓存在内存再同步磁盘</span><br><span class="line"></span><br><span class="line">no_root_squash  : </span><br><span class="line">    在 NFS 默认情况下，客户端的 root 用户（即 UID 0）会被“映射”到一个普通用户，这叫做 root squashing，目的是增强安全性，防止远程 root 用户拥有过高的权限。</span><br><span class="line">    使用 no_root_squash 选项时，NFS 服务器将不对客户端的 root 用户进行 UID 映射，意味着客户端的 root 用户可以直接访问共享目录中的所有文件，拥有与 NFS 服务器本地 root 用户相同的权限。</span><br></pre></td></tr></table></figure>
+
+<h4 id="1-2-3-服务启动并设置开机自启"><a href="#1-2-3-服务启动并设置开机自启" class="headerlink" title="1.2.3 服务启动并设置开机自启"></a>1.2.3 服务启动并设置开机自启</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">systemctl enable nfs-server</span><br><span class="line">systemctl start nfs-server</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924670393-21f973c7-bd5e-4232-be16-f1a81967571c-276855.png" alt="1762924670393-21f973c7-bd5e-4232-be16-f1a81967571c.png"></p>
+<h4 id="1-2-4-验证是否成功共享"><a href="#1-2-4-验证是否成功共享" class="headerlink" title="1.2.4 验证是否成功共享"></a>1.2.4 验证是否成功共享</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">服务端执行: 查看服务端NFS共享信息</span><br><span class="line">showmount -e   （早期版本兼容）</span><br><span class="line"></span><br><span class="line">exportfs</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924670422-428404a4-ab48-4836-9173-15720b94a71d-024015.png" alt="1762924670422-428404a4-ab48-4836-9173-15720b94a71d.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924670466-4040fb3a-9ed0-4cd0-95f1-573dfa9d6dab-305624.png" alt="1762924670466-4040fb3a-9ed0-4cd0-95f1-573dfa9d6dab.png"></p>
+<h4 id="1-2-5-挂载使用"><a href="#1-2-5-挂载使用" class="headerlink" title="1.2.5 挂载使用"></a>1.2.5 挂载使用</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">node1执行： 创建挂载目录</span><br><span class="line">mkdir -p /export/software  (一定是一个空目录， 以免挂载后，将不显示原有磁盘的内容)</span><br><span class="line"></span><br><span class="line">执行挂载操作：</span><br><span class="line">mount -t nfs 192.168.88.102:/export/software /export/software</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">执行后，可以通过df -h 的方式查看是否挂载成功</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924670774-e7ad3c77-b385-4be7-b92b-27dda0e38f68-471351.png" alt="1762924670774-e7ad3c77-b385-4be7-b92b-27dda0e38f68.png"></p>
+<p>测试： 可以尝试在服务端添加内容，才客户端是否可以查看到， 或在客户端添加内容， 在服务器中是否可以查看的到</p>
+<ul>
+<li>在服务端添加一个测试文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">node2执行：</span><br><span class="line">echo &#x27;DNS Hello&#x27; &gt;&gt; /export/software/a.txt</span><br><span class="line"></span><br><span class="line">node1查看：</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671119-6c8ff3f5-faf6-4d4d-96f3-d3c888055f04-720102.png" alt="1762924671119-6c8ff3f5-faf6-4d4d-96f3-d3c888055f04.png"></p>
+<ul>
+<li>在客户端添加一个测试文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">node1执行：</span><br><span class="line">echo &#x27;DNS Hello2&#x27; &gt;&gt; /export/software/b.txt</span><br><span class="line"></span><br><span class="line">node2查看：</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671167-8d6e500d-013a-49af-bef6-c2e2ae7d8604-910648.png" alt="1762924671167-8d6e500d-013a-49af-bef6-c2e2ae7d8604.png"></p>
+<h3 id="1-3-NFS工作原理【了解】"><a href="#1-3-NFS工作原理【了解】" class="headerlink" title="1.3 NFS工作原理【了解】"></a>1.3 NFS工作原理【了解】</h3><p>在NFS早期版本中， 负责数据传输工作，主要采用rpcbind工具， 其底层采用的就是RPC远程过程调用协议</p>
+<p>RPC（Remote Procedure Call Protocol）： 远程过程调用协议， 它是一种通过网络从远程计算机程序上请求服务，不需要了解底层网络技术的协议</p>
+<p>当安装NFS的时候, 由于该服务依赖了很多其他的服务,主要包括:</p>
+<p>rpcbind（RPC 服务绑定） TCP&#x2F;UDP 111</p>
+<p>nfs-server（NFS 服务） TCP 2049（NFS 主要端口）</p>
+<p>mountd（NFS 挂载守护进程） 动态分配，通常是 20048&#x2F;tcp 和 20048&#x2F;udp</p>
+<p>statd（NFS 锁定守护进程）动态分配，通常是 TCP&#x2F;UDP 32765-32766</p>
+<p>问题一: RPC与NFS如何通讯呢？</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">答：客户端要与服务端进行数据传输，必须知道服务端 NFS 的具体端口号。然而，在 NFS 服务的早期版本（如 NFSv3），NFS 服务的一些组件（如 mountd, nlockmgr 等）使用动态分配的端口，导致客户端无法直接确定端口号。为了协调这些动态端口，RPC 框架通过 rpcbind 服务（监听在固定端口 111）实现以下功能:</span><br><span class="line"></span><br><span class="line">动态端口管理：</span><br><span class="line">RPC 统一管理服务端各 NFS 服务组件（mountd、nfsd 等）的动态端口，并将这些端口信息记录在 rpcbind 中。</span><br><span class="line">当客户端发起请求时，客户端首先与 rpcbind 通信，查询目标 NFS 服务对应的实际端口号。</span><br><span class="line"></span><br><span class="line">客户端与服务端的通信流程：</span><br><span class="line">客户端向服务端的 rpcbind 服务（监听端口 111）发送查询请求，指定目标服务（如 mountd）。</span><br><span class="line">rpcbind 返回目标服务的实际端口号。</span><br><span class="line">客户端随后通过查询到的端口与 NFS 的具体服务进行通信，完成挂载、文件读写等操作。</span><br><span class="line"></span><br><span class="line">固定端口的引入（在 NFSv4 中）：</span><br><span class="line">NFSv4 对架构进行了简化，将所有功能整合在一个服务中，并固定使用 TCP 2049 端口。</span><br><span class="line">客户端无需再依赖 rpcbind 动态查询端口，直接与服务端通信。</span><br></pre></td></tr></table></figure>
+
+<p>问题二：RPC是如何指定NFS服务的端口的呢？</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">1. 首先当NFS启动后，就会随机的使用一些端口，然后NFS就会向RPC去注册这些端口</span><br><span class="line">2. RPC记录下这些端口，并且RPC会开启111端口，等待客户端RPC的请求</span><br><span class="line">3. 客户端发送请求，那么服务器端的RPC就会将之前记录的NFS端口信息告知客户端</span><br><span class="line">4. 客户端获取NFS服务器端的端口信息，就会以实际端口进行数据的传输了</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">补充说明</span><br><span class="line">在 NFSv4 中，整个机制变得更加简单：</span><br><span class="line"></span><br><span class="line">所有 NFS 功能整合到一个服务上，并使用固定的 TCP 2049 端口。</span><br><span class="line">不再需要 rpcbind 管理动态端口，客户端可以直接与服务端通信，无需额外的端口查询步骤。</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-SAMBA共享文件和目录"><a href="#2-SAMBA共享文件和目录" class="headerlink" title="2. SAMBA共享文件和目录"></a>2. SAMBA共享文件和目录</h2><p>需求：</p>
+<p>构建一个SAMBA服务，共享node2服务器中的 &#x2F;sambda&#x2F;share 目录，分别在Linux和Windows访问该共享目录</p>
+<h3 id="2-1-SAMBA基本介绍"><a href="#2-1-SAMBA基本介绍" class="headerlink" title="2.1 SAMBA基本介绍"></a>2.1 SAMBA基本介绍</h3><p>Samba 是一个开源的软件套件，允许 Linux 或 Unix 系统与 Windows 系统进行文件和打印共享。它实现了 SMB（Server Message Block）协议和 CIFS（Common Internet File System），这两者是 Windows 操作系统用于文件共享和打印服务的主要协议。</p>
+<p>Samba 使 Linux&#x2F;Unix 系统和 Windows 系统之间的文件共享和打印服务变得简单，广泛应用于家庭、企业和跨平台环境中。</p>
+<h3 id="2-2-服务端安装SAMBA服务"><a href="#2-2-服务端安装SAMBA服务" class="headerlink" title="2.2. 服务端安装SAMBA服务"></a>2.2. 服务端安装SAMBA服务</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">node2执行: dnf -y install samba</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671128-1926d937-6716-4d62-916a-4e9e965bb234-501120.png" alt="1762924671128-1926d937-6716-4d62-916a-4e9e965bb234.png"></p>
+<p>说明： SAMBA通常会有二个主要的服务，分别用于不同的目的</p>
+<p>Samba SMB&#x2F;CIFS 服务 (smb) : 是Samba提供的主要服务，用于实现 SMB (Server Message Block) 和 CIFS (Common Internet File System) 协议的文件共享和打印服务</p>
+<p>Samba NetBIOS 名称解析服务 (nmb) : 是Samba中另一个重要的服务，用于提供NetBIOS名称解析服务，它使得Samba服务器可以通过NetBIOS名称（而非IP地址）来识别和访问，即将计算机名（例如 <code>server</code>）转换为IP地址，便于其他计算机通过名称访问，同时提供Samba服务器在局域网中显示的能力，使其在网络浏览器中可见。</p>
+<h4 id="2-2-1-创建共享目录"><a href="#2-2-1-创建共享目录" class="headerlink" title="2.2.1 创建共享目录"></a>2.2.1 创建共享目录</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mkdir -p /sambda/share</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671185-7853f58f-f378-4a7e-a329-25c1744d2116-106529.png" alt="1762924671185-7853f58f-f378-4a7e-a329-25c1744d2116.png"></p>
+<h4 id="2-2-2-修改配置文件"><a href="#2-2-2-修改配置文件" class="headerlink" title="2.2.2 修改配置文件"></a>2.2.2 修改配置文件</h4><p>配置文件所在位置：&#x2F;etc&#x2F;samba&#x2F;smb.conf</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br></pre></td><td class="code"><pre><span class="line">配置文件内容说明：</span><br><span class="line"></span><br><span class="line">[global]  </span><br><span class="line">        workgroup = SAMBA</span><br><span class="line">        security = user</span><br><span class="line"></span><br><span class="line">        passdb backend = tdbsam</span><br><span class="line"></span><br><span class="line">        printing = cups</span><br><span class="line">        printcap name = cups</span><br><span class="line">        load printers = yes</span><br><span class="line">        cups options = raw</span><br><span class="line"></span><br><span class="line">[homes]</span><br><span class="line">        comment = Home Directories</span><br><span class="line">        valid users = %S, %D%w%S</span><br><span class="line">        browseable = No</span><br><span class="line">        read only = No</span><br><span class="line">        inherit acls = Yes</span><br><span class="line"></span><br><span class="line">[printers]</span><br><span class="line">        comment = All Printers</span><br><span class="line">        path = /var/tmp</span><br><span class="line">        printable = Yes</span><br><span class="line">        create mask = 0600</span><br><span class="line">        browseable = No</span><br><span class="line"></span><br><span class="line">[print$]</span><br><span class="line">        comment = Printer Drivers</span><br><span class="line">        path = /var/lib/samba/drivers</span><br><span class="line">        write list = @printadmin root</span><br><span class="line">        force group = @printadmin</span><br><span class="line">        create mask = 0664</span><br><span class="line">        directory mask = 0775</span><br><span class="line"></span><br><span class="line">说明：</span><br><span class="line"></span><br><span class="line">[global]</span><br><span class="line">[global]部分包含了Samba服务器的全局配置，影响到整个Samba服务的行为。</span><br><span class="line"></span><br><span class="line">1. workgroup = SAMBA  </span><br><span class="line">   设置Samba服务器所属的工作组名称。这里设置为&quot;SAMBA&quot;，可以根据需要修改为其它工作组名。它与Windows工作组相对应。</span><br><span class="line"></span><br><span class="line">2. security = user  </span><br><span class="line">   设置Samba服务器的安全模式。`user`模式表示用户需要提供有效的用户名和密码才能访问共享资源。常见的安全模式还有`share`和`domain`。</span><br><span class="line"></span><br><span class="line">3. passdb backend = tdbsam  </span><br><span class="line">   指定密码数据库后端，`tdbsam`是默认的后端，用于存储用户的密码信息。</span><br><span class="line"></span><br><span class="line">4. printing = cups  </span><br><span class="line">   配置Samba与CUPS（Common UNIX Printing System）的集成，表示使用CUPS来管理打印服务。</span><br><span class="line"></span><br><span class="line">5. printcap name = cups  </span><br><span class="line">   设置Samba使用的打印配置文件的名称，这里指定为CUPS。</span><br><span class="line"></span><br><span class="line">6. load printers = yes  </span><br><span class="line">   启用打印机共享。设置为`yes`时，Samba会自动检测系统中安装的打印机并共享它们。</span><br><span class="line"></span><br><span class="line">7. cups options = raw  </span><br><span class="line">   指定CUPS打印机的选项。`raw`表示直接将打印数据发送到打印机，而不进行任何格式转换。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">[homes]</span><br><span class="line">[homes]部分配置了用户的家目录共享。</span><br><span class="line"></span><br><span class="line">1. comment = Home Directories  </span><br><span class="line">   提供共享的描述信息。这里标明该共享是用户的家目录。</span><br><span class="line"></span><br><span class="line">2. valid users = %S, %D%w%S  </span><br><span class="line">   限制访问该共享的用户。`%S`是当前用户的用户名，`%D`是域名，`%w`是工作组。该配置允许用户仅访问他们自己的家目录。</span><br><span class="line"></span><br><span class="line">3. browseable = No </span><br><span class="line">   设置为`No`表示此共享不出现在网络浏览器中，不允许被列出。</span><br><span class="line"></span><br><span class="line">4. read only = No  </span><br><span class="line">   设置为`No`表示该共享可读写。</span><br><span class="line"></span><br><span class="line">5. inherit acls = Yes  </span><br><span class="line">   启用ACL（访问控制列表）继承，这意味着共享目录将继承父目录的ACL设置。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">[printers]</span><br><span class="line">[printers]部分配置了打印机共享。</span><br><span class="line"></span><br><span class="line">1. comment = All Printers  </span><br><span class="line">   提供共享的描述信息。这里标明该共享包含所有的打印机。</span><br><span class="line"></span><br><span class="line">2. path = /var/tmp  </span><br><span class="line">   指定打印文件的存储路径。`/var/tmp`是一个常见的临时目录，用于存储打印作业的文件。</span><br><span class="line"></span><br><span class="line">3. printable = Yes  </span><br><span class="line">   表示该共享是一个打印共享（即它代表一个打印机）。</span><br><span class="line"></span><br><span class="line">4. create mask = 0600 </span><br><span class="line">   设置新创建文件的权限掩码，这里设置为0600，意味着新文件只能由文件所有者读写。</span><br><span class="line"></span><br><span class="line">5. browseable = No  </span><br><span class="line">   设置为`No`表示此共享不会在网络浏览器中列出。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">[print$]</span><br><span class="line">[print$]部分配置了打印机驱动程序共享。</span><br><span class="line"></span><br><span class="line">1. comment = Printer Drivers  </span><br><span class="line">   提供共享的描述信息。这里标明该共享用于存储打印机驱动程序。</span><br><span class="line"></span><br><span class="line">2. path = /var/lib/samba/drivers  </span><br><span class="line">   指定存储打印机驱动程序的路径。`/var/lib/samba/drivers`是Samba存放打印机驱动程序的默认目录。</span><br><span class="line"></span><br><span class="line">3. write list = @printadmin root  </span><br><span class="line">   允许`@printadmin`组和`root`用户具有写权限，从而管理和上传打印机驱动程序。</span><br><span class="line"></span><br><span class="line">4. force group = @printadmin  </span><br><span class="line">   强制设置共享中文件的所属组为`@printadmin`组。</span><br><span class="line"></span><br><span class="line">5. create mask = 0664  </span><br><span class="line">   设置新创建文件的权限掩码，允许文件的所有者和所属组具有读写权限，而其他用户只有读权限。</span><br><span class="line"></span><br><span class="line">6. directory mask = 0775  </span><br><span class="line">   设置目录的权限掩码，允许目录的所有者和所属组具有读、写、执行权限，其他用户只有读、执行权限。</span><br></pre></td></tr></table></figure>
+
+<p>增加共享配置文件信息：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/samba/smb.conf</span><br><span class="line"></span><br><span class="line"># 添加以下内容</span><br><span class="line">[smbshare]</span><br><span class="line">        comment = samba share</span><br><span class="line">        path = /sambda/share</span><br><span class="line">        read only = No</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671491-f7d550a1-2378-4808-8ef1-d94a843af478-011549.png" alt="1762924671491-f7d550a1-2378-4808-8ef1-d94a843af478.png"></p>
+<h4 id="2-2-3-配置用户信息"><a href="#2-2-3-配置用户信息" class="headerlink" title="2.2.3 配置用户信息"></a>2.2.3 配置用户信息</h4><p>创建一个本地用户， 添加到SMB服务中， 便于后续基于这个用户来访问</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"># 创建本地用户，并设置密码</span><br><span class="line">useradd user01</span><br><span class="line">passwd user01</span><br><span class="line">密码为123456</span><br><span class="line"></span><br><span class="line"># 基于本地用户创建smb用户</span><br><span class="line">smbpasswd -a user01</span><br><span class="line"></span><br><span class="line"># 验证用户是否添加成功</span><br><span class="line">pdbedit -L</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671689-686c6571-edbd-495b-b2bd-6f31f89dc27d-870456.png" alt="1762924671689-686c6571-edbd-495b-b2bd-6f31f89dc27d.png"></p>
+<h4 id="2-2-4-启动samba服务"><a href="#2-2-4-启动samba服务" class="headerlink" title="2.2.4 启动samba服务"></a>2.2.4 启动samba服务</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">systemctl enable nmb</span><br><span class="line">systemctl enable smb</span><br><span class="line"></span><br><span class="line">systemctl start nmb</span><br><span class="line">systemctl start smb</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">验证是否启动：</span><br><span class="line">systemctl status nmb</span><br><span class="line">systemctl status smb</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671704-3c171e74-73ba-4b74-bf08-bcbff5a8bb90-939396.png" alt="1762924671704-3c171e74-73ba-4b74-bf08-bcbff5a8bb90.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671753-e83773b3-b1f8-4349-88e9-d5a0827c66b0-794612.png" alt="1762924671753-e83773b3-b1f8-4349-88e9-d5a0827c66b0.png"></p>
+<h4 id="2-2-6-开启防火墙"><a href="#2-2-6-开启防火墙" class="headerlink" title="2.2.6 开启防火墙"></a>2.2.6 开启防火墙</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">firewall-cmd --add-service samba --permanent</span><br><span class="line">firewall-cmd --reload</span><br><span class="line">firewall-cmd --list-all</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-2-5-访问操作"><a href="#2-2-5-访问操作" class="headerlink" title="2.2.5 访问操作"></a>2.2.5 访问操作</h4><h5 id="2-2-5-1-在Linux主机访问"><a href="#2-2-5-1-在Linux主机访问" class="headerlink" title="2.2.5.1 在Linux主机访问"></a>2.2.5.1 在Linux主机访问</h5><p>node1执行：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">如果是第一次使用smb客户端，需要先安装：</span><br><span class="line"># 查看是否存在smb客户端</span><br><span class="line">rpm -qa | grep samba</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924671710-2f1a652f-57a8-4692-b221-4da687224c3b-524432.png" alt="1762924671710-2f1a652f-57a8-4692-b221-4da687224c3b.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dnf -y install samba-client</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672060-393b98fd-4d33-46a3-aebf-96f1334718af-197611.png" alt="1762924672060-393b98fd-4d33-46a3-aebf-96f1334718af.png"></p>
+<p>查看sambda服务共享资源</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">smbclient -L 192.168.88.102 -U user01</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672292-819173e1-909c-4c7b-8e0d-455b5a30c413-196644.png" alt="1762924672292-819173e1-909c-4c7b-8e0d-455b5a30c413.png"></p>
+<p>访问共享目录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">smbclient //192.168.88.102/smbshare -U user01</span><br><span class="line"></span><br><span class="line">进入共享目录， 输入 ？  可以查看支持的命令</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672285-f1be4b9e-1d7a-480a-aa06-81c957332ae0-881906.png" alt="1762924672285-f1be4b9e-1d7a-480a-aa06-81c957332ae0.png"></p>
+<p><strong>注意一个前提：操作用户对该目录一定要有权限</strong></p>
+<figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">建议：</span> <span class="string">可以直接将共享目录的所属用户更改为SAMBA的登录用户即可</span></span><br></pre></td></tr></table></figure>
+
+<h5 id="2-2-5-2-在windows主机访问"><a href="#2-2-5-2-在windows主机访问" class="headerlink" title="2.2.5.2 在windows主机访问"></a>2.2.5.2 在windows主机访问</h5><p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672367-097605a4-4d60-43be-8533-e669a9f0cf46-723944.png" alt="1762924672367-097605a4-4d60-43be-8533-e669a9f0cf46.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672351-752d001c-6b0f-46fc-bc33-22707c90a5e2-109947.png" alt="1762924672351-752d001c-6b0f-46fc-bc33-22707c90a5e2.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672608-aa81232b-1e0b-4f99-927b-e0ce8b068243-377084.png" alt="1762924672608-aa81232b-1e0b-4f99-927b-e0ce8b068243.png"></p>
+<h5 id="2-2-5-3-在windows中基于添加网络位置【挂载】"><a href="#2-2-5-3-在windows中基于添加网络位置【挂载】" class="headerlink" title="2.2.5.3 在windows中基于添加网络位置【挂载】"></a>2.2.5.3 在windows中基于添加网络位置【挂载】</h5><p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672742-01df3c0c-97bf-4392-9632-6055b0937ba8-244865.png" alt="1762924672742-01df3c0c-97bf-4392-9632-6055b0937ba8.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672885-ebd0dfc5-6746-4c5f-9d82-e1f5c3259d76-400671.png" alt="1762924672885-ebd0dfc5-6746-4c5f-9d82-e1f5c3259d76.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924673033-7cb4c3a4-4bfe-4ae5-b5b1-5bb7c4e6d1f2-149683.png" alt="1762924673033-7cb4c3a4-4bfe-4ae5-b5b1-5bb7c4e6d1f2.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924672911-455bc8d4-c067-4b2b-b5fd-af75cc9c2bcd-793540.png" alt="1762924672911-455bc8d4-c067-4b2b-b5fd-af75cc9c2bcd.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924673185-7ceb2efa-8a68-4dd8-8d60-68b0c9bc7259-145337.png" alt="1762924673185-7ceb2efa-8a68-4dd8-8d60-68b0c9bc7259.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924673259-a5dc39f1-e599-4777-addb-b1018b08286e-479410.png" alt="1762924673259-a5dc39f1-e599-4777-addb-b1018b08286e.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/XjsokZgUCE0H9SHM/1762924673528-6cb09e5b-28ed-41eb-8d6f-e6a2d4cdfd08-189664.png" alt="1762924673528-6cb09e5b-28ed-41eb-8d6f-e6a2d4cdfd08.png"></p>
+<p>添加成功后， 即可访问该位置， 后续的操作就类似于访问一个本地的文件系统操作</p>
+<p><strong>注意一个前提：操作用户对该目录一定要有权限</strong></p>
+<h2 id="3-清空操作"><a href="#3-清空操作" class="headerlink" title="3. 清空操作"></a>3. 清空操作</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">node1执行：</span><br><span class="line">    dnf -y remove nfs-utils</span><br><span class="line">    dnf -y remove samba-client</span><br><span class="line">    dnf clean all</span><br><span class="line">    rm -rf nfs.conf exports* /export/software </span><br><span class="line">    </span><br><span class="line"></span><br><span class="line">node2执行:</span><br><span class="line">    dnf -y remove nfs-utils</span><br><span class="line">    dnf -y remove samba</span><br><span class="line">    dnf clean all</span><br><span class="line">    rm -rf nfs.conf /etc/samba exports* /export/software /sambda/share</span><br></pre></td></tr></table></figure>
+
+<h2 id="3-【综合】跨平台文件共享与自动化备份管理"><a href="#3-【综合】跨平台文件共享与自动化备份管理" class="headerlink" title="3. 【综合】跨平台文件共享与自动化备份管理"></a>3. 【综合】跨平台文件共享与自动化备份管理</h2><p>公司多个服务器需要进行文件共享、日志管理和定期备份。具体需求如下：</p>
+<ul>
+<li><strong>文件共享：</strong> 服务器间需要共享安装包、配置文件，避免重复存储和传输。<ul>
+<li>共享目录:<ul>
+<li>安装包： &#x2F;export&#x2F;software</li>
+<li>配置文件： &#x2F;export&#x2F;properties</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>跨平台共享：</strong> Linux 服务器与 Windows 客户端需要共享特定目录。<ul>
+<li>特定共享目录: &#x2F;export&#x2F;software</li>
+</ul>
+</li>
+<li><strong>日志管理：</strong> 所有服务器的日志文件需集中到一个目录进行查看和管理。<ul>
+<li>日志目录： &#x2F;var&#x2F;log</li>
+</ul>
+</li>
+<li><strong>备份与同步：</strong> 需要确保文件数据和日志定期同步到备份服务器。<ul>
+<li>定时同步: 每日凌晨2点同步各个服务器的日志目录&#x2F;var&#x2F;log</li>
+<li>实时同步: 实时同步&#x2F;export&#x2F;properties</li>
+<li>目的地路径: 实时同步路径地址&#x2F;all_server_data_log&#x2F;data 、日志同步路径地址 &#x2F;all_server_data_log&#x2F;log&#x2F;node1、 日志同步路径地址&#x2F;all_server_data_log&#x2F;log&#x2F;node2</li>
+</ul>
+</li>
+</ul>
+<p>系统架构</p>
+<ul>
+<li><strong>node1</strong> 和 <strong>node2</strong> 为 Linux 服务器，分别用作客户端和 共享服务器。</li>
+<li><strong>node3</strong> 作为备份服务器，负责所有文件和日志的备份。</li>
+<li>node1、node2、node3三个服务器SSH免密</li>
+<li><strong>Windows 10&#x2F;11 客户端</strong>，通过 Samba 访问 Linux 共享目录，请在windwos中添加远程网络位置【可选】。</li>
+</ul>
+<blockquote>
+<p>更新: 2025-11-12 13:18:27<br>原文: <a target="_blank" rel="noopener" href="https://www.yuque.com/zerd-xinghai/cloud/xt3r8b4uoafpwwca">https://www.yuque.com/zerd-xinghai/cloud/xt3r8b4uoafpwwca</a></p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/">https://github.com/Wrysmile2/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/NFS-Samba/">NFS_Samba</a></div><div class="post-share"><div class="social-share" data-image="/img/NFS%E5%92%8CSamba.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/10/FTP%E4%B8%8E%E7%A3%81%E7%9B%98%E6%8C%82%E8%BD%BD/" title="FTP与磁盘挂载"><img class="cover" src="/img/FTP.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">FTP与磁盘挂载</div></div><div class="info-2"><div class="info-item-1">FTP与磁盘挂载1. FTP相关内容1.1. 文件传输协议FTPFTP（File Transfer Protocol） 是一种用于在网络上进行文件传输的协议，允许用户通过客户端和服务器之间上传、下载文件。  1.2. FTP的两种工作模式 1- 主动模式（Active Mode） 在主动模式下，客户端 发起控制连接到服务器，而服务器用来传输数据的端口是由 服务器 发起的连接到客户端。 工作流程：    123451- 客户端与服务器之间建立 控制连接，通常是通过端口 21（即 FTP 的默认控制端口）2- 当客户端准备接收数据时，它会通过 随机端口（通常是 20 以外的端口）向服务器请求建立数据连接3- 服务器通过控制连接得知客户端的端口号后，从端口 20（服务器的 FTP 数据端口） 发起一个连接到客户端指定的端口，用于数据传输   1- 优势：  1服务器主动向客户端发起数据连接，通常对大多数服务器来说，这种方式较容易实现。  1- 弊端：  1因为客户端通常位于防火墙或 NAT 后面，防火墙可能阻止来自服务器的外部连接，所以这种模式可能会受到网络环境的限制，尤其在客户端位于...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">6</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1"><span class="toc-number">1.</span> <span class="toc-text">共享文件和目录服务</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-NFS%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95"><span class="toc-number">1.1.</span> <span class="toc-text">1. NFS共享文件和目录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-NFS%E5%9F%BA%E6%9C%AC%E4%BB%8B%E7%BB%8D"><span class="toc-number">1.1.1.</span> <span class="toc-text">1.1 NFS基本介绍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-NFS%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE"><span class="toc-number">1.1.2.</span> <span class="toc-text">1.2 NFS相关配置</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-1-%E5%AE%89%E8%A3%85NFS%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-number">1.1.2.1.</span> <span class="toc-text">1.2.1 安装NFS服务器</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-2-%E5%9C%A8node2%E5%88%9B%E5%BB%BA%E5%85%B1%E4%BA%AB%E7%9B%AE%E5%BD%95"><span class="toc-number">1.1.2.2.</span> <span class="toc-text">1.2.2 在node2创建共享目录</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-3-%E6%9C%8D%E5%8A%A1%E5%90%AF%E5%8A%A8%E5%B9%B6%E8%AE%BE%E7%BD%AE%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF"><span class="toc-number">1.1.2.3.</span> <span class="toc-text">1.2.3 服务启动并设置开机自启</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-4-%E9%AA%8C%E8%AF%81%E6%98%AF%E5%90%A6%E6%88%90%E5%8A%9F%E5%85%B1%E4%BA%AB"><span class="toc-number">1.1.2.4.</span> <span class="toc-text">1.2.4 验证是否成功共享</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-5-%E6%8C%82%E8%BD%BD%E4%BD%BF%E7%94%A8"><span class="toc-number">1.1.2.5.</span> <span class="toc-text">1.2.5 挂载使用</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-NFS%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86%E3%80%90%E4%BA%86%E8%A7%A3%E3%80%91"><span class="toc-number">1.1.3.</span> <span class="toc-text">1.3 NFS工作原理【了解】</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-SAMBA%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95"><span class="toc-number">1.2.</span> <span class="toc-text">2. SAMBA共享文件和目录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-SAMBA%E5%9F%BA%E6%9C%AC%E4%BB%8B%E7%BB%8D"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 SAMBA基本介绍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%AE%89%E8%A3%85SAMBA%E6%9C%8D%E5%8A%A1"><span class="toc-number">1.2.2.</span> <span class="toc-text">2.2. 服务端安装SAMBA服务</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-1-%E5%88%9B%E5%BB%BA%E5%85%B1%E4%BA%AB%E7%9B%AE%E5%BD%95"><span class="toc-number">1.2.2.1.</span> <span class="toc-text">2.2.1 创建共享目录</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-2-%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-number">1.2.2.2.</span> <span class="toc-text">2.2.2 修改配置文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-3-%E9%85%8D%E7%BD%AE%E7%94%A8%E6%88%B7%E4%BF%A1%E6%81%AF"><span class="toc-number">1.2.2.3.</span> <span class="toc-text">2.2.3 配置用户信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-4-%E5%90%AF%E5%8A%A8samba%E6%9C%8D%E5%8A%A1"><span class="toc-number">1.2.2.4.</span> <span class="toc-text">2.2.4 启动samba服务</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-6-%E5%BC%80%E5%90%AF%E9%98%B2%E7%81%AB%E5%A2%99"><span class="toc-number">1.2.2.5.</span> <span class="toc-text">2.2.6 开启防火墙</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-5-%E8%AE%BF%E9%97%AE%E6%93%8D%E4%BD%9C"><span class="toc-number">1.2.2.6.</span> <span class="toc-text">2.2.5 访问操作</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-5-1-%E5%9C%A8Linux%E4%B8%BB%E6%9C%BA%E8%AE%BF%E9%97%AE"><span class="toc-number">1.2.2.6.1.</span> <span class="toc-text">2.2.5.1 在Linux主机访问</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-5-2-%E5%9C%A8windows%E4%B8%BB%E6%9C%BA%E8%AE%BF%E9%97%AE"><span class="toc-number">1.2.2.6.2.</span> <span class="toc-text">2.2.5.2 在windows主机访问</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-5-3-%E5%9C%A8windows%E4%B8%AD%E5%9F%BA%E4%BA%8E%E6%B7%BB%E5%8A%A0%E7%BD%91%E7%BB%9C%E4%BD%8D%E7%BD%AE%E3%80%90%E6%8C%82%E8%BD%BD%E3%80%91"><span class="toc-number">1.2.2.6.3.</span> <span class="toc-text">2.2.5.3 在windows中基于添加网络位置【挂载】</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E6%B8%85%E7%A9%BA%E6%93%8D%E4%BD%9C"><span class="toc-number">1.3.</span> <span class="toc-text">3. 清空操作</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E3%80%90%E7%BB%BC%E5%90%88%E3%80%91%E8%B7%A8%E5%B9%B3%E5%8F%B0%E6%96%87%E4%BB%B6%E5%85%B1%E4%BA%AB%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96%E5%A4%87%E4%BB%BD%E7%AE%A1%E7%90%86"><span class="toc-number">1.4.</span> <span class="toc-text">3. 【综合】跨平台文件共享与自动化备份管理</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/" title="共享文件和目录服务"><img src="/img/NFS%E5%92%8CSamba.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="共享文件和目录服务"/></a><div class="content"><a class="title" href="/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/" title="共享文件和目录服务">共享文件和目录服务</a><time datetime="2026-12-10T14:06:24.000Z" title="发表于 2026-12-10 22:06:24">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/FTP%E4%B8%8E%E7%A3%81%E7%9B%98%E6%8C%82%E8%BD%BD/" title="FTP与磁盘挂载"><img src="/img/FTP.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="FTP与磁盘挂载"/></a><div class="content"><a class="title" href="/2026/12/10/FTP%E4%B8%8E%E7%A3%81%E7%9B%98%E6%8C%82%E8%BD%BD/" title="FTP与磁盘挂载">FTP与磁盘挂载</a><time datetime="2026-12-10T13:20:20.000Z" title="发表于 2026-12-10 21:20:20">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5%E6%9C%8D%E5%8A%A1/" title="数据同步服务"><img src="/img/rsync.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="数据同步服务"/></a><div class="content"><a class="title" href="/2026/12/07/%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5%E6%9C%8D%E5%8A%A1/" title="数据同步服务">数据同步服务</a><time datetime="2026-12-07T14:11:06.000Z" title="发表于 2026-12-07 22:11:06">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/" title="ssh服务"><img src="/img/ssh.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ssh服务"/></a><div class="content"><a class="title" href="/2026/12/06/ssh%E6%9C%8D%E5%8A%A1/" title="ssh服务">ssh服务</a><time datetime="2026-12-06T07:33:15.000Z" title="发表于 2026-12-06 15:33:15">2026-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/05/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/" title="Linux运维核心命令"><img src="/img/../img/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/linux.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Linux运维核心命令"/></a><div class="content"><a class="title" href="/2026/12/05/Linux%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3/" title="Linux运维核心命令">Linux运维核心命令</a><time datetime="2026-12-05T10:42:30.000Z" title="发表于 2026-12-05 18:42:30">2026-12-05</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>
