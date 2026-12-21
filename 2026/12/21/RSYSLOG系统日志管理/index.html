@@ -1,0 +1,965 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>RSYSLOG系统日志管理 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="网络服务-RSYSLOG">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RSYSLOG系统日志管理">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/21/RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="网络服务-RSYSLOG">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/RSYSLOG.png">
+<meta property="article:published_time" content="2026-12-21T13:28:37.000Z">
+<meta property="article:modified_time" content="2026-12-21T13:41:01.661Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="RSYSLOG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/RSYSLOG.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "RSYSLOG系统日志管理",
+  "url": "https://github.com/Wrysmile2/2026/12/21/RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/",
+  "image": "https://github.com/Wrysmile2/img/RSYSLOG.png",
+  "datePublished": "2026-12-21T13:28:37.000Z",
+  "dateModified": "2026-12-21T13:41:01.661Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/21/RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'RSYSLOG系统日志管理',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/RSYSLOG.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">RSYSLOG系统日志管理</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">RSYSLOG系统日志管理</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-21T13:28:37.000Z" title="发表于 2026-12-21 21:28:37">2026-12-21</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-21T13:41:01.661Z" title="更新于 2026-12-21 21:41:01">2026-12-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%BD%91%E7%BB%9C%E6%9C%8D%E5%8A%A1/">网络服务</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="RSYSLOG系统日志管理"><a href="#RSYSLOG系统日志管理" class="headerlink" title="RSYSLOG系统日志管理"></a>RSYSLOG系统日志管理</h1><h2 id="1-日志基本介绍"><a href="#1-日志基本介绍" class="headerlink" title="1. 日志基本介绍"></a>1. 日志基本介绍</h2><p>日志（Log）是系统、应用程序或服务在<strong>运行过程中</strong>记录的一系列事件、操作、错误或其他重要信息的集合。它用于跟踪系统状态、诊断问题、分析性能，以及提供对系统活动的透明性。</p>
+<p>日志就像是系统或程序的 “日记本”，会自动记录发生的事情，比如出错了、谁来访问了、做了什么操作等。这些记录会保存起来，方便我们事后查看，就像查监控录像一样。</p>
+<p><strong>日志的基本特点：</strong></p>
+<ol>
+<li><strong>记录时间戳</strong>：每条日志都会标注发生时间。</li>
+<li><strong>事件描述</strong>：记录具体事件，比如错误详情、用户操作等。</li>
+<li><strong>日志级别</strong>：用级别标记事件的严重性（如普通信息、警告、严重错误）。</li>
+</ol>
+<p><strong>日志有什么用：</strong></p>
+<ol>
+<li><strong>系统维护</strong>：帮管理员快速定位故障原因。</li>
+<li><strong>安全审计</strong>：追踪可疑操作（比如多次登录失败）。</li>
+<li><strong>性能分析</strong>：分析系统卡顿或资源占用问题。</li>
+<li><strong>追踪记录</strong>：记录关键操作（如数据库修改、文件变动）。</li>
+</ol>
+<p><strong>常见的日志类型：</strong></p>
+<ol>
+<li><strong>系统日志</strong>：记录电脑&#x2F;服务器的基础运行状态（比如用户登录、系统错误）。</li>
+<li><strong>应用日志</strong>：记录某个程序的运行情况（比如网站访问记录、程序报错）。</li>
+<li><strong>安全日志</strong>：专门记录安全问题（比如非法访问、权限变更）。</li>
+<li><strong>自定义日志</strong>：程序员按需求自己设计的记录（比如记录用户点击行为）。</li>
+</ol>
+<p>**常见日志管理工具: **</p>
+<ol>
+<li><strong>Linux 系统日志</strong>：如Linux的<code>journalctl</code>（查系统日志）、<code>rsyslog</code>（存日志文件）。</li>
+<li><strong>集中化日志管理</strong>：如ELK（把多台设备的日志统一存储、分析、展示）。</li>
+<li><strong>日志收集工具（数据采集工具）</strong>：如Filebeat（定时收集日志并发送到指定位置）。</li>
+</ol>
+<hr>
+<p>日志命令: logger</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">logger 是一个用于向系统日志（syslog）写入日志消息的命令行工具。通过 logger，您可以生成日志记录，模拟各种日志级别，并将日志写入不同的日志文件，供系统管理员或程序查看和调试。它通常用于脚本或命令行中，来创建自定义日志消息。</span><br><span class="line"></span><br><span class="line">格式:</span><br><span class="line">    logger [OPTION] MESSAGE</span><br><span class="line">        </span><br><span class="line">    OPTION：指定日志的各种选项，如日志级别、日志标识等。</span><br><span class="line">    MESSAGE：要记录的日志内容。</span><br><span class="line"></span><br><span class="line">常用选项：</span><br><span class="line">    -p ：指定日志的优先级(priority)（日志级别）。</span><br><span class="line">    例如：-p local0.debug 表示将日志记录为 local0 设施，debug 严重性级别。</span><br><span class="line">    </span><br><span class="line">    -f：将日志写入指定的文件(file)，而不是默认的系统日志文件。</span><br><span class="line">    -i：在日志中包含调用程序的进程ID（PID）。</span><br><span class="line">    -s：同时将日志消息输出到标准输出（终端）和系统日志。</span><br><span class="line">    -n：remote_host：将日志发送到远程主机的 syslog 守护进程。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">示例:</span><br><span class="line">    写入默认日志文件（/var/log/messages）: </span><br><span class="line">    logger &quot;This is a test log message&quot;</span><br><span class="line">    </span><br><span class="line">    指定日志级别（如 crit）:</span><br><span class="line">    logger -p crit &quot;Critical error in system&quot;</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-RSYSLOG系统日志"><a href="#2-RSYSLOG系统日志" class="headerlink" title="2. RSYSLOG系统日志"></a>2. RSYSLOG系统日志</h2><p>在 CentOS Stream 9 中日志服务已经由 rsyslogd 取代了早期的 syslogd 服务。Redhat 认为 syslogd 已经不能满足在工作中的需求，rsyslogd 相比 syslogd 具有一些新的特点：</p>
+<ul>
+<li>基于 TCP 网络协议传输日志信息</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">传统的 syslogd 使用 UDP 协议发送日志数据，虽然效率高，但容易丢包。</span><br><span class="line">rsyslogd 支持 TCP 协议，可以保证日志数据的可靠传输，特别适合重要信息的记录和远程日志传输。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>更安全的网络传输方式</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">支持加密传输（如 TLS），即使在公共网络上传输日志，也能防止数据被窃听或篡改。</span><br><span class="line">满足企业对日志传输安全性的要求，特别是敏感数据的记录。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>有日志消息的及时分析框架</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">内置了日志分析和过滤的功能，能够对日志信息进行实时处理。</span><br><span class="line">可快速筛选出关键事件，适用于大规模日志分析场景。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>支持后台数据库</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">可以直接将日志存储到数据库中（如 MySQL、PostgreSQL），方便后续分析和管理。</span><br><span class="line">提供了更好的日志归档和查询能力，相比于传统文件存储更灵活。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>配置文件中可以写简单的逻辑判断</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">支持条件判断，管理员可以灵活定义日志的处理规则，比如按照日志来源、优先级、关键词等分流存储。</span><br><span class="line">配置更强大，可以应对复杂的日志管理需求</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>与 syslog 配置文件相兼容</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">rsyslogd 继承了 syslog 的传统配置方法（如 /etc/rsyslog.conf 格式），因此从旧系统迁移到新系统时非常方便。</span><br><span class="line">适应性强，兼容传统工具和方法。</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-1-系统中常见的日志文件"><a href="#2-1-系统中常见的日志文件" class="headerlink" title="2.1 系统中常见的日志文件"></a>2.1 系统中常见的日志文件</h3><table>
+<thead>
+<tr>
+<th>日志文件</th>
+<th>说 明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&#x2F;var&#x2F;log&#x2F;cron</td>
+<td>记录了系统定时任务相关的日志。</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;cups&#x2F;</td>
+<td>记录打印CPU信息的日志</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;dmesg</td>
+<td>记录了系统在开机时内核自检的信息。也可以使用 dmesg 命令直接查看内核自检信息。</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;btmp</td>
+<td>记录错误登录的日志。这个文件是二进制文件，不能直接 vi 查看，而要使用 lastb 命令查看</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;lastlog</td>
+<td>记录系统中所有用户最后一次的登录时间的日志。这个文件也是二进制文件，不能直接 vi，而要使用 lastlog 命令查看。</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;mailog</td>
+<td>记录邮件信息。</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;message</td>
+<td>记录系统重要信息的日志。这个日志文件中会记录 Linux 系统的绝大多数重要信息，如果系统出现问题时，首先要检查的就应该是这个日志文件。</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;secure</td>
+<td>记录验证和授权方面的信息，只要涉及账户和密码的程序都会记录。比如说系统的登录，ssh 的登录，su 切换用户，sudo 授权，甚至添加用户和修改用户密码都会记录在这个日志文件中。</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;wtmp</td>
+<td>永久记录所有用户的登录、注销信息，同时记录系统的启动、重启、关机事件。同样这个文件也是一个二进制文件，不能直接 vi，而需要使用 last 命令来查看。</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;run&#x2F;utmp</td>
+<td>记录当前已经登录的用户的信息。这个文件会随着用户的登录和注销而不断变化，只记录当前登录用户的信息。同样这个文件不能直接vi，而要使用 w，who，users 等命令来查询。</td>
+</tr>
+</tbody></table>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">与用户登录相关的日志：</span><br><span class="line">      /var/log/btmp ： 记录用户登录错误的日志，需要使用lastb命令查看即可</span><br><span class="line">      /var/log/wtmp ： 记录所有用户登录、注销以及系统启动 重启 关机事件日志，需要使用last命令查看</span><br><span class="line">      /var/run/utmp ： 记录当前已经登录的用户信息， 需要使用w、who、users查询日志</span><br><span class="line">      /var/log/lastlog： 记录用户最后一次登录时间的日志， 需要使用lastlog 命令查看日志</span><br><span class="line"></span><br><span class="line">大部分的日志， 都是通过 tail 命令查看日志文件 </span><br><span class="line">系统日志： /var/log/message   </span><br><span class="line"></span><br><span class="line">安全日志： /var/log/secure</span><br></pre></td></tr></table></figure>
+
+<p>除了系统默认的日志之外，采用 RPM 方式 或者 DNF方式安装的系统服务也会默认把日志记录在&#x2F;var&#x2F;log&#x2F;目录中（源码包安装的服务日志是在源码包指定目录中）。不过这些日志不是由 rsyslogd 服务来记录和管理的，而是各个服务使用自己的日志管理文档来记录自身日志。</p>
+<table>
+<thead>
+<tr>
+<th>日志文件</th>
+<th>说 明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&#x2F;var&#x2F;log&#x2F;httpd&#x2F;</td>
+<td>RPM 包安装的 apache 服务的默认日志目录</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;mail&#x2F;</td>
+<td>RPM 包安装的邮件服务的额外日志目录</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;samba&#x2F;</td>
+<td>RPM 包安装的 samba 服务的日志目录</td>
+</tr>
+<tr>
+<td>&#x2F;var&#x2F;log&#x2F;sssd&#x2F;</td>
+<td>守护进程安全服务目录</td>
+</tr>
+</tbody></table>
+<h3 id="2-2-日志服务-rsyslogd"><a href="#2-2-日志服务-rsyslogd" class="headerlink" title="2.2 日志服务 rsyslogd"></a>2.2 日志服务 rsyslogd</h3><h4 id="2-2-1-日志文件格式"><a href="#2-2-1-日志文件格式" class="headerlink" title="2.2.1 日志文件格式"></a>2.2.1 日志文件格式</h4><p>只要是由日志服务 rsyslogd 记录的日志文件，他们的格式是一样的。基本日志格式包含以下四列：</p>
+<ul>
+<li>事件产生的时间；</li>
+<li>发生事件的服务器的主机名；</li>
+<li>产生事件的服务名或程序名；</li>
+<li>事件的具体信息。</li>
+</ul>
+<p>例如： &#x2F;var&#x2F;log&#x2F;secure 日志</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925433889-ad4d9086-996d-429c-bf1b-8a5e4f4b2c90-221467.png" alt="1762925433889-ad4d9086-996d-429c-bf1b-8a5e4f4b2c90.png"></p>
+<p>例如： &#x2F;var&#x2F;log&#x2F;message日志</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925433801-ec7bc6fe-d860-49b5-bdf3-d936f51739af-576636.png" alt="1762925433801-ec7bc6fe-d860-49b5-bdf3-d936f51739af.png"></p>
+<h4 id="2-2-2-rsyslogd服务的配置文件"><a href="#2-2-2-rsyslogd服务的配置文件" class="headerlink" title="2.2.2 rsyslogd服务的配置文件"></a>2.2.2 rsyslogd服务的配置文件</h4><p>rsyslog的核心配置文件，位于：&#x2F;etc&#x2F;rsyslog.conf</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925433840-fae6b59b-f4b1-446c-862f-8421e5f64e8d-099613.png" alt="1762925433840-fae6b59b-f4b1-446c-862f-8421e5f64e8d.png"></p>
+<p>详解：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><span class="line">1. 全局指令 (GLOBAL DIRECTIVES)</span><br><span class="line"></span><br><span class="line">global(workDirectory=&quot;/var/lib/rsyslog&quot;)</span><br><span class="line"></span><br><span class="line">作用: 临时文件和运行数据（如队列、状态记录）都存这里，类似“工作文件夹”。</span><br><span class="line"></span><br><span class="line">module(load=&quot;builtin:omfile&quot; Template=&quot;RSYSLOG_TraditionalFileFormat&quot;)</span><br><span class="line"></span><br><span class="line">作用: 保存日志时，用最经典的格式（旧版样式），方便兼容老工具。</span><br><span class="line"></span><br><span class="line">2. 模块 (MODULES)</span><br><span class="line"># 使用不同的模块来提供各种功能。以下是一些常见模块的配置：</span><br><span class="line">rsyslog </span><br><span class="line"></span><br><span class="line"># 默认关闭本地套接字（比如logger命令的日志），改用下面的imjournal模块</span><br><span class="line">imuxsock 模块</span><br><span class="line">module(load=&quot;imuxsock&quot; SysSock.Use=&quot;off&quot;)</span><br><span class="line"></span><br><span class="line"># 直接从系统日志（systemd的journal）读取日志。</span><br><span class="line">imjournal 模块</span><br><span class="line">module(load=&quot;imjournal&quot; UsePid=&quot;system&quot; FileCreateMode=&quot;0644&quot; StateFile=&quot;imjournal.state&quot;)</span><br><span class="line"># StateFile=&quot;imjournal.state&quot;：记录读到哪了，下次接着读</span><br><span class="line"># FileCreateMode=&quot;0644&quot;：生成的文件权限是所有人可读</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">#注释掉的模块</span><br><span class="line"># 读内核日志（现在用systemd代替了）。</span><br><span class="line">#module(load=&quot;imklog&quot;) # reads kernel messages (the same are read from journald)</span><br><span class="line"># 定时打--MARK--日志标记（没开）</span><br><span class="line">#module(load=&quot;immark&quot;) # provides --MARK-- message capability</span><br><span class="line"></span><br><span class="line"># 包含额外配置文件</span><br><span class="line"># 可以往/etc/rsyslog.d/目录加其他配置文件，灵活扩展规则</span><br><span class="line">include(file=&quot;/etc/rsyslog.d/*.conf&quot; mode=&quot;optional&quot;)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"># 接收远程日志 (Syslog Reception)模块 [默认没开]</span><br><span class="line">rsyslog</span><br><span class="line"></span><br><span class="line"># UDP 514端口 接收：速度快但可能丢消息（像广播，不保证对方收到）</span><br><span class="line">#module(load=&quot;imudp&quot;) # needs to be done just once</span><br><span class="line">#input(type=&quot;imudp&quot; port=&quot;514&quot;)</span><br><span class="line"></span><br><span class="line"># TCP 514端口 接收：更可靠，但占用资源多（类似打电话确认收到）。</span><br><span class="line">#module(load=&quot;imtcp&quot;) # needs to be done just once</span><br><span class="line">#input(type=&quot;imtcp&quot; port=&quot;514&quot;)</span><br><span class="line"></span><br><span class="line">3. 日志规则 (RULES)</span><br><span class="line"># 日志规则部分定义了不同日志级别和类别的日志存储位置。</span><br><span class="line"></span><br><span class="line"># 内核日志到控制台</span><br><span class="line"># 作用: 将所有内核消息（`kern.*`）输出到控制台。由于太多信息会使屏幕杂乱，因此通常会注释掉。</span><br><span class="line">#kern.* /dev/console</span><br><span class="line"></span><br><span class="line"># 系统日志存储</span><br><span class="line"># 所有普通日志（排除邮件、登录、定时任务）存这里</span><br><span class="line">*.info;mail.none;authpriv.none;cron.none /var/log/messages</span><br><span class="line"></span><br><span class="line"># 安全日志</span><br><span class="line"># 登录、权限相关的日志（如SSH登录失败）存这里，权限严格。</span><br><span class="line">authpriv.* /var/log/secure</span><br><span class="line"></span><br><span class="line"># 邮件日志</span><br><span class="line"># 邮件日志，用“异步写入”（先放内存，攒一波再写硬盘，避免卡住）。</span><br><span class="line">mail.* -/var/log/maillog</span><br><span class="line"></span><br><span class="line"># cron 日志</span><br><span class="line"># 定时任务（cron）的日志，比如任务何时执行。</span><br><span class="line">cron.* /var/log/cron</span><br><span class="line"></span><br><span class="line"># 紧急消息</span><br><span class="line"># 紧急日志（比如系统崩溃）弹窗给所有登录的用户。</span><br><span class="line">*.emerg :omusrmsg:*</span><br><span class="line"></span><br><span class="line"># 新闻错误日志</span><br><span class="line"># 将 `uucp` 和 `news` 类别中 `crit`（严重）及以上级别的错误存储到 `/var/log/spooler` 文件。</span><br><span class="line">uucp,news.crit /var/log/spooler</span><br><span class="line"></span><br><span class="line"># 启动日志</span><br><span class="line"># 开机启动过程的日志存这里。</span><br><span class="line">local7.* /var/log/boot.log</span><br><span class="line"></span><br><span class="line">4. 日志转发 (Forwarding) 示例</span><br><span class="line"># 实现将系统日志统一全部转发到其他的服务器， 这在进行系统日志收集中非常的重要</span><br><span class="line"></span><br><span class="line"># action(type=&quot;omfwd&quot;</span><br><span class="line"># queue.filename=&quot;fwdRule1&quot;</span><br><span class="line"># queue.maxdiskspace=&quot;1g&quot;</span><br><span class="line"># queue.saveonshutdown=&quot;on&quot;</span><br><span class="line"># queue.type=&quot;LinkedList&quot;</span><br><span class="line"># action.resumeRetryCount=&quot;-1&quot;</span><br><span class="line"># Target=&quot;remote_host&quot; Port=&quot;XXX&quot; Protocol=&quot;tcp&quot;)</span><br><span class="line"></span><br><span class="line"># omfwd模块</span><br><span class="line"># 把日志转发到另一台机器，比如：</span><br><span class="line">    # Target=&quot;remote_host&quot; Port=&quot;XXX&quot;：目标的IP和端口。</span><br><span class="line">    # Protocol=&quot;tcp&quot;：用TCP发（更可靠）。</span><br><span class="line">    # queue.maxdiskspace=&quot;1g&quot;：如果网络断了，最多存1G日志在本地等着。</span><br><span class="line">    # action.resumeRetryCount=&quot;-1&quot;：无限重试，直到发出去为止。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>1- &#x2F;etc&#x2F;rsyslog.conf 日志规则配置文件格式</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">authpriv.*                           /var/log/secure</span><br><span class="line">#服务名称[连接符号]日志等级             日志记录位置</span><br><span class="line">#认证相关服务.所有日志等级              记录在/var/log/secure 日志中</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">- 服务名称：</span><br><span class="line"></span><br><span class="line">首先需要确定 rsyslogd 服务可以识别哪些服务的日志，也可以理解为那些服务委托了 rsyslogd 服务来代为管理日志</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>服务名称</th>
+<th>说 明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>auth（LOG_AUTH）</td>
+<td>安全和认证相关消息（不推荐使用，建议使用 <strong>authpriv</strong> 代替）。</td>
+</tr>
+<tr>
+<td>authpriv（LOG_AUTHPRIV）</td>
+<td>私密的安全和认证相关消息，通常记录用户登录、身份验证等敏感信息。</td>
+</tr>
+<tr>
+<td>cron（LOG_CRON）</td>
+<td>系统定时任务（<code>cron</code> 和 <code>at</code>）产生的日志，记录任务的运行情况和结果。</td>
+</tr>
+<tr>
+<td>daemon（LOG_DAEMON）</td>
+<td>与系统中的各种后台守护进程相关的日志，例如 <code>NetworkManager</code>、<code>firewalld</code> 等服务。</td>
+</tr>
+<tr>
+<td>ftp（LOG_FTP）</td>
+<td>与 FTP 服务（如 vsftpd）相关的日志，记录文件传输的行为和状态。</td>
+</tr>
+<tr>
+<td>kern（LOG_KERN）</td>
+<td>由内核产生的日志（非用户进程的日志），通常记录硬件和系统级事件，例如驱动程序加载、设备问题等。</td>
+</tr>
+<tr>
+<td>local0-local7（LOG_LOCAL0-7）</td>
+<td>本地使用预留的日志类别，适用于用户自定义日志记录，允许灵活分配特定服务或应用的日志管理。</td>
+</tr>
+<tr>
+<td>lpr（LOG_LPR）</td>
+<td>打印系统的日志，记录打印任务的提交、完成和错误信息。</td>
+</tr>
+<tr>
+<td>mail（LOG_MAIL）</td>
+<td>邮件系统的日志，记录邮件的发送、接收、错误等事件，适用于 <code>Postfix</code>、<code>Sendmail</code> 等服务。</td>
+</tr>
+<tr>
+<td>news（LOG_NEWS）</td>
+<td>新闻服务器相关的日志，记录与新闻组（如 Usenet）相关的活动（现代系统中很少使用）。</td>
+</tr>
+<tr>
+<td>syslog（LOG_SYSLOG）</td>
+<td>系统日志守护进程产生的日志信息（尽管服务名称变为 rsyslogd，但配置中仍使用该类别）。</td>
+</tr>
+<tr>
+<td>user（LOG_USER）</td>
+<td>用户相关的日志，记录非系统或守护进程的普通用户活动日志。</td>
+</tr>
+<tr>
+<td>uucp（LOG_UUCP）</td>
+<td>UUCP（Unix-to-Unix Copy Program）子系统日志，主要用于记录早期数据传输协议相关的活动（现代很少使用）。</td>
+</tr>
+</tbody></table>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">- 连接符号</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">“.”代表只要比后面的等级高的（包含该等级）日志都记录下来。比如：“cron.info” 代表 cron 服务产生的日志，只要日志等级大于等于 info 级别，就记录</span><br><span class="line">    “.=”代表只记录所需等级的日志，其他等级的都不记录。比如：“*.=emerg”代表任何日志服务产生的日志，只要等级是 emerg 等级就记录。这种用法及少见，了解就好</span><br><span class="line">    “.!”代表不等于，也就是除了该等级的日志外，其他等级的日志都记录。</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">- 日志等级</span><br><span class="line">    * 日志级别越低， 日志就越详细， 越容易排查错误，但是弊端日志太多了，一般建议为INFO即可</span><br><span class="line">    * 日志级别的排序（有低到高）：</span><br><span class="line">        + **&lt;font style=&quot;color:rgb(216,57,49);&quot;&gt;debug&lt;/font&gt;**** &lt; ****&lt;font style=&quot;color:rgb(216,57,49);&quot;&gt;info &lt;/font&gt;****&lt;****notice &lt; ****&lt;font style=&quot;color:rgb(216,57,49);&quot;&gt;warning&lt;/font&gt;**** &lt; ****&lt;font style=&quot;color:rgb(216,57,49);&quot;&gt;err(分水岭)&lt;/font&gt;**** &lt; cirt &lt;alert &lt; emerg**</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>等 级 名 称</th>
+<th>说 明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>debug（LOG_DEBUG）</td>
+<td>一般的调试信息说明</td>
+</tr>
+<tr>
+<td>info（LOG_INFO）</td>
+<td>基本的通知信息</td>
+</tr>
+<tr>
+<td>notice（LOG_NOTICE）</td>
+<td>普通信息，但是有一定的重要性</td>
+</tr>
+<tr>
+<td>warning（LOG_WARNING）</td>
+<td>警告信息，但是还不回影响到服务或系统的运行</td>
+</tr>
+<tr>
+<td>err（LOG_ERR）</td>
+<td>错误信息，一般达到 err 等级的信息已经可以影响到服务或系统的运行了。</td>
+</tr>
+<tr>
+<td>crit（LOG_CRIT）</td>
+<td>临界状况信息，比 err 等级还要严重</td>
+</tr>
+<tr>
+<td>alert（LOG_ALERT）</td>
+<td>警告状态信息，比 crit 还要严重。必须立即采取行动</td>
+</tr>
+<tr>
+<td>emerg（LOG_EMERG）</td>
+<td>奔溃等级信息，系统已经无法使用了</td>
+</tr>
+<tr>
+<td>*</td>
+<td>代表所有日志等级，比如：“authpriv.*”代表 authpriv 认证信息服务产生的日志，所有的日志等级都记录</td>
+</tr>
+</tbody></table>
+<p>日志等级这里还可以识别“none”，如果日志等级是 none，就说明忽略这个日志服务，该服务的所有日志都不再记录。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">- 日志记录位置</span><br><span class="line"></span><br><span class="line">日志记录位置就是当前日志输出到哪个日志文件中保存，当然也可以把日志输出到打印机打印， 或者输出到远程日志服务器上（当然日志服务器要允许接收才行）</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">日志文件的绝对路径: 【大多数情况】</span><br><span class="line">    这是最常见的日志保存方法，如“/var/log/secure”就是保存系统验证和授权信息日志的。</span><br><span class="line"></span><br><span class="line">系统设备文件: 【相对较少】</span><br><span class="line">    如“/dev/lp0”代表第一台打印机，如果日志保存位置是打印机设备的话，当有日志时就会在打印机打印</span><br><span class="line"></span><br><span class="line">转发给远程主机:  【针对特殊的个别服务需要发送给其他服务器的情况】</span><br><span class="line">    因为可以选择使用 TCP 协议和 UDP 协议传输日志信息，所以有两种发送格式。</span><br><span class="line">    如使用“ @192.168.88.102:514 ”，就会把日志内容使用 UDP 协议发送到192.168.88.102 的 UDP 514 端口上；</span><br><span class="line">    如果使用“@@192.168.88.102:514”就会把日志内容使用 TCP 协议发送到 192.168.88.102 的 TCP 514 端口上，其中 514 是日志服务默认端口。当然只要 192.168.88.102 同意接收此日志，就可以把日志内容保存在日志服务器上。</span><br><span class="line"></span><br><span class="line">忽略或丢弃日志：【相对较少】</span><br><span class="line">    如果接受日志的对象是“~”，代表这个日志不会记录，而被直接丢弃。如“local3.*      ~”代表忽略 local3 服务类型所有的日志都不记录。</span><br></pre></td></tr></table></figure>
+
+<p>练习： 把所有服务的“临界点”以上的错误都保存在&#x2F;var&#x2F;log&#x2F;alert.log <em>日志中</em></p>
+<ul>
+<li>步骤一： 打开系统日志的配置文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/rsyslog.conf</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>步骤二： 在规则模块中， 配置需求要求的内容</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925433952-0edbf620-b5f7-4628-9b91-b4316889e0f9-223829.png" alt="1762925433952-0edbf620-b5f7-4628-9b91-b4316889e0f9.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">把所有服务的“临界点”以上的错误都保存在/var/log/alert.log 日志中</span><br><span class="line"></span><br><span class="line">格式写法：</span><br><span class="line">*.crit   /var/log/alert.log</span><br><span class="line"></span><br><span class="line"># 注意： 该目标文件如果不存在，会自动进行创建</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925433967-ff5f02e2-42d6-42ca-b602-55c6312ee8c7-157481.png" alt="1762925433967-ff5f02e2-42d6-42ca-b602-55c6312ee8c7.png"></p>
+<ul>
+<li>步骤三： 重启rsyslogd服务</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart rsyslog</span><br><span class="line"></span><br><span class="line">systemctl status rsyslog</span><br></pre></td></tr></table></figure>
+
+<hr>
+<p>如何测试呢？</p>
+<p>思路： 通过logger 写一些属于crit 级别日志， 以及还可以写一写比这个级别更高或者更低的观察显现</p>
+<p>正常的结果： 只有比crit 级别日志 大于等于的日志才可以被写入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">生成日志的格式：</span><br><span class="line">    logger -p 日志级别 &quot;日志内容&quot;</span><br><span class="line">    </span><br><span class="line">查看日志的命令：</span><br><span class="line">    tail -Nf 日志文件</span><br><span class="line">    </span><br><span class="line">    N表示：从后往前查看多少行</span><br><span class="line">    f： 表示实时监听日志最新的变化</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-3-系统日志综合案例一"><a href="#2-3-系统日志综合案例一" class="headerlink" title="2.3 系统日志综合案例一"></a>2.3 系统日志综合案例一</h3><p>需求：基于node1中的&#x2F;var&#x2F;log&#x2F;下的messages和secure日志， 完成将日志发送到日志服务器（node3）， 进行统一保存，要求保存到node3服务器的&#x2F;var&#x2F;log&#x2F;messages和&#x2F;var&#x2F;log&#x2F;secure</p>
+<p>思路：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">第一步： 修改 node1的日志配置文件， 将对应写入到messages和secure日志对应规则配置， 将其目的地变更为发送到远端服务器方案 【建议选择：TCP方案】</span><br><span class="line"></span><br><span class="line">第二步： 重启node1的系统日志服务</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">第三步： 修改 node3的日志配置文件， 将用于接收远程日志的模块打开【tcp模块】</span><br><span class="line"></span><br><span class="line">第四步： 重启node3的系统日志服务</span><br><span class="line"></span><br><span class="line">第五步： 在node3中开放端口号</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">第六步： </span><br><span class="line">    测试message日志： 在node1中通过logger生成日志数据， 分别观察node1的系统日志和node3的系统日志， 哪个日志文件中会产生新的日志【正常:node3打印】</span><br><span class="line">    </span><br><span class="line">    测试安全日志： 通过MX连接下node1，然后在关闭， 观察在这个过程中， node1和node3的安全日志谁会打印新的日志【正常:node3打印】</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-3-1-在node1中实操"><a href="#2-3-1-在node1中实操" class="headerlink" title="2.3.1 在node1中实操"></a>2.3.1 在node1中实操</h4><ul>
+<li>1- 打开node1的系统日志配置文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/rsyslog.conf</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925434789-f80e5827-7bd5-49df-afe3-88cc611f2eb7-981711.png" alt="1762925434789-f80e5827-7bd5-49df-afe3-88cc611f2eb7.png"></p>
+<ul>
+<li>2- 修改原本要写入到messages和secure日志的规则配置<ul>
+<li>需求：将这个日志的目的地更改为node3【建议：TCP方案】</li>
+</ul>
+</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925434722-f68bb341-1672-4273-97f4-278e454607df-174450.png" alt="1762925434722-f68bb341-1672-4273-97f4-278e454607df.png"></p>
+<ul>
+<li>3- 重启node1的rsyslog的日志服务</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart rsyslog</span><br><span class="line"></span><br><span class="line">ststemctl status  rsyslog</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925434753-837fb0f3-25b9-40c2-913c-3e7c140705af-185238.png" alt="1762925434753-837fb0f3-25b9-40c2-913c-3e7c140705af.png"></p>
+<p>发现在状态中，看到系统存在错误的值，<font style="color:rgb(216,57,49);"> connot connect to 192.168.88….. </font> 原因是因为还没有配置node3的接收方案， 导致无法发送，当前能看到这个错误 恰恰说明在node1的配置是正确的</p>
+<h4 id="2-3-2-在node3中实操"><a href="#2-3-2-在node3中实操" class="headerlink" title="2.3.2 在node3中实操"></a>2.3.2 在node3中实操</h4><ul>
+<li>1- 打开node3的rsyslog的服务配置文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/rsyslog.conf</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925434735-55c638a7-6175-4592-815b-532bbdcb8ec3-326115.png" alt="1762925434735-55c638a7-6175-4592-815b-532bbdcb8ec3.png"></p>
+<ul>
+<li>2- 修改rsyslog的服务的配置文件， 打开tcp接收模块</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925434962-91c64408-532f-4f22-929c-f51c1c7a63c2-097632.png" alt="1762925434962-91c64408-532f-4f22-929c-f51c1c7a63c2.png"></p>
+<ul>
+<li>3- 重启node3的rsyslog的服务</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart rsyslog</span><br><span class="line"></span><br><span class="line">ststemctl status  rsyslog</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925435334-3902dd11-685e-4550-b915-ff671e97ff79-688225.png" alt="1762925435334-3902dd11-685e-4550-b915-ff671e97ff79.png"></p>
+<ul>
+<li>4- 由于开放了接收日志的模块，该模块会占用514端口用于接收日志，如果要想成功接收到日志， 将必须在node3将514端口放行</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">firewall-cmd --add-port 514/tcp --permanent</span><br><span class="line">firewall-cmd --reload</span><br><span class="line">firewall-cmd --list-all</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925435508-32d2a3bc-cf8c-42bd-8e57-909919643787-109154.png" alt="1762925435508-32d2a3bc-cf8c-42bd-8e57-909919643787.png"></p>
+<h4 id="2-3-3-综合测试"><a href="#2-3-3-综合测试" class="headerlink" title="2.3.3 综合测试"></a>2.3.3 综合测试</h4><p>先测试：messages日志文件， 正常的结果是node3的messages能收到node1的系统日志， 而node1无法接收到</p>
+<ul>
+<li>第一步： 打开node1 和 node3的messages日志</li>
+</ul>
+<p>node1</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925435338-e2b5a433-c859-4965-8336-5feb4031080d-199693.png" alt="1762925435338-e2b5a433-c859-4965-8336-5feb4031080d.png"></p>
+<p>node3</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925435566-72fd727c-c7af-4254-acd2-1a6287144dfc-445437.png" alt="1762925435566-72fd727c-c7af-4254-acd2-1a6287144dfc.png"></p>
+<ul>
+<li>第二步： 在node1通过logger命令生成日志</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">logger  &quot;system  log  node1 ......&quot;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925435856-b234ac44-d394-49a1-8952-761337dfe825-275298.png" alt="1762925435856-b234ac44-d394-49a1-8952-761337dfe825.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436009-cff9a8a9-bacf-481e-96b7-c2571c53d957-938645.png" alt="1762925436009-cff9a8a9-bacf-481e-96b7-c2571c53d957.png"></p>
+<p>同理， 也可以类似于监测安全日志， 测试方式雷同， 仅在生产日志的时候， 需要通过开关MX会话的方式来监测</p>
+<h3 id="2-4-系统日志综合案例二"><a href="#2-4-系统日志综合案例二" class="headerlink" title="2.4 系统日志综合案例二"></a>2.4 系统日志综合案例二</h3><p>恢复案例一的内容， 尝试操作案例二</p>
+<p>需求说明： 为node1中被rsyslog所管理的日志， <strong>全部转发</strong>到node3日志服务器，同时在本地也要保留，请完成远程日志转发，并确保在网络不稳定或远程主机不可用时依然能正常保存和转发日志</p>
+<p>思路：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">需求： 将node1中全部日志统一转发到node3来接收， 同时要求保证在node1也要本地保存一份</span><br><span class="line"></span><br><span class="line"># 本地保存， 本省rsyslog日志就会进行本地保存，依靠规则模块相关配置 【不需要关心】</span><br><span class="line"></span><br><span class="line"># 思考： 如何完成全部日志统一转发操作呢？ 能想到解决方案的前提一定是对rsyslog的配置文件熟悉</span><br><span class="line"></span><br><span class="line">解决方案： 日志转发 (Forwarding)</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-4-1-在node1中实操"><a href="#2-4-1-在node1中实操" class="headerlink" title="2.4.1 在node1中实操"></a>2.4.1 在node1中实操</h4><ul>
+<li>1- 打开node1的rsyslog的服务配置文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/rsyslog.conf</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436042-bc3144cb-1620-4585-bcf7-36c2a6de82e4-075093.png" alt="1762925436042-bc3144cb-1620-4585-bcf7-36c2a6de82e4.png"></p>
+<ul>
+<li>2- 修改配置文件</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436168-b3e2523e-82d3-4b0d-b7aa-d159a6f2b5d5-248191.png" alt="1762925436168-b3e2523e-82d3-4b0d-b7aa-d159a6f2b5d5.png"></p>
+<ul>
+<li>3- 重启rsyslog服务</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart rsyslog</span><br><span class="line">ststemctl status rsyslog</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436286-972df512-68ad-42ee-91c4-d22040684dd3-501911.png" alt="1762925436286-972df512-68ad-42ee-91c4-d22040684dd3.png"></p>
+<p>发现在状态中，看到系统存在错误的值，<font style="color:rgb(216,57,49);"> connot connect to 192.168.88….. </font> 原因是因为还没有配置node3的接收方案， 导致无法发送，当前能看到这个错误 恰恰说明在node1的配置是正确的</p>
+<h4 id="2-4-2-在node3中实操"><a href="#2-4-2-在node3中实操" class="headerlink" title="2.4.2 在node3中实操"></a>2.4.2 在node3中实操</h4><ul>
+<li>1- 打开node3的rsyslog的服务配置文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/rsyslog.conf</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436537-a49f5d41-4366-44cb-acd4-1f6b6ce5d91c-140048.png" alt="1762925436537-a49f5d41-4366-44cb-acd4-1f6b6ce5d91c.png"></p>
+<ul>
+<li>2- 修改rsyslog的服务的配置文件， 打开tcp接收模块</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436567-c5f2ed9e-02a4-4d1a-bacc-07a4a5062473-729410.png" alt="1762925436567-c5f2ed9e-02a4-4d1a-bacc-07a4a5062473.png"></p>
+<ul>
+<li>3- 重启node3的rsyslog的服务</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart rsyslog</span><br><span class="line"></span><br><span class="line">ststemctl status  rsyslog</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436572-3d750b34-26e0-4423-9912-ffb25effb902-036254.png" alt="1762925436572-3d750b34-26e0-4423-9912-ffb25effb902.png"></p>
+<ul>
+<li>4- 由于开放了接收日志的模块，该模块会占用514端口用于接收日志，如果要想成功接收到日志， 将必须在node3将514端口放行</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">firewall-cmd --add-port 514/tcp --permanent</span><br><span class="line">firewall-cmd --reload</span><br><span class="line">firewall-cmd --list-all</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436817-f9c0c129-f68d-4898-b426-7f6e1615966d-413251.png" alt="1762925436817-f9c0c129-f68d-4898-b426-7f6e1615966d.png"></p>
+<h4 id="2-4-3-综合测试"><a href="#2-4-3-综合测试" class="headerlink" title="2.4.3 综合测试"></a>2.4.3 综合测试</h4><p>以测试messages日志文件为例： 正常的结果是node1和node3的messages都能收到node1的系统日志</p>
+<ul>
+<li>第一步： 打开node1 和 node3的messages日志</li>
+</ul>
+<p>node1</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925436974-2414d290-d78f-4a6b-b3fc-b4008d75e4c5-348024.png" alt="1762925436974-2414d290-d78f-4a6b-b3fc-b4008d75e4c5.png"></p>
+<p>node3</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437182-753d8f75-4770-4a1b-a42f-12e2e1624f58-508403.png" alt="1762925437182-753d8f75-4770-4a1b-a42f-12e2e1624f58.png"></p>
+<ul>
+<li>第二步： 在node1通过logger命令生成日志</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">logger  &quot;system  log  node1 ......&quot;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437278-bf8bae6e-ab08-4086-a2dc-c957d29e8be0-897859.png" alt="1762925437278-bf8bae6e-ab08-4086-a2dc-c957d29e8be0.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437179-e3b4e174-f997-46da-b6d4-fd2ab2b50142-068984.png" alt="1762925437179-e3b4e174-f997-46da-b6d4-fd2ab2b50142.png"></p>
+<p>同理， 也可以类似于监测安全日志， 测试方式雷同， 仅在生产日志的时候， 需要通过开关MX会话的方式来监测</p>
+<p>小结：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">通过刚刚演示的二个案例： </span><br><span class="line">    案例一： 演示针对某一个服务 或者 某几个服务进行日志转发到其他服务器方案</span><br><span class="line">    </span><br><span class="line">    案例二： 演示针对整个系统日志统一转发到其他的服务器方案</span><br><span class="line"></span><br><span class="line">实际场景价值呢？ </span><br><span class="line">    在进行集中化日志管理方案中， 我们就需要将机房中多个服务器的日志统一汇总到日志服务器中， 然后基于日志服务器进行统一的监控管理操作， 并最终部署一个告警和监控服务， 从而实现统一日志管理</span><br><span class="line">    </span><br><span class="line">    对于系统日志服务而言：除了可以使用后续要学习专门用于采集日志的方案外， 我们也可以直接使用rsyslog所提供的这种日志转发的能力 从而更加方便完成日志转发到日志服务器的需求</span><br><span class="line">    </span><br><span class="line">    其他价值： 能够对rsyslog的系统日志有一个基本认识， 大概清楚有哪些日志文件， 当后续系统发生相关问题的时候，我们可以通过对应的系统日志查询错误，进行解决问题</span><br><span class="line">    </span><br><span class="line">    例如： 安全检查， 检查近期在这一周内，访问服务器超过100次的用户有哪些？ 看记录用户登录信息日志</span><br></pre></td></tr></table></figure>
+
+<h2 id="3-日志轮替"><a href="#3-日志轮替" class="headerlink" title="3. 日志轮替"></a>3. 日志轮替</h2><p>日志轮替是指对系统中生成的日志文件进行周期性管理的过程。随着时间的推移，日志文件会不断增长，最终可能占用大量磁盘空间。为了避免日志文件无限制增长并耗尽磁盘空间，日志轮替会定期将旧的日志文件归档或删除，创建新的日志文件。</p>
+<p>日志轮替的主要目的是：</p>
+<ul>
+<li>节省磁盘空间：定期清理过时的日志文件，避免占用过多磁盘空间。</li>
+<li>保持日志的易管理性：通过轮替管理日志文件，确保日志的存储不会变得混乱。</li>
+<li>提高性能：避免单个巨大日志文件影响系统性能，特别是在高流量环境下。</li>
+</ul>
+<p>在 Linux 系统中，日志轮替通常由 logrotate 工具来执行。logrotate 会根据配置文件的规则定期轮替日志文件。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">dnf install logrotate</span><br><span class="line"></span><br><span class="line">默认安装了 logrotate 工具</span><br></pre></td></tr></table></figure>
+
+<p>logrotate 命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">logrotate [选项] 配置文件名</span><br><span class="line"></span><br><span class="line">选项：如果此命令没有选项，则会按照配置文件中的条件进行日志轮替</span><br><span class="line">    -v：        显示日志轮替过程。加了-v 选项，会显示日志的轮替的过程</span><br><span class="line">    -f：        强制进行日志轮替。不管日志轮替的条件是否已经符合，强制配置文件中所有的日志进行轮替</span><br><span class="line">    </span><br><span class="line">该命令主要是用于测试环节中使用， 用于测试配置的轮替方案是否生效</span><br></pre></td></tr></table></figure>
+
+<p>配置文件说明：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">cat /etc/logrotate.conf</span><br><span class="line"></span><br><span class="line"># 轮替周期:  指定日志轮替的周期为每周。可以设置为 daily、weekly、monthly 等。</span><br><span class="line">weekly</span><br><span class="line"></span><br><span class="line"># 保留日志文件的数量: 保留 4 个日志文件的备份（即保留当前日志和 3 个旧日志）。</span><br><span class="line">rotate 4</span><br><span class="line"></span><br><span class="line"># 在日志轮替时，自动创建新的日志文件</span><br><span class="line">create</span><br><span class="line"></span><br><span class="line"># 使用日期作为日志轮替文件的后缀</span><br><span class="line">dateext</span><br><span class="line"></span><br><span class="line"># 在日志轮替时压缩旧日志。</span><br><span class="line">#compress</span><br><span class="line"></span><br><span class="line"># 包含/etc/logrotate.d/目录中所有的子配置文件。也就是说会把这个目录中所有子配置文件读取进来，进行日志轮替。</span><br><span class="line">include /etc/logrotate.d</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">#以上日志日志配置为默认配置，如果需要轮替的日志没有设定独立的参数，那么都会遵守以上参数。</span><br><span class="line">#如果轮替日志配置了独立参数，那么独立参数优先级更高。</span><br></pre></td></tr></table></figure>
+
+<p>如何为指定的日志设置轮替策略？</p>
+<p>&#x2F;etc&#x2F;logrotate.d&#x2F; 目录中包含了各种服务的日志配置文件，每个文件指定了特定服务的日志轮替规则</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437381-2afff915-23a1-4d68-bfe8-0cc7fb2ad105-552070.png" alt="1762925437381-2afff915-23a1-4d68-bfe8-0cc7fb2ad105.png"></p>
+<p>以dnf为例：</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437728-75709254-1ee4-4e2a-90e5-cda7074fbd74-016991.png" alt="1762925437728-75709254-1ee4-4e2a-90e5-cda7074fbd74.png"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">/var/log/hawkey.log &#123;</span><br><span class="line">    missingok   # 如果日志文件缺失，不报错。</span><br><span class="line">    notifempty  # 如果日志文件为空，则不进行轮替。</span><br><span class="line">    rotate 4    # 保留 4 个日志文件的备份（即保留当前日志和 3 个旧日志）。</span><br><span class="line">    weekly      # 日志轮替的周期为每周</span><br><span class="line">    create      # 创建新的日志文件</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-1-轮替相关配置参数"><a href="#3-1-轮替相关配置参数" class="headerlink" title="3.1 轮替相关配置参数"></a>3.1 轮替相关配置参数</h3><p>logrotate 配置文件的主要参数：</p>
+<table>
+<thead>
+<tr>
+<th>参 数</th>
+<th>参 数 说 明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>daily</td>
+<td>日志的轮替周期是每天</td>
+</tr>
+<tr>
+<td>weekly</td>
+<td>日志的轮替周期是每周</td>
+</tr>
+<tr>
+<td>monthly</td>
+<td>日志的轮替周期是每月</td>
+</tr>
+<tr>
+<td>rotate 数字</td>
+<td>保留的日志文件的个数。0 指没有备份</td>
+</tr>
+<tr>
+<td>compress</td>
+<td>日志轮替时，旧的日志进行压缩</td>
+</tr>
+<tr>
+<td>create [mode owner group]</td>
+<td>建立新日志，同时指定新日志的权限与所有者和所属组。如create 0600 root utmp</td>
+</tr>
+<tr>
+<td>mail address</td>
+<td>当日志轮替时，输出内容通过邮件发送到指定的邮件地址。如mail <a href="mailto:&#115;&#104;&#x65;&#110;&#99;&#64;&#108;&#x61;&#109;&#112;&#x2e;&#x6e;&#x65;&#x74;">shenc@lamp.net</a></td>
+</tr>
+<tr>
+<td>missingok</td>
+<td>如果日志不存在，则忽略该日志的警告信息</td>
+</tr>
+<tr>
+<td>notifempty</td>
+<td>如果日志为空文件，则不进行日志轮替</td>
+</tr>
+<tr>
+<td>copytruncate</td>
+<td>在进行日志轮替时，确保日志文件被轮替且不需要重启进程。作用是将原日志文件的内容复制到新的文件中，并且截断（清空）原日志文件，而不会影响进程的继续运行（存在丢失日志风险）。适合于低风险日志或无法中断进程的情况</td>
+</tr>
+<tr>
+<td>minsize 大小</td>
+<td>日志轮替的最小值。也就是日志一定要达到这个最小值才会轮替，否则就算时间达到也不轮替</td>
+</tr>
+<tr>
+<td>size 大小</td>
+<td>日志只有大于指定大小才进行日志轮替，而不是按照时间轮替。如 size 100k</td>
+</tr>
+<tr>
+<td>dateext</td>
+<td>使用日期作为日志轮替文件的后缀。如 secure-20180605</td>
+</tr>
+<tr>
+<td>sharedscripts</td>
+<td>在此关键字之后的脚本只执行一次</td>
+</tr>
+<tr>
+<td>prerotate&#x2F;endscript</td>
+<td>在日志轮替之前执行脚本命令。endscript 标示 prerotate 脚本结束。</td>
+</tr>
+<tr>
+<td>postrotate&#x2F;endscript</td>
+<td>在日志轮替之后执行脚本命令。endscript 标示 postrotate 脚本结束</td>
+</tr>
+</tbody></table>
+<p>这些参数中较为不好理解的应该就是 prerotate&#x2F;endscript 和 postrotate&#x2F;endscript 参数了， 我们利用“man logrotate”中的列子来解释下这两个参数。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">/var/log/httpd/access.log </span><br><span class="line">/var/log/httpd/error.log </span><br><span class="line">&#123;</span><br><span class="line">   rotate 5 # 保留的日志文件的个数为5个</span><br><span class="line">   mail recipient@example.org  # 信息发送到指定邮箱</span><br><span class="line">   size 100k  # 日志大于 100KB 时才进行日志轮替，不再按照时间轮替</span><br><span class="line">   sharedscripts # 无论有多少个日志文件需要轮替 以下脚本只执行一次</span><br><span class="line">   postrotate # 在日志轮替结束之后，执行以下脚本</span><br><span class="line">       /usr/bin/killall -HUP httpd # 重启 apache 服务</span><br><span class="line">   endscript #脚本结束</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>prerotate 和 postrotate 主要用于在日志轮替的同时，执行指定的脚本，一般用于日志轮替之后重启服务。这里强调，如果你的日志是写入 rsyslog 服务的配置文件的，那么把新日志加入 logrotate 后，一定要重启 rsyslog 服务，否则你会发现虽然新日志建立了，但是数据还是写入了旧的日志当中。那是因为虽然 logrotate 知道日志轮替了，但是 rsyslog 服务却并不知道。同理，如果你的日志不是被 rsyslog 管理，如源码包安装的 Apache、Nginx 等服务，则需要重启 Apache 或 Nginx 服务，否则日志也不能正常轮替。</p>
+<h3 id="3-2-轮替案例"><a href="#3-2-轮替案例" class="headerlink" title="3.2 轮替案例"></a>3.2 轮替案例</h3><h4 id="3-2-1-实战一："><a href="#3-2-1-实战一：" class="headerlink" title="3.2.1 实战一："></a>3.2.1 实战一：</h4><p>实战1： &#x2F;var&#x2F;log&#x2F;alert.log 该日志是我们通过&#x2F;etc&#x2F;rsyslog.conf 配置文件自己生成的日志，所以默认这个日志是不会轮替的</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">需求说明： </span><br><span class="line">    1- 设置为周轮替一次</span><br><span class="line">    2- 保留6个轮替日志</span><br><span class="line">    3- 日志不存在，忽略日志的警告信息</span><br><span class="line">    4- 在日志轮替之前执行去除日志a属性， 以便于能够顺利完成轮替操作</span><br><span class="line">    5- 在日志轮替之后执行重启rsyslog服务：/bin/kill -HUP $(/bin/cat /var/run/rsyslogd.pid 2&gt;/dev/null) &amp;&gt;/dev/null</span><br><span class="line">        </span><br><span class="line">注： 在配置前， 先对文件添加a属性，对日志文件进行保护</span><br></pre></td></tr></table></figure>
+
+<p>实操代码：</p>
+<p>思路：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">第一步： 先给 /var/log/alert.log  增加 a 属性</span><br><span class="line">第二步： 配置轮替配置文件：</span><br><span class="line">    思考：该文件放置的位置在哪里呢？ /etc/logrotate.d/ </span><br><span class="line"></span><br><span class="line">第三步：重启轮替的服务   </span><br><span class="line">    systemctl restart logrotate</span><br><span class="line"></span><br><span class="line">第四步： 测试</span><br><span class="line">    直接使用强制轮替命令， 强制触发轮替， 观察是否产生新的轮替文件</span><br><span class="line">    logrotate -vf  /etc/logrotate.conf</span><br><span class="line">    轮替完成后， 查看 /var/log/alert.log属性， 此时该属性的a属性应该是不存在的</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>1- 第一步： 先给 &#x2F;var&#x2F;log&#x2F;alert.log 增加 a 属性</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">chattr +a /var/log/alert.log </span><br><span class="line"></span><br><span class="line">lsattr /var/log/alert.log</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437922-03368aa6-fc9f-4ff6-bbef-8b26cac85799-864535.png" alt="1762925437922-03368aa6-fc9f-4ff6-bbef-8b26cac85799.png"></p>
+<ul>
+<li>2- 配置针对alert.log日志文件的轮替的配置文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">cd /etc/logrotate.d/</span><br><span class="line"></span><br><span class="line">vi  alert</span><br><span class="line"></span><br><span class="line">输入 i 插入以下内容：</span><br><span class="line">/var/log/alert.log &#123;</span><br><span class="line">        weekly</span><br><span class="line">        rotate 6</span><br><span class="line">        missingok</span><br><span class="line">        sharedscripts</span><br><span class="line">        prerotate</span><br><span class="line">                chattr -a /var/log/alert.log</span><br><span class="line">        endscript</span><br><span class="line">        sharedscripts</span><br><span class="line">        postrotate</span><br><span class="line">                /bin/kill -HUP $(/bin/cat /var/run/rsyslogd.pid 2&gt;/dev/null) &amp;&gt;/dev/null</span><br><span class="line">        endscript</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>3- 重启logrotate.log</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart logrotate</span><br><span class="line">systemctl status logrotate</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437814-cf736076-1853-4293-af1f-5e2c707e2864-473445.png" alt="1762925437814-cf736076-1853-4293-af1f-5e2c707e2864.png"></p>
+<p>可能重启的时候 会爆出如下的错误内容</p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437935-cea6fce9-faf7-4210-937d-edf6915f8e68-156358.png" alt="1762925437935-cea6fce9-faf7-4210-937d-edf6915f8e68.png"></p>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925437979-948b6dd3-f75f-4441-95ad-f327cb8eb5a3-546439.png" alt="1762925437979-948b6dd3-f75f-4441-95ad-f327cb8eb5a3.png"></p>
+<ul>
+<li>4- 执行强制轮替操作</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">logrotate -vf  /etc/logrotate.conf</span><br></pre></td></tr></table></figure>
+
+<p>执行完成后，测试操作：</p>
+<ul>
+<li>测试一： 观察是否出现新的alter.log日志</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925438293-23266935-ad71-4e44-9340-c4dd9d649b7b-037509.png" alt="1762925438293-23266935-ad71-4e44-9340-c4dd9d649b7b.png"></p>
+<p>能看到这个， 说明 轮替成功了</p>
+<ul>
+<li>测试二： 观察新的alert.log文件， 是否存在 a属性</li>
+</ul>
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925438560-6230e4be-7b0b-4e99-87c2-1adead214005-609413.png" alt="1762925438560-6230e4be-7b0b-4e99-87c2-1adead214005.png"></p>
+<p>如果能看没有任何属性， 也可以说明轮替成功了</p>
+<hr>
+<p>【扩展补充1】</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">chattr命令： </span><br><span class="line">    一个用于修改 Linux 文件属性的命令。chattr 全称为 change attribute，它可以改变文件或目录的特殊属性，从而影响它们的行为，例如防止文件被修改、删除等。</span><br><span class="line"></span><br><span class="line">格式：</span><br><span class="line">    chattr [选项] [文件或目录]</span><br><span class="line"></span><br><span class="line">常用选项：</span><br><span class="line">    +：添加属性。</span><br><span class="line">    -：移除属性。</span><br><span class="line">    =：仅保留指定属性，移除其他所有属性</span><br><span class="line"></span><br><span class="line">常见的文件属性：</span><br><span class="line">    a: 文件只能追加数据，不能被删除或修改现有内容（追加模式）。</span><br><span class="line">    i: 文件不可更改（不可删除、不可重命名、不可写入）。</span><br><span class="line">    d: 文件不会包含在备份工具（如 dump）中。</span><br><span class="line">    s: 文件被删除时，其数据会被安全地擦除（覆盖为零）。</span><br><span class="line">    u: 文件被删除时，其数据会被保留，可用于后续恢复。</span><br><span class="line">    c: 文件自动压缩，读取时解压缩，写入时压缩。</span><br><span class="line">    t: 禁止文件使用尾部合并（tail-merging，适用于某些文件系统）。</span><br><span class="line">    e: 文件具有扩展属性。</span><br><span class="line">   </span><br><span class="line">示例用法：</span><br><span class="line">    1. 防止文件被删除或修改（设置不可更改属性）： </span><br><span class="line">            chattr +i /etc/passwd</span><br><span class="line">            添加 i 属性，使其不可更改。这意味着即使是 root 用户也无法删除、修改或重命名该文件，直到属性被移除。</span><br><span class="line">    2. 设置文件为只能追加（日志文件保护）</span><br><span class="line">            chattr +a /var/log/myapp.log</span><br><span class="line">            设置为只能追加内容，任何覆盖或删除操作都会失败。这在保护日志文件时非常有用。</span><br><span class="line">    </span><br><span class="line">    3. 查看文件属性,文件的当前属性可以通过 lsattr 命令查看:</span><br><span class="line">            lsattr /etc/passwd</span><br><span class="line">    4. 移除属性:</span><br><span class="line">            chattr -i /etc/passwd</span><br><span class="line">    5. 批量操作,可以对整个目录及其内容设置属性:</span><br><span class="line">            chattr -R +i /important_dir</span><br></pre></td></tr></table></figure>
+
+<p>【扩展补充2】</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line">HUP 信号 </span><br><span class="line">    是 Linux/Unix 系统中的一种信号，完整名称为 Hangup Signal，信号编号是 1。它最初设计用于通知进程终端连接被挂断（如用户退出终端），但在现代系统中，它的用途已经扩展，特别是在管理守护进程和服务时被广泛使用。</span><br><span class="line"></span><br><span class="line">作用：</span><br><span class="line"></span><br><span class="line">    挂断通知：</span><br><span class="line">        最初用途是向进程告知终端或连接已经挂断，例如用户通过电话调制解调器断开连接。</span><br><span class="line">        进程收到 HUP 信号后，通常会终止。</span><br><span class="line"></span><br><span class="line">    重新加载配置文件：</span><br><span class="line">        现代守护进程收到 HUP 信号时，会重新加载配置文件，而不会终止进程。这是运维中常用的功能。</span><br><span class="line">        守护进程在接收到 HUP 信号时会执行重新初始化操作，比如 Nginx、rsyslog、sshd 等服务。</span><br><span class="line">    </span><br><span class="line">    日志文件切换：</span><br><span class="line">        某些进程（如 syslogd、rsyslogd）收到 HUP 信号后，会关闭当前日志文件并打开新的日志文件，常用于日志轮替。</span><br><span class="line">        </span><br><span class="line">        </span><br><span class="line">注意： 不同的进程对应HUP信号的响应的方案是不一样的， 对应的应用是否支持哪种作用建议通过AI查询即可</span><br><span class="line"></span><br><span class="line">一般使用kill命令向进程发送HUP信号：</span><br><span class="line">格式：kill -HUP &lt;PID&gt;</span><br><span class="line"></span><br><span class="line">示例一：</span><br><span class="line">    kill -HUP 1234  向进程 ID 为 1234 的进程发送 HUP 信号。</span><br><span class="line"></span><br><span class="line">示例二： 通过文件存储的 PID</span><br><span class="line">    kill -HUP $(cat /var/run/nginx.pid)</span><br><span class="line">    读取存储在 /var/run/nginx.pid 中的进程 ID，并向其发送 HUP 信号。</span><br><span class="line">        </span><br><span class="line">HUP 信号的具体行为由接收进程决定，经典的服务进程响应行为：</span><br><span class="line">    sshd        重新加载配置文件，但不会中断现有会话。</span><br><span class="line">    nginx        平滑地重新加载配置文件，不中断现有连接。</span><br><span class="line">    rsyslog        切换日志文件或重新加载配置。</span><br><span class="line">    bash        通知 Bash 终端断开连接。</span><br><span class="line">    tmux        会话继续运行，但会分离挂断的终端。</span><br><span class="line">   </span><br><span class="line">并不是所有的应用都支持接收HUP信号, 所以在使用HUP信号的时候, 首先要先确定 目标进程是否支持HUP信号, 以及支持具体行为是什么</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-2-2-实战二："><a href="#3-2-2-实战二：" class="headerlink" title="3.2.2 实战二："></a>3.2.2 实战二：</h4><p>实战2： 针对tomcat日志完成轮替操作</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">先将tomcat要启动状态，启动OK后，在完操作</span><br><span class="line"></span><br><span class="line">日志文件：  /usr/local/apache-tomcat-9.0.97/logs/catalina.out</span><br><span class="line"></span><br><span class="line">需求说明： </span><br><span class="line">        1- 要求每日进行日志轮替</span><br><span class="line">        2- 保留7个日志备份文件</span><br><span class="line">        3- 压缩旧日志文件</span><br><span class="line">        4- 不能停止tomcat， 完成日志轮替操作</span><br><span class="line">        5- 如果日志不存在，忽略错误</span><br><span class="line">        6- 如果日志文件为空，则不轮替</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>1- 先尝试将tomcat启动：</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">cd /opt/apache-tomcat-9.0.97/bin</span><br><span class="line">./startup.sh</span><br><span class="line"></span><br><span class="line">启动后：可以使用ps -ef | grep tomcat 检查下tomcat是否启动</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">最后， 可以使用浏览器连接tomcat， 查看是否可以tomcat界面</span><br><span class="line"></span><br><span class="line">注意： 如果看不见， 但是通过ps -ef 可以看到的， 大概率是防火墙的问题</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925438588-e6181a76-5b95-48b0-a8e4-0f870ff932a9-183153.png" alt="1762925438588-e6181a76-5b95-48b0-a8e4-0f870ff932a9.png"></p>
+<ul>
+<li>2- 配置日志轮替的方案：<ul>
+<li>日志文件： &#x2F;opt&#x2F;apache-tomcat-9.0.97&#x2F;logs&#x2F;catalina.out</li>
+</ul>
+</li>
+</ul>
+<figure class="highlight properties"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">[root@node1</span> <span class="string">~]# cd /etc/logrotate.d/</span></span><br><span class="line"><span class="attr">[root@node1</span> <span class="string">logrotate.d]# ll</span></span><br><span class="line"><span class="attr">总用量</span> <span class="string">36</span></span><br><span class="line"><span class="attr">-rw-r--r--</span>  <span class="string">1 root root 233  3月 23 21:43 alert</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root 130 10月 14  2019 btmp</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root 160  8月 29  2024 chrony</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root  88  9月  9  2022 dnf</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root  93  7月  3  2024 firewalld</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root 162  9月 19  2024 kvm_stat</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root 226  1月  8  2024 rsyslog</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root 289  7月 22  2024 sssd</span></span><br><span class="line"><span class="attr">-rw-r--r--.</span> <span class="string">1 root root 145 10月 14  2019 wtmp</span></span><br><span class="line"><span class="attr">[root@node1</span> <span class="string">logrotate.d]# vi tomcat</span></span><br><span class="line"></span><br><span class="line"><span class="attr">输入i</span> <span class="string">进入插入模式， 填写以下内容：</span></span><br><span class="line"><span class="attr">/opt/apache-tomcat-9.0.97/logs/catalina.out</span> <span class="string">&#123;</span></span><br><span class="line">        <span class="attr">daily</span></span><br><span class="line">        <span class="attr">rotate</span> <span class="string">7</span></span><br><span class="line">        <span class="attr">compress</span></span><br><span class="line">        <span class="attr">copytruncate</span></span><br><span class="line">        <span class="attr">missingok</span></span><br><span class="line">        <span class="attr">notifempty</span></span><br><span class="line"><span class="attr">&#125;</span></span><br><span class="line"></span><br><span class="line"><span class="attr">[root@node1</span> <span class="string">logrotate.d]# systemctl restart logrotate</span></span><br><span class="line"><span class="attr">[root@node1</span> <span class="string">logrotate.d]# systemctl status logrotate</span></span><br><span class="line"><span class="attr">○</span> <span class="string">logrotate.service - Rotate log files</span></span><br><span class="line">     <span class="attr">Loaded</span>: <span class="string">loaded (/usr/lib/systemd/system/logrotate.service; static)</span></span><br><span class="line">     <span class="attr">Active</span>: <span class="string">inactive (dead) since Mon 2025-03-24 09:39:00 CST; 6s ago</span></span><br><span class="line"><span class="attr">TriggeredBy</span>: <span class="string">● logrotate.timer</span></span><br><span class="line">       <span class="attr">Docs</span>: <span class="string">man:logrotate(8)</span></span><br><span class="line">             <span class="attr">man</span>:<span class="string">logrotate.conf(5)</span></span><br><span class="line">    <span class="attr">Process</span>: <span class="string">4568 ExecStart=/usr/sbin/logrotate /etc/logrotate.conf (code=exited, status=0/SUCCESS)</span></span><br><span class="line">   <span class="attr">Main</span> <span class="string">PID: 4568 (code=exited, status=0/SUCCESS)</span></span><br><span class="line">        <span class="attr">CPU</span>: <span class="string">20ms</span></span><br><span class="line"></span><br><span class="line"><span class="attr">3月</span> <span class="string">24 09:39:00 node1.itcast.cn systemd[1]: Starting Rotate log files...</span></span><br><span class="line"><span class="attr">3月</span> <span class="string">24 09:39:00 node1.itcast.cn systemd[1]: logrotate.service: Deactivated successfully.</span></span><br><span class="line"><span class="attr">3月</span> <span class="string">24 09:39:00 node1.itcast.cn systemd[1]: Finished Rotate log files.</span></span><br></pre></td></tr></table></figure>
+
+<p>到此处 就已经配置完成， 我们的日志会按照配置的方案定时的进行轮替操作</p>
+<ul>
+<li>3- 测试操作：</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">3.1 强制触发轮替</span><br><span class="line">logrotate  -vf  /etc/logrotate.conf</span><br><span class="line"># 注意 强制轮替命令， 在执行的时候， 大概率是会报错的， 因为这项操作会让整个系统的日志全部进行轮替， 而部分的日志已经轮替完成了， 所以再次触发轮替， 就会报错 </span><br><span class="line"></span><br><span class="line">3.2 执行命令后， 需要查看日志文件， 观察tomcat的日志是否触发轮替操作， 形成了新的轮替文件</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/ssh%E6%9C%8D%E5%8A%A1/img/FSySEcqTVXI8J3zG/1762925438518-b50781d4-d2d2-4a3b-828d-a818f67f6d79-091634.png" alt="1762925438518-b50781d4-d2d2-4a3b-828d-a818f67f6d79.png"></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/21/RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/">https://github.com/Wrysmile2/2026/12/21/RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/RSYSLOG/">RSYSLOG</a></div><div class="post-share"><div class="social-share" data-image="/img/RSYSLOG.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/17/DNS%E6%9C%8D%E5%8A%A1%E5%99%A8/" title="DNS服务器"><img class="cover" src="/img/DNS.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">DNS服务器</div></div><div class="info-2"><div class="info-item-1">DNS服务器1. DNS的基本概念DNS（Domain Name System，域名系统）是互联网的“电话簿”，它用于将人类易于记忆的域名（如 www.baidu.com）转换为计算机能够理解的 IP 地址（如 192.0.2.1）。由于直接记住数字地址不如记住域名方便，DNS 使得人们能够通过域名访问网站，而不必关心背后的数字地址。  作用：  域名映射到IP地址：DNS使得用户在浏览器中输入域名时，能够查询到相应的IP地址，从而连接到目标服务器。 反向解析：除了域名到IP的正向解析，DNS 还支持 IP 地址到域名的反向解析，这对网络安全和故障排查等非常重要。 提供负载均衡：通过 DNS，可以实现不同 IP 地址的轮换，帮助分散流量，提升访问速度和可靠性。 简化网络配置：通过 DNS，管理员只需使用域名管理服务，简化了网络配置和维护。  2. DNS结构 2.1 根域 .（root）在整个 DNS 系统的最上方一定是 . (小数点) 这个 DNS 服务器 (称为 root)，也叫”根域“。它们不直接存储域名和IP地址的映射，而是存储指向顶级域（TLD）服务器的信息。 根域 （...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86"><span class="toc-number">1.</span> <span class="toc-text">RSYSLOG系统日志管理</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%97%A5%E5%BF%97%E5%9F%BA%E6%9C%AC%E4%BB%8B%E7%BB%8D"><span class="toc-number">1.1.</span> <span class="toc-text">1. 日志基本介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97"><span class="toc-number">1.2.</span> <span class="toc-text">2. RSYSLOG系统日志</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E7%B3%BB%E7%BB%9F%E4%B8%AD%E5%B8%B8%E8%A7%81%E7%9A%84%E6%97%A5%E5%BF%97%E6%96%87%E4%BB%B6"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 系统中常见的日志文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E6%97%A5%E5%BF%97%E6%9C%8D%E5%8A%A1-rsyslogd"><span class="toc-number">1.2.2.</span> <span class="toc-text">2.2 日志服务 rsyslogd</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-1-%E6%97%A5%E5%BF%97%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F"><span class="toc-number">1.2.2.1.</span> <span class="toc-text">2.2.1 日志文件格式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2-2-rsyslogd%E6%9C%8D%E5%8A%A1%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-number">1.2.2.2.</span> <span class="toc-text">2.2.2 rsyslogd服务的配置文件</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B%E4%B8%80"><span class="toc-number">1.2.3.</span> <span class="toc-text">2.3 系统日志综合案例一</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-3-1-%E5%9C%A8node1%E4%B8%AD%E5%AE%9E%E6%93%8D"><span class="toc-number">1.2.3.1.</span> <span class="toc-text">2.3.1 在node1中实操</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-3-2-%E5%9C%A8node3%E4%B8%AD%E5%AE%9E%E6%93%8D"><span class="toc-number">1.2.3.2.</span> <span class="toc-text">2.3.2 在node3中实操</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-3-3-%E7%BB%BC%E5%90%88%E6%B5%8B%E8%AF%95"><span class="toc-number">1.2.3.3.</span> <span class="toc-text">2.3.3 综合测试</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B%E4%BA%8C"><span class="toc-number">1.2.4.</span> <span class="toc-text">2.4 系统日志综合案例二</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-4-1-%E5%9C%A8node1%E4%B8%AD%E5%AE%9E%E6%93%8D"><span class="toc-number">1.2.4.1.</span> <span class="toc-text">2.4.1 在node1中实操</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-4-2-%E5%9C%A8node3%E4%B8%AD%E5%AE%9E%E6%93%8D"><span class="toc-number">1.2.4.2.</span> <span class="toc-text">2.4.2 在node3中实操</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-4-3-%E7%BB%BC%E5%90%88%E6%B5%8B%E8%AF%95"><span class="toc-number">1.2.4.3.</span> <span class="toc-text">2.4.3 综合测试</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E6%97%A5%E5%BF%97%E8%BD%AE%E6%9B%BF"><span class="toc-number">1.3.</span> <span class="toc-text">3. 日志轮替</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E8%BD%AE%E6%9B%BF%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 轮替相关配置参数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E8%BD%AE%E6%9B%BF%E6%A1%88%E4%BE%8B"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 轮替案例</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-1-%E5%AE%9E%E6%88%98%E4%B8%80%EF%BC%9A"><span class="toc-number">1.3.2.1.</span> <span class="toc-text">3.2.1 实战一：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-2-%E5%AE%9E%E6%88%98%E4%BA%8C%EF%BC%9A"><span class="toc-number">1.3.2.2.</span> <span class="toc-text">3.2.2 实战二：</span></a></li></ol></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/21/RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/" title="RSYSLOG系统日志管理"><img src="/img/RSYSLOG.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="RSYSLOG系统日志管理"/></a><div class="content"><a class="title" href="/2026/12/21/RSYSLOG%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/" title="RSYSLOG系统日志管理">RSYSLOG系统日志管理</a><time datetime="2026-12-21T13:28:37.000Z" title="发表于 2026-12-21 21:28:37">2026-12-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/17/DNS%E6%9C%8D%E5%8A%A1%E5%99%A8/" title="DNS服务器"><img src="/img/DNS.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DNS服务器"/></a><div class="content"><a class="title" href="/2026/12/17/DNS%E6%9C%8D%E5%8A%A1%E5%99%A8/" title="DNS服务器">DNS服务器</a><time datetime="2026-12-17T13:35:42.000Z" title="发表于 2026-12-17 21:35:42">2026-12-17</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/" title="共享文件和目录服务"><img src="/img/NFS%E5%92%8CSamba.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="共享文件和目录服务"/></a><div class="content"><a class="title" href="/2026/12/10/%E5%85%B1%E4%BA%AB%E6%96%87%E4%BB%B6%E5%92%8C%E7%9B%AE%E5%BD%95%E6%9C%8D%E5%8A%A1/" title="共享文件和目录服务">共享文件和目录服务</a><time datetime="2026-12-10T14:06:24.000Z" title="发表于 2026-12-10 22:06:24">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/FTP%E4%B8%8E%E7%A3%81%E7%9B%98%E6%8C%82%E8%BD%BD/" title="FTP与磁盘挂载"><img src="/img/FTP.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="FTP与磁盘挂载"/></a><div class="content"><a class="title" href="/2026/12/10/FTP%E4%B8%8E%E7%A3%81%E7%9B%98%E6%8C%82%E8%BD%BD/" title="FTP与磁盘挂载">FTP与磁盘挂载</a><time datetime="2026-12-10T13:20:20.000Z" title="发表于 2026-12-10 21:20:20">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5%E6%9C%8D%E5%8A%A1/" title="数据同步服务"><img src="/img/rsync.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="数据同步服务"/></a><div class="content"><a class="title" href="/2026/12/07/%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5%E6%9C%8D%E5%8A%A1/" title="数据同步服务">数据同步服务</a><time datetime="2026-12-07T14:11:06.000Z" title="发表于 2026-12-07 22:11:06">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>
