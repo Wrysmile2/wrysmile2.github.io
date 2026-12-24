@@ -1,0 +1,1774 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第三章-华为VRP系统 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="HCIA-华为VRP系统">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第三章-华为VRP系统">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="HCIA-华为VRP系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-24T14:09:43.000Z">
+<meta property="article:modified_time" content="2026-12-24T14:15:21.825Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="华为VRP系统">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第三章-华为VRP系统",
+  "url": "https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-24T14:09:43.000Z",
+  "dateModified": "2026-12-24T14:15:21.825Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第三章-华为VRP系统',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第三章-华为VRP系统</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第三章-华为VRP系统</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-24T14:09:43.000Z" title="发表于 2026-12-24 22:09:43">2026-12-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-24T14:15:21.825Z" title="更新于 2026-12-24 22:15:21">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第3章-华为VRP系统"><a href="#第3章-华为VRP系统" class="headerlink" title="第3章 华为VRP系统"></a>第3章 华为VRP系统</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><p>学完本章，你应当能够：</p>
+<ol>
+<li>说出 <strong>VRP（Versatile Routing Platform，通用路由平台）</strong> 是什么，理解它在华为数通产品中的地位。</li>
+<li>熟练识别并切换 VRP 的各类<strong>命令行视图</strong>：用户视图、系统视图、接口视图、协议视图。</li>
+<li>掌握 VRP 命令的<strong>语法结构</strong>、<strong>命令缩写</strong>、<strong>Tab 补全</strong>与<strong>问号帮助</strong>的使用。</li>
+<li>记住常用<strong>快捷键</strong>（Ctrl+A、Ctrl+E、Ctrl+Z、Ctrl+C 等）的作用，提高配置效率。</li>
+<li>完成设备<strong>基础配置</strong>：<code>sysname</code>、<code>clock timezone</code>、<code>clock datetime</code>、<code>header login</code>。</li>
+<li>掌握<strong>配置文件管理</strong>：查看当前&#x2F;保存配置、<code>save</code>、<code>reboot</code>、<code>reset saved-configuration</code>、<code>display startup</code>。</li>
+<li>掌握<strong>设备文件系统</strong>操作：<code>dir</code>、<code>pwd</code>、<code>cd</code>、<code>copy</code>、<code>delete</code>、<code>mkdir</code>、<code>rmdir</code>。</li>
+<li>独立完成 <strong>Telnet</strong> 与 <strong>SSH</strong> 远程登录配置（VTY、用户级别、AAA 认证）。</li>
+<li>理解<strong>恢复出厂设置</strong>与<strong>密码恢复</strong>的思路，并能描述操作步骤。</li>
+<li>能通过 Console 对新设备完成初始化，并远程管理，形成完整的运维闭环。</li>
+</ol>
+<blockquote>
+<p>学习提示：本章是”动手章”。前面两章讲”网络是什么、数据怎么走”，本章讲”设备怎么操作”。<strong>VRP 命令是后续所有配置（VLAN、路由、NAT、WLAN）的基础</strong>，务必在 eNSP 中亲手敲一遍。</p>
+</blockquote>
+<hr>
+<h2 id="3-1-VRP-概述"><a href="#3-1-VRP-概述" class="headerlink" title="3.1 VRP 概述"></a>3.1 VRP 概述</h2><h3 id="3-1-1-什么是-VRP"><a href="#3-1-1-什么是-VRP" class="headerlink" title="3.1.1 什么是 VRP"></a>3.1.1 什么是 VRP</h3><p><strong>VRP（Versatile Routing Platform，通用路由平台）</strong> 是华为自研的<strong>网络操作系统</strong>，运行在华为的路由器、交换机、防火墙等数通产品上。</p>
+<p>可以把它类比为 PC 上的 Windows&#x2F;Linux：</p>
+<table>
+<thead>
+<tr>
+<th>类比</th>
+<th>PC</th>
+<th>华为设备</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>操作系统</td>
+<td>Windows &#x2F; Linux</td>
+<td><strong>VRP</strong></td>
+</tr>
+<tr>
+<td>硬件</td>
+<td>CPU、内存、硬盘</td>
+<td>路由器&#x2F;交换机硬件</td>
+</tr>
+<tr>
+<td>交互方式</td>
+<td>图形界面 &#x2F; Shell</td>
+<td><strong>命令行界面（CLI）</strong></td>
+</tr>
+<tr>
+<td>配置文件</td>
+<td>系统设置</td>
+<td><strong>配置文件（vrpcfg.zip）</strong></td>
+</tr>
+</tbody></table>
+<p>VRP 的核心价值：</p>
+<ul>
+<li><strong>统一平台</strong>：路由器、交换机、防火墙使用相似的命令体系，学习成本低；</li>
+<li><strong>模块化</strong>：各协议以模块形式加载，按需启用；</li>
+<li><strong>高可靠</strong>：支持双主控、热补丁、优雅重启等；</li>
+<li><strong>可扩展</strong>：支持 SDN、NETCONF&#x2F;YANG 等新特性。</li>
+</ul>
+<h3 id="3-1-2-VRP-版本与产品"><a href="#3-1-2-VRP-版本与产品" class="headerlink" title="3.1.2 VRP 版本与产品"></a>3.1.2 VRP 版本与产品</h3><table>
+<thead>
+<tr>
+<th>产品线</th>
+<th>典型设备</th>
+<th>VRP 版本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>企业路由器</td>
+<td>AR 系列（AR6120、AR2220 等）</td>
+<td>VRP V5 &#x2F; V8</td>
+</tr>
+<tr>
+<td>园区交换机</td>
+<td>S 系列（S5700、S6700 等）</td>
+<td>VRP V5 &#x2F; V8</td>
+</tr>
+<tr>
+<td>数据中心交换机</td>
+<td>CE 系列</td>
+<td>VRP V8</td>
+</tr>
+<tr>
+<td>防火墙</td>
+<td>USG 系列</td>
+<td>VRP V5 &#x2F; V8</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>学习时不必纠结版本差异，<strong>核心命令体系一致</strong>。本课程以 eNSP 中常见的 VRP V5&#x2F;V8 风格为准。查看版本用 <code>display version</code>。</p>
+</blockquote>
+<h3 id="3-1-3-设备启动过程（理解配置从哪来）"><a href="#3-1-3-设备启动过程（理解配置从哪来）" class="headerlink" title="3.1.3 设备启动过程（理解配置从哪来）"></a>3.1.3 设备启动过程（理解配置从哪来）</h3><p>设备上电后大致经历：</p>
+<ol>
+<li><strong>硬件自检（POST）</strong>：检查 CPU、内存、接口；</li>
+<li><strong>加载 BootROM&#x2F;BootLoader</strong>：引导程序；</li>
+<li><strong>加载 VRP 系统镜像</strong>：从 Flash 中读取 <code>.cc</code> 系统文件；</li>
+<li><strong>加载配置文件</strong>：默认加载 <strong><code>vrpcfg.zip</code></strong>（保存在 Flash 中）；</li>
+<li><strong>进入命令行</strong>：出现 <code>&lt;Huawei&gt;</code> 用户视图。</li>
+</ol>
+<p>关键理解：</p>
+<ul>
+<li><strong>系统镜像</strong>决定”设备能干什么”；</li>
+<li><strong>配置文件</strong>决定”设备现在怎么配”；</li>
+<li>配置文件不保存，重启后配置丢失（回到上次保存的状态）。</li>
+</ul>
+<hr>
+<h2 id="3-2-命令行视图"><a href="#3-2-命令行视图" class="headerlink" title="3.2 命令行视图"></a>3.2 命令行视图</h2><p>VRP 采用<strong>分级视图</strong>结构，不同视图下能执行的命令不同。这是初学者最容易混淆的地方，务必理解”<strong>在哪个视图，才能配什么</strong>“。</p>
+<p><img src="/../img/HCIA/images/ch03_vrp_views.png" alt="VRP 命令行视图层级：用户视图、系统视图、接口视图、协议视图及切换关系"></p>
+<h3 id="3-2-1-用户视图（User-View）"><a href="#3-2-1-用户视图（User-View）" class="headerlink" title="3.2.1 用户视图（User View）"></a>3.2.1 用户视图（User View）</h3><p><strong>提示符</strong>：<code>&lt;Huawei&gt;</code>（尖括号）</p>
+<p><strong>进入方式</strong>：设备启动后默认进入，或从其他视图用 <code>quit</code> 逐级返回、<code>return</code>&#x2F;<code>Ctrl+Z</code> 直接返回。</p>
+<p><strong>能做什么</strong>：</p>
+<ul>
+<li>查看设备状态（<code>display</code> 类命令）；</li>
+<li>执行测试命令（<code>ping</code>、<code>tracert</code>）；</li>
+<li>保存配置（<code>save</code>）；</li>
+<li>重启设备（<code>reboot</code>）；</li>
+<li>进入系统视图（<code>system-view</code>）。</li>
+</ul>
+<p><strong>不能做什么</strong>：不能直接修改配置。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 当前在用户视图，提示符为 &lt;Huawei&gt;</span></span><br><span class="line">&lt;Huawei&gt; display version</span><br><span class="line">&lt;Huawei&gt; ping 192.168.1.1</span><br><span class="line">&lt;Huawei&gt; save</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2-2-系统视图（System-View）"><a href="#3-2-2-系统视图（System-View）" class="headerlink" title="3.2.2 系统视图（System View）"></a>3.2.2 系统视图（System View）</h3><p><strong>提示符</strong>：<code>[Huawei]</code>（方括号）</p>
+<p><strong>进入方式</strong>：在用户视图执行 <code>system-view</code>。</p>
+<p><strong>能做什么</strong>：</p>
+<ul>
+<li>配置全局参数（设备名、时区、时间、header、Telnet&#x2F;SSH 等）；</li>
+<li>进入下一级视图（接口视图、协议视图、AAA 视图等）；</li>
+<li>配置全局路由、ACL 等。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 从用户视图进入系统视图</span></span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">Enter system view, <span class="built_in">return</span> user view with Ctrl+Z.</span><br><span class="line">[Huawei]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修改设备名称</span></span><br><span class="line">[Huawei] sysname R1</span><br><span class="line">[R1]</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：提示符从 <code>&lt;Huawei&gt;</code> 变成 <code>[Huawei]</code>，说明已进入系统视图。</p>
+</blockquote>
+<h3 id="3-2-3-接口视图（Interface-View）"><a href="#3-2-3-接口视图（Interface-View）" class="headerlink" title="3.2.3 接口视图（Interface View）"></a>3.2.3 接口视图（Interface View）</h3><p><strong>提示符</strong>：<code>[Huawei-GigabitEthernet0/0/0]</code></p>
+<p><strong>进入方式</strong>：在系统视图执行 <code>interface 接口名</code>。</p>
+<p><strong>能做什么</strong>：配置该接口的参数，如 IP 地址、开关、描述、VLAN、速率双工等。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 192.168.1.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0] description To-LAN</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2-4-协议视图（Protocol-View）"><a href="#3-2-4-协议视图（Protocol-View）" class="headerlink" title="3.2.4 协议视图（Protocol View）"></a>3.2.4 协议视图（Protocol View）</h3><p><strong>提示符</strong>：如 <code>[R1-ospf-1]</code>、<code>[R1-ospf-1-area-0.0.0.0]</code></p>
+<p><strong>进入方式</strong>：在系统视图执行对应协议命令。</p>
+<p><strong>能做什么</strong>：配置该协议的参数。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 OSPF 视图</span></span><br><span class="line">[R1] ospf 1 router-id 1.1.1.1</span><br><span class="line">[R1-ospf-1]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 OSPF 区域视图</span></span><br><span class="line">[R1-ospf-1] area 0</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 192.168.1.0 0.0.0.255</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R1-ospf-1] quit</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2-5-其他常见视图"><a href="#3-2-5-其他常见视图" class="headerlink" title="3.2.5 其他常见视图"></a>3.2.5 其他常见视图</h3><table>
+<thead>
+<tr>
+<th>视图</th>
+<th>提示符示例</th>
+<th>进入命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户视图</td>
+<td><code>&lt;Huawei&gt;</code></td>
+<td>默认</td>
+<td>查看、测试、保存、重启</td>
+</tr>
+<tr>
+<td>系统视图</td>
+<td><code>[Huawei]</code></td>
+<td><code>system-view</code></td>
+<td>全局配置</td>
+</tr>
+<tr>
+<td>接口视图</td>
+<td><code>[Huawei-GigabitEthernet0/0/0]</code></td>
+<td><code>interface g0/0/0</code></td>
+<td>接口配置</td>
+</tr>
+<tr>
+<td>协议视图</td>
+<td><code>[Huawei-ospf-1]</code></td>
+<td><code>ospf 1</code></td>
+<td>协议配置</td>
+</tr>
+<tr>
+<td>区域视图</td>
+<td><code>[Huawei-ospf-1-area-0.0.0.0]</code></td>
+<td><code>area 0</code></td>
+<td>OSPF 区域</td>
+</tr>
+<tr>
+<td>VLAN 视图</td>
+<td><code>[Huawei-vlan10]</code></td>
+<td><code>vlan 10</code></td>
+<td>VLAN 配置</td>
+</tr>
+<tr>
+<td>AAA 视图</td>
+<td><code>[Huawei-aaa]</code></td>
+<td><code>aaa</code></td>
+<td>用户认证配置</td>
+</tr>
+<tr>
+<td>用户界面视图</td>
+<td><code>[Huawei-ui-vty0-4]</code></td>
+<td><code>user-interface vty 0 4</code></td>
+<td>VTY 登录配置</td>
+</tr>
+<tr>
+<td>系统管理视图</td>
+<td><code>[Huawei]</code></td>
+<td>—</td>
+<td>系统参数</td>
+</tr>
+</tbody></table>
+<h3 id="3-2-6-视图切换方法"><a href="#3-2-6-视图切换方法" class="headerlink" title="3.2.6 视图切换方法"></a>3.2.6 视图切换方法</h3><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>命令&#x2F;快捷键</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户视图 → 系统视图</td>
+<td><code>system-view</code></td>
+<td>进入配置模式</td>
+</tr>
+<tr>
+<td>系统视图 → 用户视图</td>
+<td><code>quit</code></td>
+<td>返回上一级</td>
+</tr>
+<tr>
+<td>任意视图 → 用户视图</td>
+<td><code>return</code> 或 <strong>Ctrl+Z</strong></td>
+<td>直接返回用户视图</td>
+</tr>
+<tr>
+<td>系统视图 → 接口视图</td>
+<td><code>interface g0/0/0</code></td>
+<td>进入子视图</td>
+</tr>
+<tr>
+<td>接口视图 → 系统视图</td>
+<td><code>quit</code></td>
+<td>返回上一级</td>
+</tr>
+<tr>
+<td>直接返回系统视图</td>
+<td><code>quit</code> 多次</td>
+<td>逐级返回</td>
+</tr>
+</tbody></table>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 视图切换演示</span></span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] interface GigabitEthernet 0/0/0</span><br><span class="line">[Huawei-GigabitEthernet0/0/0] quit</span><br><span class="line">[Huawei] ospf 1</span><br><span class="line">[Huawei-ospf-1] <span class="built_in">return</span></span><br><span class="line">&lt;Huawei&gt;</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>记忆：<strong><code>quit</code> 退一级，<code>return</code> &#x2F; <code>Ctrl+Z</code> 退回用户视图</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="3-3-命令语法与帮助功能"><a href="#3-3-命令语法与帮助功能" class="headerlink" title="3.3 命令语法与帮助功能"></a>3.3 命令语法与帮助功能</h2><h3 id="3-3-1-命令语法结构"><a href="#3-3-1-命令语法结构" class="headerlink" title="3.3.1 命令语法结构"></a>3.3.1 命令语法结构</h3><p>VRP 命令通常由三部分组成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">命令字 [关键字] [参数]</span><br></pre></td></tr></table></figure>
+
+<p>例如：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] ip route-static 192.168.2.0 255.255.255.0 10.0.12.2</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命令字</td>
+<td><code>ip route-static</code></td>
+<td>命令本身</td>
+</tr>
+<tr>
+<td>参数 1</td>
+<td><code>192.168.2.0</code></td>
+<td>目的网段</td>
+</tr>
+<tr>
+<td>参数 2</td>
+<td><code>255.255.255.0</code></td>
+<td>子网掩码</td>
+</tr>
+<tr>
+<td>参数 3</td>
+<td><code>10.0.12.2</code></td>
+<td>下一跳地址</td>
+</tr>
+</tbody></table>
+<p>再如：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>interface</code> 是命令字；</li>
+<li><code>GigabitEthernet</code> 是接口类型（关键字）；</li>
+<li><code>0/0/0</code> 是接口编号（参数）。</li>
+</ul>
+<p><strong>命令中的符号约定</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>粗体</td>
+<td>关键字，可原样输入，也可缩写</td>
+</tr>
+<tr>
+<td><code>[ ]</code></td>
+<td>可选参数</td>
+</tr>
+<tr>
+<td><code>&#123; &#125;</code></td>
+<td>必选参数，多选一</td>
+</tr>
+<tr>
+<td><code>&lt; &gt;</code></td>
+<td>变量，需替换为实际值</td>
+</tr>
+<tr>
+<td>&#96;</td>
+<td>&#96;</td>
+</tr>
+</tbody></table>
+<h3 id="3-3-2-命令缩写"><a href="#3-3-2-命令缩写" class="headerlink" title="3.3.2 命令缩写"></a>3.3.2 命令缩写</h3><p>VRP 支持<strong>命令缩写</strong>，只要输入的前缀能<strong>唯一识别</strong>该命令即可。</p>
+<table>
+<thead>
+<tr>
+<th>完整命令</th>
+<th>可缩写为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>system-view</code></td>
+<td><code>sys</code></td>
+</tr>
+<tr>
+<td><code>interface GigabitEthernet 0/0/0</code></td>
+<td><code>int g0/0/0</code></td>
+</tr>
+<tr>
+<td><code>display current-configuration</code></td>
+<td><code>dis cur</code></td>
+</tr>
+<tr>
+<td><code>display ip routing-table</code></td>
+<td><code>dis ip rou</code></td>
+</tr>
+<tr>
+<td><code>quit</code></td>
+<td><code>q</code></td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td><code>ret</code></td>
+</tr>
+<tr>
+<td><code>ip address</code></td>
+<td><code>ip add</code></td>
+</tr>
+</tbody></table>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 用缩写完成同样的操作</span></span><br><span class="line">&lt;Huawei&gt; sys</span><br><span class="line">[Huawei] int g0/0/0</span><br><span class="line">[Huawei-GigabitEthernet0/0/0] ip add 192.168.1.254 24</span><br><span class="line">[Huawei-GigabitEthernet0/0/0] q</span><br><span class="line">[Huawei] dis cur</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：缩写必须<strong>唯一</strong>。如果输入 <code>d</code>，系统无法判断是 <code>display</code> 还是 <code>delete</code>，会报错或提示歧义。建议初学阶段写完整命令，熟练后再用缩写。</p>
+</blockquote>
+<h3 id="3-3-3-Tab-补全"><a href="#3-3-3-Tab-补全" class="headerlink" title="3.3.3 Tab 补全"></a>3.3.3 Tab 补全</h3><p>输入命令的前几个字符后，按 <strong>Tab 键</strong>，系统会自动补全<strong>唯一的</strong>命令或关键字。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 输入 sys 后按 Tab，自动补全为 system-view</span></span><br><span class="line">&lt;Huawei&gt; sys&lt;Tab&gt;</span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line"></span><br><span class="line"><span class="comment"># 输入 interf 后按 Tab，自动补全为 interface</span></span><br><span class="line">[Huawei] interf&lt;Tab&gt;</span><br><span class="line">[Huawei] interface</span><br><span class="line"></span><br><span class="line"><span class="comment"># 输入 dis 后按 Tab 可能补全为 display（若唯一）</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>Tab 的妙用</strong>：</p>
+<ul>
+<li>不确定命令拼写时，输入前缀 + Tab，让系统告诉你；</li>
+<li>输入 <code>?</code> 列出所有可能，再结合 Tab 补全。</li>
+</ul>
+<h3 id="3-3-4-问号-帮助"><a href="#3-3-4-问号-帮助" class="headerlink" title="3.3.4 问号 ? 帮助"></a>3.3.4 问号 <code>?</code> 帮助</h3><p><code>?</code> 是 VRP 最强大的帮助工具，可以<strong>列出当前视图下所有可用命令</strong>或<strong>某个命令的参数</strong>。</p>
+<p><strong>用法 1：查看当前视图下所有命令</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[Huawei] ?</span><br><span class="line"><span class="comment"># 列出系统视图下所有可用命令及简短说明</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>用法 2：查看以某字母开头的命令</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[Huawei] d?</span><br><span class="line"><span class="comment"># 列出所有以 d 开头的命令，如 delete、dir、display</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>用法 3：查看某命令的参数</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">[Huawei] interface ?</span><br><span class="line"><span class="comment"># 列出所有可用的接口类型</span></span><br><span class="line"><span class="comment"># 输出示例：</span></span><br><span class="line"><span class="comment">#   Dialer                Dialer interface</span></span><br><span class="line"><span class="comment">#   Ethernet              Ethernet interface</span></span><br><span class="line"><span class="comment">#   GigabitEthernet       GigabitEthernet interface</span></span><br><span class="line"><span class="comment">#   ...</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>用法 4：命令后加空格再加 <code>?</code>，查看下一个参数</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[Huawei] ip route-static ?</span><br><span class="line"><span class="comment"># 列出该命令后续可选的参数</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>记忆：<strong>“不会就敲问号，按 Tab 补全，按 ? 看参数”</strong>。</p>
+</blockquote>
+<h3 id="3-3-5-常用快捷键"><a href="#3-3-5-常用快捷键" class="headerlink" title="3.3.5 常用快捷键"></a>3.3.5 常用快捷键</h3><table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ctrl+A</strong></td>
+<td>光标移到<strong>行首</strong></td>
+</tr>
+<tr>
+<td><strong>Ctrl+E</strong></td>
+<td>光标移到<strong>行尾</strong></td>
+</tr>
+<tr>
+<td><strong>Ctrl+Z</strong></td>
+<td>返回<strong>用户视图</strong>（等同于 <code>return</code>）</td>
+</tr>
+<tr>
+<td><strong>Ctrl+C</strong></td>
+<td><strong>中断</strong>当前正在执行的命令（如 ping、tracert）</td>
+</tr>
+<tr>
+<td><strong>Ctrl+U</strong></td>
+<td><strong>删除</strong>光标前的所有字符（清空当前行）</td>
+</tr>
+<tr>
+<td><strong>Ctrl+W</strong></td>
+<td>删除光标前的<strong>一个单词</strong></td>
+</tr>
+<tr>
+<td><strong>Ctrl+D</strong></td>
+<td>删除光标处的<strong>一个字符</strong></td>
+</tr>
+<tr>
+<td><strong>Ctrl+B</strong></td>
+<td>光标<strong>左移</strong>一个字符</td>
+</tr>
+<tr>
+<td><strong>Ctrl+F</strong></td>
+<td>光标<strong>右移</strong>一个字符</td>
+</tr>
+<tr>
+<td><strong>Ctrl+N</strong></td>
+<td>显示<strong>下一条</strong>历史命令</td>
+</tr>
+<tr>
+<td><strong>Ctrl+P</strong></td>
+<td>显示<strong>上一条</strong>历史命令</td>
+</tr>
+<tr>
+<td><strong>↑ &#x2F; ↓</strong></td>
+<td>上一条 &#x2F; 下一条历史命令</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>命令补全</td>
+</tr>
+<tr>
+<td><strong>?</strong></td>
+<td>帮助</td>
+</tr>
+<tr>
+<td><strong>Backspace</strong></td>
+<td>删除光标前一个字符</td>
+</tr>
+</tbody></table>
+<p><strong>实用场景</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 正在 ping，想中断，按 Ctrl+C</span></span><br><span class="line">&lt;Huawei&gt; ping -c 100 192.168.1.1</span><br><span class="line"><span class="comment"># 按 Ctrl+C 立即停止</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 命令敲到一半发现前面错了，按 Ctrl+U 清空重来</span></span><br><span class="line">&lt;Huawei&gt; display ip routing-tablX</span><br><span class="line"><span class="comment"># 按 Ctrl+U 清空整行</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 想快速回到用户视图，按 Ctrl+Z</span></span><br><span class="line">[R1-GigabitEthernet0/0/0] </span><br><span class="line"><span class="comment"># 按 Ctrl+Z 直接回到 &lt;R1&gt;</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-4-基本配置命令"><a href="#3-4-基本配置命令" class="headerlink" title="3.4 基本配置命令"></a>3.4 基本配置命令</h2><h3 id="3-4-1-修改设备名称-sysname"><a href="#3-4-1-修改设备名称-sysname" class="headerlink" title="3.4.1 修改设备名称 sysname"></a>3.4.1 修改设备名称 <code>sysname</code></h3><p><strong>作用</strong>：给设备起一个有意义的名字，便于识别和管理。</p>
+<p><strong>语法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sysname &lt;名称&gt;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>在<strong>系统视图</strong>下执行；</li>
+<li>名称长度一般 1~246 个字符，建议使用字母、数字、下划线，避免特殊字符；</li>
+<li>修改后提示符立即变化。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line">[R1]</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-4-2-配置时区-clock-timezone"><a href="#3-4-2-配置时区-clock-timezone" class="headerlink" title="3.4.2 配置时区 clock timezone"></a>3.4.2 配置时区 <code>clock timezone</code></h3><p><strong>作用</strong>：设置设备所在时区，影响日志时间和显示时间。</p>
+<p><strong>语法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">clock timezone &lt;时区名&gt; &#123; add | minus &#125; &lt;偏移小时&gt; [ &lt;偏移分钟&gt; ]</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>add</code>：东区（如中国 UTC+8）；</li>
+<li><code>minus</code>：西区；</li>
+<li>中国标准时间为 <strong>UTC+8</strong>，即 <code>add 08:00:00</code>。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 设置时区为北京时间（东八区）</span></span><br><span class="line">[R1] clock timezone BJ add 08:00:00</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前时区设置</span></span><br><span class="line">[R1] display clock</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-4-3-配置系统时间-clock-datetime"><a href="#3-4-3-配置系统时间-clock-datetime" class="headerlink" title="3.4.3 配置系统时间 clock datetime"></a>3.4.3 配置系统时间 <code>clock datetime</code></h3><p><strong>作用</strong>：手动设置设备当前日期和时间。</p>
+<p><strong>语法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">clock datetime HH:MM:SS YYYY-MM-DD</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>顺序是”时:分:秒 年-月-日”；</li>
+<li>配置前建议先设好时区；</li>
+<li>生产环境通常用 <strong>NTP</strong> 自动同步，手工设置仅用于实验室。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 设置时间为 2026 年 12 月 07 日 10:30:00</span></span><br><span class="line">[R1] clock datetime 10:30:00 2026-12-07</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看时间</span></span><br><span class="line">[R1] display clock</span><br><span class="line"><span class="comment"># 预期输出：</span></span><br><span class="line"><span class="comment"># 2026-12-07 10:30:00+08:00</span></span><br><span class="line"><span class="comment"># Monday</span></span><br><span class="line"><span class="comment"># Time Zone(BJ) : UTC+08:00</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-4-4-配置登录标语-header-login"><a href="#3-4-4-配置登录标语-header-login" class="headerlink" title="3.4.4 配置登录标语 header login"></a>3.4.4 配置登录标语 <code>header login</code></h3><p><strong>作用</strong>：用户登录设备时显示提示信息，常用于<strong>安全警告</strong>或<strong>设备标识</strong>。</p>
+<p><strong>语法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">header login information <span class="string">&quot;&lt;提示信息&gt;&quot;</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>在系统视图执行；</li>
+<li>信息用双引号包裹；</li>
+<li>登录时先显示 header login 内容，再提示输入用户名密码。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 配置登录标语</span></span><br><span class="line">[R1] header login information <span class="string">&quot;WARNING: Authorized access only! All activities are logged.&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 shell 标语（登录成功后显示）</span></span><br><span class="line">[R1] header shell information <span class="string">&quot;Welcome to R1. Please contact admin@example.com for help.&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>验证</strong>：退出后重新登录，观察标语显示顺序。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 退出当前会话</span></span><br><span class="line">&lt;R1&gt; quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 重新通过 Console/Telnet 登录，会先看到：</span></span><br><span class="line"><span class="comment"># WARNING: Authorized access only! All activities are logged.</span></span><br><span class="line"><span class="comment"># Login authentication</span></span><br><span class="line"><span class="comment"># Username:</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-4-5-其他常用基础命令"><a href="#3-4-5-其他常用基础命令" class="headerlink" title="3.4.5 其他常用基础命令"></a>3.4.5 其他常用基础命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看设备版本与运行时间</span></span><br><span class="line">&lt;R1&gt; display version</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看设备序列号、MAC 等</span></span><br><span class="line">&lt;R1&gt; display device</span><br><span class="line">&lt;R1&gt; display elabel</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 CPU 与内存占用</span></span><br><span class="line">&lt;R1&gt; display cpu-usage</span><br><span class="line">&lt;R1&gt; display memory-usage</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看接口简要状态</span></span><br><span class="line">&lt;R1&gt; display interface brief</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入接口并配置描述</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] description Link-to-Core-Switch</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看接口描述</span></span><br><span class="line">&lt;R1&gt; display interface description</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-5-配置文件管理"><a href="#3-5-配置文件管理" class="headerlink" title="3.5 配置文件管理"></a>3.5 配置文件管理</h2><p>配置文件是设备的”记忆”。<strong>不保存，重启就丢</strong>——这是初学者最常踩的坑。</p>
+<p><img src="/../img/HCIA/images/ch03_config_file.png" alt="配置文件管理：当前配置、保存配置、启动配置之间的关系"></p>
+<h3 id="3-5-1-两类配置：当前配置与保存配置"><a href="#3-5-1-两类配置：当前配置与保存配置" class="headerlink" title="3.5.1 两类配置：当前配置与保存配置"></a>3.5.1 两类配置：当前配置与保存配置</h3><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>英文&#x2F;命令</th>
+<th>存储位置</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>当前配置</strong></td>
+<td>current-configuration</td>
+<td>内存（RAM）</td>
+<td>正在生效的配置，修改立即生效</td>
+</tr>
+<tr>
+<td><strong>保存配置</strong></td>
+<td>saved-configuration</td>
+<td>Flash（vrpcfg.zip）</td>
+<td>掉电&#x2F;重启后加载的配置</td>
+</tr>
+<tr>
+<td><strong>启动配置</strong></td>
+<td>startup configuration</td>
+<td>Flash</td>
+<td>下次启动时加载的配置文件</td>
+</tr>
+</tbody></table>
+<p><strong>关系</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">修改配置 → 当前配置（内存） → save → 保存配置（Flash） → 重启 → 加载为当前配置</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>关键：<strong>修改配置后必须 <code>save</code>，否则重启后配置丢失</strong>。</p>
+</blockquote>
+<h3 id="3-5-2-查看当前配置-display-current-configuration"><a href="#3-5-2-查看当前配置-display-current-configuration" class="headerlink" title="3.5.2 查看当前配置 display current-configuration"></a>3.5.2 查看当前配置 <code>display current-configuration</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看全部当前配置</span></span><br><span class="line">&lt;R1&gt; display current-configuration</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看指定模块的当前配置（如接口）</span></span><br><span class="line">&lt;R1&gt; display current-configuration interface GigabitEthernet 0/0/0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看指定协议的当前配置</span></span><br><span class="line">&lt;R1&gt; display current-configuration configuration ospf</span><br><span class="line"></span><br><span class="line"><span class="comment"># 分屏显示时，按空格翻页，按 Q 退出</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>预期输出（节选）</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">#</span><br><span class="line">sysname R1</span><br><span class="line">#</span><br><span class="line">clock timezone BJ add 08:00:00</span><br><span class="line">#</span><br><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ip address 192.168.1.254 255.255.255.0</span><br><span class="line">#</span><br><span class="line">return</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-5-3-查看保存配置-display-saved-configuration"><a href="#3-5-3-查看保存配置-display-saved-configuration" class="headerlink" title="3.5.3 查看保存配置 display saved-configuration"></a>3.5.3 查看保存配置 <code>display saved-configuration</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看 Flash 中保存的配置</span></span><br><span class="line">&lt;R1&gt; display saved-configuration</span><br><span class="line"></span><br><span class="line"><span class="comment"># 若从未保存过，可能提示没有配置文件</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>对比当前配置与保存配置</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看两者差异（部分版本支持）</span></span><br><span class="line">&lt;R1&gt; display configuration diff</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-5-4-保存配置-save"><a href="#3-5-4-保存配置-save" class="headerlink" title="3.5.4 保存配置 save"></a>3.5.4 保存配置 <code>save</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在用户视图执行（也可在系统视图执行）</span></span><br><span class="line">&lt;R1&gt; save</span><br><span class="line">The current configuration will be written to the device.</span><br><span class="line">Are you sure to <span class="built_in">continue</span>? (y/n)[n]: y</span><br><span class="line">Now saving the current configuration to the slot 0.</span><br><span class="line">Save the configuration successfully.</span><br></pre></td></tr></table></figure>
+
+<p><strong>参数说明</strong>：</p>
+<ul>
+<li><code>save</code>：保存到默认配置文件 <code>vrpcfg.zip</code>；</li>
+<li><code>save &lt;文件名&gt;</code>：另存为指定文件，如 <code>save backup.zip</code>；</li>
+<li>确认时输入 <code>y</code>，直接回车默认是 <code>n</code>（不保存）。</li>
+</ul>
+<p><strong>建议</strong>：每次重要配置变更后都执行 <code>save</code>，并养成”先看 <code>display current-configuration</code> 确认，再保存”的习惯。</p>
+<h3 id="3-5-5-查看启动配置-display-startup"><a href="#3-5-5-查看启动配置-display-startup" class="headerlink" title="3.5.5 查看启动配置 display startup"></a>3.5.5 查看启动配置 <code>display startup</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;R1&gt; display startup</span><br><span class="line">MainBoard:</span><br><span class="line">  Current startup saved-configuration file: flash:/vrpcfg.zip</span><br><span class="line">  Next startup saved-configuration file:    flash:/vrpcfg.zip</span><br><span class="line">  Current startup system software:          flash:/ar2220-v200r...cc</span><br><span class="line">  Next startup system software:             flash:/ar2220-v200r...cc</span><br></pre></td></tr></table></figure>
+
+<p><strong>字段含义</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Current startup saved-configuration file</td>
+<td>本次启动加载的配置文件</td>
+</tr>
+<tr>
+<td>Next startup saved-configuration file</td>
+<td>下次启动将加载的配置文件</td>
+</tr>
+<tr>
+<td>Current&#x2F;Next startup system software</td>
+<td>当前&#x2F;下次启动的系统镜像</td>
+</tr>
+</tbody></table>
+<h3 id="3-5-6-指定下次启动配置文件-startup-saved-configuration"><a href="#3-5-6-指定下次启动配置文件-startup-saved-configuration" class="headerlink" title="3.5.6 指定下次启动配置文件 startup saved-configuration"></a>3.5.6 指定下次启动配置文件 <code>startup saved-configuration</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 指定下次启动加载 backup.zip</span></span><br><span class="line">&lt;R1&gt; startup saved-configuration backup.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 恢复为默认配置文件</span></span><br><span class="line">&lt;R1&gt; startup saved-configuration vrpcfg.zip</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-5-7-重启设备-reboot"><a href="#3-5-7-重启设备-reboot" class="headerlink" title="3.5.7 重启设备 reboot"></a>3.5.7 重启设备 <code>reboot</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 重启设备</span></span><br><span class="line">&lt;R1&gt; reboot</span><br><span class="line">Info: The system is now comparing the configuration, please <span class="built_in">wait</span>.</span><br><span class="line">Warning: All the configuration will be saved to the configuration file <span class="keyword">for</span> the next startup: flash:/vrpcfg.zip, Continue? [Y/N]: y</span><br><span class="line">System will reboot! Continue? [Y/N]: y</span><br></pre></td></tr></table></figure>
+
+<p><strong>注意</strong>：</p>
+<ul>
+<li>重启前系统会提示是否保存配置，<strong>务必确认</strong>；</li>
+<li>生产设备重启会影响业务，需在维护窗口进行；</li>
+<li>可用 <code>reboot fast</code> 跳过部分检查（不推荐生产使用）。</li>
+</ul>
+<h3 id="3-5-8-清除保存配置-reset-saved-configuration"><a href="#3-5-8-清除保存配置-reset-saved-configuration" class="headerlink" title="3.5.8 清除保存配置 reset saved-configuration"></a>3.5.8 清除保存配置 <code>reset saved-configuration</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 清除 Flash 中的保存配置（恢复出厂的关键一步）</span></span><br><span class="line">&lt;R1&gt; reset saved-configuration</span><br><span class="line">Warning: The action will delete the saved configuration <span class="keyword">in</span> the device.</span><br><span class="line">The configuration will be erased to reconfigure. Continue? [Y/N]: y</span><br></pre></td></tr></table></figure>
+
+<p><strong>说明</strong>：</p>
+<ul>
+<li>只清除<strong>保存配置</strong>，<strong>当前配置仍在内存中生效</strong>；</li>
+<li>必须<strong>重启</strong>后才会真正恢复出厂状态；</li>
+<li>执行前务必备份配置。</li>
+</ul>
+<h3 id="3-5-9-配置文件管理完整流程（推荐）"><a href="#3-5-9-配置文件管理完整流程（推荐）" class="headerlink" title="3.5.9 配置文件管理完整流程（推荐）"></a>3.5.9 配置文件管理完整流程（推荐）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 查看当前配置，确认无误</span></span><br><span class="line">&lt;R1&gt; display current-configuration</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 备份当前配置到指定文件</span></span><br><span class="line">&lt;R1&gt; save backup-20261207.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 查看文件是否生成</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">dir</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 如需恢复，指定启动配置文件并重启</span></span><br><span class="line">&lt;R1&gt; startup saved-configuration backup-20261207.zip</span><br><span class="line">&lt;R1&gt; reboot</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-6-设备文件系统"><a href="#3-6-设备文件系统" class="headerlink" title="3.6 设备文件系统"></a>3.6 设备文件系统</h2><p>华为设备的 Flash 采用类 Unix 的目录结构，使用 <code>flash:</code> 作为根路径。掌握文件操作是升级、备份、恢复的基础。</p>
+<h3 id="3-6-1-查看文件与目录-dir"><a href="#3-6-1-查看文件与目录-dir" class="headerlink" title="3.6.1 查看文件与目录 dir"></a>3.6.1 查看文件与目录 <code>dir</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看当前目录下的文件</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">dir</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看指定目录</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">dir</span> flash:/</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看指定文件</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">dir</span> flash:/vrpcfg.zip</span><br></pre></td></tr></table></figure>
+
+<p><strong>预期输出（节选）</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Directory of flash:/</span><br><span class="line"></span><br><span class="line">  Idx  Attr     Size(Byte)  Date          Time         Name</span><br><span class="line">    0  -rw-     1,234,567  Dec 07 2026   10:30:00     ar2220-v200r...cc</span><br><span class="line">    1  -rw-         2,345  Dec 07 2026   10:35:00     vrpcfg.zip</span><br><span class="line">    2  drw-            -   Dec 07 2026   10:00:00     logfile</span><br></pre></td></tr></table></figure>
+
+<p><strong>字段说明</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Idx</td>
+<td>索引号</td>
+</tr>
+<tr>
+<td>Attr</td>
+<td>属性，<code>-rw-</code> 读写文件，<code>drw-</code> 目录</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>文件大小（字节）</td>
+</tr>
+<tr>
+<td>Date&#x2F;Time</td>
+<td>修改时间</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>文件名</td>
+</tr>
+</tbody></table>
+<h3 id="3-6-2-查看当前路径-pwd"><a href="#3-6-2-查看当前路径-pwd" class="headerlink" title="3.6.2 查看当前路径 pwd"></a>3.6.2 查看当前路径 <code>pwd</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;R1&gt; <span class="built_in">pwd</span></span><br><span class="line">flash:/</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-6-3-切换目录-cd"><a href="#3-6-3-切换目录-cd" class="headerlink" title="3.6.3 切换目录 cd"></a>3.6.3 切换目录 <code>cd</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 logfile 目录</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">cd</span> logfile</span><br><span class="line"></span><br><span class="line"><span class="comment"># 返回上一级</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">cd</span> ..</span><br><span class="line"></span><br><span class="line"><span class="comment"># 返回根目录</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">cd</span> flash:/</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-6-4-创建与删除目录"><a href="#3-6-4-创建与删除目录" class="headerlink" title="3.6.4 创建与删除目录"></a>3.6.4 创建与删除目录</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建目录</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">mkdir</span> backup</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除空目录</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">rmdir</span> backup</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-6-5-复制文件-copy"><a href="#3-6-5-复制文件-copy" class="headerlink" title="3.6.5 复制文件 copy"></a>3.6.5 复制文件 <code>copy</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 复制配置文件作为备份</span></span><br><span class="line">&lt;R1&gt; copy flash:/vrpcfg.zip flash:/backup/vrpcfg-backup.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 确认覆盖时输入 y</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>说明</strong>：</p>
+<ul>
+<li><code>copy 源文件 目的文件</code>；</li>
+<li>可用于本地备份，也可配合 FTP&#x2F;TFTP 上传下载（后续章节）。</li>
+</ul>
+<h3 id="3-6-6-移动-重命名文件-move"><a href="#3-6-6-移动-重命名文件-move" class="headerlink" title="3.6.6 移动&#x2F;重命名文件 move"></a>3.6.6 移动&#x2F;重命名文件 <code>move</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 把文件移动到 backup 目录（也可用于重命名）</span></span><br><span class="line">&lt;R1&gt; move flash:/test.txt flash:/backup/test.txt</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-6-7-删除文件-delete"><a href="#3-6-7-删除文件-delete" class="headerlink" title="3.6.7 删除文件 delete"></a>3.6.7 删除文件 <code>delete</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 删除文件（放入回收站，可恢复）</span></span><br><span class="line">&lt;R1&gt; delete flash:/test.txt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 彻底删除（不放入回收站，不可恢复）</span></span><br><span class="line">&lt;R1&gt; delete /unreserved flash:/test.txt</span><br></pre></td></tr></table></figure>
+
+<p><strong>说明</strong>：</p>
+<ul>
+<li>默认 <code>delete</code> 把文件放入回收站，可用 <code>undelete</code> 恢复；</li>
+<li><code>/unreserved</code> 彻底删除，<strong>慎用</strong>；</li>
+<li>删除目录用 <code>rmdir</code>（目录必须为空）。</li>
+</ul>
+<h3 id="3-6-8-查看文件内容-more"><a href="#3-6-8-查看文件内容-more" class="headerlink" title="3.6.8 查看文件内容 more"></a>3.6.8 查看文件内容 <code>more</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看文本文件内容</span></span><br><span class="line">&lt;R1&gt; more flash:/test.txt</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-6-9-文件系统命令汇总表"><a href="#3-6-9-文件系统命令汇总表" class="headerlink" title="3.6.9 文件系统命令汇总表"></a>3.6.9 文件系统命令汇总表</h3><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dir</code></td>
+<td>列出目录文件</td>
+<td><code>dir flash:/</code></td>
+</tr>
+<tr>
+<td><code>pwd</code></td>
+<td>显示当前路径</td>
+<td><code>pwd</code></td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>切换目录</td>
+<td><code>cd backup</code></td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>创建目录</td>
+<td><code>mkdir backup</code></td>
+</tr>
+<tr>
+<td><code>rmdir</code></td>
+<td>删除空目录</td>
+<td><code>rmdir backup</code></td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>复制文件</td>
+<td><code>copy a.zip b.zip</code></td>
+</tr>
+<tr>
+<td><code>move</code></td>
+<td>移动&#x2F;重命名</td>
+<td><code>move a.txt backup/a.txt</code></td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td>删除文件</td>
+<td><code>delete a.txt</code></td>
+</tr>
+<tr>
+<td><code>delete /unreserved</code></td>
+<td>彻底删除</td>
+<td><code>delete /unreserved a.txt</code></td>
+</tr>
+<tr>
+<td><code>more</code></td>
+<td>查看文本内容</td>
+<td><code>more a.txt</code></td>
+</tr>
+<tr>
+<td><code>rename</code></td>
+<td>重命名（部分版本）</td>
+<td><code>rename a.txt b.txt</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="3-7-Telnet-远程登录配置"><a href="#3-7-Telnet-远程登录配置" class="headerlink" title="3.7 Telnet 远程登录配置"></a>3.7 Telnet 远程登录配置</h2><h3 id="3-7-1-为什么需要远程登录"><a href="#3-7-1-为什么需要远程登录" class="headerlink" title="3.7.1 为什么需要远程登录"></a>3.7.1 为什么需要远程登录</h3><p>设备通常放在机房，管理员不可能每次都到现场插 Console 线。<strong>Telnet&#x2F;SSH</strong> 让我们通过网络远程管理设备。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>端口</th>
+<th>安全性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Console</td>
+<td>—</td>
+<td>高（本地）</td>
+<td>现场调试，必备</td>
+</tr>
+<tr>
+<td><strong>Telnet</strong></td>
+<td>23</td>
+<td><strong>低（明文）</strong></td>
+<td>用户名密码明文传输，仅限实验&#x2F;内网</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>22</td>
+<td><strong>高（加密）</strong></td>
+<td>生产环境推荐</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>生产环境<strong>禁止使用 Telnet</strong>，应使用 SSH。Telnet 仅用于学习理解认证流程。</p>
+</blockquote>
+<h3 id="3-7-2-配置要素"><a href="#3-7-2-配置要素" class="headerlink" title="3.7.2 配置要素"></a>3.7.2 配置要素</h3><p>要让 Telnet 登录成功，需要配置四部分：</p>
+<ol>
+<li><strong>接口 IP</strong>：设备要有可达的 IP 地址；</li>
+<li><strong>Telnet 服务</strong>：<code>telnet server enable</code>（部分版本默认开启）；</li>
+<li><strong>VTY 用户界面</strong>：允许登录的虚拟终端线路、认证方式、协议；</li>
+<li><strong>AAA 用户</strong>：用户名、密码、权限级别、服务类型。</li>
+</ol>
+<h3 id="3-7-3-用户级别（Privilege-Level）"><a href="#3-7-3-用户级别（Privilege-Level）" class="headerlink" title="3.7.3 用户级别（Privilege Level）"></a>3.7.3 用户级别（Privilege Level）</h3><p>华为设备用户分为 0~15 共 16 个级别：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>名称</th>
+<th>权限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>参观级</td>
+<td>仅 ping、tracert 等少量命令</td>
+</tr>
+<tr>
+<td>1</td>
+<td>监控级</td>
+<td>查看类命令（display）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>配置级</td>
+<td>业务配置命令</td>
+</tr>
+<tr>
+<td>3~15</td>
+<td>管理级</td>
+<td>系统管理、文件操作、用户管理</td>
+</tr>
+</tbody></table>
+<ul>
+<li>默认 VTY 用户级别为 <strong>0</strong>（只能执行极少数命令）；</li>
+<li>管理员通常配置为 <strong>15</strong>（最高权限）；</li>
+<li>配置命令：<code>user privilege level 15</code> 或在 AAA 中指定 <code>privilege level 15</code>。</li>
+</ul>
+<h3 id="3-7-4-完整-Telnet-配置示例"><a href="#3-7-4-完整-Telnet-配置示例" class="headerlink" title="3.7.4 完整 Telnet 配置示例"></a>3.7.4 完整 Telnet 配置示例</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入系统视图</span></span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置接口 IP（作为管理地址）</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 192.168.1.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 开启 Telnet 服务（部分版本默认开启，显式配置更稳妥）</span></span><br><span class="line">[R1] telnet server <span class="built_in">enable</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 AAA 用户</span></span><br><span class="line">[R1] aaa</span><br><span class="line">[R1-aaa] local-user admin password cipher Huawei@123</span><br><span class="line">[R1-aaa] local-user admin privilege level 15</span><br><span class="line">[R1-aaa] local-user admin service-type telnet</span><br><span class="line">[R1-aaa] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 VTY 用户界面</span></span><br><span class="line">[R1] user-interface vty 0 4</span><br><span class="line">[R1-ui-vty0-4] authentication-mode aaa</span><br><span class="line">[R1-ui-vty0-4] protocol inbound telnet</span><br><span class="line">[R1-ui-vty0-4] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 保存配置</span></span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>逐条参数解释</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>telnet server enable</code></td>
+<td>—</td>
+<td>开启 Telnet 服务端功能</td>
+</tr>
+<tr>
+<td><code>aaa</code></td>
+<td>—</td>
+<td>进入 AAA 视图（认证、授权、计费）</td>
+</tr>
+<tr>
+<td><code>local-user admin password cipher Huawei@123</code></td>
+<td><code>cipher</code></td>
+<td>密码以密文存储，<code>admin</code> 为用户名</td>
+</tr>
+<tr>
+<td><code>local-user admin privilege level 15</code></td>
+<td><code>15</code></td>
+<td>用户权限级别为最高级</td>
+</tr>
+<tr>
+<td><code>local-user admin service-type telnet</code></td>
+<td><code>telnet</code></td>
+<td>该用户可用于 Telnet 登录</td>
+</tr>
+<tr>
+<td><code>user-interface vty 0 4</code></td>
+<td><code>0 4</code></td>
+<td>配置 5 条 VTY 线路（0~4），最多 5 个并发 Telnet 会话</td>
+</tr>
+<tr>
+<td><code>authentication-mode aaa</code></td>
+<td><code>aaa</code></td>
+<td>使用 AAA 用户名密码认证</td>
+</tr>
+<tr>
+<td><code>protocol inbound telnet</code></td>
+<td><code>telnet</code></td>
+<td>该 VTY 线路只允许 Telnet 接入</td>
+</tr>
+</tbody></table>
+<h3 id="3-7-5-验证-Telnet-登录"><a href="#3-7-5-验证-Telnet-登录" class="headerlink" title="3.7.5 验证 Telnet 登录"></a>3.7.5 验证 Telnet 登录</h3><p><strong>在 PC 或另一台设备上：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">PC&gt; telnet 192.168.1.254</span><br><span class="line">Trying 192.168.1.254 ...</span><br><span class="line">Press CTRL+K to abort</span><br><span class="line">Connected to 192.168.1.254 ...</span><br><span class="line">Warning: Authorized access only! All activities are logged.</span><br><span class="line"></span><br><span class="line">Login authentication</span><br><span class="line"></span><br><span class="line">Username:admin</span><br><span class="line">Password:</span><br><span class="line">Info: The max number of VTY users is 5, and the number</span><br><span class="line">      of current VTY users on line is 1.</span><br><span class="line">&lt;R1&gt;</span><br></pre></td></tr></table></figure>
+
+<p><strong>在设备上查看在线用户：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看当前登录的用户</span></span><br><span class="line">&lt;R1&gt; display <span class="built_in">users</span></span><br><span class="line"><span class="comment"># 预期：</span></span><br><span class="line"><span class="comment">#   User-Intf    Delay    Type   Network Address    AuthenStatus  AuthorcmdFlag</span></span><br><span class="line"><span class="comment">#   0  CON 0     00:00:00  ...    ...</span></span><br><span class="line"><span class="comment">#   129 VTY 0    00:01:23  telnet 192.168.1.10     pass          no</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 VTY 配置</span></span><br><span class="line">&lt;R1&gt; display user-interface vty 0 4</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：VTY 编号从 <strong>129</strong> 开始（0~128 预留给 Console&#x2F;AUX 等），所以第一个 Telnet 会话显示为 <code>VTY 0</code>，内部编号 129。</p>
+</blockquote>
+<h3 id="3-7-6-Telnet-常见问题"><a href="#3-7-6-Telnet-常见问题" class="headerlink" title="3.7.6 Telnet 常见问题"></a>3.7.6 Telnet 常见问题</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>解决</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>连接被拒绝</td>
+<td>Telnet 服务未开启</td>
+<td><code>telnet server enable</code></td>
+</tr>
+<tr>
+<td>提示 “Password:” 但无用户名</td>
+<td>认证方式为 password 而非 aaa</td>
+<td>改为 <code>authentication-mode aaa</code></td>
+</tr>
+<tr>
+<td>登录后只能执行 ping</td>
+<td>用户级别为 0</td>
+<td>配置 <code>privilege level 15</code></td>
+</tr>
+<tr>
+<td>无法连接</td>
+<td>接口 IP 不可达、路由不通</td>
+<td>检查 IP、<code>display ip interface brief</code></td>
+</tr>
+<tr>
+<td>提示 VTY 数量超限</td>
+<td>并发会话已满</td>
+<td><code>display users</code> 查看，<code>user-interface maximum-vty</code> 调整</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="3-8-SSH-远程登录配置"><a href="#3-8-SSH-远程登录配置" class="headerlink" title="3.8 SSH 远程登录配置"></a>3.8 SSH 远程登录配置</h2><h3 id="3-8-1-SSH-相比-Telnet-的优势"><a href="#3-8-1-SSH-相比-Telnet-的优势" class="headerlink" title="3.8.1 SSH 相比 Telnet 的优势"></a>3.8.1 SSH 相比 Telnet 的优势</h3><ul>
+<li><strong>加密传输</strong>：用户名、密码、命令全程加密，防止窃听；</li>
+<li><strong>身份认证</strong>：支持密码认证和公钥认证；</li>
+<li><strong>数据完整性</strong>：防止数据被篡改。</li>
+</ul>
+<p>生产环境<strong>必须使用 SSH</strong>。</p>
+<h3 id="3-8-2-SSH-配置步骤"><a href="#3-8-2-SSH-配置步骤" class="headerlink" title="3.8.2 SSH 配置步骤"></a>3.8.2 SSH 配置步骤</h3><ol>
+<li><strong>生成本地 RSA 密钥对</strong>：<code>rsa local-key-pair create</code></li>
+<li><strong>开启 STelnet 服务</strong>：<code>stelnet server enable</code></li>
+<li><strong>配置 AAA 用户</strong>：用户名、密码、级别、服务类型为 ssh</li>
+<li><strong>配置 VTY</strong>：认证方式 aaa、协议 inbound ssh</li>
+<li><strong>配置 SSH 用户</strong>（部分版本需要）：<code>ssh user ...</code></li>
+</ol>
+<h3 id="3-8-3-完整-SSH-配置示例"><a href="#3-8-3-完整-SSH-配置示例" class="headerlink" title="3.8.3 完整 SSH 配置示例"></a>3.8.3 完整 SSH 配置示例</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入系统视图</span></span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置管理接口 IP</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 192.168.1.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 生成本地 RSA 密钥对（密钥长度建议 2048 位）</span></span><br><span class="line">[R1] rsa local-key-pair create</span><br><span class="line">The range of public key size is (512 ~ 2048).</span><br><span class="line">NOTES: If the key modulus is greater than 512,</span><br><span class="line">       it will take a few minutes.</span><br><span class="line">Input the bits <span class="keyword">in</span> the modulus[default = 2048]:2048</span><br><span class="line">Generating keys...</span><br><span class="line">.............++++++++++++</span><br><span class="line">.............++++++++++++</span><br><span class="line">...............********************</span><br><span class="line">.........********************</span><br><span class="line"></span><br><span class="line"><span class="comment"># 开启 STelnet 服务</span></span><br><span class="line">[R1] stelnet server <span class="built_in">enable</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 AAA 用户</span></span><br><span class="line">[R1] aaa</span><br><span class="line">[R1-aaa] local-user admin password cipher Huawei@123</span><br><span class="line">[R1-aaa] local-user admin privilege level 15</span><br><span class="line">[R1-aaa] local-user admin service-type ssh</span><br><span class="line">[R1-aaa] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 VTY 用户界面</span></span><br><span class="line">[R1] user-interface vty 0 4</span><br><span class="line">[R1-ui-vty0-4] authentication-mode aaa</span><br><span class="line">[R1-ui-vty0-4] protocol inbound ssh</span><br><span class="line">[R1-ui-vty0-4] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 SSH 用户（指定认证方式与服务类型）</span></span><br><span class="line">[R1] ssh user admin authentication-type password</span><br><span class="line">[R1] ssh user admin service-type stelnet</span><br><span class="line"></span><br><span class="line"><span class="comment"># 保存配置</span></span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>关键参数说明</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rsa local-key-pair create</code></td>
+<td>—</td>
+<td>生成本地 RSA 密钥对</td>
+</tr>
+<tr>
+<td><code>Input the bits in the modulus</code></td>
+<td><code>2048</code></td>
+<td>密钥长度，越长越安全，生成时间越久</td>
+</tr>
+<tr>
+<td><code>stelnet server enable</code></td>
+<td>—</td>
+<td>开启 SSH 服务端（STelnet）</td>
+</tr>
+<tr>
+<td><code>local-user admin service-type ssh</code></td>
+<td><code>ssh</code></td>
+<td>该用户可用于 SSH 登录</td>
+</tr>
+<tr>
+<td><code>protocol inbound ssh</code></td>
+<td><code>ssh</code></td>
+<td>VTY 只允许 SSH 接入</td>
+</tr>
+<tr>
+<td><code>ssh user admin authentication-type password</code></td>
+<td><code>password</code></td>
+<td>SSH 用户认证方式为密码</td>
+</tr>
+<tr>
+<td><code>ssh user admin service-type stelnet</code></td>
+<td><code>stelnet</code></td>
+<td>允许该用户使用 STelnet 登录</td>
+</tr>
+</tbody></table>
+<h3 id="3-8-4-验证-SSH-登录"><a href="#3-8-4-验证-SSH-登录" class="headerlink" title="3.8.4 验证 SSH 登录"></a>3.8.4 验证 SSH 登录</h3><p><strong>在 PC 或另一台设备上（以 eNSP PC 为例，需支持 SSH 客户端）：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">PC&gt; ssh 192.168.1.254</span><br><span class="line">The authenticity of host &#x27;192.168.1.254 (192.168.1.254)&#x27; can&#x27;t be established.</span><br><span class="line">RSA key fingerprint is ...</span><br><span class="line">Are you sure you want to continue connecting (yes/no)? yes</span><br><span class="line">Warning: Permanently added &#x27;192.168.1.254&#x27; (RSA) to the list of known hosts.</span><br><span class="line">Username:admin</span><br><span class="line">Password:</span><br><span class="line">&lt;R1&gt;</span><br></pre></td></tr></table></figure>
+
+<p><strong>在设备上查看 SSH 状态：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看 SSH 服务状态</span></span><br><span class="line">&lt;R1&gt; display ssh server status</span><br><span class="line"><span class="comment"># 预期：</span></span><br><span class="line"><span class="comment"># SSH version                      : 1.99</span></span><br><span class="line"><span class="comment"># SSH server enabled               : Yes</span></span><br><span class="line"><span class="comment"># ...</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 SSH 用户信息</span></span><br><span class="line">&lt;R1&gt; display ssh user-information</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 RSA 公钥</span></span><br><span class="line">&lt;R1&gt; display rsa local-key-pair public</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>若 SSH 登录失败，优先检查：① RSA 密钥是否生成；② <code>stelnet server enable</code> 是否开启；③ VTY 的 <code>protocol inbound</code> 是否为 ssh；④ AAA 用户 <code>service-type</code> 是否包含 ssh。</p>
+</blockquote>
+<h3 id="3-8-5-Telnet-与-SSH-配置对比"><a href="#3-8-5-Telnet-与-SSH-配置对比" class="headerlink" title="3.8.5 Telnet 与 SSH 配置对比"></a>3.8.5 Telnet 与 SSH 配置对比</h3><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>Telnet</th>
+<th>SSH</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务开启</td>
+<td><code>telnet server enable</code></td>
+<td><code>stelnet server enable</code> + <code>rsa local-key-pair create</code></td>
+</tr>
+<tr>
+<td>VTY 认证方式</td>
+<td><code>authentication-mode aaa</code></td>
+<td>同左</td>
+</tr>
+<tr>
+<td>VTY 协议</td>
+<td><code>protocol inbound telnet</code></td>
+<td><code>protocol inbound ssh</code></td>
+</tr>
+<tr>
+<td>AAA 用户服务类型</td>
+<td><code>service-type telnet</code></td>
+<td><code>service-type ssh</code></td>
+</tr>
+<tr>
+<td>SSH 用户配置</td>
+<td>不需要</td>
+<td><code>ssh user xxx authentication-type password</code></td>
+</tr>
+<tr>
+<td>端口</td>
+<td>23</td>
+<td>22</td>
+</tr>
+<tr>
+<td>安全性</td>
+<td>低（明文）</td>
+<td>高（加密）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="3-9-恢复出厂设置与密码恢复"><a href="#3-9-恢复出厂设置与密码恢复" class="headerlink" title="3.9 恢复出厂设置与密码恢复"></a>3.9 恢复出厂设置与密码恢复</h2><h3 id="3-9-1-恢复出厂设置（清除配置）"><a href="#3-9-1-恢复出厂设置（清除配置）" class="headerlink" title="3.9.1 恢复出厂设置（清除配置）"></a>3.9.1 恢复出厂设置（清除配置）</h3><p><strong>适用场景</strong>：设备转让、实验环境重置、配置混乱需要重来。</p>
+<p><strong>标准步骤</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 备份重要配置（可选但强烈建议）</span></span><br><span class="line">&lt;R1&gt; save backup-before-reset.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 清除保存配置</span></span><br><span class="line">&lt;R1&gt; reset saved-configuration</span><br><span class="line">Warning: The action will delete the saved configuration <span class="keyword">in</span> the device.</span><br><span class="line">The configuration will be erased to reconfigure. Continue? [Y/N]: y</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 重启设备</span></span><br><span class="line">&lt;R1&gt; reboot</span><br><span class="line"><span class="comment"># 根据提示确认，重启时不保存当前配置</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>结果</strong>：设备重启后加载<strong>空配置</strong>，提示符恢复为 <code>&lt;Huawei&gt;</code>。</p>
+<blockquote>
+<p>注意：<code>reset saved-configuration</code> 只删除保存配置，<strong>当前运行的配置仍在</strong>。必须重启才生效。若重启时选择了保存，则前功尽弃。</p>
+</blockquote>
+<p><strong>更彻底的方式</strong>（部分设备支持）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 删除配置文件</span></span><br><span class="line">&lt;R1&gt; delete /unreserved flash:/vrpcfg.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 重启</span></span><br><span class="line">&lt;R1&gt; reboot</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-9-2-密码恢复思路"><a href="#3-9-2-密码恢复思路" class="headerlink" title="3.9.2 密码恢复思路"></a>3.9.2 密码恢复思路</h3><p><strong>场景</strong>：忘记了 Console 或 Telnet&#x2F;SSH 密码，无法登录设备。</p>
+<p><strong>核心思路</strong>：通过 <strong>BootROM&#x2F;BootLoader 菜单</strong>跳过配置文件启动，或清除配置后重新设置密码。</p>
+<p><strong>通用步骤（以 AR&#x2F;S 系列为例）</strong>：</p>
+<ol>
+<li>用 <strong>Console 线</strong>连接设备（密码恢复必须现场操作）；</li>
+<li>重启设备（断电重启或 <code>reboot</code>）；</li>
+<li>在启动过程中，看到提示 <code>Press Ctrl+B to enter BootROM menu...</code> 时，<strong>3 秒内按下 Ctrl+B</strong>；</li>
+<li>输入 BootROM 密码（默认可能是 <code>admin@huawei.com</code> 或为空，视型号而定）；</li>
+<li>进入 BootROM 主菜单，选择”<strong>清除密码</strong>“或”<strong>修改启动配置文件</strong>“相关选项（不同版本菜单编号不同，常见为 <code>Clear password for console user</code> 或 <code>Modify boot configuration file</code>）；</li>
+<li>选择<strong>不加载配置文件启动</strong>（Skip current configuration file）；</li>
+<li>重启进入系统，此时为空配置或默认配置，<strong>重新配置密码</strong>；</li>
+<li>保存配置，恢复正常启动。</li>
+</ol>
+<p><strong>另一种思路（保留配置）</strong>：</p>
+<ul>
+<li>若能进入 BootROM，可选择”跳过配置文件启动”；</li>
+<li>进入系统后，把原配置文件（如 <code>vrpcfg.zip</code>）复制出来，重命名后作为启动配置加载；</li>
+<li>或者直接重新配置密码并保存。</li>
+</ul>
+<p><strong>预防措施</strong>：</p>
+<ul>
+<li>配置 <strong>AAA 用户 + 复杂密码</strong>，并做好记录；</li>
+<li>配置 <strong>Telnet&#x2F;SSH 双通道</strong>，互为备份；</li>
+<li>定期<strong>备份配置文件</strong>到外部服务器；</li>
+<li>关键设备保留 <strong>Console 现场访问</strong>能力。</li>
+</ul>
+<blockquote>
+<p>说明：不同型号、不同 VRP 版本的 BootROM 菜单存在差异，考试中通常只考”思路”：<strong>Console 连接 → 重启 → Ctrl+B 进入 BootROM → 跳过配置&#x2F;清除密码 → 重配密码</strong>。</p>
+</blockquote>
+<h3 id="3-9-3-恢复出厂与密码恢复对比"><a href="#3-9-3-恢复出厂与密码恢复对比" class="headerlink" title="3.9.3 恢复出厂与密码恢复对比"></a>3.9.3 恢复出厂与密码恢复对比</h3><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>恢复出厂</th>
+<th>密码恢复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目的</td>
+<td>清空配置，回到初始状态</td>
+<td>找回登录权限，尽量保留配置</td>
+</tr>
+<tr>
+<td>是否需要 Console</td>
+<td>可远程</td>
+<td><strong>必须现场 Console</strong></td>
+</tr>
+<tr>
+<td>关键操作</td>
+<td><code>reset saved-configuration</code> + <code>reboot</code></td>
+<td>重启 + Ctrl+B 进入 BootROM</td>
+</tr>
+<tr>
+<td>配置是否保留</td>
+<td>不保留</td>
+<td>视方案而定（可保留）</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>业务中断</td>
+<td>操作不当可能丢失配置</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="3-10-实验案例"><a href="#3-10-实验案例" class="headerlink" title="3.10 实验案例"></a>3.10 实验案例</h2><h3 id="实验一：新设备初始化与-Telnet-SSH-远程管理"><a href="#实验一：新设备初始化与-Telnet-SSH-远程管理" class="headerlink" title="实验一：新设备初始化与 Telnet&#x2F;SSH 远程管理"></a>实验一：新设备初始化与 Telnet&#x2F;SSH 远程管理</h3><h4 id="①-拓扑说明"><a href="#①-拓扑说明" class="headerlink" title="① 拓扑说明"></a>① 拓扑说明</h4><p>一台新出厂的华为路由器 R1，通过 Console 完成初始化，配置管理 IP、设备名、时区、时间、登录标语，并开启 Telnet 与 SSH，使管理员 PC 能远程管理。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">   PC1（管理员）</span><br><span class="line">192.168.1.10/24</span><br><span class="line">网关 192.168.1.254</span><br><span class="line">      |</span><br><span class="line">   Eth0/0/1</span><br><span class="line">      |</span><br><span class="line"> +----+----+</span><br><span class="line"> |   SW1   |   二层交换机</span><br><span class="line"> +----+----+</span><br><span class="line">      | G0/0/1</span><br><span class="line">      |</span><br><span class="line"> G0/0/0 192.168.1.254/24</span><br><span class="line"> +---------+</span><br><span class="line"> |   R1    |   待初始化的路由器</span><br><span class="line"> +---------+</span><br></pre></td></tr></table></figure>
+
+<p><strong>IP 规划</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.1.254&#x2F;24</td>
+<td>管理地址</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>—</td>
+<td>192.168.1.10&#x2F;24，网关 192.168.1.254</td>
+<td>管理员终端</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>—</td>
+<td>—</td>
+<td>二层接入，无需配置</td>
+</tr>
+</tbody></table>
+<h4 id="②-配置思路"><a href="#②-配置思路" class="headerlink" title="② 配置思路"></a>② 配置思路</h4><ol>
+<li><strong>Console 登录</strong> R1，进入系统视图；</li>
+<li>修改设备名、时区、时间；</li>
+<li>配置管理接口 IP；</li>
+<li>配置登录标语 <code>header login</code>；</li>
+<li>配置 AAA 用户（同时支持 telnet 和 ssh）；</li>
+<li>配置 VTY：认证方式 aaa，协议允许 telnet 和 ssh；</li>
+<li>开启 Telnet 与 SSH 服务，生成 RSA 密钥；</li>
+<li>保存配置；</li>
+<li>从 PC1 分别用 Telnet 和 SSH 登录验证。</li>
+</ol>
+<h4 id="③-逐台设备完整配置"><a href="#③-逐台设备完整配置" class="headerlink" title="③ 逐台设备完整配置"></a>③ 逐台设备完整配置</h4><p><strong>SW1 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line"></span><br><span class="line">[SW1] interface Ethernet 0/0/1</span><br><span class="line">[SW1-Ethernet0/0/1] undo shutdown</span><br><span class="line">[SW1-Ethernet0/0/1] quit</span><br><span class="line"></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line">[SW1] quit</span><br><span class="line">&lt;SW1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R1 配置（通过 Console）：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 进入系统视图并命名</span></span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 配置时区与时间</span></span><br><span class="line">[R1] clock timezone BJ add 08:00:00</span><br><span class="line">[R1] clock datetime 10:30:00 2026-12-07</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 配置管理接口 IP</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 192.168.1.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] description Management-Interface</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 配置登录标语</span></span><br><span class="line">[R1] header login information <span class="string">&quot;WARNING: Authorized access only! All activities are logged.&quot;</span></span><br><span class="line">[R1] header shell information <span class="string">&quot;Welcome to R1. Contact admin@example.com for help.&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 配置 AAA 用户（同时支持 telnet 和 ssh）</span></span><br><span class="line">[R1] aaa</span><br><span class="line">[R1-aaa] local-user admin password cipher Huawei@123</span><br><span class="line">[R1-aaa] local-user admin privilege level 15</span><br><span class="line">[R1-aaa] local-user admin service-type telnet ssh</span><br><span class="line">[R1-aaa] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. 配置 VTY，允许 telnet 和 ssh</span></span><br><span class="line">[R1] user-interface vty 0 4</span><br><span class="line">[R1-ui-vty0-4] authentication-mode aaa</span><br><span class="line">[R1-ui-vty0-4] protocol inbound all</span><br><span class="line">[R1-ui-vty0-4] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 7. 开启远程服务</span></span><br><span class="line">[R1] telnet server <span class="built_in">enable</span></span><br><span class="line">[R1] stelnet server <span class="built_in">enable</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 8. 生成 RSA 密钥（SSH 必需）</span></span><br><span class="line">[R1] rsa local-key-pair create</span><br><span class="line">Input the bits <span class="keyword">in</span> the modulus[default = 2048]:2048</span><br><span class="line"><span class="comment"># 等待生成完成</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 9. 配置 SSH 用户</span></span><br><span class="line">[R1] ssh user admin authentication-type password</span><br><span class="line">[R1] ssh user admin service-type stelnet</span><br><span class="line"></span><br><span class="line"><span class="comment"># 10. 保存配置</span></span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 配置：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">IP 地址：192.168.1.10</span><br><span class="line">子网掩码：255.255.255.0</span><br><span class="line">网关：192.168.1.254</span><br></pre></td></tr></table></figure>
+
+<h4 id="④-验证命令及预期输出"><a href="#④-验证命令及预期输出" class="headerlink" title="④ 验证命令及预期输出"></a>④ 验证命令及预期输出</h4><p><strong>在 R1 上查看配置与状态：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看基础配置</span></span><br><span class="line">&lt;R1&gt; display current-configuration</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看时间</span></span><br><span class="line">&lt;R1&gt; display clock</span><br><span class="line"><span class="comment"># 预期：2026-12-07 10:30:xx+08:00</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看接口状态</span></span><br><span class="line">&lt;R1&gt; display ip interface brief</span><br><span class="line"><span class="comment"># 预期：GigabitEthernet0/0/0  192.168.1.254/24  up  up</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 Telnet 服务</span></span><br><span class="line">&lt;R1&gt; display telnet server status</span><br><span class="line"><span class="comment"># 预期：Telnet server is enabled</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 SSH 服务状态</span></span><br><span class="line">&lt;R1&gt; display ssh server status</span><br><span class="line"><span class="comment"># 预期：SSH server enabled : Yes</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看在线用户</span></span><br><span class="line">&lt;R1&gt; display <span class="built_in">users</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 验证连通性：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">PC&gt; ping 192.168.1.254</span><br><span class="line">Reply from 192.168.1.254: bytes=32 time=1 ms TTL=255</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 Telnet 登录：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">PC&gt; telnet 192.168.1.254</span><br><span class="line">WARNING: Authorized access only! All activities are logged.</span><br><span class="line">Login authentication</span><br><span class="line">Username:admin</span><br><span class="line">Password:</span><br><span class="line">Welcome to R1. Contact admin@example.com for help.</span><br><span class="line">&lt;R1&gt;</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 SSH 登录：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">PC&gt; ssh 192.168.1.254</span><br><span class="line">Are you sure you want to continue connecting (yes/no)? yes</span><br><span class="line">Username:admin</span><br><span class="line">Password:</span><br><span class="line">Welcome to R1. Contact admin@example.com for help.</span><br><span class="line">&lt;R1&gt;</span><br></pre></td></tr></table></figure>
+
+<h4 id="⑤-排错思路"><a href="#⑤-排错思路" class="headerlink" title="⑤ 排错思路"></a>⑤ 排错思路</h4><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC ping 不通 R1</td>
+<td>接口未 up、IP&#x2F;掩码错误</td>
+<td><code>display ip interface brief</code></td>
+</tr>
+<tr>
+<td>Telnet 连接被拒绝</td>
+<td>服务未开启、VTY 协议限制</td>
+<td><code>display telnet server status</code>、<code>display current-configuration</code></td>
+</tr>
+<tr>
+<td>登录后只有 <code>&lt;R1&gt;</code> 但无法配置</td>
+<td>用户级别不足</td>
+<td>检查 <code>privilege level 15</code></td>
+</tr>
+<tr>
+<td>SSH 登录报 “RSA key not exist”</td>
+<td>未生成密钥</td>
+<td>执行 <code>rsa local-key-pair create</code></td>
+</tr>
+<tr>
+<td>SSH 提示 “No matching user”</td>
+<td>AAA 用户服务类型不含 ssh</td>
+<td><code>display ssh user-information</code></td>
+</tr>
+<tr>
+<td>登录标语未显示</td>
+<td>header 未配置或配置在 shell 而非 login</td>
+<td>检查 <code>header login information</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="实验二：配置文件备份、恢复与恢复出厂演练"><a href="#实验二：配置文件备份、恢复与恢复出厂演练" class="headerlink" title="实验二：配置文件备份、恢复与恢复出厂演练"></a>实验二：配置文件备份、恢复与恢复出厂演练</h3><h4 id="①-拓扑说明-1"><a href="#①-拓扑说明-1" class="headerlink" title="① 拓扑说明"></a>① 拓扑说明</h4><p>延续实验一的 R1，另准备一台<strong>备用路由器 R2</strong>，模拟”配置备份—误操作—恢复”的完整运维流程。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">      PC1（管理员）</span><br><span class="line">     192.168.1.10/24</span><br><span class="line">           |</span><br><span class="line">        +--+--+</span><br><span class="line">        | SW1 |</span><br><span class="line">        +--+--+</span><br><span class="line">           |</span><br><span class="line">     +-----+-----+</span><br><span class="line">     |           |</span><br><span class="line">   R1(主)      R2(备)</span><br><span class="line">192.168.1.254  192.168.1.253</span><br></pre></td></tr></table></figure>
+
+<p><strong>IP 规划</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.1.254&#x2F;24</td>
+<td>主设备</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.1.253&#x2F;24</td>
+<td>备设备（用于对比&#x2F;演练）</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>—</td>
+<td>192.168.1.10&#x2F;24</td>
+<td>管理终端</td>
+</tr>
+</tbody></table>
+<h4 id="②-配置思路-1"><a href="#②-配置思路-1" class="headerlink" title="② 配置思路"></a>② 配置思路</h4><ol>
+<li>在 R1 上完成业务配置（接口、名称、Telnet、静态路由等）；</li>
+<li><strong>备份配置</strong>：<code>save backup.zip</code>，并查看文件；</li>
+<li>模拟<strong>误操作</strong>：修改设备名、删除接口 IP；</li>
+<li><strong>恢复配置</strong>：<code>startup saved-configuration backup.zip</code> + <code>reboot</code>，或直接 <code>display saved-configuration</code> 对照手工恢复；</li>
+<li>模拟<strong>恢复出厂</strong>：<code>reset saved-configuration</code> + <code>reboot</code>，观察设备回到初始状态；</li>
+<li>在 R2 上演练<strong>密码恢复思路</strong>（文字描述 + 关键步骤），理解 Console + BootROM 流程。</li>
+</ol>
+<h4 id="③-逐台设备完整配置-1"><a href="#③-逐台设备完整配置-1" class="headerlink" title="③ 逐台设备完整配置"></a>③ 逐台设备完整配置</h4><p><strong>R1 初始业务配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 接口配置</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 192.168.1.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置一个测试环回接口</span></span><br><span class="line">[R1] interface LoopBack 0</span><br><span class="line">[R1-LoopBack0] ip address 10.1.1.1 32</span><br><span class="line">[R1-LoopBack0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置静态路由（示例）</span></span><br><span class="line">[R1] ip route-static 10.2.2.0 255.255.255.0 192.168.1.1</span><br><span class="line"></span><br><span class="line"><span class="comment"># Telnet 配置</span></span><br><span class="line">[R1] telnet server <span class="built_in">enable</span></span><br><span class="line">[R1] aaa</span><br><span class="line">[R1-aaa] local-user admin password cipher Huawei@123</span><br><span class="line">[R1-aaa] local-user admin privilege level 15</span><br><span class="line">[R1-aaa] local-user admin service-type telnet</span><br><span class="line">[R1-aaa] quit</span><br><span class="line">[R1] user-interface vty 0 4</span><br><span class="line">[R1-ui-vty0-4] authentication-mode aaa</span><br><span class="line">[R1-ui-vty0-4] protocol inbound telnet</span><br><span class="line">[R1-ui-vty0-4] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 保存配置</span></span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2 基础配置（用于对比）：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line">[R2] interface GigabitEthernet 0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 192.168.1.253 24</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line">[R2] quit</span><br><span class="line">&lt;R2&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>备份配置（R1）：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 方法一：另存为备份文件</span></span><br><span class="line">&lt;R1&gt; save backup-20261207.zip</span><br><span class="line">The current configuration will be written to the device.</span><br><span class="line">Are you sure to <span class="built_in">continue</span>? (y/n)[n]: y</span><br><span class="line">Now saving the current configuration to the slot 0.</span><br><span class="line">Save the configuration successfully.</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看文件</span></span><br><span class="line">&lt;R1&gt; <span class="built_in">dir</span></span><br><span class="line"><span class="comment"># 预期能看到 backup-20261207.zip 和 vrpcfg.zip</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 方法二：复制配置文件</span></span><br><span class="line">&lt;R1&gt; copy flash:/vrpcfg.zip flash:/backup-20261207.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看启动配置文件</span></span><br><span class="line">&lt;R1&gt; display startup</span><br></pre></td></tr></table></figure>
+
+<p><strong>模拟误操作：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 误改设备名</span></span><br><span class="line">&lt;R1&gt; system-view</span><br><span class="line">[R1] sysname WRONG-NAME</span><br><span class="line">[WRONG-NAME] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 误删接口 IP</span></span><br><span class="line">&lt;WRONG-NAME&gt; system-view</span><br><span class="line">[WRONG-NAME] interface GigabitEthernet 0/0/0</span><br><span class="line">[WRONG-NAME-GigabitEthernet0/0/0] undo ip address</span><br><span class="line">[WRONG-NAME-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 此时当前配置已错误，但未保存，可直接重启恢复</span></span><br><span class="line">[WRONG-NAME] quit</span><br><span class="line">&lt;WRONG-NAME&gt; reboot</span><br><span class="line"><span class="comment"># 提示是否保存，选择 N（不保存），设备重启后加载上次保存的配置</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>恢复配置（若已误保存）：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 指定下次启动加载备份配置</span></span><br><span class="line">&lt;R1&gt; startup saved-configuration backup-20261207.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 重启</span></span><br><span class="line">&lt;R1&gt; reboot</span><br><span class="line"><span class="comment"># 确认重启，设备加载备份配置</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 重启后验证</span></span><br><span class="line">&lt;R1&gt; display current-configuration</span><br><span class="line">&lt;R1&gt; display startup</span><br></pre></td></tr></table></figure>
+
+<p><strong>恢复出厂演练：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 再次备份（防止误操作）</span></span><br><span class="line">&lt;R1&gt; save final-backup.zip</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 清除保存配置</span></span><br><span class="line">&lt;R1&gt; reset saved-configuration</span><br><span class="line">Warning: The action will delete the saved configuration <span class="keyword">in</span> the device.</span><br><span class="line">The configuration will be erased to reconfigure. Continue? [Y/N]: y</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 重启</span></span><br><span class="line">&lt;R1&gt; reboot</span><br><span class="line"><span class="comment"># 重启时选择不保存当前配置，设备加载空配置</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 重启后提示符恢复为 &lt;Huawei&gt;，说明已恢复出厂</span></span><br><span class="line">&lt;Huawei&gt; display current-configuration</span><br><span class="line"><span class="comment"># 预期：只有极少量默认配置</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>密码恢复思路（R2 演练，文字步骤）：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">1. 用 Console 线连接 R2</span><br><span class="line">2. 重启 R2（断电或 reboot）</span><br><span class="line">3. 启动过程中看到 &quot;Press Ctrl+B to enter BootROM menu...&quot; 时，3 秒内按 Ctrl+B</span><br><span class="line">4. 输入 BootROM 密码（默认常见为 admin@huawei.com，具体以设备为准）</span><br><span class="line">5. 在 BootROM 菜单中选择&quot;清除 Console 密码&quot;或&quot;跳过当前配置文件启动&quot;</span><br><span class="line">6. 重启进入系统，重新配置密码</span><br><span class="line">7. 保存配置并恢复正常启动</span><br></pre></td></tr></table></figure>
+
+<h4 id="④-验证命令及预期输出-1"><a href="#④-验证命令及预期输出-1" class="headerlink" title="④ 验证命令及预期输出"></a>④ 验证命令及预期输出</h4><p><strong>备份文件验证：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;R1&gt; <span class="built_in">dir</span></span><br><span class="line"><span class="comment"># 预期：</span></span><br><span class="line"><span class="comment"># Idx  Attr     Size(Byte)  Date          Time         Name</span></span><br><span class="line"><span class="comment">#  0  -rw-     1,234,567  Dec 07 2026   10:30:00     ar2220-v200r...cc</span></span><br><span class="line"><span class="comment">#  1  -rw-         2,345  Dec 07 2026   10:35:00     vrpcfg.zip</span></span><br><span class="line"><span class="comment">#  2  -rw-         2,345  Dec 07 2026   11:00:00     backup-20261207.zip</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>启动配置验证：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;R1&gt; display startup</span><br><span class="line"><span class="comment"># 预期：</span></span><br><span class="line"><span class="comment"># Next startup saved-configuration file: flash:/backup-20261207.zip</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>配置内容验证：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;R1&gt; display current-configuration</span><br><span class="line"><span class="comment"># 预期：sysname R1、GigabitEthernet0/0/0 ip address 192.168.1.254 24 等均存在</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>恢复出厂后验证：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; display current-configuration</span><br><span class="line"><span class="comment"># 预期：仅剩极少默认配置，无 sysname R1、无接口 IP</span></span><br><span class="line"></span><br><span class="line">&lt;Huawei&gt; display startup</span><br><span class="line"><span class="comment"># 预期：Next startup saved-configuration file: flash:/vrpcfg.zip（或为空）</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>文件系统验证：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; <span class="built_in">dir</span></span><br><span class="line">&lt;Huawei&gt; <span class="built_in">pwd</span></span><br><span class="line">&lt;Huawei&gt; <span class="built_in">cd</span> flash:/</span><br></pre></td></tr></table></figure>
+
+<h4 id="⑤-排错思路-1"><a href="#⑤-排错思路-1" class="headerlink" title="⑤ 排错思路"></a>⑤ 排错思路</h4><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>备份后重启配置未恢复</td>
+<td>未指定 <code>startup saved-configuration</code> 或文件名错误</td>
+<td><code>display startup</code>、<code>dir</code> 确认文件名</td>
+</tr>
+<tr>
+<td>恢复出厂后配置仍在</td>
+<td>只执行了 <code>reset</code> 未重启，或重启时误保存</td>
+<td>重新执行 <code>reset</code> + <code>reboot</code>，重启时选 N</td>
+</tr>
+<tr>
+<td><code>save</code> 提示失败</td>
+<td>Flash 空间不足、文件系统异常</td>
+<td><code>dir</code> 查看空间，删除无用文件</td>
+</tr>
+<tr>
+<td>配置文件无法加载</td>
+<td>文件损坏、版本不兼容</td>
+<td>用备份文件替换，或重新配置</td>
+</tr>
+<tr>
+<td>密码恢复进不了 BootROM</td>
+<td>按键时机不对、Console 参数错误</td>
+<td>重启后紧盯提示，波特率 9600</td>
+</tr>
+<tr>
+<td><code>delete</code> 后文件仍占空间</td>
+<td>文件在回收站</td>
+<td><code>delete /unreserved</code> 彻底删除</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="本章小结"><a href="#本章小结" class="headerlink" title="本章小结"></a>本章小结</h2><ol>
+<li><strong>VRP</strong> 是华为数通设备的操作系统，统一了路由器、交换机、防火墙的命令体系；设备启动时加载<strong>系统镜像 + 配置文件（vrpcfg.zip）</strong>。</li>
+<li><strong>命令行视图</strong>分级：用户视图 <code>&lt;Huawei&gt;</code> → 系统视图 <code>[Huawei]</code> → 接口视图&#x2F;协议视图等；<code>quit</code> 退一级，<code>return</code>&#x2F;<code>Ctrl+Z</code> 回用户视图。</li>
+<li>命令由<strong>命令字 + 关键字 + 参数</strong>组成，支持<strong>缩写</strong>、<strong>Tab 补全</strong>、<strong>问号帮助</strong>；常用快捷键 Ctrl+A&#x2F;E&#x2F;Z&#x2F;C&#x2F;U&#x2F;W 能大幅提升效率。</li>
+<li>基础配置：<code>sysname</code> 改名、<code>clock timezone</code> 设时区、<code>clock datetime</code> 设时间、<code>header login</code> 设登录标语。</li>
+<li>配置文件分<strong>当前配置（内存）</strong> 与<strong>保存配置（Flash）</strong>；修改后必须 <code>save</code>，否则重启丢失；<code>display current-configuration</code>、<code>display saved-configuration</code>、<code>display startup</code> 用于查看，<code>reset saved-configuration</code> + <code>reboot</code> 用于恢复出厂。</li>
+<li>文件系统命令：<code>dir</code>、<code>pwd</code>、<code>cd</code>、<code>copy</code>、<code>move</code>、<code>delete</code>（<code>/unreserved</code> 彻底删除）、<code>mkdir</code>、<code>rmdir</code>。</li>
+<li><strong>Telnet</strong> 端口 23、明文，配置需 <code>telnet server enable</code> + AAA 用户 + VTY（<code>authentication-mode aaa</code>、<code>protocol inbound telnet</code>）。</li>
+<li><strong>SSH</strong> 端口 22、加密，额外需要 <code>rsa local-key-pair create</code>、<code>stelnet server enable</code>、<code>ssh user ... authentication-type password</code>。</li>
+<li><strong>恢复出厂</strong>：<code>reset saved-configuration</code> + <code>reboot</code>（不保存）；<strong>密码恢复</strong>：Console 连接 → 重启 → Ctrl+B 进 BootROM → 跳过配置&#x2F;清除密码 → 重配密码。</li>
+</ol>
+<h2 id="考点提示与常见问题"><a href="#考点提示与常见问题" class="headerlink" title="考点提示与常见问题"></a>考点提示与常见问题</h2><h3 id="高频考点"><a href="#高频考点" class="headerlink" title="高频考点"></a>高频考点</h3><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VRP 全称</td>
+<td>Versatile Routing Platform，通用路由平台</td>
+</tr>
+<tr>
+<td>视图提示符</td>
+<td>用户视图 <code>&lt;&gt;</code>，系统视图 <code>[]</code></td>
+</tr>
+<tr>
+<td>视图切换</td>
+<td><code>system-view</code> 进系统视图，<code>quit</code> 退一级，<code>return</code>&#x2F;Ctrl+Z 回用户视图</td>
+</tr>
+<tr>
+<td>命令帮助</td>
+<td>Tab 补全，? 查看命令&#x2F;参数</td>
+</tr>
+<tr>
+<td>快捷键</td>
+<td>Ctrl+A 行首、Ctrl+E 行尾、Ctrl+Z 回用户视图、Ctrl+C 中断</td>
+</tr>
+<tr>
+<td>时区命令</td>
+<td><code>clock timezone BJ add 08:00:00</code></td>
+</tr>
+<tr>
+<td>时间命令</td>
+<td><code>clock datetime HH:MM:SS YYYY-MM-DD</code></td>
+</tr>
+<tr>
+<td>登录标语</td>
+<td><code>header login information &quot;...&quot;</code></td>
+</tr>
+<tr>
+<td>查看配置</td>
+<td><code>display current-configuration</code> &#x2F; <code>display saved-configuration</code></td>
+</tr>
+<tr>
+<td>保存配置</td>
+<td><code>save</code>（必须执行，否则重启丢失）</td>
+</tr>
+<tr>
+<td>恢复出厂</td>
+<td><code>reset saved-configuration</code> + <code>reboot</code></td>
+</tr>
+<tr>
+<td>文件操作</td>
+<td><code>dir</code>、<code>pwd</code>、<code>cd</code>、<code>copy</code>、<code>delete /unreserved</code></td>
+</tr>
+<tr>
+<td>Telnet 端口&#x2F;配置</td>
+<td>23；<code>telnet server enable</code> + AAA + VTY</td>
+</tr>
+<tr>
+<td>SSH 端口&#x2F;配置</td>
+<td>22；<code>rsa local-key-pair create</code> + <code>stelnet server enable</code> + AAA + VTY</td>
+</tr>
+<tr>
+<td>用户级别</td>
+<td>0~15，管理员常用 15</td>
+</tr>
+<tr>
+<td>VTY 范围</td>
+<td><code>user-interface vty 0 4</code> 表示 5 条线路</td>
+</tr>
+<tr>
+<td>密码恢复</td>
+<td>Console → 重启 → Ctrl+B → BootROM 跳过配置</td>
+</tr>
+</tbody></table>
+<h3 id="常见问题（FAQ）"><a href="#常见问题（FAQ）" class="headerlink" title="常见问题（FAQ）"></a>常见问题（FAQ）</h3><p><strong>Q1：为什么配置完不 <code>save</code>，重启就没了？</strong><br>A：配置修改后只存在于内存（当前配置），<code>save</code> 才会写入 Flash（保存配置）。重启时设备加载的是 Flash 中的保存配置，未保存的修改自然丢失。</p>
+<p><strong>Q2：<code>quit</code> 和 <code>return</code> 有什么区别？</strong><br>A：<code>quit</code> 返回<strong>上一级视图</strong>；<code>return</code>（或 Ctrl+Z）直接返回<strong>用户视图</strong>，无论当前在多少级子视图。</p>
+<p><strong>Q3：为什么 Telnet 登录后只能 ping，不能配置？</strong><br>A：用户权限级别太低（默认 0）。需要在 AAA 中配置 <code>privilege level 15</code>，或在 VTY 下配置 <code>user privilege level 15</code>。</p>
+<p><strong>Q4：SSH 配置后登录提示 “RSA key not exist”？</strong><br>A：没有生成 RSA 密钥对。执行 <code>rsa local-key-pair create</code>，按提示输入密钥长度（建议 2048），等待生成完成。</p>
+<p><strong>Q5：<code>reset saved-configuration</code> 后配置为什么还在？</strong><br>A：该命令只删除 Flash 中的保存配置，当前内存中的配置仍然生效。必须 <code>reboot</code> 且重启时选择<strong>不保存</strong>，才会真正恢复出厂。</p>
+<p><strong>Q6：VTY 的 0 4 是什么意思？</strong><br>A：表示 VTY 线路编号 0 到 4，共 5 条，即最多允许 5 个并发远程登录会话。编号 0~4 是相对编号，设备内部绝对编号从 129 开始。</p>
+<p><strong>Q7：Telnet 和 SSH 能同时开启吗？</strong><br>A：可以。VTY 下配置 <code>protocol inbound all</code>，AAA 用户的 <code>service-type</code> 同时包含 <code>telnet ssh</code>，即可同时支持两种方式。但生产环境建议只开 SSH。</p>
+<p><strong>Q8：密码恢复一定要到现场吗？</strong><br>A：是的。密码恢复需要通过 <strong>Console 线</strong>在设备启动时按 Ctrl+B 进入 BootROM，无法远程完成。这也是为什么关键设备必须保留 Console 访问能力。</p>
+<p><strong>Q9：<code>save</code> 和 <code>copy</code> 备份配置有什么区别？</strong><br>A：<code>save</code> 把<strong>当前配置</strong>写入指定文件；<code>copy</code> 是<strong>复制已有文件</strong>。备份当前配置用 <code>save 文件名</code> 更直接；复制现有配置文件用 <code>copy</code>。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/">https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/">华为VRP系统</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">HCIA第四章-网络层协议及IP编址</div></div><div class="info-2"><div class="info-item-1">第4章 网络层协议及IP编址本章学习目标 理解网络层在 TCP&#x2F;IP 模型中的位置，说清”为什么需要网络层”以及它解决的核心问题。 能够逐字段讲解 IPv4 报文头部，理解首部长度、总长度、TTL、协议号、校验和等字段的作用。 掌握 IP 地址”网络位 + 主机位”的组成，熟练进行十进制与二进制的相互转换。 记住 A&#x2F;B&#x2F;C&#x2F;D&#x2F;E 五类地址的范围、默认掩码，以及私有地址、回环地址、APIPA 等特殊地址。 能独立完成”已知 IP + 掩码，求网络地址、广播地址、可用主机范围”的计算。 掌握等长子网划分与 VLSM 变长子网掩码的规划方法，能根据主机数量反推掩码。 理解 CIDR 与路由汇总的原理，能把多条连续网段汇总成一条路由。 掌握 ARP、ICMP 的工作原理，能使用 display arp、ping、tracert 进行验证与排错。 能够完成一个中小型企业网的 IP 地址规划，并在 eNSP 中完整配置、验证。   4.1 网络层：让数据跨越不同的网络4.1.1 为什么需要网络层先看一个最朴素的问题：两台电脑之间传数据，为...</div></div></div></a><a class="pagination-related" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第二章-网络参考模型</div></div><div class="info-2"><div class="info-item-1">第2章 网络参考模型本章学习目标学完本章，你应当能够：  解释”分层”思想的好处，说清为什么网络要分层设计。 准确说出 OSI 七层模型每一层的名称、功能、典型协议、典型设备和 PDU。 说出 TCP&#x2F;IP 四层模型的各层，并能与 OSI 七层一一对应。 完整描述数据从应用层到物理层的封装过程，以及接收端的解封装过程，说清每层加了什么头。 理解 PDU（协议数据单元） 的概念，区分报文、段、包、帧、比特。 记住常见应用层协议的默认端口号，并能解释 DNS、DHCP 的工作过程。 讲清 TCP 面向连接、可靠传输的机制：三次握手、四次挥手、序列号&#x2F;确认号、滑动窗口、超时重传；对比 UDP 的无连接特性。 说明 ICMP 与 ARP 的作用，理解 ping&#x2F;tracert 背后的原理。 看懂 HTTP 请求报文的结构，理解 FTP 主动&#x2F;被动模式的区别。 能在 Windows&#x2F;Linux PC 与华为设备上使用命令查看网络参数、接口、路由、ARP、TCP 连接状态。   学习提示：本章是 HCIA-Datacom 的理论核心，几乎所有...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC3%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F"><span class="toc-number">1.</span> <span class="toc-text">第3章 华为VRP系统</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-1-VRP-%E6%A6%82%E8%BF%B0"><span class="toc-number">1.2.</span> <span class="toc-text">3.1 VRP 概述</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-1-%E4%BB%80%E4%B9%88%E6%98%AF-VRP"><span class="toc-number">1.2.1.</span> <span class="toc-text">3.1.1 什么是 VRP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-2-VRP-%E7%89%88%E6%9C%AC%E4%B8%8E%E4%BA%A7%E5%93%81"><span class="toc-number">1.2.2.</span> <span class="toc-text">3.1.2 VRP 版本与产品</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-3-%E8%AE%BE%E5%A4%87%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B%EF%BC%88%E7%90%86%E8%A7%A3%E9%85%8D%E7%BD%AE%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%89"><span class="toc-number">1.2.3.</span> <span class="toc-text">3.1.3 设备启动过程（理解配置从哪来）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-2-%E5%91%BD%E4%BB%A4%E8%A1%8C%E8%A7%86%E5%9B%BE"><span class="toc-number">1.3.</span> <span class="toc-text">3.2 命令行视图</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-1-%E7%94%A8%E6%88%B7%E8%A7%86%E5%9B%BE%EF%BC%88User-View%EF%BC%89"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.2.1 用户视图（User View）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-2-%E7%B3%BB%E7%BB%9F%E8%A7%86%E5%9B%BE%EF%BC%88System-View%EF%BC%89"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2.2 系统视图（System View）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-3-%E6%8E%A5%E5%8F%A3%E8%A7%86%E5%9B%BE%EF%BC%88Interface-View%EF%BC%89"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.2.3 接口视图（Interface View）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-4-%E5%8D%8F%E8%AE%AE%E8%A7%86%E5%9B%BE%EF%BC%88Protocol-View%EF%BC%89"><span class="toc-number">1.3.4.</span> <span class="toc-text">3.2.4 协议视图（Protocol View）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-5-%E5%85%B6%E4%BB%96%E5%B8%B8%E8%A7%81%E8%A7%86%E5%9B%BE"><span class="toc-number">1.3.5.</span> <span class="toc-text">3.2.5 其他常见视图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-6-%E8%A7%86%E5%9B%BE%E5%88%87%E6%8D%A2%E6%96%B9%E6%B3%95"><span class="toc-number">1.3.6.</span> <span class="toc-text">3.2.6 视图切换方法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-3-%E5%91%BD%E4%BB%A4%E8%AF%AD%E6%B3%95%E4%B8%8E%E5%B8%AE%E5%8A%A9%E5%8A%9F%E8%83%BD"><span class="toc-number">1.4.</span> <span class="toc-text">3.3 命令语法与帮助功能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-1-%E5%91%BD%E4%BB%A4%E8%AF%AD%E6%B3%95%E7%BB%93%E6%9E%84"><span class="toc-number">1.4.1.</span> <span class="toc-text">3.3.1 命令语法结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-2-%E5%91%BD%E4%BB%A4%E7%BC%A9%E5%86%99"><span class="toc-number">1.4.2.</span> <span class="toc-text">3.3.2 命令缩写</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-3-Tab-%E8%A1%A5%E5%85%A8"><span class="toc-number">1.4.3.</span> <span class="toc-text">3.3.3 Tab 补全</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-4-%E9%97%AE%E5%8F%B7-%E5%B8%AE%E5%8A%A9"><span class="toc-number">1.4.4.</span> <span class="toc-text">3.3.4 问号 ? 帮助</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-5-%E5%B8%B8%E7%94%A8%E5%BF%AB%E6%8D%B7%E9%94%AE"><span class="toc-number">1.4.5.</span> <span class="toc-text">3.3.5 常用快捷键</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-4-%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E5%91%BD%E4%BB%A4"><span class="toc-number">1.5.</span> <span class="toc-text">3.4 基本配置命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-1-%E4%BF%AE%E6%94%B9%E8%AE%BE%E5%A4%87%E5%90%8D%E7%A7%B0-sysname"><span class="toc-number">1.5.1.</span> <span class="toc-text">3.4.1 修改设备名称 sysname</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-2-%E9%85%8D%E7%BD%AE%E6%97%B6%E5%8C%BA-clock-timezone"><span class="toc-number">1.5.2.</span> <span class="toc-text">3.4.2 配置时区 clock timezone</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-3-%E9%85%8D%E7%BD%AE%E7%B3%BB%E7%BB%9F%E6%97%B6%E9%97%B4-clock-datetime"><span class="toc-number">1.5.3.</span> <span class="toc-text">3.4.3 配置系统时间 clock datetime</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-4-%E9%85%8D%E7%BD%AE%E7%99%BB%E5%BD%95%E6%A0%87%E8%AF%AD-header-login"><span class="toc-number">1.5.4.</span> <span class="toc-text">3.4.4 配置登录标语 header login</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-5-%E5%85%B6%E4%BB%96%E5%B8%B8%E7%94%A8%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4"><span class="toc-number">1.5.5.</span> <span class="toc-text">3.4.5 其他常用基础命令</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-5-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86"><span class="toc-number">1.6.</span> <span class="toc-text">3.5 配置文件管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-1-%E4%B8%A4%E7%B1%BB%E9%85%8D%E7%BD%AE%EF%BC%9A%E5%BD%93%E5%89%8D%E9%85%8D%E7%BD%AE%E4%B8%8E%E4%BF%9D%E5%AD%98%E9%85%8D%E7%BD%AE"><span class="toc-number">1.6.1.</span> <span class="toc-text">3.5.1 两类配置：当前配置与保存配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-2-%E6%9F%A5%E7%9C%8B%E5%BD%93%E5%89%8D%E9%85%8D%E7%BD%AE-display-current-configuration"><span class="toc-number">1.6.2.</span> <span class="toc-text">3.5.2 查看当前配置 display current-configuration</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-3-%E6%9F%A5%E7%9C%8B%E4%BF%9D%E5%AD%98%E9%85%8D%E7%BD%AE-display-saved-configuration"><span class="toc-number">1.6.3.</span> <span class="toc-text">3.5.3 查看保存配置 display saved-configuration</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-4-%E4%BF%9D%E5%AD%98%E9%85%8D%E7%BD%AE-save"><span class="toc-number">1.6.4.</span> <span class="toc-text">3.5.4 保存配置 save</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-5-%E6%9F%A5%E7%9C%8B%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE-display-startup"><span class="toc-number">1.6.5.</span> <span class="toc-text">3.5.5 查看启动配置 display startup</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-6-%E6%8C%87%E5%AE%9A%E4%B8%8B%E6%AC%A1%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6-startup-saved-configuration"><span class="toc-number">1.6.6.</span> <span class="toc-text">3.5.6 指定下次启动配置文件 startup saved-configuration</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-7-%E9%87%8D%E5%90%AF%E8%AE%BE%E5%A4%87-reboot"><span class="toc-number">1.6.7.</span> <span class="toc-text">3.5.7 重启设备 reboot</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-8-%E6%B8%85%E9%99%A4%E4%BF%9D%E5%AD%98%E9%85%8D%E7%BD%AE-reset-saved-configuration"><span class="toc-number">1.6.8.</span> <span class="toc-text">3.5.8 清除保存配置 reset saved-configuration</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-9-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-number">1.6.9.</span> <span class="toc-text">3.5.9 配置文件管理完整流程（推荐）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-6-%E8%AE%BE%E5%A4%87%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F"><span class="toc-number">1.7.</span> <span class="toc-text">3.6 设备文件系统</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-1-%E6%9F%A5%E7%9C%8B%E6%96%87%E4%BB%B6%E4%B8%8E%E7%9B%AE%E5%BD%95-dir"><span class="toc-number">1.7.1.</span> <span class="toc-text">3.6.1 查看文件与目录 dir</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-2-%E6%9F%A5%E7%9C%8B%E5%BD%93%E5%89%8D%E8%B7%AF%E5%BE%84-pwd"><span class="toc-number">1.7.2.</span> <span class="toc-text">3.6.2 查看当前路径 pwd</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-3-%E5%88%87%E6%8D%A2%E7%9B%AE%E5%BD%95-cd"><span class="toc-number">1.7.3.</span> <span class="toc-text">3.6.3 切换目录 cd</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-4-%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%88%A0%E9%99%A4%E7%9B%AE%E5%BD%95"><span class="toc-number">1.7.4.</span> <span class="toc-text">3.6.4 创建与删除目录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-5-%E5%A4%8D%E5%88%B6%E6%96%87%E4%BB%B6-copy"><span class="toc-number">1.7.5.</span> <span class="toc-text">3.6.5 复制文件 copy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-6-%E7%A7%BB%E5%8A%A8-%E9%87%8D%E5%91%BD%E5%90%8D%E6%96%87%E4%BB%B6-move"><span class="toc-number">1.7.6.</span> <span class="toc-text">3.6.6 移动&#x2F;重命名文件 move</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-7-%E5%88%A0%E9%99%A4%E6%96%87%E4%BB%B6-delete"><span class="toc-number">1.7.7.</span> <span class="toc-text">3.6.7 删除文件 delete</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-8-%E6%9F%A5%E7%9C%8B%E6%96%87%E4%BB%B6%E5%86%85%E5%AE%B9-more"><span class="toc-number">1.7.8.</span> <span class="toc-text">3.6.8 查看文件内容 more</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-9-%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB%E8%A1%A8"><span class="toc-number">1.7.9.</span> <span class="toc-text">3.6.9 文件系统命令汇总表</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-7-Telnet-%E8%BF%9C%E7%A8%8B%E7%99%BB%E5%BD%95%E9%85%8D%E7%BD%AE"><span class="toc-number">1.8.</span> <span class="toc-text">3.7 Telnet 远程登录配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E8%BF%9C%E7%A8%8B%E7%99%BB%E5%BD%95"><span class="toc-number">1.8.1.</span> <span class="toc-text">3.7.1 为什么需要远程登录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-2-%E9%85%8D%E7%BD%AE%E8%A6%81%E7%B4%A0"><span class="toc-number">1.8.2.</span> <span class="toc-text">3.7.2 配置要素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-3-%E7%94%A8%E6%88%B7%E7%BA%A7%E5%88%AB%EF%BC%88Privilege-Level%EF%BC%89"><span class="toc-number">1.8.3.</span> <span class="toc-text">3.7.3 用户级别（Privilege Level）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-4-%E5%AE%8C%E6%95%B4-Telnet-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.8.4.</span> <span class="toc-text">3.7.4 完整 Telnet 配置示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-5-%E9%AA%8C%E8%AF%81-Telnet-%E7%99%BB%E5%BD%95"><span class="toc-number">1.8.5.</span> <span class="toc-text">3.7.5 验证 Telnet 登录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-6-Telnet-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.8.6.</span> <span class="toc-text">3.7.6 Telnet 常见问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-8-SSH-%E8%BF%9C%E7%A8%8B%E7%99%BB%E5%BD%95%E9%85%8D%E7%BD%AE"><span class="toc-number">1.9.</span> <span class="toc-text">3.8 SSH 远程登录配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-1-SSH-%E7%9B%B8%E6%AF%94-Telnet-%E7%9A%84%E4%BC%98%E5%8A%BF"><span class="toc-number">1.9.1.</span> <span class="toc-text">3.8.1 SSH 相比 Telnet 的优势</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-2-SSH-%E9%85%8D%E7%BD%AE%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.9.2.</span> <span class="toc-text">3.8.2 SSH 配置步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-3-%E5%AE%8C%E6%95%B4-SSH-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.9.3.</span> <span class="toc-text">3.8.3 完整 SSH 配置示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-4-%E9%AA%8C%E8%AF%81-SSH-%E7%99%BB%E5%BD%95"><span class="toc-number">1.9.4.</span> <span class="toc-text">3.8.4 验证 SSH 登录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-5-Telnet-%E4%B8%8E-SSH-%E9%85%8D%E7%BD%AE%E5%AF%B9%E6%AF%94"><span class="toc-number">1.9.5.</span> <span class="toc-text">3.8.5 Telnet 与 SSH 配置对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-9-%E6%81%A2%E5%A4%8D%E5%87%BA%E5%8E%82%E8%AE%BE%E7%BD%AE%E4%B8%8E%E5%AF%86%E7%A0%81%E6%81%A2%E5%A4%8D"><span class="toc-number">1.10.</span> <span class="toc-text">3.9 恢复出厂设置与密码恢复</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-1-%E6%81%A2%E5%A4%8D%E5%87%BA%E5%8E%82%E8%AE%BE%E7%BD%AE%EF%BC%88%E6%B8%85%E9%99%A4%E9%85%8D%E7%BD%AE%EF%BC%89"><span class="toc-number">1.10.1.</span> <span class="toc-text">3.9.1 恢复出厂设置（清除配置）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-2-%E5%AF%86%E7%A0%81%E6%81%A2%E5%A4%8D%E6%80%9D%E8%B7%AF"><span class="toc-number">1.10.2.</span> <span class="toc-text">3.9.2 密码恢复思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-3-%E6%81%A2%E5%A4%8D%E5%87%BA%E5%8E%82%E4%B8%8E%E5%AF%86%E7%A0%81%E6%81%A2%E5%A4%8D%E5%AF%B9%E6%AF%94"><span class="toc-number">1.10.3.</span> <span class="toc-text">3.9.3 恢复出厂与密码恢复对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-10-%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B"><span class="toc-number">1.11.</span> <span class="toc-text">3.10 实验案例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9E%E9%AA%8C%E4%B8%80%EF%BC%9A%E6%96%B0%E8%AE%BE%E5%A4%87%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E-Telnet-SSH-%E8%BF%9C%E7%A8%8B%E7%AE%A1%E7%90%86"><span class="toc-number">1.11.1.</span> <span class="toc-text">实验一：新设备初始化与 Telnet&#x2F;SSH 远程管理</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A0-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.11.1.1.</span> <span class="toc-text">① 拓扑说明</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A1-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.11.1.2.</span> <span class="toc-text">② 配置思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A2-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.11.1.3.</span> <span class="toc-text">③ 逐台设备完整配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A3-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.11.1.4.</span> <span class="toc-text">④ 验证命令及预期输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A4-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.11.1.5.</span> <span class="toc-text">⑤ 排错思路</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9E%E9%AA%8C%E4%BA%8C%EF%BC%9A%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E5%A4%87%E4%BB%BD%E3%80%81%E6%81%A2%E5%A4%8D%E4%B8%8E%E6%81%A2%E5%A4%8D%E5%87%BA%E5%8E%82%E6%BC%94%E7%BB%83"><span class="toc-number">1.11.2.</span> <span class="toc-text">实验二：配置文件备份、恢复与恢复出厂演练</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A0-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E-1"><span class="toc-number">1.11.2.1.</span> <span class="toc-text">① 拓扑说明</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A1-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF-1"><span class="toc-number">1.11.2.2.</span> <span class="toc-text">② 配置思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A2-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE-1"><span class="toc-number">1.11.2.3.</span> <span class="toc-text">③ 逐台设备完整配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A3-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA-1"><span class="toc-number">1.11.2.4.</span> <span class="toc-text">④ 验证命令及预期输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A4-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF-1"><span class="toc-number">1.11.2.5.</span> <span class="toc-text">⑤ 排错思路</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.12.</span> <span class="toc-text">本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.13.</span> <span class="toc-text">考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9"><span class="toc-number">1.13.1.</span> <span class="toc-text">高频考点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%EF%BC%88FAQ%EF%BC%89"><span class="toc-number">1.13.2.</span> <span class="toc-text">常见问题（FAQ）</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第四章-网络层协议及IP编址"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址">HCIA第四章-网络层协议及IP编址</a><time datetime="2026-12-24T14:12:53.000Z" title="发表于 2026-12-24 22:12:53">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第三章-华为VRP系统"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统">HCIA第三章-华为VRP系统</a><time datetime="2026-12-24T14:09:43.000Z" title="发表于 2026-12-24 22:09:43">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第二章-网络参考模型"/></a><div class="content"><a class="title" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型">HCIA第二章-网络参考模型</a><time datetime="2026-12-22T14:32:49.000Z" title="发表于 2026-12-22 22:32:49">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/21/HCIA%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%95%B0%E6%8D%AE%E9%80%9A%E4%BF%A1%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80/" title="HCIA第一章-数据通信网络基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第一章-数据通信网络基础"/></a><div class="content"><a class="title" href="/2026/12/21/HCIA%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%95%B0%E6%8D%AE%E9%80%9A%E4%BF%A1%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80/" title="HCIA第一章-数据通信网络基础">HCIA第一章-数据通信网络基础</a><time datetime="2026-12-21T14:12:36.000Z" title="发表于 2026-12-21 22:12:36">2026-12-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/21/%E7%A3%81%E7%9B%98%E7%AE%A1%E7%90%86/" title="磁盘管理"><img src="/img/LVM.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="磁盘管理"/></a><div class="content"><a class="title" href="/2026/12/21/%E7%A3%81%E7%9B%98%E7%AE%A1%E7%90%86/" title="磁盘管理">磁盘管理</a><time datetime="2026-12-21T13:50:09.000Z" title="发表于 2026-12-21 21:50:09">2026-12-21</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>

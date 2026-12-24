@@ -1,0 +1,2548 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第四章-网络层协议及IP编址 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="HCIA-网络层协议及IP编址">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第四章-网络层协议及IP编址">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="HCIA-网络层协议及IP编址">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-24T14:12:53.000Z">
+<meta property="article:modified_time" content="2026-12-24T14:17:55.279Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="网络层协议及IP编址">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第四章-网络层协议及IP编址",
+  "url": "https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-24T14:12:53.000Z",
+  "dateModified": "2026-12-24T14:17:55.279Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第四章-网络层协议及IP编址',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第四章-网络层协议及IP编址</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第四章-网络层协议及IP编址</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-24T14:12:53.000Z" title="发表于 2026-12-24 22:12:53">2026-12-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-24T14:17:55.279Z" title="更新于 2026-12-24 22:17:55">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第4章-网络层协议及IP编址"><a href="#第4章-网络层协议及IP编址" class="headerlink" title="第4章 网络层协议及IP编址"></a>第4章 网络层协议及IP编址</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><ul>
+<li>理解网络层在 TCP&#x2F;IP 模型中的位置，说清”为什么需要网络层”以及它解决的核心问题。</li>
+<li>能够逐字段讲解 IPv4 报文头部，理解首部长度、总长度、TTL、协议号、校验和等字段的作用。</li>
+<li>掌握 IP 地址”网络位 + 主机位”的组成，熟练进行十进制与二进制的相互转换。</li>
+<li>记住 A&#x2F;B&#x2F;C&#x2F;D&#x2F;E 五类地址的范围、默认掩码，以及私有地址、回环地址、APIPA 等特殊地址。</li>
+<li>能独立完成”已知 IP + 掩码，求网络地址、广播地址、可用主机范围”的计算。</li>
+<li>掌握等长子网划分与 VLSM 变长子网掩码的规划方法，能根据主机数量反推掩码。</li>
+<li>理解 CIDR 与路由汇总的原理，能把多条连续网段汇总成一条路由。</li>
+<li>掌握 ARP、ICMP 的工作原理，能使用 <code>display arp</code>、<code>ping</code>、<code>tracert</code> 进行验证与排错。</li>
+<li>能够完成一个中小型企业网的 IP 地址规划，并在 eNSP 中完整配置、验证。</li>
+</ul>
+<hr>
+<h2 id="4-1-网络层：让数据跨越不同的网络"><a href="#4-1-网络层：让数据跨越不同的网络" class="headerlink" title="4.1 网络层：让数据跨越不同的网络"></a>4.1 网络层：让数据跨越不同的网络</h2><h3 id="4-1-1-为什么需要网络层"><a href="#4-1-1-为什么需要网络层" class="headerlink" title="4.1.1 为什么需要网络层"></a>4.1.1 为什么需要网络层</h3><p>先看一个最朴素的问题：两台电脑之间传数据，为什么不能只用网线、网卡和 MAC 地址？</p>
+<p>因为 MAC 地址是”本地有效”的。交换机转发依靠 MAC 地址表，而 MAC 地址表是通过”源 MAC 从哪个口进来”学习到的。也就是说，MAC 地址只在<strong>同一个二层广播域</strong>内有意义。一旦跨越路由器，原来的二层帧被拆掉，重新封装成新的帧，源 MAC、目的 MAC 全部换掉，MAC 地址无法端到端地标识”最终收件人”。</p>
+<p>于是我们需要一套<strong>独立于底层链路、可以端到端标识主机、并且能描述”主机在哪个网络里”的地址体系</strong>，这就是 IP 地址；需要一套<strong>在不同链路之间选择路径、逐跳转发</strong>的机制，这就是网络层。</p>
+<p>可以用寄快递来类比：</p>
+<table>
+<thead>
+<tr>
+<th>类比对象</th>
+<th>网络中的对应物</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>收件人姓名</td>
+<td>IP 地址</td>
+<td>端到端不变，最终收件人</td>
+</tr>
+<tr>
+<td>收件人所在小区&#x2F;楼栋</td>
+<td>网络号（网络位）</td>
+<td>用来判断”在哪个网络”</td>
+</tr>
+<tr>
+<td>门牌号</td>
+<td>主机号（主机位）</td>
+<td>网络内唯一标识一台主机</td>
+</tr>
+<tr>
+<td>每一站的快递员</td>
+<td>路由器</td>
+<td>只负责把包裹交给下一站</td>
+</tr>
+<tr>
+<td>每一段运输车辆</td>
+<td>数据链路层帧</td>
+<td>每段链路可以不同（以太网&#x2F;PPP）</td>
+</tr>
+</tbody></table>
+<p>快递员不需要记住全国所有地址，只需要知道”去某个城市&#x2F;片区走哪个中转站”，这就是**路由（逐跳转发）**的思想。IP 地址的”网络位”正是为了让路由器可以按”网络”聚合转发，而不必为每一台主机维护一条表项。</p>
+<h3 id="4-1-2-网络层的四大功能"><a href="#4-1-2-网络层的四大功能" class="headerlink" title="4.1.2 网络层的四大功能"></a>4.1.2 网络层的四大功能</h3><ol>
+<li><strong>编址与标识</strong>：为每台主机分配逻辑地址（IP 地址），通过”网络位 + 主机位”同时表达”在哪”和”是谁”。</li>
+<li><strong>路由选择</strong>：路由器依据路由表，为数据包选择出接口和下一跳。路由表可以手工写（静态路由），也可以由协议自动学习（OSPF、IS-IS、BGP 等）。</li>
+<li><strong>分组转发</strong>：收到分组后查表、改写二层封装、从对应接口发出；若 TTL 耗尽则丢弃并回送 ICMP 差错。</li>
+<li><strong>分片与重组</strong>：当分组长度超过链路 MTU 时，在网络层进行分片，由目的主机完成重组（IPv6 改为由源主机分片）。</li>
+</ol>
+<p>此外网络层还配套了 <strong>ICMP</strong>（差错与控制报文，ping&#x2F;tracert 的基础）和 <strong>ARP</strong>（IPv4 地址到 MAC 地址的解析）。严格说 ARP 工作在链路层与网络层之间，但 HCIA 课程通常把它归到网络层章节一起讲。</p>
+<h3 id="4-1-3-网络层与上下层的关系"><a href="#4-1-3-网络层与上下层的关系" class="headerlink" title="4.1.3 网络层与上下层的关系"></a>4.1.3 网络层与上下层的关系</h3><ul>
+<li><strong>上层（传输层 TCP&#x2F;UDP）</strong>：提供端口号，区分同一台主机上的不同应用。网络层只负责”送到主机”，不负责”送到哪个进程”。</li>
+<li><strong>下层（数据链路层）</strong>：负责相邻节点之间的可靠&#x2F;不可靠传输，提供 MAC 地址和帧封装。网络层的数据包（Packet）会被封装进帧（Frame）里。</li>
+<li><strong>封装关系</strong>：应用数据 → TCP 段（加 TCP 头）→ IP 包（加 IP 头）→ 以太网帧（加帧头帧尾）→ 比特流。每经过一台路由器，帧头帧尾被替换，IP 头基本保留（TTL 和校验和会变）。</li>
+</ul>
+<blockquote>
+<p>记忆要点：<strong>IP 负责”到哪里”，TCP&#x2F;UDP 负责”给谁”，以太网负责”这一跳怎么走”。</strong></p>
+</blockquote>
+<hr>
+<h2 id="4-2-IPv4-报文头部详解"><a href="#4-2-IPv4-报文头部详解" class="headerlink" title="4.2 IPv4 报文头部详解"></a>4.2 IPv4 报文头部详解</h2><p>IPv4 报文头部是理解网络层的关键。华为 HCIA 考试中经常出现”首部长度字段的单位是什么””TTL 的作用””哪个字段用于分片重组”这类细节题。下面结合图示逐个字段拆解。</p>
+<p><img src="/../img/HCIA/images/ch04_ipv4_header.png" alt="IPv4报文头部各字段结构与位宽示意"></p>
+<h3 id="4-2-1-头部整体结构"><a href="#4-2-1-头部整体结构" class="headerlink" title="4.2.1 头部整体结构"></a>4.2.1 头部整体结构</h3><p>IPv4 头部由<strong>固定部分（20 字节）</strong> 和<strong>可变选项部分（0～40 字节）</strong> 组成，因此头部长度范围为 20～60 字节，且必须是 4 字节的整数倍。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>长度</th>
+<th>作用一句话概括</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Version（版本）</td>
+<td>4 bit</td>
+<td>标识 IP 版本，IPv4 填 4</td>
+</tr>
+<tr>
+<td>IHL（首部长度）</td>
+<td>4 bit</td>
+<td>头部有多长，单位是 4 字节</td>
+</tr>
+<tr>
+<td>DS Field &#x2F; TOS（服务类型）</td>
+<td>8 bit</td>
+<td>标识优先级与服务质量需求</td>
+</tr>
+<tr>
+<td>Total Length（总长度）</td>
+<td>16 bit</td>
+<td>整个 IP 包（头 + 数据）的字节数</td>
+</tr>
+<tr>
+<td>Identification（标识）</td>
+<td>16 bit</td>
+<td>同一个原始包的所有分片共用同一个标识</td>
+</tr>
+<tr>
+<td>Flags（标志）</td>
+<td>3 bit</td>
+<td>DF 禁止分片、MF 还有更多分片</td>
+</tr>
+<tr>
+<td>Fragment Offset（片偏移）</td>
+<td>13 bit</td>
+<td>本分片的数据在原始数据中的位置，单位 8 字节</td>
+</tr>
+<tr>
+<td>TTL（生存时间）</td>
+<td>8 bit</td>
+<td>每经过一台路由器减 1，减到 0 丢弃，防止环路</td>
+</tr>
+<tr>
+<td>Protocol（协议）</td>
+<td>8 bit</td>
+<td>上层是什么协议（TCP&#x3D;6、UDP&#x3D;17、ICMP&#x3D;1）</td>
+</tr>
+<tr>
+<td>Header Checksum（首部校验和）</td>
+<td>16 bit</td>
+<td>只校验头部，逐跳重算</td>
+</tr>
+<tr>
+<td>Source Address（源地址）</td>
+<td>32 bit</td>
+<td>发送方 IP</td>
+</tr>
+<tr>
+<td>Destination Address（目的地址）</td>
+<td>32 bit</td>
+<td>接收方 IP</td>
+</tr>
+<tr>
+<td>Options（选项）</td>
+<td>0～40 字节</td>
+<td>记录路由、时间戳等，实际很少用</td>
+</tr>
+<tr>
+<td>Padding（填充）</td>
+<td>可变</td>
+<td>保证头部是 4 字节整数倍</td>
+</tr>
+</tbody></table>
+<h3 id="4-2-2-版本（Version，4-bit）"><a href="#4-2-2-版本（Version，4-bit）" class="headerlink" title="4.2.2 版本（Version，4 bit）"></a>4.2.2 版本（Version，4 bit）</h3><p>取值为 4 时表示 IPv4，取值为 6 时表示 IPv6。接收方先看这 4 个比特，决定用哪种格式解析后面的内容。这也是 IPv4 与 IPv6 可以在同一链路上共存、靠”版本号”区分的原因。</p>
+<h3 id="4-2-3-首部长度（IHL，4-bit）"><a href="#4-2-3-首部长度（IHL，4-bit）" class="headerlink" title="4.2.3 首部长度（IHL，4 bit）"></a>4.2.3 首部长度（IHL，4 bit）</h3><p>IHL 表示”首部一共有多少个 4 字节”。因为 4 bit 最大是 15，所以首部最长 15 × 4 &#x3D; 60 字节。</p>
+<ul>
+<li>没有选项时，IHL &#x3D; 5，即 5 × 4 &#x3D; 20 字节（最常见）。</li>
+<li>有选项时，IHL 可能是 6～15。</li>
+<li>数据部分的起始位置 &#x3D; IHL × 4。如果解析程序算错这个偏移，后面全部会乱码。</li>
+</ul>
+<blockquote>
+<p>考点：IHL 的单位是 <strong>4 字节（32 bit）</strong>，不是 1 字节。题目常问”首部长度字段值为 5，表示多少字节”，答案是 20 字节。</p>
+</blockquote>
+<h3 id="4-2-4-服务类型（DS-Field-TOS，8-bit）"><a href="#4-2-4-服务类型（DS-Field-TOS，8-bit）" class="headerlink" title="4.2.4 服务类型（DS Field &#x2F; TOS，8 bit）"></a>4.2.4 服务类型（DS Field &#x2F; TOS，8 bit）</h3><p>早期称为 TOS（Type of Service），现在 DiffServ 模型下称为 DS 字段。它用于标识报文的优先级，让网络设备在拥塞时优先转发语音、视频等实时业务。</p>
+<ul>
+<li>前 6 bit 为 DSCP（区分服务码点），后 2 bit 保留。</li>
+<li>常见取值：默认转发 CS0（0）、加速转发 EF（46，语音）、 assured forwarding AF41（34，视频）。</li>
+<li>传统 TOS 的 4 个标志位：最小时延（D）、最大吞吐量（T）、最高可靠性（R）、最小费用（C）。</li>
+</ul>
+<p>在 eNSP 中抓包时，普通 ping 报文的 TOS 通常为 0x00。</p>
+<h3 id="4-2-5-总长度（Total-Length，16-bit）"><a href="#4-2-5-总长度（Total-Length，16-bit）" class="headerlink" title="4.2.5 总长度（Total Length，16 bit）"></a>4.2.5 总长度（Total Length，16 bit）</h3><p>表示<strong>IP 头部 + 数据</strong>的总字节数，最大 65535 字节。注意它与 IHL 的区别：</p>
+<ul>
+<li>IHL 只管头部有多长；</li>
+<li>总长度管整个 IP 包有多长；</li>
+<li>数据长度 &#x3D; 总长度 − IHL × 4。</li>
+</ul>
+<p>以太网默认 MTU 为 1500 字节，因此一个 IP 包在以太网上传输时，总长度通常不超过 1500。若上层交下来的数据过大，就需要分片。</p>
+<h3 id="4-2-6-标识、标志、片偏移：分片三兄弟"><a href="#4-2-6-标识、标志、片偏移：分片三兄弟" class="headerlink" title="4.2.6 标识、标志、片偏移：分片三兄弟"></a>4.2.6 标识、标志、片偏移：分片三兄弟</h3><p>这三个字段必须一起理解，它们是 IPv4 分片与重组的核心。</p>
+<p><strong>（1）标识（Identification，16 bit）</strong></p>
+<p>源主机每发出一个完整的数据包，就给它分配一个标识值。如果这个包需要分片，那么<strong>所有分片的标识字段完全相同</strong>，目的主机凭它把分片”认领”回同一个原始包。</p>
+<p><strong>（2）标志（Flags，3 bit）</strong></p>
+<table>
+<thead>
+<tr>
+<th>比特位</th>
+<th>名称</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 0 位</td>
+<td>保留（Reserved）</td>
+<td>必须为 0</td>
+</tr>
+<tr>
+<td>第 1 位</td>
+<td>DF（Don’t Fragment）</td>
+<td>1 &#x3D; 不允许分片，路径 MTU 不够就丢弃并回 ICMP 差错</td>
+</tr>
+<tr>
+<td>第 2 位</td>
+<td>MF（More Fragments）</td>
+<td>1 &#x3D; 后面还有分片；0 &#x3D; 这是最后一个分片</td>
+</tr>
+</tbody></table>
+<p><strong>（3）片偏移（Fragment Offset，13 bit）</strong></p>
+<p>表示本分片的数据部分在<strong>原始数据部分</strong>中的起始位置，单位是 <strong>8 字节</strong>。也就是说，片偏移值乘以 8 才是字节偏移。这也决定了一个规则：<strong>除最后一个分片外，每个分片的数据长度必须是 8 的整数倍</strong>，否则无法用 13 bit 精确表示偏移。</p>
+<p><strong>分片计算例题</strong></p>
+<p>某 IP 包总长度为 4020 字节（20 字节头 + 4000 字节数据），要经过 MTU &#x3D; 1500 的链路，求各分片的长度、MF 和片偏移。</p>
+<p>计算步骤：</p>
+<ol>
+<li>每个分片最多携带 1500 − 20 &#x3D; 1480 字节数据。</li>
+<li>1480 是 8 的整数倍（1480 ÷ 8 &#x3D; 185），可以直接使用。</li>
+<li>4000 字节数据需要分几片：4000 ÷ 1480 &#x3D; 2 余 1040，即 3 片。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>分片</th>
+<th>数据字节数</th>
+<th>总长度</th>
+<th>MF</th>
+<th>片偏移（单位 8 字节）</th>
+<th>字节偏移</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 片</td>
+<td>1480</td>
+<td>1500</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>第 2 片</td>
+<td>1480</td>
+<td>1500</td>
+<td>1</td>
+<td>185</td>
+<td>1480</td>
+</tr>
+<tr>
+<td>第 3 片</td>
+<td>1040</td>
+<td>1060</td>
+<td>0</td>
+<td>370</td>
+<td>2960</td>
+</tr>
+</tbody></table>
+<p>验证：1480 + 1480 + 1040 &#x3D; 4000，正确；最后一片 MF &#x3D; 0，表示结束。</p>
+<blockquote>
+<p>考点：片偏移字段的单位是 <strong>8 字节</strong>；MF&#x3D;0 表示最后一片；DF&#x3D;1 时不允许分片。</p>
+</blockquote>
+<h3 id="4-2-7-TTL（Time-To-Live，8-bit）"><a href="#4-2-7-TTL（Time-To-Live，8-bit）" class="headerlink" title="4.2.7 TTL（Time To Live，8 bit）"></a>4.2.7 TTL（Time To Live，8 bit）</h3><p>TTL 的本意是”生存时间（秒）”，但在实际实现中已经演变为<strong>跳数限制</strong>：每经过一台路由器，TTL 减 1；减到 0 时，路由器丢弃该包并向源地址发送 ICMP “Time Exceeded” 差错报文。</p>
+<p>TTL 的两大作用：</p>
+<ol>
+<li><strong>防止路由环路导致报文无限循环</strong>。若没有 TTL，一旦出现环路，包会在网络中永久打转，迅速耗尽带宽。</li>
+<li><strong>作为 tracert 的实现基础</strong>。tracert 通过逐次递增 TTL，让路径上的每一跳路由器”暴露”自己。</li>
+</ol>
+<p>常见操作系统的初始 TTL 值：</p>
+<table>
+<thead>
+<tr>
+<th>操作系统&#x2F;设备</th>
+<th>默认初始 TTL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows</td>
+<td>128</td>
+</tr>
+<tr>
+<td>Linux &#x2F; macOS</td>
+<td>64</td>
+</tr>
+<tr>
+<td>华为 VRP</td>
+<td>255</td>
+</tr>
+<tr>
+<td>部分网络设备</td>
+<td>255</td>
+</tr>
+</tbody></table>
+<p>因此可以通过 ping 返回的 TTL 粗略推测对端操作系统：如果收到 TTL&#x3D;125，说明初始 128 经过了 3 跳；收到 TTL&#x3D;61，说明初始 64 经过了 3 跳。</p>
+<h3 id="4-2-8-协议号（Protocol，8-bit）"><a href="#4-2-8-协议号（Protocol，8-bit）" class="headerlink" title="4.2.8 协议号（Protocol，8 bit）"></a>4.2.8 协议号（Protocol，8 bit）</h3><p>标识 IP 的数据部分承载的是哪种上层协议。接收方靠它决定把数据交给谁处理。</p>
+<table>
+<thead>
+<tr>
+<th>协议号</th>
+<th>协议</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>ICMP</td>
+<td>ping、tracert、差错报文</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IGMP</td>
+<td>组播组成员管理</td>
+</tr>
+<tr>
+<td>6</td>
+<td>TCP</td>
+<td>面向连接、可靠传输</td>
+</tr>
+<tr>
+<td>17</td>
+<td>UDP</td>
+<td>无连接、开销小</td>
+</tr>
+<tr>
+<td>47</td>
+<td>GRE</td>
+<td>通用路由封装（隧道）</td>
+</tr>
+<tr>
+<td>50</td>
+<td>ESP</td>
+<td>IPsec 加密载荷</td>
+</tr>
+<tr>
+<td>51</td>
+<td>AH</td>
+<td>IPsec 认证头</td>
+</tr>
+<tr>
+<td>89</td>
+<td>OSPF</td>
+<td>OSPF 路由协议直接封装在 IP 上</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>对比记忆：TCP 的协议号是 6，UDP 是 17，ICMP 是 1，OSPF 是 89。考试常以选择题出现。</p>
+</blockquote>
+<h3 id="4-2-9-首部校验和（Header-Checksum，16-bit）"><a href="#4-2-9-首部校验和（Header-Checksum，16-bit）" class="headerlink" title="4.2.9 首部校验和（Header Checksum，16 bit）"></a>4.2.9 首部校验和（Header Checksum，16 bit）</h3><p>校验和<strong>只校验 IP 头部，不校验数据部分</strong>，因为数据部分的可靠性由上层协议（如 TCP）负责，这样路由器转发时计算量更小。</p>
+<p>计算方法是把头部按 16 bit 分组，做反码求和，再取反码。关键点：<strong>每经过一台路由器，TTL 减 1，校验和必须重新计算</strong>，所以校验和是逐跳变化的，而源&#x2F;目的 IP 地址在转发过程中不变。</p>
+<h3 id="4-2-10-源地址与目的地址（各-32-bit）"><a href="#4-2-10-源地址与目的地址（各-32-bit）" class="headerlink" title="4.2.10 源地址与目的地址（各 32 bit）"></a>4.2.10 源地址与目的地址（各 32 bit）</h3><ul>
+<li>源地址：发送方 IP，整个转发过程中一般不变（NAT 场景会被改写）。</li>
+<li>目的地址：接收方 IP，路由器正是拿它去路由表里查”最长匹配”。</li>
+<li>这两个字段是 IP 头中最重要的字段，也是”尽力而为”转发的依据：网络层不保证送达、不保证顺序、不保证不重复，可靠性交给 TCP。</li>
+</ul>
+<h3 id="4-2-11-可选字段与填充"><a href="#4-2-11-可选字段与填充" class="headerlink" title="4.2.11 可选字段与填充"></a>4.2.11 可选字段与填充</h3><p>选项字段可用于记录路由（Record Route）、时间戳、松散&#x2F;严格源路由等，长度 0～40 字节。由于选项会增加路由器处理负担，现代网络几乎不用。填充字段的作用是让首部长度凑成 4 字节的整数倍，保证 IHL 的计数有效。</p>
+<h3 id="4-2-12-在-eNSP-中观察-IP-头部"><a href="#4-2-12-在-eNSP-中观察-IP-头部" class="headerlink" title="4.2.12 在 eNSP 中观察 IP 头部"></a>4.2.12 在 eNSP 中观察 IP 头部</h3><p>在 eNSP 中右键链路选择”抓包”，用 Wireshark 打开后展开 Internet Protocol Version 4，即可看到上述所有字段。建议初学者做一次如下观察：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"># 在 PC 上 ping 网关，然后在 Wireshark 中过滤 icmp</span><br><span class="line">icmp</span><br><span class="line"></span><br><span class="line"># 观察点：</span><br><span class="line"># 1. Version = 4，Header Length = 20 bytes，IHL = 5</span><br><span class="line"># 2. Total Length = 60（Windows ping 默认 32 字节数据 + 8 字节 ICMP 头 + 20 字节 IP 头）</span><br><span class="line"># 3. TTL 初始值（Windows 为 128，华为设备发起为 255）</span><br><span class="line"># 4. Protocol = ICMP (1)</span><br><span class="line"># 5. Identification、Flags、Fragment Offset 在未分片时分别为某值、0x00、0</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="4-3-IP-地址的组成"><a href="#4-3-IP-地址的组成" class="headerlink" title="4.3 IP 地址的组成"></a>4.3 IP 地址的组成</h2><h3 id="4-3-1-点分十进制与二进制"><a href="#4-3-1-点分十进制与二进制" class="headerlink" title="4.3.1 点分十进制与二进制"></a>4.3.1 点分十进制与二进制</h3><p>IPv4 地址长 32 bit，写成 4 个 8 位二进制数，再把每组转成十进制，用点隔开，称为”点分十进制”（Dotted Decimal Notation）。</p>
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">二进制：11000000 . 10101000 . 00000001 . 00000001</span><br><span class="line">十进制：   192   .   168   .    1    .    1</span><br></pre></td></tr></table></figure>
+
+<p>每个 8 位组的取值范围是 0～255。转换时记住 8 个位权：</p>
+<table>
+<thead>
+<tr>
+<th>位</th>
+<th>第8位</th>
+<th>第7位</th>
+<th>第6位</th>
+<th>第5位</th>
+<th>第4位</th>
+<th>第3位</th>
+<th>第2位</th>
+<th>第1位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>权值</td>
+<td>128</td>
+<td>64</td>
+<td>32</td>
+<td>16</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p><strong>十进制转二进制速算法（凑权值法）</strong>：例如 200 &#x3D; 128 + 64 + 8，所以 200 &#x3D; 11001000。又如 168 &#x3D; 128 + 32 + 8 &#x3D; 10101000。</p>
+<p><strong>二进制转十进制</strong>：把为 1 的位权相加即可。例如 10101100 &#x3D; 128 + 32 + 8 + 4 &#x3D; 172。</p>
+<h3 id="4-3-2-网络位与主机位"><a href="#4-3-2-网络位与主机位" class="headerlink" title="4.3.2 网络位与主机位"></a>4.3.2 网络位与主机位</h3><p>IP 地址在逻辑上被掩码分为两部分：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">IP 地址：  192 . 168 . 1 . 100</span><br><span class="line">二进制：  11000000.10101000.00000001.01100100</span><br><span class="line">掩码：    11111111.11111111.11111111.00000000  (255.255.255.0)</span><br><span class="line">          &lt;-------- 网络位 24 位 --------&gt;&lt;-- 主机位 8 位 --&gt;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>网络位</strong>：标识主机所在网络，同一网络内所有主机网络位相同。</li>
+<li><strong>主机位</strong>：标识网络内的具体主机，同一网络内不能重复。</li>
+</ul>
+<p>路由器转发时只关心目的地址的网络位（结合掩码），因此路由表可以按”网络”而不是”主机”来维护，极大减小表项规模。</p>
+<h3 id="4-3-3-一个必须建立的直觉"><a href="#4-3-3-一个必须建立的直觉" class="headerlink" title="4.3.3 一个必须建立的直觉"></a>4.3.3 一个必须建立的直觉</h3><p>判断两台主机是否”在同一网段”，不是看 IP 长得像不像，而是看<strong>用各自的掩码算出网络地址后是否相同</strong>。例如：</p>
+<ul>
+<li>主机 A：192.168.1.10&#x2F;24，网络地址 192.168.1.0</li>
+<li>主机 B：192.168.1.200&#x2F;24，网络地址 192.168.1.0 → 同网段，可直接通信（经交换机）。</li>
+<li>主机 C：192.168.2.10&#x2F;24，网络地址 192.168.2.0 → 不同网段，必须经过网关。</li>
+</ul>
+<p>特殊情形：192.168.1.10&#x2F;25 与 192.168.1.200&#x2F;25 虽然”看起来”都在 192.168.1.x，但前者网络地址是 192.168.1.0，后者是 192.168.1.128，属于<strong>不同子网</strong>，直接通信会失败。这是初学者最容易踩的坑。</p>
+<hr>
+<h2 id="4-4-IP-地址分类"><a href="#4-4-IP-地址分类" class="headerlink" title="4.4 IP 地址分类"></a>4.4 IP 地址分类</h2><h3 id="4-4-1-A-B-C-D-E-五类地址"><a href="#4-4-1-A-B-C-D-E-五类地址" class="headerlink" title="4.4.1 A&#x2F;B&#x2F;C&#x2F;D&#x2F;E 五类地址"></a>4.4.1 A&#x2F;B&#x2F;C&#x2F;D&#x2F;E 五类地址</h3><p>IPv4 最初采用”分类地址”（Classful Addressing），根据第一个字节的高位比特来区分地址类别。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>首位特征</th>
+<th>第一字节范围</th>
+<th>默认掩码</th>
+<th>网络位数</th>
+<th>主机位数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 类</td>
+<td>0xxxxxxx</td>
+<td>1～126</td>
+<td>255.0.0.0（&#x2F;8）</td>
+<td>8</td>
+<td>24</td>
+<td>超大型网络</td>
+</tr>
+<tr>
+<td>B 类</td>
+<td>10xxxxxx</td>
+<td>128～191</td>
+<td>255.255.0.0（&#x2F;16）</td>
+<td>16</td>
+<td>16</td>
+<td>中型网络</td>
+</tr>
+<tr>
+<td>C 类</td>
+<td>110xxxxx</td>
+<td>192～223</td>
+<td>255.255.255.0（&#x2F;24）</td>
+<td>24</td>
+<td>8</td>
+<td>小型网络</td>
+</tr>
+<tr>
+<td>D 类</td>
+<td>1110xxxx</td>
+<td>224～239</td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+<td>组播地址</td>
+</tr>
+<tr>
+<td>E 类</td>
+<td>1111xxxx</td>
+<td>240～255</td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+<td>保留&#x2F;科研</td>
+</tr>
+</tbody></table>
+<p>注意 127 不属于 A 类可用地址，它是回环地址段（127.0.0.0&#x2F;8）。</p>
+<p>各分类可容纳的网络数与主机数：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>网络数</th>
+<th>每个网络可用主机数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>126（1～126）</td>
+<td>2^24 − 2 &#x3D; 16,777,214</td>
+</tr>
+<tr>
+<td>B</td>
+<td>16,384</td>
+<td>2^16 − 2 &#x3D; 65,534</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2,097,152</td>
+<td>2^8 − 2 &#x3D; 254</td>
+</tr>
+</tbody></table>
+<p>减 2 的原因是：<strong>网络地址</strong>（主机位全 0）代表”这个网络本身”，<strong>广播地址</strong>（主机位全 1）代表”本网段所有主机”，二者都不能分配给具体主机。</p>
+<h3 id="4-4-2-默认掩码的含义"><a href="#4-4-2-默认掩码的含义" class="headerlink" title="4.4.2 默认掩码的含义"></a>4.4.2 默认掩码的含义</h3><p>默认掩码就是”按类别规定的网络位长度”。例如一个 A 类地址 10.1.2.3，在分类地址体系下默认掩码是 255.0.0.0，网络地址是 10.0.0.0。</p>
+<p>但实际工程中我们几乎从不”按类”使用地址，而是用任意长度的掩码（无类），这就是后面要讲的子网划分与 CIDR。</p>
+<h3 id="4-4-3-为什么分类地址不够用"><a href="#4-4-3-为什么分类地址不够用" class="headerlink" title="4.4.3 为什么分类地址不够用"></a>4.4.3 为什么分类地址不够用</h3><ol>
+<li><strong>地址浪费严重</strong>：一个公司需要 300 个地址，只能申请一个 B 类（65534 个），浪费 99% 以上。</li>
+<li><strong>路由表膨胀</strong>：C 类网络数量巨大，骨干路由器路由表急剧增长。</li>
+<li><strong>地址枯竭</strong>：32 位地址空间约 43 亿个，随着互联网爆发式增长很快耗尽。</li>
+</ol>
+<p>解决思路正是本章后半部分的三个工具：<strong>子网划分（提高利用率）、VLSM（按需分配）、CIDR（路由汇总）</strong>，再加 <strong>NAT（地址转换）</strong> 和 <strong>IPv6</strong>。</p>
+<hr>
+<h2 id="4-5-私有地址与特殊地址"><a href="#4-5-私有地址与特殊地址" class="headerlink" title="4.5 私有地址与特殊地址"></a>4.5 私有地址与特殊地址</h2><h3 id="4-5-1-私有地址（Private-Address）"><a href="#4-5-1-私有地址（Private-Address）" class="headerlink" title="4.5.1 私有地址（Private Address）"></a>4.5.1 私有地址（Private Address）</h3><p>RFC 1918 定义了三个私有地址段，只能在企业内部使用，不能直接在公网上路由，出公网必须经过 NAT 转换。</p>
+<table>
+<thead>
+<tr>
+<th>地址段</th>
+<th>CIDR 表示</th>
+<th>掩码</th>
+<th>地址数量</th>
+<th>常见用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10.0.0.0 ～ 10.255.255.255</td>
+<td>10.0.0.0&#x2F;8</td>
+<td>255.0.0.0</td>
+<td>约 1677 万</td>
+<td>大型企业&#x2F;数据中心</td>
+</tr>
+<tr>
+<td>172.16.0.0 ～ 172.31.255.255</td>
+<td>172.16.0.0&#x2F;12</td>
+<td>255.240.0.0</td>
+<td>约 104 万</td>
+<td>中型企业</td>
+</tr>
+<tr>
+<td>192.168.0.0 ～ 192.168.255.255</td>
+<td>192.168.0.0&#x2F;16</td>
+<td>255.255.0.0</td>
+<td>约 6.5 万</td>
+<td>小型企业&#x2F;家庭</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>易错点：172 私有段是 <strong>172.16～172.31</strong>，不是 172.0～172.31，也不是整个 172.x。172.15.1.1 和 172.32.1.1 都是公网地址。</p>
+</blockquote>
+<h3 id="4-5-2-特殊地址"><a href="#4-5-2-特殊地址" class="headerlink" title="4.5.2 特殊地址"></a>4.5.2 特殊地址</h3><table>
+<thead>
+<tr>
+<th>地址&#x2F;网段</th>
+<th>名称</th>
+<th>含义与用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.0.0.0</td>
+<td>未指定地址</td>
+<td>作为源地址表示”本机未知地址”（如 DHCP 请求）；作为目的地址配合 0.0.0.0&#x2F;0 表示默认路由</td>
+</tr>
+<tr>
+<td>127.0.0.0&#x2F;8</td>
+<td>回环地址</td>
+<td>127.0.0.1 指本机，用于测试 TCP&#x2F;IP 协议栈是否正常，数据不出网卡</td>
+</tr>
+<tr>
+<td>169.254.0.0&#x2F;16</td>
+<td>APIPA 链路本地地址</td>
+<td>Windows 在 DHCP 失败时自动配置，只能同链路通信，看到它通常说明 DHCP 有问题</td>
+</tr>
+<tr>
+<td>255.255.255.255</td>
+<td>受限广播地址</td>
+<td>只在本网段广播，路由器不转发</td>
+</tr>
+<tr>
+<td>224.0.0.0&#x2F;4</td>
+<td>组播地址（D 类）</td>
+<td>如 224.0.0.5 所有 OSPF 路由器、224.0.0.9 RIPv2</td>
+</tr>
+<tr>
+<td>224.0.0.0&#x2F;24</td>
+<td>本地链路组播</td>
+<td>TTL&#x3D;1，不被路由器转发</td>
+</tr>
+<tr>
+<td>240.0.0.0&#x2F;4</td>
+<td>保留（E 类）</td>
+<td>实验与科研，普通主机不可用</td>
+</tr>
+</tbody></table>
+<p>每个网段还有两个”不可用地址”：</p>
+<ul>
+<li><strong>网络地址</strong>：主机位全 0，代表网段本身。</li>
+<li><strong>广播地址</strong>：主机位全 1，代表本网段所有主机。</li>
+</ul>
+<p>例如 192.168.1.0&#x2F;24 中，192.168.1.0 是网络地址，192.168.1.255 是广播地址，可用范围是 192.168.1.1～192.168.1.254。</p>
+<h3 id="4-5-3-地址可用性判定清单"><a href="#4-5-3-地址可用性判定清单" class="headerlink" title="4.5.3 地址可用性判定清单"></a>4.5.3 地址可用性判定清单</h3><p>拿到一个地址，按以下顺序判断能否给主机使用：</p>
+<ol>
+<li>是否属于 0.0.0.0&#x2F;8、127.0.0.0&#x2F;8、224.0.0.0&#x2F;4、240.0.0.0&#x2F;4？是 → 不可用于普通主机。</li>
+<li>是否等于本网段的网络地址（主机位全 0）？是 → 不可用。</li>
+<li>是否等于本网段的广播地址（主机位全 1）？是 → 不可用。</li>
+<li>是否与网关、其他主机冲突？是 → 不可用。</li>
+<li>否则可用。</li>
+</ol>
+<hr>
+<h2 id="4-6-子网掩码"><a href="#4-6-子网掩码" class="headerlink" title="4.6 子网掩码"></a>4.6 子网掩码</h2><p><img src="/../img/HCIA/images/ch04_subnetting.png" alt="子网掩码划分网络位与主机位示意图"></p>
+<h3 id="4-6-1-掩码的本质"><a href="#4-6-1-掩码的本质" class="headerlink" title="4.6.1 掩码的本质"></a>4.6.1 掩码的本质</h3><p>子网掩码是一个 32 bit 的数，由<strong>连续的 1</strong> 和<strong>连续的 0</strong> 组成：1 对应网络位，0 对应主机位。掩码必须连续，不能出现 1010 这种”夹杂”的形式，否则设备无法正确解析。</p>
+<p>常见掩码对照表：</p>
+<table>
+<thead>
+<tr>
+<th>掩码</th>
+<th>前缀长度</th>
+<th>每个子网地址数</th>
+<th>可用主机数</th>
+<th>常见场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>255.255.255.0</td>
+<td>&#x2F;24</td>
+<td>256</td>
+<td>254</td>
+<td>普通办公网</td>
+</tr>
+<tr>
+<td>255.255.255.128</td>
+<td>&#x2F;25</td>
+<td>128</td>
+<td>126</td>
+<td>对半划分</td>
+</tr>
+<tr>
+<td>255.255.255.192</td>
+<td>&#x2F;26</td>
+<td>64</td>
+<td>62</td>
+<td>小型部门</td>
+</tr>
+<tr>
+<td>255.255.255.224</td>
+<td>&#x2F;27</td>
+<td>32</td>
+<td>30</td>
+<td>小部门</td>
+</tr>
+<tr>
+<td>255.255.255.240</td>
+<td>&#x2F;28</td>
+<td>16</td>
+<td>14</td>
+<td>服务器小网段</td>
+</tr>
+<tr>
+<td>255.255.255.248</td>
+<td>&#x2F;29</td>
+<td>8</td>
+<td>6</td>
+<td>小型互联</td>
+</tr>
+<tr>
+<td>255.255.255.252</td>
+<td>&#x2F;30</td>
+<td>4</td>
+<td>2</td>
+<td>点对点链路</td>
+</tr>
+<tr>
+<td>255.255.255.254</td>
+<td>&#x2F;31</td>
+<td>2</td>
+<td>2（特殊，RFC 3021）</td>
+<td>点对点链路</td>
+</tr>
+<tr>
+<td>255.255.255.255</td>
+<td>&#x2F;32</td>
+<td>1</td>
+<td>1（主机路由）</td>
+<td>Loopback&#x2F;主机路由</td>
+</tr>
+</tbody></table>
+<h3 id="4-6-2-网络地址、广播地址、可用主机范围"><a href="#4-6-2-网络地址、广播地址、可用主机范围" class="headerlink" title="4.6.2 网络地址、广播地址、可用主机范围"></a>4.6.2 网络地址、广播地址、可用主机范围</h3><p>三个概念必须形成条件反射：</p>
+<ul>
+<li><strong>网络地址</strong> &#x3D; IP 地址 AND 掩码（主机位全部置 0）。</li>
+<li><strong>广播地址</strong> &#x3D; 网络地址 + 主机位全 1（即把主机位全部置 1）。</li>
+<li><strong>可用主机范围</strong> &#x3D; 网络地址 + 1 ～ 广播地址 − 1。</li>
+</ul>
+<h3 id="4-6-3-计算三步法（推荐零基础使用）"><a href="#4-6-3-计算三步法（推荐零基础使用）" class="headerlink" title="4.6.3 计算三步法（推荐零基础使用）"></a>4.6.3 计算三步法（推荐零基础使用）</h3><p><strong>第一步：确定”块大小”（Block Size）</strong></p>
+<p>块大小 &#x3D; 256 − 掩码中”非 255 且非 0”的那个字节的值。例如：</p>
+<ul>
+<li>&#x2F;26 → 掩码 255.255.255.192 → 块大小 &#x3D; 256 − 192 &#x3D; 64。</li>
+<li>&#x2F;27 → 255.255.255.224 → 块大小 &#x3D; 256 − 224 &#x3D; 32。</li>
+<li>&#x2F;20 → 255.255.240.0 → 块大小 &#x3D; 256 − 240 &#x3D; 16（作用在第三字节）。</li>
+<li>&#x2F;12 → 255.240.0.0 → 块大小 &#x3D; 256 − 240 &#x3D; 16（作用在第二字节）。</li>
+</ul>
+<p><strong>第二步：找”所在子网的起点”</strong></p>
+<p>用 IP 中”被掩码影响的那个字节”去除以块大小，向下取整再乘块大小。例如 130 ÷ 64 &#x3D; 2 余 2，起点 &#x3D; 2 × 64 &#x3D; 128。</p>
+<p><strong>第三步：推出网络地址、广播地址、主机范围</strong></p>
+<ul>
+<li>网络地址 &#x3D; 起点（低位字节补 0）。</li>
+<li>广播地址 &#x3D; 起点 + 块大小 − 1。</li>
+<li>可用范围 &#x3D; 网络地址 + 1 ～ 广播地址 − 1。</li>
+</ul>
+<h3 id="4-6-4-计算例题"><a href="#4-6-4-计算例题" class="headerlink" title="4.6.4 计算例题"></a>4.6.4 计算例题</h3><p><strong>例题 1</strong>：192.168.1.130&#x2F;26</p>
+<ul>
+<li>掩码 255.255.255.192，块大小 64，作用在第四字节。</li>
+<li>130 ÷ 64 &#x3D; 2，起点 &#x3D; 128。</li>
+<li>网络地址：192.168.1.128</li>
+<li>广播地址：192.168.1.191（128 + 64 − 1）</li>
+<li>可用范围：192.168.1.129 ～ 192.168.1.190（62 个）</li>
+</ul>
+<p><strong>例题 2</strong>：172.16.35.200&#x2F;20</p>
+<ul>
+<li>掩码 255.255.240.0，块大小 16，作用在第三字节。</li>
+<li>35 ÷ 16 &#x3D; 2，起点 &#x3D; 32。</li>
+<li>网络地址：172.16.32.0</li>
+<li>广播地址：172.16.47.255（第三字节 32 + 16 − 1 &#x3D; 47，第四字节全 1）</li>
+<li>可用范围：172.16.32.1 ～ 172.16.47.254（4094 个）</li>
+</ul>
+<p><strong>例题 3</strong>：10.24.105.30&#x2F;27</p>
+<ul>
+<li>掩码 255.255.255.224，块大小 32。</li>
+<li>105 ÷ 32 &#x3D; 3，起点 &#x3D; 96。</li>
+<li>网络地址：10.24.105.96</li>
+<li>广播地址：10.24.105.127</li>
+<li>可用范围：10.24.105.97 ～ 10.24.105.126（30 个）</li>
+</ul>
+<p><strong>例题 4</strong>：192.168.10.75&#x2F;28</p>
+<ul>
+<li>掩码 255.255.255.240，块大小 16。</li>
+<li>75 ÷ 16 &#x3D; 4，起点 &#x3D; 64。</li>
+<li>网络地址：192.168.10.64</li>
+<li>广播地址：192.168.10.79</li>
+<li>可用范围：192.168.10.65 ～ 192.168.10.78（14 个）</li>
+</ul>
+<p><strong>例题 5（反向）</strong>：某主机 IP 为 192.168.100.100，掩码 255.255.255.224，判断它属于哪个子网，并写出该子网全部子网列表。</p>
+<ul>
+<li>块大小 32，子网起点依次为 0、32、64、96、128、160、192、224。</li>
+<li>100 落在 96～127 区间，所以属于 192.168.100.96&#x2F;27。</li>
+<li>该子网网络地址 .96，广播地址 .127，可用 .97～.126。</li>
+</ul>
+<blockquote>
+<p>练习建议：把上述 5 道题在纸上手算 3 遍，直到 30 秒内能说出网络地址和广播地址。这是后面所有路由实验的基础。</p>
+</blockquote>
+<h3 id="4-6-5-掩码与”同网段”判断"><a href="#4-6-5-掩码与”同网段”判断" class="headerlink" title="4.6.5 掩码与”同网段”判断"></a>4.6.5 掩码与”同网段”判断</h3><p>两台主机能否直接通信，取决于它们<strong>各自用自己掩码算出的网络地址是否相同</strong>。注意不是”用同一个掩码”，而是”各自的掩码”。例如：</p>
+<ul>
+<li>A：192.168.1.10&#x2F;24 → 网络 192.168.1.0</li>
+<li>B：192.168.1.200&#x2F;25 → 网络 192.168.1.128</li>
+<li>结论：不同网段，A 访问 B 必须经过网关，即使它们物理上连在同一台交换机。</li>
+</ul>
+<p>这也是”掩码配置错误导致 ping 不通”的根本原因。</p>
+<hr>
+<h2 id="4-7-子网划分"><a href="#4-7-子网划分" class="headerlink" title="4.7 子网划分"></a>4.7 子网划分</h2><h3 id="4-7-1-借位的本质"><a href="#4-7-1-借位的本质" class="headerlink" title="4.7.1 借位的本质"></a>4.7.1 借位的本质</h3><p>一个 C 类地址 192.168.1.0&#x2F;24 默认有 24 位网络位、8 位主机位。所谓”子网划分”，就是<strong>从主机位借若干位变成网络位</strong>，把一个大网段切成若干个小子网。</p>
+<p>设借了 n 位：</p>
+<ul>
+<li>子网数量 &#x3D; 2^n</li>
+<li>新掩码长度 &#x3D; 原掩码长度 + n</li>
+<li>每个子网剩余主机位 h &#x3D; 32 − 新掩码长度</li>
+<li>每个子网可用主机数 &#x3D; 2^h − 2</li>
+</ul>
+<p>以 192.168.1.0&#x2F;24 借 2 位为例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">原掩码：11111111.11111111.11111111.00000000  (/24)</span><br><span class="line">借2位： 11111111.11111111.11111111.11000000  (/26)</span><br><span class="line">                                      ^^</span><br><span class="line">                                   借走的2位</span><br><span class="line">子网数：2^2 = 4</span><br><span class="line">主机位：6 位 → 2^6 - 2 = 62 个可用主机</span><br><span class="line">块大小：2^6 = 64</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-7-2-等长子网划分例题（-26）"><a href="#4-7-2-等长子网划分例题（-26）" class="headerlink" title="4.7.2 等长子网划分例题（&#x2F;26）"></a>4.7.2 等长子网划分例题（&#x2F;26）</h3><p>把 192.168.1.0&#x2F;24 划分为 4 个 &#x2F;26 子网：</p>
+<table>
+<thead>
+<tr>
+<th>子网</th>
+<th>网络地址</th>
+<th>可用主机范围</th>
+<th>广播地址</th>
+<th>可用数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>子网 0</td>
+<td>192.168.1.0&#x2F;26</td>
+<td>192.168.1.1 ～ 192.168.1.62</td>
+<td>192.168.1.63</td>
+<td>62</td>
+</tr>
+<tr>
+<td>子网 1</td>
+<td>192.168.1.64&#x2F;26</td>
+<td>192.168.1.65 ～ 192.168.1.126</td>
+<td>192.168.1.127</td>
+<td>62</td>
+</tr>
+<tr>
+<td>子网 2</td>
+<td>192.168.1.128&#x2F;26</td>
+<td>192.168.1.129 ～ 192.168.1.190</td>
+<td>192.168.1.191</td>
+<td>62</td>
+</tr>
+<tr>
+<td>子网 3</td>
+<td>192.168.1.192&#x2F;26</td>
+<td>192.168.1.193 ～ 192.168.1.254</td>
+<td>192.168.1.255</td>
+<td>62</td>
+</tr>
+</tbody></table>
+<p>规律：每个子网的起点相差 64（块大小），广播地址 &#x3D; 下一个子网起点 − 1。</p>
+<h3 id="4-7-3-继续借位（-27-与-28）"><a href="#4-7-3-继续借位（-27-与-28）" class="headerlink" title="4.7.3 继续借位（&#x2F;27 与 &#x2F;28）"></a>4.7.3 继续借位（&#x2F;27 与 &#x2F;28）</h3><p>若借 3 位，掩码 &#x2F;27，块大小 32，共 8 个子网，每个 30 个可用地址：</p>
+<table>
+<thead>
+<tr>
+<th>子网</th>
+<th>网络地址</th>
+<th>可用范围</th>
+<th>广播地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>192.168.1.0&#x2F;27</td>
+<td>.1 ～ .30</td>
+<td>.31</td>
+</tr>
+<tr>
+<td>1</td>
+<td>192.168.1.32&#x2F;27</td>
+<td>.33 ～ .62</td>
+<td>.63</td>
+</tr>
+<tr>
+<td>2</td>
+<td>192.168.1.64&#x2F;27</td>
+<td>.65 ～ .94</td>
+<td>.95</td>
+</tr>
+<tr>
+<td>3</td>
+<td>192.168.1.96&#x2F;27</td>
+<td>.97 ～ .126</td>
+<td>.127</td>
+</tr>
+<tr>
+<td>4</td>
+<td>192.168.1.128&#x2F;27</td>
+<td>.129 ～ .158</td>
+<td>.159</td>
+</tr>
+<tr>
+<td>5</td>
+<td>192.168.1.160&#x2F;27</td>
+<td>.161 ～ .190</td>
+<td>.191</td>
+</tr>
+<tr>
+<td>6</td>
+<td>192.168.1.192&#x2F;27</td>
+<td>.193 ～ .222</td>
+<td>.223</td>
+</tr>
+<tr>
+<td>7</td>
+<td>192.168.1.224&#x2F;27</td>
+<td>.225 ～ .254</td>
+<td>.255</td>
+</tr>
+</tbody></table>
+<p>若借 4 位，掩码 &#x2F;28，块大小 16，共 16 个子网，每个 14 个可用地址。前 4 个子网为：</p>
+<table>
+<thead>
+<tr>
+<th>子网</th>
+<th>网络地址</th>
+<th>可用范围</th>
+<th>广播地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>192.168.1.0&#x2F;28</td>
+<td>.1 ～ .14</td>
+<td>.15</td>
+</tr>
+<tr>
+<td>1</td>
+<td>192.168.1.16&#x2F;28</td>
+<td>.17 ～ .30</td>
+<td>.31</td>
+</tr>
+<tr>
+<td>2</td>
+<td>192.168.1.32&#x2F;28</td>
+<td>.33 ～ .46</td>
+<td>.47</td>
+</tr>
+<tr>
+<td>3</td>
+<td>192.168.1.48&#x2F;28</td>
+<td>.49 ～ .62</td>
+<td>.63</td>
+</tr>
+</tbody></table>
+<h3 id="4-7-4-已知主机数反推掩码"><a href="#4-7-4-已知主机数反推掩码" class="headerlink" title="4.7.4 已知主机数反推掩码"></a>4.7.4 已知主机数反推掩码</h3><p>这是工程中最常用的方向：先统计每个部门需要多少台主机，再决定掩码。</p>
+<p><strong>方法</strong>：找到最小的 h，使得 2^h − 2 ≥ 需求主机数，则掩码长度 &#x3D; 32 − h。</p>
+<table>
+<thead>
+<tr>
+<th>需求主机数</th>
+<th>计算过程</th>
+<th>主机位 h</th>
+<th>掩码</th>
+<th>实际可用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>2^2−2&#x3D;2</td>
+<td>2</td>
+<td>&#x2F;30</td>
+<td>2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2^4−2&#x3D;14 ≥ 10</td>
+<td>4</td>
+<td>&#x2F;28</td>
+<td>14</td>
+</tr>
+<tr>
+<td>25</td>
+<td>2^5−2&#x3D;30 ≥ 25</td>
+<td>5</td>
+<td>&#x2F;27</td>
+<td>30</td>
+</tr>
+<tr>
+<td>50</td>
+<td>2^6−2&#x3D;62 ≥ 50</td>
+<td>6</td>
+<td>&#x2F;26</td>
+<td>62</td>
+</tr>
+<tr>
+<td>100</td>
+<td>2^7−2&#x3D;126 ≥ 100</td>
+<td>7</td>
+<td>&#x2F;25</td>
+<td>126</td>
+</tr>
+<tr>
+<td>200</td>
+<td>2^8−2&#x3D;254 ≥ 200</td>
+<td>8</td>
+<td>&#x2F;24</td>
+<td>254</td>
+</tr>
+<tr>
+<td>500</td>
+<td>2^9−2&#x3D;510 ≥ 500</td>
+<td>9</td>
+<td>&#x2F;23</td>
+<td>510</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注意：不能只看”2^h ≥ 需求”，必须”2^h − 2 ≥ 需求”。例如 30 台主机如果选 &#x2F;27（32 个地址），可用只有 30 个，刚好；如果需求是 31 台，就必须升级到 &#x2F;26。</p>
+</blockquote>
+<h3 id="4-7-5-子网划分速查表"><a href="#4-7-5-子网划分速查表" class="headerlink" title="4.7.5 子网划分速查表"></a>4.7.5 子网划分速查表</h3><table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>掩码</th>
+<th>块大小</th>
+<th>在 &#x2F;24 中可切分数量</th>
+<th>每子网可用主机</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&#x2F;24</td>
+<td>255.255.255.0</td>
+<td>256</td>
+<td>1</td>
+<td>254</td>
+</tr>
+<tr>
+<td>&#x2F;25</td>
+<td>255.255.255.128</td>
+<td>128</td>
+<td>2</td>
+<td>126</td>
+</tr>
+<tr>
+<td>&#x2F;26</td>
+<td>255.255.255.192</td>
+<td>64</td>
+<td>4</td>
+<td>62</td>
+</tr>
+<tr>
+<td>&#x2F;27</td>
+<td>255.255.255.224</td>
+<td>32</td>
+<td>8</td>
+<td>30</td>
+</tr>
+<tr>
+<td>&#x2F;28</td>
+<td>255.255.255.240</td>
+<td>16</td>
+<td>16</td>
+<td>14</td>
+</tr>
+<tr>
+<td>&#x2F;29</td>
+<td>255.255.255.248</td>
+<td>8</td>
+<td>32</td>
+<td>6</td>
+</tr>
+<tr>
+<td>&#x2F;30</td>
+<td>255.255.255.252</td>
+<td>4</td>
+<td>64</td>
+<td>2</td>
+</tr>
+<tr>
+<td>&#x2F;31</td>
+<td>255.255.255.254</td>
+<td>2</td>
+<td>128</td>
+<td>2（RFC 3021）</td>
+</tr>
+<tr>
+<td>&#x2F;32</td>
+<td>255.255.255.255</td>
+<td>1</td>
+<td>256</td>
+<td>1（主机路由）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="4-8-VLSM-变长子网掩码"><a href="#4-8-VLSM-变长子网掩码" class="headerlink" title="4.8 VLSM 变长子网掩码"></a>4.8 VLSM 变长子网掩码</h2><p><img src="/../img/HCIA/images/ch04_vlsm.png" alt="VLSM变长子网掩码按需分配地址示意图"></p>
+<h3 id="4-8-1-为什么需要-VLSM"><a href="#4-8-1-为什么需要-VLSM" class="headerlink" title="4.8.1 为什么需要 VLSM"></a>4.8.1 为什么需要 VLSM</h3><p>等长子网划分（FLSM）要求所有子网使用相同掩码，会造成严重浪费。例如把 192.168.1.0&#x2F;24 平均切成 8 个 &#x2F;27：</p>
+<ul>
+<li>每个子网 30 个可用地址；</li>
+<li>一个只有 2 台设备的互联网段（路由器之间的链路）也占用 30 个地址，浪费 28 个；</li>
+<li>而一个需要 100 台主机的部门却连一个 &#x2F;27 都放不下，只能跨多个子网，规划混乱。</li>
+</ul>
+<p><strong>VLSM（Variable Length Subnet Mask，变长子网掩码）</strong> 允许在同一主网内使用不同长度的掩码：大部门给大网段，小链路给小网段，从而把地址利用率提到最高。</p>
+<p>VLSM 能工作的前提是：<strong>路由协议在更新中携带掩码</strong>。RIPv1、IGRP 这类有类协议不支持 VLSM；RIPv2、OSPF、IS-IS、BGP 以及静态路由都支持。</p>
+<h3 id="4-8-2-VLSM-规划四条原则"><a href="#4-8-2-VLSM-规划四条原则" class="headerlink" title="4.8.2 VLSM 规划四条原则"></a>4.8.2 VLSM 规划四条原则</h3><ol>
+<li><strong>从大到小分配</strong>：先满足主机数最多的网段，再分配小的，避免”大块地址被小块占用”导致碎片化。</li>
+<li><strong>地址块必须按块大小对齐</strong>：&#x2F;25 的起点必须是 0 或 128，&#x2F;26 的起点必须是 0、64、128、192，以此类推。</li>
+<li><strong>连续分配、便于汇总</strong>：相邻子网尽量连续，方便后续做 CIDR 路由汇总。</li>
+<li><strong>预留增长空间</strong>：一般预留 10%～20% 的地址，或单独留一个连续块。</li>
+</ol>
+<h3 id="4-8-3-完整规划例题"><a href="#4-8-3-完整规划例题" class="headerlink" title="4.8.3 完整规划例题"></a>4.8.3 完整规划例题</h3><p><strong>需求</strong>：公司申请到 192.168.1.0&#x2F;24，需要满足：</p>
+<ul>
+<li>研发部：100 台主机</li>
+<li>市场部：50 台主机</li>
+<li>财务部：25 台主机</li>
+<li>行政部：10 台主机</li>
+<li>R1—R2 互联网段：2 个地址</li>
+<li>R1—R3 互联网段：2 个地址</li>
+<li>预留未来扩展</li>
+</ul>
+<p><strong>第一步：按需求从大到小排序并确定掩码</strong></p>
+<table>
+<thead>
+<tr>
+<th>部门&#x2F;链路</th>
+<th>需求</th>
+<th>主机位</th>
+<th>前缀</th>
+<th>掩码</th>
+<th>可用数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>研发部</td>
+<td>100</td>
+<td>7</td>
+<td>&#x2F;25</td>
+<td>255.255.255.128</td>
+<td>126</td>
+</tr>
+<tr>
+<td>市场部</td>
+<td>50</td>
+<td>6</td>
+<td>&#x2F;26</td>
+<td>255.255.255.192</td>
+<td>62</td>
+</tr>
+<tr>
+<td>财务部</td>
+<td>25</td>
+<td>5</td>
+<td>&#x2F;27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+</tr>
+<tr>
+<td>行政部</td>
+<td>10</td>
+<td>4</td>
+<td>&#x2F;28</td>
+<td>255.255.255.240</td>
+<td>14</td>
+</tr>
+<tr>
+<td>R1—R2</td>
+<td>2</td>
+<td>2</td>
+<td>&#x2F;30</td>
+<td>255.255.255.252</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R1—R3</td>
+<td>2</td>
+<td>2</td>
+<td>&#x2F;30</td>
+<td>255.255.255.252</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p><strong>第二步：从 192.168.1.0 开始顺序切块</strong></p>
+<table>
+<thead>
+<tr>
+<th>部门&#x2F;链路</th>
+<th>网络地址</th>
+<th>可用范围</th>
+<th>广播地址</th>
+<th>掩码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>研发部</td>
+<td>192.168.1.0&#x2F;25</td>
+<td>.1 ～ .126</td>
+<td>.127</td>
+<td>&#x2F;25</td>
+</tr>
+<tr>
+<td>市场部</td>
+<td>192.168.1.128&#x2F;26</td>
+<td>.129 ～ .190</td>
+<td>.191</td>
+<td>&#x2F;26</td>
+</tr>
+<tr>
+<td>财务部</td>
+<td>192.168.1.192&#x2F;27</td>
+<td>.193 ～ .222</td>
+<td>.223</td>
+<td>&#x2F;27</td>
+</tr>
+<tr>
+<td>行政部</td>
+<td>192.168.1.224&#x2F;28</td>
+<td>.225 ～ .238</td>
+<td>.239</td>
+<td>&#x2F;28</td>
+</tr>
+<tr>
+<td>R1—R2</td>
+<td>192.168.1.240&#x2F;30</td>
+<td>.241 ～ .242</td>
+<td>.243</td>
+<td>&#x2F;30</td>
+</tr>
+<tr>
+<td>R1—R3</td>
+<td>192.168.1.244&#x2F;30</td>
+<td>.245 ～ .246</td>
+<td>.247</td>
+<td>&#x2F;30</td>
+</tr>
+<tr>
+<td>预留</td>
+<td>192.168.1.248&#x2F;29</td>
+<td>.249 ～ .254</td>
+<td>.255</td>
+<td>&#x2F;29</td>
+</tr>
+</tbody></table>
+<p><strong>第三步：校验</strong></p>
+<ul>
+<li>各网段首尾相接、无重叠：.0—.127、.128—.191、.192—.223、.224—.239、.240—.243、.244—.247、.248—.255，完整覆盖 &#x2F;24。</li>
+<li>每个网段可用地址数均满足需求。</li>
+<li>所有网段都在 192.168.1.0&#x2F;24 内，可汇总成一条 192.168.1.0&#x2F;24 路由。</li>
+</ul>
+<h3 id="4-8-4-与等长划分的对比"><a href="#4-8-4-与等长划分的对比" class="headerlink" title="4.8.4 与等长划分的对比"></a>4.8.4 与等长划分的对比</h3><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>掩码</th>
+<th>可支持 100 台主机</th>
+<th>互联网段浪费</th>
+<th>地址利用率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>等长 &#x2F;27</td>
+<td>全部 &#x2F;27</td>
+<td>否（需跨 4 个子网）</td>
+<td>每段浪费 28 个</td>
+<td>低</td>
+</tr>
+<tr>
+<td>等长 &#x2F;25</td>
+<td>全部 &#x2F;25</td>
+<td>是</td>
+<td>每段浪费 126 个</td>
+<td>很低</td>
+</tr>
+<tr>
+<td>VLSM</td>
+<td>按需 &#x2F;25～&#x2F;30</td>
+<td>是</td>
+<td>仅浪费 0～2 个</td>
+<td>高</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>结论：<strong>VLSM 的核心思想是”按需分配、大块给大网、小块给小网”</strong>，这是企业网地址规划的标准做法。</p>
+</blockquote>
+<hr>
+<h2 id="4-9-CIDR-无类域间路由与路由汇总"><a href="#4-9-CIDR-无类域间路由与路由汇总" class="headerlink" title="4.9 CIDR 无类域间路由与路由汇总"></a>4.9 CIDR 无类域间路由与路由汇总</h2><h3 id="4-9-1-CIDR-是什么"><a href="#4-9-1-CIDR-是什么" class="headerlink" title="4.9.1 CIDR 是什么"></a>4.9.1 CIDR 是什么</h3><p>CIDR（Classless Inter-Domain Routing，无类域间路由）打破了 A&#x2F;B&#x2F;C 类的固定边界，允许使用任意长度的前缀（如 &#x2F;22、&#x2F;13），并支持把多条连续的网络路由<strong>聚合成一条</strong>，称为路由汇总（Route Summarization）或路由聚合。</p>
+<p>CIDR 带来两个好处：</p>
+<ol>
+<li><strong>减小路由表规模</strong>：把 4 条 &#x2F;24 汇总成 1 条 &#x2F;22，骨干路由器表项大幅减少。</li>
+<li><strong>提高地址利用率</strong>：可以按实际需求分配任意大小的地址块，而不是必须整 A、整 B、整 C。</li>
+</ol>
+<h3 id="4-9-2-路由汇总的计算步骤"><a href="#4-9-2-路由汇总的计算步骤" class="headerlink" title="4.9.2 路由汇总的计算步骤"></a>4.9.2 路由汇总的计算步骤</h3><p><strong>第一步</strong>：把要汇总的网段写成二进制，重点看”变化的那个字节”。</p>
+<p><strong>第二步</strong>：找出所有网段<strong>共同的前缀位数</strong>，从第一个不同的比特开始截断。</p>
+<p><strong>第三步</strong>：新的掩码长度 &#x3D; 共同前缀长度；网络地址 &#x3D; 保留共同前缀、其余位清零。</p>
+<p><strong>第四步</strong>：验证汇总后的网段是否<strong>恰好覆盖</strong>所有子网，且没有多覆盖不属于自己的地址（多覆盖会造成黑洞）。</p>
+<h3 id="4-9-3-汇总例题"><a href="#4-9-3-汇总例题" class="headerlink" title="4.9.3 汇总例题"></a>4.9.3 汇总例题</h3><p><strong>例题 1</strong>：汇总 192.168.0.0&#x2F;24、192.168.1.0&#x2F;24、192.168.2.0&#x2F;24、192.168.3.0&#x2F;24。</p>
+<p>第三字节的二进制：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0 → 00000000</span><br><span class="line">1 → 00000001</span><br><span class="line">2 → 00000010</span><br><span class="line">3 → 00000011</span><br></pre></td></tr></table></figure>
+
+<p>四个值的前 6 位都是 000000，只有最后 2 位变化，因此共同前缀为 8 + 8 + 6 &#x3D; 22 位。</p>
+<p>汇总结果：<strong>192.168.0.0&#x2F;22</strong>（掩码 255.255.252.0），覆盖 192.168.0.0～192.168.3.255。</p>
+<p><strong>例题 2</strong>：汇总 172.16.8.0&#x2F;24 ～ 172.16.11.0&#x2F;24。</p>
+<p>第三字节 8、9、10、11 的二进制：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">8  → 00001000</span><br><span class="line">9  → 00001001</span><br><span class="line">10 → 00001010</span><br><span class="line">11 → 00001011</span><br></pre></td></tr></table></figure>
+
+<p>前 6 位相同（000010），变化在后面 2 位 → 前缀 16 + 6 &#x3D; 22。</p>
+<p>汇总结果：<strong>172.16.8.0&#x2F;22</strong>。</p>
+<p><strong>例题 3</strong>：汇总 10.1.4.0&#x2F;24 ～ 10.1.7.0&#x2F;24。</p>
+<p>第三字节 4～7 的二进制前 6 位相同 → 汇总为 <strong>10.1.4.0&#x2F;22</strong>。</p>
+<p><strong>例题 4（不能直接汇总的情况）</strong>：192.168.1.0&#x2F;24 与 192.168.2.0&#x2F;24。</p>
+<p>1 和 2 的二进制为 00000001、00000010，在最后一位就不同，若要汇总到 &#x2F;23，会得到 192.168.0.0&#x2F;23（覆盖 0 和 1）或 192.168.2.0&#x2F;23（覆盖 2 和 3），都无法只覆盖 1 和 2。此时只能汇总成 &#x2F;22（192.168.0.0&#x2F;22），但这会把 192.168.0.0&#x2F;24 和 192.168.3.0&#x2F;24 也包含进来。若这两个网段不属于本网络，就会产生<strong>路由黑洞</strong>。</p>
+<h3 id="4-9-4-汇总的注意事项"><a href="#4-9-4-汇总的注意事项" class="headerlink" title="4.9.4 汇总的注意事项"></a>4.9.4 汇总的注意事项</h3><table>
+<thead>
+<tr>
+<th>注意事项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>必须连续</td>
+<td>不连续的网段无法精确汇总</td>
+</tr>
+<tr>
+<td>必须对齐</td>
+<td>起始地址要落在汇总块的边界上</td>
+</tr>
+<tr>
+<td>避免过度汇总</td>
+<td>覆盖了不属于自己的地址会丢包（黑洞）</td>
+</tr>
+<tr>
+<td>防环</td>
+<td>可在汇总路由器上配置指向 NULL0 的汇总路由，防止明细路由缺失时产生环路</td>
+</tr>
+<tr>
+<td>最长匹配</td>
+<td>汇总路由与明细路由共存时，路由器优先选择更精确的明细路由</td>
+</tr>
+</tbody></table>
+<p>华为设备上配置指向 NULL0 的汇总路由示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在汇总路由器上防止路由环路：将汇总网段指向 NULL0</span></span><br><span class="line">ip route-static 192.168.0.0 255.255.252.0 NULL0</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="4-10-默认网关"><a href="#4-10-默认网关" class="headerlink" title="4.10 默认网关"></a>4.10 默认网关</h2><h3 id="4-10-1-同网段与跨网段通信"><a href="#4-10-1-同网段与跨网段通信" class="headerlink" title="4.10.1 同网段与跨网段通信"></a>4.10.1 同网段与跨网段通信</h3><ul>
+<li><strong>同网段</strong>：主机用自己的掩码算出目的网络地址与自己相同，于是直接在二层广播域内 ARP 请求目的 IP 的 MAC，把帧直接发给对方，不经过网关。</li>
+<li><strong>跨网段</strong>：主机发现目的网络与自己不同，于是把数据包发给<strong>默认网关</strong>。此时目的 IP 仍然是最终主机，但目的 MAC 是网关接口的 MAC。</li>
+</ul>
+<h3 id="4-10-2-网关如何工作"><a href="#4-10-2-网关如何工作" class="headerlink" title="4.10.2 网关如何工作"></a>4.10.2 网关如何工作</h3><p>以 PC1（192.168.1.10&#x2F;24，网关 192.168.1.1）访问 PC2（192.168.2.10&#x2F;24）为例：</p>
+<ol>
+<li>PC1 判断 192.168.2.10 与自己不同网段，查本机路由表，命中默认路由 0.0.0.0&#x2F;0 → 下一跳 192.168.1.1。</li>
+<li>PC1 在 ARP 表中查 192.168.1.1 的 MAC；若没有，发送 ARP 请求。</li>
+<li>PC1 封装帧：源 MAC &#x3D; PC1，目的 MAC &#x3D; 网关 G0&#x2F;0&#x2F;0 的 MAC；源 IP &#x3D; 192.168.1.10，目的 IP &#x3D; 192.168.2.10。</li>
+<li>路由器收到帧，拆掉二层头，查路由表发现有 192.168.2.0&#x2F;24 直连 G0&#x2F;0&#x2F;1，于是重新封装：源 MAC &#x3D; G0&#x2F;0&#x2F;1，目的 MAC &#x3D; PC2（ARP 获得），IP 头不变（TTL 减 1）。</li>
+<li>PC2 收到后，回包过程对称：PC2 的网关是 192.168.2.1，先把回包交给 R1，再由 R1 转回 PC1。</li>
+</ol>
+<blockquote>
+<p>关键记忆：<strong>IP 地址端到端不变，MAC 地址逐跳改变；跨网段时目的 MAC 是网关，不是最终主机。</strong></p>
+</blockquote>
+<h3 id="4-10-3-网关配置错误的典型现象"><a href="#4-10-3-网关配置错误的典型现象" class="headerlink" title="4.10.3 网关配置错误的典型现象"></a>4.10.3 网关配置错误的典型现象</h3><table>
+<thead>
+<tr>
+<th>错误</th>
+<th>现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>没配网关</td>
+<td>只能 ping 通同网段，跨网段全部超时</td>
+</tr>
+<tr>
+<td>网关写成其他网段</td>
+<td>主机无法 ARP 到网关，跨网段不通</td>
+</tr>
+<tr>
+<td>网关地址与本机不在同一子网</td>
+<td>同上，且系统可能提示”默认网关不在同一网段”</td>
+</tr>
+<tr>
+<td>网关设备接口 down</td>
+<td>主机 ARP 网关失败，跨网段不通</td>
+</tr>
+<tr>
+<td>配了多个网关</td>
+<td>可能从错误接口发出，造成非对称路由</td>
+</tr>
+</tbody></table>
+<p>在 Windows 上可用 <code>ipconfig</code> 查看网关，用 <code>route print</code> 查看 0.0.0.0 默认路由；在华为设备上用 <code>display ip routing-table</code> 查看是否有 0.0.0.0&#x2F;0。</p>
+<hr>
+<h2 id="4-11-ARP-协议"><a href="#4-11-ARP-协议" class="headerlink" title="4.11 ARP 协议"></a>4.11 ARP 协议</h2><h3 id="4-11-1-为什么需要-ARP"><a href="#4-11-1-为什么需要-ARP" class="headerlink" title="4.11.1 为什么需要 ARP"></a>4.11.1 为什么需要 ARP</h3><p>IP 包要在以太网上发送，最终必须封装成以太网帧，而以太网帧需要<strong>目的 MAC 地址</strong>。主机只知道目的 IP，不知道目的 MAC，因此需要一种机制把”IP 地址”解析成”MAC 地址”，这就是 ARP（Address Resolution Protocol，地址解析协议）。</p>
+<p>ARP 只适用于 IPv4；IPv6 使用 NDP（邻居发现协议）完成类似功能。</p>
+<h3 id="4-11-2-ARP-报文格式"><a href="#4-11-2-ARP-报文格式" class="headerlink" title="4.11.2 ARP 报文格式"></a>4.11.2 ARP 报文格式</h3><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>长度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬件类型</td>
+<td>2 字节</td>
+<td>以太网为 1</td>
+</tr>
+<tr>
+<td>协议类型</td>
+<td>2 字节</td>
+<td>IPv4 为 0x0800</td>
+</tr>
+<tr>
+<td>硬件地址长度</td>
+<td>1 字节</td>
+<td>MAC 为 6</td>
+</tr>
+<tr>
+<td>协议地址长度</td>
+<td>1 字节</td>
+<td>IPv4 为 4</td>
+</tr>
+<tr>
+<td>操作码</td>
+<td>2 字节</td>
+<td>1&#x3D;请求，2&#x3D;应答</td>
+</tr>
+<tr>
+<td>发送方 MAC</td>
+<td>6 字节</td>
+<td>请求方&#x2F;应答方 MAC</td>
+</tr>
+<tr>
+<td>发送方 IP</td>
+<td>4 字节</td>
+<td>请求方&#x2F;应答方 IP</td>
+</tr>
+<tr>
+<td>目标 MAC</td>
+<td>6 字节</td>
+<td>请求时为全 0，应答时为请求方 MAC</td>
+</tr>
+<tr>
+<td>目标 IP</td>
+<td>4 字节</td>
+<td>要解析的 IP</td>
+</tr>
+</tbody></table>
+<h3 id="4-11-3-ARP-工作过程（同一网段）"><a href="#4-11-3-ARP-工作过程（同一网段）" class="headerlink" title="4.11.3 ARP 工作过程（同一网段）"></a>4.11.3 ARP 工作过程（同一网段）</h3><p>以 PC1（192.168.1.10）ping PC2（192.168.1.20）为例：</p>
+<ol>
+<li><strong>查缓存</strong>：PC1 先查本机 ARP 表，若有 192.168.1.20 对应的 MAC，直接封装发送。</li>
+<li><strong>发请求（广播）</strong>：若没有，PC1 发送 ARP Request，源 IP&#x2F;MAC 为自己的，目标 IP 为 192.168.1.20，目标 MAC 为全 0；以太网目的 MAC 为 <code>FF-FF-FF-FF-FF-FF</code>（广播）。</li>
+<li><strong>接收与匹配</strong>：同一广播域内所有主机都收到请求，只有 IP 等于 192.168.1.20 的主机发现目标 IP 与自己一致，才进行处理；其他主机丢弃。</li>
+<li><strong>发应答（单播）</strong>：PC2 把 PC1 的 IP&#x2F;MAC 记入自己的 ARP 表，然后单播回复 ARP Reply，携带自己的 MAC。</li>
+<li><strong>写入缓存</strong>：PC1 收到应答，把 192.168.1.20 ↔ PC2 MAC 写入 ARP 表，随后正常发送数据。</li>
+</ol>
+<p><strong>跨网段时</strong>：PC1 不会 ARP 最终目的 IP，而是 ARP <strong>默认网关</strong>的 IP，因为帧只需要送到网关。</p>
+<h3 id="4-11-4-ARP-表与老化"><a href="#4-11-4-ARP-表与老化" class="headerlink" title="4.11.4 ARP 表与老化"></a>4.11.4 ARP 表与老化</h3><p>华为设备动态学习到的 ARP 表项默认老化时间为 <strong>1200 秒（20 分钟）</strong>。老化是为了适应网络变化（如主机换网卡、IP 被重新分配），避免表项长期失效。</p>
+<p>ARP 表项类型：</p>
+<ul>
+<li><strong>D（Dynamic）</strong>：动态学习，会老化。</li>
+<li><strong>S（Static）</strong>：手工配置，不会老化（除非删除）。</li>
+<li><strong>I（Interface）</strong>：接口自身的 ARP 表项。</li>
+</ul>
+<h3 id="4-11-5-ARP-相关命令"><a href="#4-11-5-ARP-相关命令" class="headerlink" title="4.11.5 ARP 相关命令"></a>4.11.5 ARP 相关命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看全部 ARP 表项</span></span><br><span class="line">display arp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看所有 ARP 表项（含详细信息）</span></span><br><span class="line">display arp all</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只查看某个接口学习到的 ARP</span></span><br><span class="line">display arp interface GigabitEthernet0/0/0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 ARP 报文统计信息</span></span><br><span class="line">display arp statistics all</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手工配置静态 ARP（IP + MAC），防止 ARP 欺骗或固定服务器映射</span></span><br><span class="line">arp static 192.168.1.100 5489-98c1-1234</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除某条静态 ARP</span></span><br><span class="line">undo arp static 192.168.1.100 5489-98c1-1234</span><br><span class="line"></span><br><span class="line"><span class="comment"># 清除动态 ARP 表项（排障时使用，生产环境慎用）</span></span><br><span class="line">reset arp dynamic</span><br></pre></td></tr></table></figure>
+
+<p><code>display arp</code> 典型输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">IP ADDRESS      MAC ADDRESS     EXPIRE(M) TYPE        INTERFACE   VPN-INSTANCE</span><br><span class="line">------------------------------------------------------------------------------</span><br><span class="line">192.168.1.1     00e0-fc12-3456            I         GigabitEthernet0/0/0</span><br><span class="line">192.168.1.10    5489-98a1-2345  18        D         GigabitEthernet0/0/0</span><br><span class="line">192.168.1.20    5489-98b2-3456  20        D         GigabitEthernet0/0/0</span><br><span class="line">------------------------------------------------------------------------------</span><br><span class="line">Total:3         Dynamic:2       Static:0    Interface:1</span><br></pre></td></tr></table></figure>
+
+<p>字段含义：</p>
+<ul>
+<li><strong>EXPIRE(M)</strong>：剩余老化时间（分钟），静态和接口表项为空。</li>
+<li><strong>TYPE</strong>：D 动态、S 静态、I 接口。</li>
+<li><strong>INTERFACE</strong>：学习到该 ARP 的接口。</li>
+</ul>
+<h3 id="4-11-6-免费-ARP（Gratuitous-ARP）"><a href="#4-11-6-免费-ARP（Gratuitous-ARP）" class="headerlink" title="4.11.6 免费 ARP（Gratuitous ARP）"></a>4.11.6 免费 ARP（Gratuitous ARP）</h3><p>免费 ARP 是一种特殊的 ARP 报文：<strong>源 IP 和目标 IP 都是自己的 IP</strong>，以广播方式发出。它有两个作用：</p>
+<ol>
+<li><strong>IP 地址冲突检测</strong>：主机启动或配置 IP 后发送免费 ARP，若收到应答，说明网络中已有人使用该 IP。</li>
+<li><strong>刷新邻居缓存</strong>：当网关 MAC 变化（如主备切换、网卡更换）时，通过免费 ARP 通知全网更新 ARP 表，避免流量发往旧 MAC。</li>
+</ol>
+<p>在 VRRP 主备切换、服务器更换网卡等场景中经常能看到免费 ARP。</p>
+<h3 id="4-11-7-代理-ARP（Proxy-ARP）"><a href="#4-11-7-代理-ARP（Proxy-ARP）" class="headerlink" title="4.11.7 代理 ARP（Proxy ARP）"></a>4.11.7 代理 ARP（Proxy ARP）</h3><p>当主机 A 与主机 B 在同一”逻辑网段”但被路由器隔开（例如掩码配置不一致），或者路由器需要代替其他网段主机应答 ARP 时，可以启用代理 ARP。</p>
+<p>工作原理：路由器收到 ARP 请求后，若发现自己有到达目标 IP 的路由，且不是本接口地址，就用自己的 MAC 代替目标主机回复 ARP 应答，之后由路由器转发数据。</p>
+<p>华为接口下开启代理 ARP：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入接口视图</span></span><br><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 开启代理 ARP</span></span><br><span class="line">arp-proxy <span class="built_in">enable</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：代理 ARP 会扩大二层可达范围，也可能被攻击者利用，生产环境应谨慎使用，优先通过正确的掩码和网关配置解决。</p>
+</blockquote>
+<hr>
+<h2 id="4-12-ICMP-协议"><a href="#4-12-ICMP-协议" class="headerlink" title="4.12 ICMP 协议"></a>4.12 ICMP 协议</h2><h3 id="4-12-1-ICMP-的作用与封装"><a href="#4-12-1-ICMP-的作用与封装" class="headerlink" title="4.12.1 ICMP 的作用与封装"></a>4.12.1 ICMP 的作用与封装</h3><p>ICMP（Internet Control Message Protocol，互联网控制消息协议）用于在 IP 网络中传递<strong>差错报告</strong>和<strong>控制信息</strong>。它直接封装在 IP 报文中，IP 头部的协议号为 <strong>1</strong>。</p>
+<p>ICMP 不是传输层协议，不提供端口，也不保证可靠交付，它只是网络层的”辅助工具”。</p>
+<p>ICMP 报文基本格式：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>长度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Type（类型）</td>
+<td>1 字节</td>
+<td>区分报文大类</td>
+</tr>
+<tr>
+<td>Code（代码）</td>
+<td>1 字节</td>
+<td>进一步细分原因</td>
+</tr>
+<tr>
+<td>Checksum（校验和）</td>
+<td>2 字节</td>
+<td>校验整个 ICMP 报文</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>4 字节</td>
+<td>依类型不同含义不同（如标识符、序列号）</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>可变</td>
+<td>差错报文携带原始 IP 头 + 8 字节数据</td>
+</tr>
+</tbody></table>
+<h3 id="4-12-2-常见-ICMP-类型"><a href="#4-12-2-常见-ICMP-类型" class="headerlink" title="4.12.2 常见 ICMP 类型"></a>4.12.2 常见 ICMP 类型</h3><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Code</th>
+<th>名称</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>Echo Reply</td>
+<td>ping 应答</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>Network Unreachable</td>
+<td>网络不可达</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Host Unreachable</td>
+<td>主机不可达</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>Port Unreachable</td>
+<td>端口不可达</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>Redirect</td>
+<td>重定向，告知更优网关</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0</td>
+<td>Echo Request</td>
+<td>ping 请求</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0</td>
+<td>Time Exceeded</td>
+<td>TTL 超时，tracert 的基础</td>
+</tr>
+<tr>
+<td>13&#x2F;14</td>
+<td>0</td>
+<td>Timestamp Request&#x2F;Reply</td>
+<td>时间戳请求&#x2F;应答</td>
+</tr>
+</tbody></table>
+<h3 id="4-12-3-ping-的工作原理"><a href="#4-12-3-ping-的工作原理" class="headerlink" title="4.12.3 ping 的工作原理"></a>4.12.3 ping 的工作原理</h3><ol>
+<li>源主机构造 ICMP Echo Request（Type 8，Code 0），携带标识符、序列号和可选数据。</li>
+<li>封装进 IP 包，按路由表转发到目的主机。</li>
+<li>目的主机收到后，构造 ICMP Echo Reply（Type 0，Code 0），把请求中的数据原样带回。</li>
+<li>源主机收到应答，计算往返时间 RTT，并统计丢包率。</li>
+</ol>
+<p>ping 输出中的关键字段：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">Ping 192.168.2.10: 56 data bytes, press CTRL_C to break</span><br><span class="line">Reply from 192.168.2.10: bytes=56 Sequence=1 ttl=254 time=30 ms</span><br><span class="line">Reply from 192.168.2.10: bytes=56 Sequence=2 ttl=254 time=20 ms</span><br><span class="line">Reply from 192.168.2.10: bytes=56 Sequence=3 ttl=254 time=20 ms</span><br><span class="line">Reply from 192.168.2.10: bytes=56 Sequence=4 ttl=254 time=30 ms</span><br><span class="line">Reply from 192.168.2.10: bytes=56 Sequence=5 ttl=254 time=20 ms</span><br><span class="line"></span><br><span class="line">--- 192.168.2.10 ping statistics ---</span><br><span class="line">    5 packet(s) transmitted</span><br><span class="line">    5 packet(s) received</span><br><span class="line">    0.00% packet loss</span><br><span class="line">    round-trip min/avg/max = 20/24/30 ms</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>bytes</strong>：ICMP 数据长度（华为默认 56 字节）。</li>
+<li><strong>Sequence</strong>：序列号，用于匹配请求与应答。</li>
+<li><strong>ttl</strong>：应答包的剩余 TTL，可粗略推断跳数。</li>
+<li><strong>time</strong>：往返时延。</li>
+<li><strong>packet loss</strong>：丢包率。</li>
+<li><strong>min&#x2F;avg&#x2F;max</strong>：最小时延&#x2F;平均时延&#x2F;最大时延。</li>
+</ul>
+<h3 id="4-12-4-tracert-的工作原理"><a href="#4-12-4-tracert-的工作原理" class="headerlink" title="4.12.4 tracert 的工作原理"></a>4.12.4 tracert 的工作原理</h3><p>tracert（traceroute）利用 TTL 逐跳递减的特性，探测数据包经过的每一台路由器：</p>
+<ol>
+<li>源主机发送 TTL &#x3D; 1 的探测包。</li>
+<li>第一跳路由器收到后 TTL 减为 0，丢弃并回送 ICMP Time Exceeded（Type 11），源主机由此得知第一跳地址。</li>
+<li>源主机再发送 TTL &#x3D; 2 的包，第二跳路由器超时并回送 ICMP，得知第二跳地址。</li>
+<li>依次递增 TTL，直到到达目的主机。目的主机回送 Echo Reply（或端口不可达），探测结束。</li>
+</ol>
+<p>tracert 输出示例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">traceroute to 192.168.2.10, max hops: 30, packet length: 40, press CTRL_C to break</span><br><span class="line"> 1  192.168.1.1    10 ms  10 ms  10 ms</span><br><span class="line"> 2  192.168.2.10   20 ms  20 ms  20 ms</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：如果中间设备禁用了 ICMP 或配置了 ACL 不回应，tracert 会出现 <code>* * *</code>，但不代表链路一定不通。</p>
+</blockquote>
+<h3 id="4-12-5-常用-ping-tracert-命令"><a href="#4-12-5-常用-ping-tracert-命令" class="headerlink" title="4.12.5 常用 ping&#x2F;tracert 命令"></a>4.12.5 常用 ping&#x2F;tracert 命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 基本 ping</span></span><br><span class="line">ping 192.168.2.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定发送次数为 5 次</span></span><br><span class="line">ping -c 5 192.168.2.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定源地址（多接口设备排障时非常有用）</span></span><br><span class="line">ping -a 192.168.1.1 192.168.2.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定报文大小：1472 + 8(ICMP) + 20(IP) = 1500，用于测试 MTU</span></span><br><span class="line">ping -s 1472 192.168.2.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 不进行域名解析（加快速度）</span></span><br><span class="line">ping -n 192.168.2.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 基本 tracert</span></span><br><span class="line">tracert 192.168.2.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 限制最大跳数为 5</span></span><br><span class="line">tracert -m 5 192.168.2.10</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-12-6-用-ping-结果快速定位故障"><a href="#4-12-6-用-ping-结果快速定位故障" class="headerlink" title="4.12.6 用 ping 结果快速定位故障"></a>4.12.6 用 ping 结果快速定位故障</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Request time out</code></td>
+<td>路由缺失、网关错误、防火墙丢弃、对端关机</td>
+</tr>
+<tr>
+<td><code>Destination host unreachable</code></td>
+<td>本机 ARP 不到网关，或路由器无法到达目的网段</td>
+</tr>
+<tr>
+<td><code>TTL expired in transit</code></td>
+<td>路由环路，或 TTL 设置过小</td>
+</tr>
+<tr>
+<td>时通时不通</td>
+<td>链路质量差、ARP 冲突、双网关、STP 抖动</td>
+</tr>
+<tr>
+<td>能 ping 通 IP 但业务不通</td>
+<td>上层端口&#x2F;应用问题，或 ACL 只放通 ICMP</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="4-13-IP-地址规划综合实例"><a href="#4-13-IP-地址规划综合实例" class="headerlink" title="4.13 IP 地址规划综合实例"></a>4.13 IP 地址规划综合实例</h2><h3 id="4-13-1-需求描述"><a href="#4-13-1-需求描述" class="headerlink" title="4.13.1 需求描述"></a>4.13.1 需求描述</h3><p>某园区网申请到 <strong>10.10.0.0&#x2F;16</strong>，需要为以下区域规划地址，并要求最终能汇总为一条路由：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>主机数需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>教学区</td>
+<td>500</td>
+</tr>
+<tr>
+<td>办公区</td>
+<td>200</td>
+</tr>
+<tr>
+<td>宿舍区</td>
+<td>100</td>
+</tr>
+<tr>
+<td>实验区</td>
+<td>50</td>
+</tr>
+<tr>
+<td>服务器区</td>
+<td>20</td>
+</tr>
+<tr>
+<td>网络管理</td>
+<td>10</td>
+</tr>
+<tr>
+<td>核心—汇聚互联网段</td>
+<td>2</td>
+</tr>
+<tr>
+<td>预留</td>
+<td>——</td>
+</tr>
+</tbody></table>
+<h3 id="4-13-2-规划过程"><a href="#4-13-2-规划过程" class="headerlink" title="4.13.2 规划过程"></a>4.13.2 规划过程</h3><p>按”从大到小”依次分配：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>主机位</th>
+<th>前缀</th>
+<th>网络地址</th>
+<th>可用范围</th>
+<th>广播地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>教学区</td>
+<td>9</td>
+<td>&#x2F;23</td>
+<td>10.10.0.0&#x2F;23</td>
+<td>10.10.0.1 ～ 10.10.1.254</td>
+<td>10.10.1.255</td>
+</tr>
+<tr>
+<td>办公区</td>
+<td>8</td>
+<td>&#x2F;24</td>
+<td>10.10.2.0&#x2F;24</td>
+<td>10.10.2.1 ～ 10.10.2.254</td>
+<td>10.10.2.255</td>
+</tr>
+<tr>
+<td>宿舍区</td>
+<td>7</td>
+<td>&#x2F;25</td>
+<td>10.10.3.0&#x2F;25</td>
+<td>10.10.3.1 ～ 10.10.3.126</td>
+<td>10.10.3.127</td>
+</tr>
+<tr>
+<td>实验区</td>
+<td>6</td>
+<td>&#x2F;26</td>
+<td>10.10.3.128&#x2F;26</td>
+<td>10.10.3.129 ～ 10.10.3.190</td>
+<td>10.10.3.191</td>
+</tr>
+<tr>
+<td>服务器区</td>
+<td>5</td>
+<td>&#x2F;27</td>
+<td>10.10.3.192&#x2F;27</td>
+<td>10.10.3.193 ～ 10.10.3.222</td>
+<td>10.10.3.223</td>
+</tr>
+<tr>
+<td>互联网段</td>
+<td>2</td>
+<td>&#x2F;30</td>
+<td>10.10.3.224&#x2F;30</td>
+<td>10.10.3.225 ～ 10.10.3.226</td>
+<td>10.10.3.227</td>
+</tr>
+<tr>
+<td>网络管理</td>
+<td>4</td>
+<td>&#x2F;28</td>
+<td>10.10.3.232&#x2F;28</td>
+<td>10.10.3.233 ～ 10.10.3.238</td>
+<td>10.10.3.239</td>
+</tr>
+<tr>
+<td>预留</td>
+<td>——</td>
+<td>&#x2F;29</td>
+<td>10.10.3.240&#x2F;29</td>
+<td>10.10.3.241 ～ 10.10.3.246</td>
+<td>10.10.3.247</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注意：10.10.3.228&#x2F;30 也是一个可用块，此处为了整齐跳到 .232；实际规划中可把 .228&#x2F;30 也纳入预留。</p>
+</blockquote>
+<h3 id="4-13-3-汇总验证"><a href="#4-13-3-汇总验证" class="headerlink" title="4.13.3 汇总验证"></a>4.13.3 汇总验证</h3><p>上述所有网段都落在 <strong>10.10.0.0 ～ 10.10.3.255</strong> 范围内，即 <strong>10.10.0.0&#x2F;22</strong>（掩码 255.255.252.0）。</p>
+<p>计算：第三字节 0、1、2、3 的二进制前 6 位相同，因此前缀为 8 + 8 + 6 &#x3D; 22。</p>
+<p>在核心路由器上向外通告汇总路由：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 向外部通告园区汇总路由</span></span><br><span class="line">ip route-static 10.10.0.0 255.255.252.0 10.10.3.226</span><br><span class="line"></span><br><span class="line"><span class="comment"># 为防止明细路由缺失导致环路，可在汇总路由器上配置 NULL0 路由</span></span><br><span class="line">ip route-static 10.10.0.0 255.255.252.0 NULL0</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="4-14-实验一：子网划分与基础-IP-配置"><a href="#4-14-实验一：子网划分与基础-IP-配置" class="headerlink" title="4.14 实验一：子网划分与基础 IP 配置"></a>4.14 实验一：子网划分与基础 IP 配置</h2><h3 id="4-14-1-拓扑说明"><a href="#4-14-1-拓扑说明" class="headerlink" title="4.14.1 拓扑说明"></a>4.14.1 拓扑说明</h3><p>三台路由器串联，模拟两个分支通过一台中间路由器互联。使用 eNSP 中的 AR2220 路由器。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">PC1 ---- R1 ---- R2 ---- R3 ---- PC2</span><br><span class="line">        G0/0/0   G0/0/0  G0/0/1  G0/0/0</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>掩码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.1.1</td>
+<td>255.255.255.0</td>
+<td>连接 R2</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack0</td>
+<td>10.1.1.1</td>
+<td>255.255.255.255</td>
+<td>模拟 R1 业务网段</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.1.2</td>
+<td>255.255.255.0</td>
+<td>连接 R1</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>192.168.2.1</td>
+<td>255.255.255.0</td>
+<td>连接 R3</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.2.2</td>
+<td>255.255.255.0</td>
+<td>连接 R2</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>LoopBack0</td>
+<td>10.3.3.3</td>
+<td>255.255.255.255</td>
+<td>模拟 R3 业务网段</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>Ethernet0&#x2F;0&#x2F;1</td>
+<td>192.168.1.10</td>
+<td>255.255.255.0</td>
+<td>网关 192.168.1.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>Ethernet0&#x2F;0&#x2F;1</td>
+<td>192.168.2.10</td>
+<td>255.255.255.0</td>
+<td>网关 192.168.2.1</td>
+</tr>
+</tbody></table>
+<h3 id="4-14-2-配置思路"><a href="#4-14-2-配置思路" class="headerlink" title="4.14.2 配置思路"></a>4.14.2 配置思路</h3><ol>
+<li>为每台路由器修改主机名，便于识别。</li>
+<li>按规划为物理接口配置 IP 地址和掩码。</li>
+<li>配置 LoopBack0 接口，模拟稳定的业务网段（LoopBack 永不 down）。</li>
+<li>配置静态路由，使两端网段互通（静态路由在第 5 章详细讲解，此处照抄即可）。</li>
+<li>配置 PC 的 IP、掩码、网关。</li>
+<li>用 <code>display ip interface brief</code>、<code>display arp</code>、<code>ping</code>、<code>tracert</code> 验证。</li>
+</ol>
+<h3 id="4-14-3-逐台设备完整配置"><a href="#4-14-3-逐台设备完整配置" class="headerlink" title="4.14.3 逐台设备完整配置"></a>4.14.3 逐台设备完整配置</h3><p><strong>R1：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置互联接口</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 192.168.1.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 LoopBack 业务网段</span></span><br><span class="line">[R1] interface LoopBack0</span><br><span class="line">[R1-LoopBack0] ip address 10.1.1.1 255.255.255.255</span><br><span class="line">[R1-LoopBack0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 去往 192.168.2.0/24 和 10.3.3.3 的静态路由，下一跳为 R2</span></span><br><span class="line">[R1] ip route-static 192.168.2.0 255.255.255.0 192.168.1.2</span><br><span class="line">[R1] ip route-static 10.3.3.3 255.255.255.255 192.168.1.2</span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 192.168.1.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/1</span><br><span class="line">[R2-GigabitEthernet0/0/1] ip address 192.168.2.1 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 192.168.1.0/24 与 192.168.2.0/24 都是直连网段，无需静态路由</span></span><br><span class="line">[R2] quit</span><br><span class="line">&lt;R2&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R3：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R3</span><br><span class="line"></span><br><span class="line">[R3] interface GigabitEthernet0/0/0</span><br><span class="line">[R3-GigabitEthernet0/0/0] ip address 192.168.2.2 255.255.255.0</span><br><span class="line">[R3-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R3-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R3] interface LoopBack0</span><br><span class="line">[R3-LoopBack0] ip address 10.3.3.3 255.255.255.255</span><br><span class="line">[R3-LoopBack0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 回程路由：去往 192.168.1.0/24 和 10.1.1.1</span></span><br><span class="line">[R3] ip route-static 192.168.1.0 255.255.255.0 192.168.2.1</span><br><span class="line">[R3] ip route-static 10.1.1.1 255.255.255.255 192.168.2.1</span><br><span class="line">[R3] quit</span><br><span class="line">&lt;R3&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 配置（eNSP 图形界面）</strong>：</p>
+<ul>
+<li>PC1：IP 192.168.1.10，子网掩码 255.255.255.0，网关 192.168.1.1。</li>
+<li>PC2：IP 192.168.2.10，子网掩码 255.255.255.0，网关 192.168.2.1。</li>
+</ul>
+<h3 id="4-14-4-验证命令及预期输出"><a href="#4-14-4-验证命令及预期输出" class="headerlink" title="4.14.4 验证命令及预期输出"></a>4.14.4 验证命令及预期输出</h3><p><strong>（1）查看接口 IP 状态</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip interface brief</span><br></pre></td></tr></table></figure>
+
+<p>预期输出（节选）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Interface                         IP Address/Mask      Physical   Protocol</span><br><span class="line">GigabitEthernet0/0/0              192.168.1.1/24       up         up</span><br><span class="line">LoopBack0                         10.1.1.1/32          up         up(s)</span><br></pre></td></tr></table></figure>
+
+<p>Physical 为 up、Protocol 为 up 才表示接口可用。</p>
+<p><strong>（2）查看路由表</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>预期关键表项：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">        0.0.0.0/0   Static  60   0          RD    192.168.1.2     GigabitEthernet0/0/0   # 若配置了默认路由</span><br><span class="line">   10.1.1.1/32      Direct  0    0           D    127.0.0.1       LoopBack0</span><br><span class="line">   10.3.3.3/32      Static  60   0          RD    192.168.1.2     GigabitEthernet0/0/0</span><br><span class="line">  192.168.1.0/24    Direct  0    0           D    192.168.1.1     GigabitEthernet0/0/0</span><br><span class="line">  192.168.1.1/32    Direct  0    0           D    127.0.0.1       GigabitEthernet0/0/0</span><br><span class="line">192.168.2.0/24      Static  60   0          RD    192.168.1.2     GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p><strong>（3）查看 ARP 表</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display arp</span><br></pre></td></tr></table></figure>
+
+<p>预期能看到 192.168.1.2 对应的 R2 接口 MAC，类型为 D。</p>
+<p><strong>（4）连通性测试</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 从 R1 ping R3 的 LoopBack</span></span><br><span class="line">[R1] ping 10.3.3.3</span><br><span class="line"></span><br><span class="line"><span class="comment"># 从 PC1 ping PC2（在 PC 命令行中执行）</span></span><br><span class="line">ping 192.168.2.10</span><br></pre></td></tr></table></figure>
+
+<p>预期 <code>5 packet(s) transmitted, 5 packet(s) received, 0.00% packet loss</code>。</p>
+<p><strong>（5）路径追踪</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] tracert 192.168.2.10</span><br></pre></td></tr></table></figure>
+
+<p>预期显示两跳：第一跳 192.168.1.2（R2），第二跳 192.168.2.10（PC2）。</p>
+<h3 id="4-14-5-排错思路"><a href="#4-14-5-排错思路" class="headerlink" title="4.14.5 排错思路"></a>4.14.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>故障现象</th>
+<th>排查步骤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC1 ping 不通网关</td>
+<td><code>display ip interface brief</code> 看 R1 接口是否 up；检查 PC 掩码&#x2F;网关是否与 R1 同网段；<code>display arp</code> 看是否学到 PC1</td>
+</tr>
+<tr>
+<td>PC1 能 ping 网关但 ping 不通 PC2</td>
+<td>在 R1 上看是否有 192.168.2.0&#x2F;24 路由；在 R3 上看是否有回程路由 192.168.1.0&#x2F;24</td>
+</tr>
+<tr>
+<td>R1 ping 10.3.3.3 不通</td>
+<td>检查 R1 是否有 10.3.3.3&#x2F;32 路由，R3 是否有 10.1.1.1&#x2F;32 回程路由</td>
+</tr>
+<tr>
+<td>时通时不通</td>
+<td>检查是否有 IP 冲突（<code>display arp</code> 中同一 MAC 多个 IP）、双网关</td>
+</tr>
+<tr>
+<td>tracert 第一跳就失败</td>
+<td>网关不可达，检查 ARP 和接口状态</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>排错口诀：<strong>先看接口（up&#x2F;up），再看地址（同网段），三看路由（有去有回），四看 ARP（MAC 学到没）。</strong></p>
+</blockquote>
+<hr>
+<h2 id="4-15-实验二：VLSM-CIDR-企业网综合实验"><a href="#4-15-实验二：VLSM-CIDR-企业网综合实验" class="headerlink" title="4.15 实验二：VLSM + CIDR 企业网综合实验"></a>4.15 实验二：VLSM + CIDR 企业网综合实验</h2><h3 id="4-15-1-拓扑说明"><a href="#4-15-1-拓扑说明" class="headerlink" title="4.15.1 拓扑说明"></a>4.15.1 拓扑说明</h3><p>模拟一家公司总部（R1）与分支（R2）。总部有三个部门，分支有一个部门，总部与分支通过 &#x2F;30 互联网段连接。所有地址从 192.168.10.0&#x2F;24 中按 VLSM 划分。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">PC1 --- G0/0/0 ┐</span><br><span class="line">PC2 --- G0/0/1 ├── R1 ── G0/0/3 ────── G0/0/1 ── R2 ── G0/0/0 --- PC4</span><br><span class="line">PC3 --- G0/0/2 ┘       192.168.10.241/30  192.168.10.242/30</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>掩码</th>
+<th>所属部门</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.10.1</td>
+<td>255.255.255.128（&#x2F;25）</td>
+<td>研发部</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>192.168.10.129</td>
+<td>255.255.255.192（&#x2F;26）</td>
+<td>市场部</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;2</td>
+<td>192.168.10.193</td>
+<td>255.255.255.224（&#x2F;27）</td>
+<td>财务部</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;3</td>
+<td>192.168.10.241</td>
+<td>255.255.255.252（&#x2F;30）</td>
+<td>互联</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>192.168.10.242</td>
+<td>255.255.255.252（&#x2F;30）</td>
+<td>互联</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>192.168.10.225</td>
+<td>255.255.255.240（&#x2F;28）</td>
+<td>行政部</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.10.10</td>
+<td>255.255.255.128</td>
+<td>网关 .1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.10.130</td>
+<td>255.255.255.192</td>
+<td>网关 .129</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.10.200</td>
+<td>255.255.255.224</td>
+<td>网关 .193</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.10.230</td>
+<td>255.255.255.240</td>
+<td>网关 .225</td>
+</tr>
+</tbody></table>
+<h3 id="4-15-2-配置思路"><a href="#4-15-2-配置思路" class="headerlink" title="4.15.2 配置思路"></a>4.15.2 配置思路</h3><ol>
+<li>按 VLSM 规划表为 R1 的四个接口、R2 的两个接口配置 IP 和掩码。</li>
+<li>R1 上配置去往行政部 192.168.10.224&#x2F;28 的明细静态路由。</li>
+<li>R2 上配置去往总部所有网段的<strong>汇总路由 192.168.10.0&#x2F;24</strong>，体现 CIDR 思想。</li>
+<li>配置 PC 的 IP、掩码、网关（注意掩码必须与所在网段一致）。</li>
+<li>验证：R2 查路由表应看到一条 &#x2F;24 汇总路由 + 一条 &#x2F;28 直连；各 PC 之间互 ping 应通。</li>
+<li>故意制造掩码错误，观察故障现象，练习排错。</li>
+</ol>
+<h3 id="4-15-3-逐台设备完整配置"><a href="#4-15-3-逐台设备完整配置" class="headerlink" title="4.15.3 逐台设备完整配置"></a>4.15.3 逐台设备完整配置</h3><p><strong>R1：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 研发部：100 台主机，/25</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 192.168.10.1 255.255.255.128</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 市场部：50 台主机，/26</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/1</span><br><span class="line">[R1-GigabitEthernet0/0/1] ip address 192.168.10.129 255.255.255.192</span><br><span class="line">[R1-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 财务部：25 台主机，/27</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/2</span><br><span class="line">[R1-GigabitEthernet0/0/2] ip address 192.168.10.193 255.255.255.224</span><br><span class="line">[R1-GigabitEthernet0/0/2] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/2] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 互联接口：/30</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/3</span><br><span class="line">[R1-GigabitEthernet0/0/3] ip address 192.168.10.241 255.255.255.252</span><br><span class="line">[R1-GigabitEthernet0/0/3] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/3] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 去往分支行政部 /28 的明细路由，下一跳 R2</span></span><br><span class="line">[R1] ip route-static 192.168.10.224 255.255.255.240 192.168.10.242</span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 行政部：10 台主机，/28</span></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 192.168.10.225 255.255.255.240</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 互联接口：/30</span></span><br><span class="line">[R2] interface GigabitEthernet0/0/1</span><br><span class="line">[R2-GigabitEthernet0/0/1] ip address 192.168.10.242 255.255.255.252</span><br><span class="line">[R2-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 去往总部所有网段的汇总路由（CIDR），一条抵多条</span></span><br><span class="line">[R2] ip route-static 192.168.10.0 255.255.255.0 192.168.10.241</span><br><span class="line">[R2] quit</span><br><span class="line">&lt;R2&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 配置（eNSP）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>PC</th>
+<th>IP</th>
+<th>掩码</th>
+<th>网关</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC1</td>
+<td>192.168.10.10</td>
+<td>255.255.255.128</td>
+<td>192.168.10.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>192.168.10.130</td>
+<td>255.255.255.192</td>
+<td>192.168.10.129</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>192.168.10.200</td>
+<td>255.255.255.224</td>
+<td>192.168.10.193</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>192.168.10.230</td>
+<td>255.255.255.240</td>
+<td>192.168.10.225</td>
+</tr>
+</tbody></table>
+<h3 id="4-15-4-验证命令及预期输出"><a href="#4-15-4-验证命令及预期输出" class="headerlink" title="4.15.4 验证命令及预期输出"></a>4.15.4 验证命令及预期输出</h3><p><strong>（1）检查接口与掩码是否正确</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip interface brief</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Interface                         IP Address/Mask      Physical   Protocol</span><br><span class="line">GigabitEthernet0/0/0              192.168.10.1/25      up         up</span><br><span class="line">GigabitEthernet0/0/1              192.168.10.129/26    up         up</span><br><span class="line">GigabitEthernet0/0/2              192.168.10.193/27    up         up</span><br><span class="line">GigabitEthernet0/0/3              192.168.10.241/30    up         up</span><br></pre></td></tr></table></figure>
+
+<p><strong>（2）查看 R2 路由表，观察汇总路由</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R2] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>预期关键表项：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">  192.168.10.0/24    Static  60   0          RD    192.168.10.241  GigabitEthernet0/0/1</span><br><span class="line">192.168.10.224/28    Direct  0    0           D    192.168.10.225  GigabitEthernet0/0/0</span><br><span class="line">192.168.10.225/32    Direct  0    0           D    127.0.0.1       GigabitEthernet0/0/0</span><br><span class="line">192.168.10.240/30    Direct  0    0           D    192.168.10.242  GigabitEthernet0/0/1</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：R2 去往 192.168.10.224&#x2F;28 时，直连的 &#x2F;28 比汇总的 &#x2F;24 更精确，按<strong>最长匹配</strong>原则走直连，不会绕到 R1。</p>
+</blockquote>
+<p><strong>（3）连通性测试</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># R2 以行政部接口为源，ping 研发部 PC1</span></span><br><span class="line">[R2] ping -a 192.168.10.225 192.168.10.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># R2 ping 财务部 PC3</span></span><br><span class="line">[R2] ping -a 192.168.10.225 192.168.10.200</span><br><span class="line"></span><br><span class="line"><span class="comment"># PC4 ping PC1（在 PC4 命令行执行）</span></span><br><span class="line">ping 192.168.10.10</span><br></pre></td></tr></table></figure>
+
+<p>预期全部 0% 丢包。</p>
+<p><strong>（4）查看 ARP 与路径</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[R1] display arp</span><br><span class="line">[R1] tracert 192.168.10.230</span><br></pre></td></tr></table></figure>
+
+<p>预期 tracert 两跳：192.168.10.242 → 192.168.10.230。</p>
+<p><strong>（5）验证汇总路由的”一条抵多条”</strong></p>
+<p>在 R2 上关闭明细路由后，仅靠 192.168.10.0&#x2F;24 一条汇总路由，仍可访问总部三个部门；而在 R1 上若不配置去往 192.168.10.224&#x2F;28 的路由，则 R1 无法访问分支行政部。</p>
+<h3 id="4-15-5-排错思路"><a href="#4-15-5-排错思路" class="headerlink" title="4.15.5 排错思路"></a>4.15.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因分析</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC1 无法 ping 网关</td>
+<td>PC1 掩码写成 &#x2F;24 而不是 &#x2F;25，导致网络地址算成 192.168.10.0，与 R1 的 &#x2F;25 不一致</td>
+<td>把 PC1 掩码改为 255.255.255.128</td>
+</tr>
+<tr>
+<td>PC2 能 ping 网关，ping PC1 不通</td>
+<td>PC2 掩码与 R1 不一致，或 R1 缺少路由</td>
+<td>核对掩码；检查 R1 是否有 192.168.10.128&#x2F;26 直连</td>
+</tr>
+<tr>
+<td>PC4 ping PC1 不通</td>
+<td>R2 没有 192.168.10.0&#x2F;24 汇总路由</td>
+<td>在 R2 添加 <code>ip route-static 192.168.10.0 255.255.255.0 192.168.10.241</code></td>
+</tr>
+<tr>
+<td>R2 ping PC1 不通但能 ping 192.168.10.1</td>
+<td>R1 没有回程路由或 PC1 网关错误</td>
+<td>检查 PC1 网关、R1 直连路由</td>
+</tr>
+<tr>
+<td>汇总路由导致部分地址不通</td>
+<td>汇总范围过大，包含了不存在的网段</td>
+<td>检查汇总边界，必要时改用明细路由或加 NULL0 防环</td>
+</tr>
+<tr>
+<td>同一 VLAN 内部分 PC 不通</td>
+<td>掩码不一致导致”同物理网段、不同逻辑子网”</td>
+<td>统一掩码，确保所有主机网络地址一致</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>本实验的核心不是配置本身，而是理解”<strong>掩码决定网络边界，路由决定跨网段可达，汇总决定路由表规模</strong>“。</p>
+</blockquote>
+<hr>
+<h2 id="本章小结"><a href="#本章小结" class="headerlink" title="本章小结"></a>本章小结</h2><ol>
+<li><strong>网络层解决跨网络通信</strong>：MAC 地址只在本地广播域有效，IP 地址提供端到端的逻辑标识，路由器逐跳转发。</li>
+<li><strong>IPv4 头部 20 字节固定 + 0～40 字节选项</strong>：IHL 单位 4 字节、总长度含头、TTL 防环、协议号标识上层、校验和只校验头部且逐跳重算。</li>
+<li><strong>分片三字段</strong>：标识（同一原始包共用）、DF&#x2F;MF 标志、片偏移（单位 8 字节）。除最后一片外，数据长度必须是 8 的倍数。</li>
+<li><strong>IP 地址 &#x3D; 网络位 + 主机位</strong>：掩码连续的 1 表示网络位，0 表示主机位。</li>
+<li><strong>五类地址与私有地址</strong>：A 1～126、B 128～191、C 192～223、D 224～239 组播、E 240～255 保留；私有地址 10&#x2F;8、172.16&#x2F;12、192.168&#x2F;16。</li>
+<li><strong>特殊地址</strong>：0.0.0.0（未指定&#x2F;默认路由）、127&#x2F;8（回环）、169.254&#x2F;16（APIPA）、255.255.255.255（受限广播）。</li>
+<li><strong>子网计算三步法</strong>：块大小 → 子网起点 → 网络&#x2F;广播&#x2F;可用范围。</li>
+<li><strong>子网划分公式</strong>：借 n 位得 2^n 个子网，每个子网 2^h − 2 台主机；已知主机数反推 h。</li>
+<li><strong>VLSM</strong>：同一主网内使用不同掩码，从大到小分配，按块大小对齐，连续分配便于汇总。</li>
+<li><strong>CIDR&#x2F;路由汇总</strong>：找共同前缀，压缩掩码长度；注意连续、对齐、避免过度汇总。</li>
+<li><strong>默认网关</strong>：跨网段时目的 MAC 是网关，IP 地址端到端不变。</li>
+<li><strong>ARP</strong>：广播请求、单播应答、缓存老化 1200 秒；<code>display arp</code> 查看，<code>arp static</code> 配置静态表项。</li>
+<li><strong>ICMP</strong>：ping 用 Echo Request&#x2F;Reply（Type 8&#x2F;0），tracert 利用 TTL 超时（Type 11）逐跳探测。</li>
+</ol>
+<p><strong>核心公式速查：</strong></p>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>子网数 &#x3D; 2^n</td>
+<td>n 为借位数</td>
+</tr>
+<tr>
+<td>可用主机数 &#x3D; 2^h − 2</td>
+<td>h 为主机位数</td>
+</tr>
+<tr>
+<td>块大小 &#x3D; 2^h</td>
+<td>也等于 256 − 掩码中变化的字节</td>
+</tr>
+<tr>
+<td>网络地址 &#x3D; IP AND 掩码</td>
+<td>主机位全 0</td>
+</tr>
+<tr>
+<td>广播地址 &#x3D; 网络地址 + 块大小 − 1</td>
+<td>主机位全 1</td>
+</tr>
+<tr>
+<td>汇总前缀 &#x3D; 共同前缀位数</td>
+<td>从第一个不同比特截断</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="考点提示与常见问题"><a href="#考点提示与常见问题" class="headerlink" title="考点提示与常见问题"></a>考点提示与常见问题</h2><h3 id="一、高频考点"><a href="#一、高频考点" class="headerlink" title="一、高频考点"></a>一、高频考点</h3><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>常见问法</th>
+<th>记忆要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IPv4 头部字段</td>
+<td>首部长度单位、总长度范围、TTL 作用</td>
+<td>IHL×4；总长度最大 65535；TTL 每跳减 1</td>
+</tr>
+<tr>
+<td>分片计算</td>
+<td>给定 MTU 和数据长度求片偏移&#x2F;MF</td>
+<td>偏移单位 8 字节；最后一片 MF&#x3D;0</td>
+</tr>
+<tr>
+<td>协议号</td>
+<td>TCP&#x2F;UDP&#x2F;ICMP&#x2F;OSPF 的协议号</td>
+<td>6&#x2F;17&#x2F;1&#x2F;89</td>
+</tr>
+<tr>
+<td>地址分类</td>
+<td>给一个地址判断类别</td>
+<td>看第一字节范围</td>
+</tr>
+<tr>
+<td>私有地址</td>
+<td>哪些是私有地址</td>
+<td>10&#x2F;8、172.16&#x2F;12、192.168&#x2F;16</td>
+</tr>
+<tr>
+<td>特殊地址</td>
+<td>127、169.254、0.0.0.0 的含义</td>
+<td>回环、APIPA、未指定&#x2F;默认路由</td>
+</tr>
+<tr>
+<td>子网计算</td>
+<td>求网络地址、广播地址、可用主机数</td>
+<td>块大小法</td>
+</tr>
+<tr>
+<td>VLSM</td>
+<td>给需求选掩码</td>
+<td>2^h−2 ≥ 需求</td>
+</tr>
+<tr>
+<td>CIDR 汇总</td>
+<td>多条路由汇总成一条</td>
+<td>找共同前缀</td>
+</tr>
+<tr>
+<td>ARP</td>
+<td>请求是广播还是单播</td>
+<td>请求广播、应答单播</td>
+</tr>
+<tr>
+<td>ICMP</td>
+<td>ping&#x2F;tracert 使用的类型</td>
+<td>8&#x2F;0、11</td>
+</tr>
+<tr>
+<td>默认网关</td>
+<td>跨网段时目的 MAC 是谁</td>
+<td>网关 MAC</td>
+</tr>
+</tbody></table>
+<h3 id="二、常见问题-FAQ"><a href="#二、常见问题-FAQ" class="headerlink" title="二、常见问题 FAQ"></a>二、常见问题 FAQ</h3><p><strong>Q1：192.168.1.0&#x2F;24 借 3 位后，子网掩码是多少？每个子网多少台主机？</strong></p>
+<p>A：借 3 位后前缀为 &#x2F;27，掩码 255.255.255.224，共 8 个子网，每个子网 2^5 − 2 &#x3D; 30 台可用主机。</p>
+<p><strong>Q2：为什么每个网段要减 2？</strong></p>
+<p>A：主机位全 0 是网络地址，代表网段本身；主机位全 1 是广播地址，代表本网段所有主机。两者都不能分配给具体设备。</p>
+<p><strong>Q3：192.168.1.100&#x2F;26 和 192.168.1.150&#x2F;26 在同一网段吗？</strong></p>
+<p>A：&#x2F;26 块大小 64，100 属于 64～127 子网（网络地址 .64），150 属于 128～191 子网（网络地址 .128），不在同一网段。</p>
+<p><strong>Q4：172.20.1.1 是私有地址吗？</strong></p>
+<p>A：是。172.16.0.0～172.31.255.255 都属于私有地址，172.20 在其中。</p>
+<p><strong>Q5：为什么 IP 地址不变，MAC 地址却一直在变？</strong></p>
+<p>A：IP 是端到端的逻辑地址，标识最终收发双方；MAC 是链路层的本地地址，每经过一台路由器，旧帧被拆掉、新帧重新封装，源&#x2F;目的 MAC 换成当前链路的地址。</p>
+<p><strong>Q6：ARP 请求为什么要广播？</strong></p>
+<p>A：因为请求方只知道目标 IP，不知道目标 MAC，也没有任何目录可查，只能向同一广播域内所有主机询问”谁是 x.x.x.x”，由目标主机单播应答。</p>
+<p><strong>Q7：ping 不通但 ARP 能学到，可能是什么原因？</strong></p>
+<p>A：说明二层可达，问题多在三层及以上：路由缺失、ACL 拦截 ICMP、对端防火墙、网关错误、掩码不一致等。</p>
+<p><strong>Q8：VLSM 与 CIDR 有什么区别？</strong></p>
+<p>A：VLSM 是”一个主网内用不同掩码划分多个子网”，侧重<strong>地址分配</strong>；CIDR 是”把多条连续路由合并成一条”，侧重<strong>路由聚合</strong>。二者都依赖无类路由（更新中携带掩码）。</p>
+<p><strong>Q9：默认路由 0.0.0.0&#x2F;0 和 0.0.0.0 是一回事吗？</strong></p>
+<p>A：不是。0.0.0.0&#x2F;0 表示”所有目的地址”，用于默认路由；单独的 0.0.0.0 作为源地址表示”本机未指定地址”（如 DHCP Discover），作为目的地址在特定语境下也可表示默认路由，但配置时必须写 0.0.0.0 0.0.0.0。</p>
+<p><strong>Q10：为什么配置了 IP 还是 ping 不通网关？</strong></p>
+<p>A：依次检查：接口是否 <code>undo shutdown</code> 且物理 up；IP 与网关是否同网段；PC 掩码是否与网关一致；VLAN 是否划分正确；是否有 ACL&#x2F;安全策略拦截。用 <code>display ip interface brief</code> 和 <code>display arp</code> 最快定位。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/">https://github.com/Wrysmile2/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/">网络层协议及IP编址</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第三章-华为VRP系统</div></div><div class="info-2"><div class="info-item-1">第3章 华为VRP系统本章学习目标学完本章，你应当能够：  说出 VRP（Versatile Routing Platform，通用路由平台） 是什么，理解它在华为数通产品中的地位。 熟练识别并切换 VRP 的各类命令行视图：用户视图、系统视图、接口视图、协议视图。 掌握 VRP 命令的语法结构、命令缩写、Tab 补全与问号帮助的使用。 记住常用快捷键（Ctrl+A、Ctrl+E、Ctrl+Z、Ctrl+C 等）的作用，提高配置效率。 完成设备基础配置：sysname、clock timezone、clock datetime、header login。 掌握配置文件管理：查看当前&#x2F;保存配置、save、reboot、reset saved-configuration、display startup。 掌握设备文件系统操作：dir、pwd、cd、copy、delete、mkdir、rmdir。 独立完成 Telnet 与 SSH 远程登录配置（VTY、用户级别、AAA 认证）。 理解恢复出厂设置与密码恢复的思路，并能描述操作步骤。 能通过 Console 对新设备完成初始...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC4%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80"><span class="toc-number">1.</span> <span class="toc-text">第4章 网络层协议及IP编址</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-1-%E7%BD%91%E7%BB%9C%E5%B1%82%EF%BC%9A%E8%AE%A9%E6%95%B0%E6%8D%AE%E8%B7%A8%E8%B6%8A%E4%B8%8D%E5%90%8C%E7%9A%84%E7%BD%91%E7%BB%9C"><span class="toc-number">1.2.</span> <span class="toc-text">4.1 网络层：让数据跨越不同的网络</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E7%BD%91%E7%BB%9C%E5%B1%82"><span class="toc-number">1.2.1.</span> <span class="toc-text">4.1.1 为什么需要网络层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-2-%E7%BD%91%E7%BB%9C%E5%B1%82%E7%9A%84%E5%9B%9B%E5%A4%A7%E5%8A%9F%E8%83%BD"><span class="toc-number">1.2.2.</span> <span class="toc-text">4.1.2 网络层的四大功能</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-3-%E7%BD%91%E7%BB%9C%E5%B1%82%E4%B8%8E%E4%B8%8A%E4%B8%8B%E5%B1%82%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">1.2.3.</span> <span class="toc-text">4.1.3 网络层与上下层的关系</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-2-IPv4-%E6%8A%A5%E6%96%87%E5%A4%B4%E9%83%A8%E8%AF%A6%E8%A7%A3"><span class="toc-number">1.3.</span> <span class="toc-text">4.2 IPv4 报文头部详解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-1-%E5%A4%B4%E9%83%A8%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84"><span class="toc-number">1.3.1.</span> <span class="toc-text">4.2.1 头部整体结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-2-%E7%89%88%E6%9C%AC%EF%BC%88Version%EF%BC%8C4-bit%EF%BC%89"><span class="toc-number">1.3.2.</span> <span class="toc-text">4.2.2 版本（Version，4 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-3-%E9%A6%96%E9%83%A8%E9%95%BF%E5%BA%A6%EF%BC%88IHL%EF%BC%8C4-bit%EF%BC%89"><span class="toc-number">1.3.3.</span> <span class="toc-text">4.2.3 首部长度（IHL，4 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-4-%E6%9C%8D%E5%8A%A1%E7%B1%BB%E5%9E%8B%EF%BC%88DS-Field-TOS%EF%BC%8C8-bit%EF%BC%89"><span class="toc-number">1.3.4.</span> <span class="toc-text">4.2.4 服务类型（DS Field &#x2F; TOS，8 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-5-%E6%80%BB%E9%95%BF%E5%BA%A6%EF%BC%88Total-Length%EF%BC%8C16-bit%EF%BC%89"><span class="toc-number">1.3.5.</span> <span class="toc-text">4.2.5 总长度（Total Length，16 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-6-%E6%A0%87%E8%AF%86%E3%80%81%E6%A0%87%E5%BF%97%E3%80%81%E7%89%87%E5%81%8F%E7%A7%BB%EF%BC%9A%E5%88%86%E7%89%87%E4%B8%89%E5%85%84%E5%BC%9F"><span class="toc-number">1.3.6.</span> <span class="toc-text">4.2.6 标识、标志、片偏移：分片三兄弟</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-7-TTL%EF%BC%88Time-To-Live%EF%BC%8C8-bit%EF%BC%89"><span class="toc-number">1.3.7.</span> <span class="toc-text">4.2.7 TTL（Time To Live，8 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-8-%E5%8D%8F%E8%AE%AE%E5%8F%B7%EF%BC%88Protocol%EF%BC%8C8-bit%EF%BC%89"><span class="toc-number">1.3.8.</span> <span class="toc-text">4.2.8 协议号（Protocol，8 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-9-%E9%A6%96%E9%83%A8%E6%A0%A1%E9%AA%8C%E5%92%8C%EF%BC%88Header-Checksum%EF%BC%8C16-bit%EF%BC%89"><span class="toc-number">1.3.9.</span> <span class="toc-text">4.2.9 首部校验和（Header Checksum，16 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-10-%E6%BA%90%E5%9C%B0%E5%9D%80%E4%B8%8E%E7%9B%AE%E7%9A%84%E5%9C%B0%E5%9D%80%EF%BC%88%E5%90%84-32-bit%EF%BC%89"><span class="toc-number">1.3.10.</span> <span class="toc-text">4.2.10 源地址与目的地址（各 32 bit）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-11-%E5%8F%AF%E9%80%89%E5%AD%97%E6%AE%B5%E4%B8%8E%E5%A1%AB%E5%85%85"><span class="toc-number">1.3.11.</span> <span class="toc-text">4.2.11 可选字段与填充</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-12-%E5%9C%A8-eNSP-%E4%B8%AD%E8%A7%82%E5%AF%9F-IP-%E5%A4%B4%E9%83%A8"><span class="toc-number">1.3.12.</span> <span class="toc-text">4.2.12 在 eNSP 中观察 IP 头部</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-3-IP-%E5%9C%B0%E5%9D%80%E7%9A%84%E7%BB%84%E6%88%90"><span class="toc-number">1.4.</span> <span class="toc-text">4.3 IP 地址的组成</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-1-%E7%82%B9%E5%88%86%E5%8D%81%E8%BF%9B%E5%88%B6%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6"><span class="toc-number">1.4.1.</span> <span class="toc-text">4.3.1 点分十进制与二进制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-2-%E7%BD%91%E7%BB%9C%E4%BD%8D%E4%B8%8E%E4%B8%BB%E6%9C%BA%E4%BD%8D"><span class="toc-number">1.4.2.</span> <span class="toc-text">4.3.2 网络位与主机位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-3-%E4%B8%80%E4%B8%AA%E5%BF%85%E9%A1%BB%E5%BB%BA%E7%AB%8B%E7%9A%84%E7%9B%B4%E8%A7%89"><span class="toc-number">1.4.3.</span> <span class="toc-text">4.3.3 一个必须建立的直觉</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-4-IP-%E5%9C%B0%E5%9D%80%E5%88%86%E7%B1%BB"><span class="toc-number">1.5.</span> <span class="toc-text">4.4 IP 地址分类</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-1-A-B-C-D-E-%E4%BA%94%E7%B1%BB%E5%9C%B0%E5%9D%80"><span class="toc-number">1.5.1.</span> <span class="toc-text">4.4.1 A&#x2F;B&#x2F;C&#x2F;D&#x2F;E 五类地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-2-%E9%BB%98%E8%AE%A4%E6%8E%A9%E7%A0%81%E7%9A%84%E5%90%AB%E4%B9%89"><span class="toc-number">1.5.2.</span> <span class="toc-text">4.4.2 默认掩码的含义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-3-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%88%86%E7%B1%BB%E5%9C%B0%E5%9D%80%E4%B8%8D%E5%A4%9F%E7%94%A8"><span class="toc-number">1.5.3.</span> <span class="toc-text">4.4.3 为什么分类地址不够用</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-5-%E7%A7%81%E6%9C%89%E5%9C%B0%E5%9D%80%E4%B8%8E%E7%89%B9%E6%AE%8A%E5%9C%B0%E5%9D%80"><span class="toc-number">1.6.</span> <span class="toc-text">4.5 私有地址与特殊地址</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-1-%E7%A7%81%E6%9C%89%E5%9C%B0%E5%9D%80%EF%BC%88Private-Address%EF%BC%89"><span class="toc-number">1.6.1.</span> <span class="toc-text">4.5.1 私有地址（Private Address）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-2-%E7%89%B9%E6%AE%8A%E5%9C%B0%E5%9D%80"><span class="toc-number">1.6.2.</span> <span class="toc-text">4.5.2 特殊地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-3-%E5%9C%B0%E5%9D%80%E5%8F%AF%E7%94%A8%E6%80%A7%E5%88%A4%E5%AE%9A%E6%B8%85%E5%8D%95"><span class="toc-number">1.6.3.</span> <span class="toc-text">4.5.3 地址可用性判定清单</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-6-%E5%AD%90%E7%BD%91%E6%8E%A9%E7%A0%81"><span class="toc-number">1.7.</span> <span class="toc-text">4.6 子网掩码</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-1-%E6%8E%A9%E7%A0%81%E7%9A%84%E6%9C%AC%E8%B4%A8"><span class="toc-number">1.7.1.</span> <span class="toc-text">4.6.1 掩码的本质</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-2-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E3%80%81%E5%B9%BF%E6%92%AD%E5%9C%B0%E5%9D%80%E3%80%81%E5%8F%AF%E7%94%A8%E4%B8%BB%E6%9C%BA%E8%8C%83%E5%9B%B4"><span class="toc-number">1.7.2.</span> <span class="toc-text">4.6.2 网络地址、广播地址、可用主机范围</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-3-%E8%AE%A1%E7%AE%97%E4%B8%89%E6%AD%A5%E6%B3%95%EF%BC%88%E6%8E%A8%E8%8D%90%E9%9B%B6%E5%9F%BA%E7%A1%80%E4%BD%BF%E7%94%A8%EF%BC%89"><span class="toc-number">1.7.3.</span> <span class="toc-text">4.6.3 计算三步法（推荐零基础使用）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-4-%E8%AE%A1%E7%AE%97%E4%BE%8B%E9%A2%98"><span class="toc-number">1.7.4.</span> <span class="toc-text">4.6.4 计算例题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-5-%E6%8E%A9%E7%A0%81%E4%B8%8E%E2%80%9D%E5%90%8C%E7%BD%91%E6%AE%B5%E2%80%9D%E5%88%A4%E6%96%AD"><span class="toc-number">1.7.5.</span> <span class="toc-text">4.6.5 掩码与”同网段”判断</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-7-%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86"><span class="toc-number">1.8.</span> <span class="toc-text">4.7 子网划分</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-1-%E5%80%9F%E4%BD%8D%E7%9A%84%E6%9C%AC%E8%B4%A8"><span class="toc-number">1.8.1.</span> <span class="toc-text">4.7.1 借位的本质</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-2-%E7%AD%89%E9%95%BF%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86%E4%BE%8B%E9%A2%98%EF%BC%88-26%EF%BC%89"><span class="toc-number">1.8.2.</span> <span class="toc-text">4.7.2 等长子网划分例题（&#x2F;26）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-3-%E7%BB%A7%E7%BB%AD%E5%80%9F%E4%BD%8D%EF%BC%88-27-%E4%B8%8E-28%EF%BC%89"><span class="toc-number">1.8.3.</span> <span class="toc-text">4.7.3 继续借位（&#x2F;27 与 &#x2F;28）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-4-%E5%B7%B2%E7%9F%A5%E4%B8%BB%E6%9C%BA%E6%95%B0%E5%8F%8D%E6%8E%A8%E6%8E%A9%E7%A0%81"><span class="toc-number">1.8.4.</span> <span class="toc-text">4.7.4 已知主机数反推掩码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-5-%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="toc-number">1.8.5.</span> <span class="toc-text">4.7.5 子网划分速查表</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-8-VLSM-%E5%8F%98%E9%95%BF%E5%AD%90%E7%BD%91%E6%8E%A9%E7%A0%81"><span class="toc-number">1.9.</span> <span class="toc-text">4.8 VLSM 变长子网掩码</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-8-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-VLSM"><span class="toc-number">1.9.1.</span> <span class="toc-text">4.8.1 为什么需要 VLSM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-8-2-VLSM-%E8%A7%84%E5%88%92%E5%9B%9B%E6%9D%A1%E5%8E%9F%E5%88%99"><span class="toc-number">1.9.2.</span> <span class="toc-text">4.8.2 VLSM 规划四条原则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-8-3-%E5%AE%8C%E6%95%B4%E8%A7%84%E5%88%92%E4%BE%8B%E9%A2%98"><span class="toc-number">1.9.3.</span> <span class="toc-text">4.8.3 完整规划例题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-8-4-%E4%B8%8E%E7%AD%89%E9%95%BF%E5%88%92%E5%88%86%E7%9A%84%E5%AF%B9%E6%AF%94"><span class="toc-number">1.9.4.</span> <span class="toc-text">4.8.4 与等长划分的对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-9-CIDR-%E6%97%A0%E7%B1%BB%E5%9F%9F%E9%97%B4%E8%B7%AF%E7%94%B1%E4%B8%8E%E8%B7%AF%E7%94%B1%E6%B1%87%E6%80%BB"><span class="toc-number">1.10.</span> <span class="toc-text">4.9 CIDR 无类域间路由与路由汇总</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-9-1-CIDR-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.10.1.</span> <span class="toc-text">4.9.1 CIDR 是什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-9-2-%E8%B7%AF%E7%94%B1%E6%B1%87%E6%80%BB%E7%9A%84%E8%AE%A1%E7%AE%97%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.10.2.</span> <span class="toc-text">4.9.2 路由汇总的计算步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-9-3-%E6%B1%87%E6%80%BB%E4%BE%8B%E9%A2%98"><span class="toc-number">1.10.3.</span> <span class="toc-text">4.9.3 汇总例题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-9-4-%E6%B1%87%E6%80%BB%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-number">1.10.4.</span> <span class="toc-text">4.9.4 汇总的注意事项</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-10-%E9%BB%98%E8%AE%A4%E7%BD%91%E5%85%B3"><span class="toc-number">1.11.</span> <span class="toc-text">4.10 默认网关</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-10-1-%E5%90%8C%E7%BD%91%E6%AE%B5%E4%B8%8E%E8%B7%A8%E7%BD%91%E6%AE%B5%E9%80%9A%E4%BF%A1"><span class="toc-number">1.11.1.</span> <span class="toc-text">4.10.1 同网段与跨网段通信</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-10-2-%E7%BD%91%E5%85%B3%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C"><span class="toc-number">1.11.2.</span> <span class="toc-text">4.10.2 网关如何工作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-10-3-%E7%BD%91%E5%85%B3%E9%85%8D%E7%BD%AE%E9%94%99%E8%AF%AF%E7%9A%84%E5%85%B8%E5%9E%8B%E7%8E%B0%E8%B1%A1"><span class="toc-number">1.11.3.</span> <span class="toc-text">4.10.3 网关配置错误的典型现象</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-11-ARP-%E5%8D%8F%E8%AE%AE"><span class="toc-number">1.12.</span> <span class="toc-text">4.11 ARP 协议</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-11-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-ARP"><span class="toc-number">1.12.1.</span> <span class="toc-text">4.11.1 为什么需要 ARP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-11-2-ARP-%E6%8A%A5%E6%96%87%E6%A0%BC%E5%BC%8F"><span class="toc-number">1.12.2.</span> <span class="toc-text">4.11.2 ARP 报文格式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-11-3-ARP-%E5%B7%A5%E4%BD%9C%E8%BF%87%E7%A8%8B%EF%BC%88%E5%90%8C%E4%B8%80%E7%BD%91%E6%AE%B5%EF%BC%89"><span class="toc-number">1.12.3.</span> <span class="toc-text">4.11.3 ARP 工作过程（同一网段）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-11-4-ARP-%E8%A1%A8%E4%B8%8E%E8%80%81%E5%8C%96"><span class="toc-number">1.12.4.</span> <span class="toc-text">4.11.4 ARP 表与老化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-11-5-ARP-%E7%9B%B8%E5%85%B3%E5%91%BD%E4%BB%A4"><span class="toc-number">1.12.5.</span> <span class="toc-text">4.11.5 ARP 相关命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-11-6-%E5%85%8D%E8%B4%B9-ARP%EF%BC%88Gratuitous-ARP%EF%BC%89"><span class="toc-number">1.12.6.</span> <span class="toc-text">4.11.6 免费 ARP（Gratuitous ARP）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-11-7-%E4%BB%A3%E7%90%86-ARP%EF%BC%88Proxy-ARP%EF%BC%89"><span class="toc-number">1.12.7.</span> <span class="toc-text">4.11.7 代理 ARP（Proxy ARP）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-12-ICMP-%E5%8D%8F%E8%AE%AE"><span class="toc-number">1.13.</span> <span class="toc-text">4.12 ICMP 协议</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-12-1-ICMP-%E7%9A%84%E4%BD%9C%E7%94%A8%E4%B8%8E%E5%B0%81%E8%A3%85"><span class="toc-number">1.13.1.</span> <span class="toc-text">4.12.1 ICMP 的作用与封装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-12-2-%E5%B8%B8%E8%A7%81-ICMP-%E7%B1%BB%E5%9E%8B"><span class="toc-number">1.13.2.</span> <span class="toc-text">4.12.2 常见 ICMP 类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-12-3-ping-%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="toc-number">1.13.3.</span> <span class="toc-text">4.12.3 ping 的工作原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-12-4-tracert-%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="toc-number">1.13.4.</span> <span class="toc-text">4.12.4 tracert 的工作原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-12-5-%E5%B8%B8%E7%94%A8-ping-tracert-%E5%91%BD%E4%BB%A4"><span class="toc-number">1.13.5.</span> <span class="toc-text">4.12.5 常用 ping&#x2F;tracert 命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-12-6-%E7%94%A8-ping-%E7%BB%93%E6%9E%9C%E5%BF%AB%E9%80%9F%E5%AE%9A%E4%BD%8D%E6%95%85%E9%9A%9C"><span class="toc-number">1.13.6.</span> <span class="toc-text">4.12.6 用 ping 结果快速定位故障</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-13-IP-%E5%9C%B0%E5%9D%80%E8%A7%84%E5%88%92%E7%BB%BC%E5%90%88%E5%AE%9E%E4%BE%8B"><span class="toc-number">1.14.</span> <span class="toc-text">4.13 IP 地址规划综合实例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-13-1-%E9%9C%80%E6%B1%82%E6%8F%8F%E8%BF%B0"><span class="toc-number">1.14.1.</span> <span class="toc-text">4.13.1 需求描述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-13-2-%E8%A7%84%E5%88%92%E8%BF%87%E7%A8%8B"><span class="toc-number">1.14.2.</span> <span class="toc-text">4.13.2 规划过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-13-3-%E6%B1%87%E6%80%BB%E9%AA%8C%E8%AF%81"><span class="toc-number">1.14.3.</span> <span class="toc-text">4.13.3 汇总验证</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-14-%E5%AE%9E%E9%AA%8C%E4%B8%80%EF%BC%9A%E5%AD%90%E7%BD%91%E5%88%92%E5%88%86%E4%B8%8E%E5%9F%BA%E7%A1%80-IP-%E9%85%8D%E7%BD%AE"><span class="toc-number">1.15.</span> <span class="toc-text">4.14 实验一：子网划分与基础 IP 配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-14-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.15.1.</span> <span class="toc-text">4.14.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-14-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.15.2.</span> <span class="toc-text">4.14.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-14-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.15.3.</span> <span class="toc-text">4.14.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-14-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.15.4.</span> <span class="toc-text">4.14.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-14-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.15.5.</span> <span class="toc-text">4.14.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-15-%E5%AE%9E%E9%AA%8C%E4%BA%8C%EF%BC%9AVLSM-CIDR-%E4%BC%81%E4%B8%9A%E7%BD%91%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C"><span class="toc-number">1.16.</span> <span class="toc-text">4.15 实验二：VLSM + CIDR 企业网综合实验</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-15-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.16.1.</span> <span class="toc-text">4.15.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-15-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.16.2.</span> <span class="toc-text">4.15.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-15-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.16.3.</span> <span class="toc-text">4.15.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-15-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.16.4.</span> <span class="toc-text">4.15.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-15-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.16.5.</span> <span class="toc-text">4.15.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.17.</span> <span class="toc-text">本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.18.</span> <span class="toc-text">考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9"><span class="toc-number">1.18.1.</span> <span class="toc-text">一、高频考点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-FAQ"><span class="toc-number">1.18.2.</span> <span class="toc-text">二、常见问题 FAQ</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第四章-网络层协议及IP编址"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址">HCIA第四章-网络层协议及IP编址</a><time datetime="2026-12-24T14:12:53.000Z" title="发表于 2026-12-24 22:12:53">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第三章-华为VRP系统"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统">HCIA第三章-华为VRP系统</a><time datetime="2026-12-24T14:09:43.000Z" title="发表于 2026-12-24 22:09:43">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第二章-网络参考模型"/></a><div class="content"><a class="title" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型">HCIA第二章-网络参考模型</a><time datetime="2026-12-22T14:32:49.000Z" title="发表于 2026-12-22 22:32:49">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/21/HCIA%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%95%B0%E6%8D%AE%E9%80%9A%E4%BF%A1%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80/" title="HCIA第一章-数据通信网络基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第一章-数据通信网络基础"/></a><div class="content"><a class="title" href="/2026/12/21/HCIA%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%95%B0%E6%8D%AE%E9%80%9A%E4%BF%A1%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80/" title="HCIA第一章-数据通信网络基础">HCIA第一章-数据通信网络基础</a><time datetime="2026-12-21T14:12:36.000Z" title="发表于 2026-12-21 22:12:36">2026-12-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/21/%E7%A3%81%E7%9B%98%E7%AE%A1%E7%90%86/" title="磁盘管理"><img src="/img/LVM.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="磁盘管理"/></a><div class="content"><a class="title" href="/2026/12/21/%E7%A3%81%E7%9B%98%E7%AE%A1%E7%90%86/" title="磁盘管理">磁盘管理</a><time datetime="2026-12-21T13:50:09.000Z" title="发表于 2026-12-21 21:50:09">2026-12-21</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>
