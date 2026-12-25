@@ -1,0 +1,2274 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第六章-OSPF基础 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="HCIA-OSPF基础">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第六章-OSPF基础">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="HCIA-OSPF基础">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-25T15:03:34.000Z">
+<meta property="article:modified_time" content="2026-12-25T15:05:15.949Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="OSPF基础">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第六章-OSPF基础",
+  "url": "https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-25T15:03:34.000Z",
+  "dateModified": "2026-12-25T15:05:15.949Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第六章-OSPF基础',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第六章-OSPF基础</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第六章-OSPF基础</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-25T15:03:34.000Z" title="发表于 2026-12-25 23:03:34">2026-12-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-25T15:05:15.949Z" title="更新于 2026-12-25 23:05:15">2026-12-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第6章-OSPF基础"><a href="#第6章-OSPF基础" class="headerlink" title="第6章 OSPF基础"></a>第6章 OSPF基础</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><ul>
+<li>理解 OSPF 为什么被称为”链路状态路由协议”，说清它与距离矢量协议的本质区别。</li>
+<li>掌握 OSPF 的 Router ID 选取规则，能正确规划并配置 Router ID。</li>
+<li>理解骨干区域 Area 0、ABR、ASBR 的作用，知道为什么要划分区域。</li>
+<li>记住 OSPF 五种报文（Hello、DD、LSR、LSU、LSAck）的类型号与作用。</li>
+<li>掌握 Hello 报文中的关键参数，理解邻居建立失败的常见原因。</li>
+<li>能完整描述邻居状态机七个状态，并判断”卡在某个状态”对应的故障类型。</li>
+<li>掌握 DR&#x2F;BDR 的选举规则、组播地址，以及 DRother 之间为什么停留在 2-Way。</li>
+<li>认识 Type1&#x2F;2&#x2F;3&#x2F;5 等常见 LSA，理解 LSDB 与路由表的关系。</li>
+<li>掌握 OSPF Cost 的计算与修改方法，能完成单区域 OSPF 的配置、认证、被动接口设置。</li>
+<li>熟练使用 <code>display ospf peer brief</code>、<code>display ospf lsdb</code>、<code>display ospf routing</code> 验证与排错。</li>
+</ul>
+<hr>
+<h2 id="6-1-OSPF-概述"><a href="#6-1-OSPF-概述" class="headerlink" title="6.1 OSPF 概述"></a>6.1 OSPF 概述</h2><h3 id="6-1-1-为什么需要动态路由协议"><a href="#6-1-1-为什么需要动态路由协议" class="headerlink" title="6.1.1 为什么需要动态路由协议"></a>6.1.1 为什么需要动态路由协议</h3><p>第 5 章学习了静态路由：管理员手工告诉路由器”去某个网段走哪个下一跳”。静态路由简单可控，但有两个致命问题：</p>
+<ol>
+<li><strong>无法自动适应拓扑变化</strong>：链路断了，静态路由不会自动绕路，必须人工修改。</li>
+<li><strong>规模大时配置量爆炸</strong>：一个有几十台路由器的网络，逐条写静态路由几乎不可维护。</li>
+</ol>
+<p>动态路由协议让路由器之间<strong>互相交换信息、自动计算路径</strong>，拓扑变化时自动收敛，适合中大型网络。OSPF（Open Shortest Path First，开放最短路径优先）就是企业网中最主流的内部网关协议（IGP）。</p>
+<h3 id="6-1-2-OSPF-的基本定位"><a href="#6-1-2-OSPF-的基本定位" class="headerlink" title="6.1.2 OSPF 的基本定位"></a>6.1.2 OSPF 的基本定位</h3><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>协议类型</td>
+<td>链路状态型内部网关协议（IGP）</td>
+</tr>
+<tr>
+<td>算法</td>
+<td>SPF（Dijkstra 最短路径优先算法）</td>
+</tr>
+<tr>
+<td>封装</td>
+<td>直接封装在 IP 之上，IP 协议号 <strong>89</strong></td>
+</tr>
+<tr>
+<td>组播地址</td>
+<td>224.0.0.5（AllSPFRouters）、224.0.0.6（AllDRouters）</td>
+</tr>
+<tr>
+<td>管理距离&#x2F;优先级</td>
+<td>华为默认 Pre &#x3D; 10（内部路由）</td>
+</tr>
+<tr>
+<td>度量值</td>
+<td>Cost，基于带宽</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>企业网、园区网、数据中心 IGP</td>
+</tr>
+<tr>
+<td>标准化</td>
+<td>RFC 2328（OSPFv2，IPv4）</td>
+</tr>
+</tbody></table>
+<h3 id="6-1-3-链路状态-vs-距离矢量"><a href="#6-1-3-链路状态-vs-距离矢量" class="headerlink" title="6.1.3 链路状态 vs 距离矢量"></a>6.1.3 链路状态 vs 距离矢量</h3><p>动态路由协议分为两大类：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>距离矢量（如 RIP）</th>
+<th>链路状态（如 OSPF、IS-IS）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>交换内容</td>
+<td>整张路由表（”我到某网段多远”）</td>
+<td>链路状态信息（”我连了谁、链路代价多少”）</td>
+</tr>
+<tr>
+<td>视野</td>
+<td>只知道邻居告诉它的信息</td>
+<td>每台路由器都拥有全网拓扑</td>
+</tr>
+<tr>
+<td>计算方式</td>
+<td>Bellman-Ford，逐跳累加</td>
+<td>Dijkstra SPF，全局计算</td>
+</tr>
+<tr>
+<td>收敛速度</td>
+<td>慢，易产生环路（计数到无穷）</td>
+<td>快，无环路</td>
+</tr>
+<tr>
+<td>资源消耗</td>
+<td>CPU&#x2F;内存较低</td>
+<td>CPU&#x2F;内存较高</td>
+</tr>
+<tr>
+<td>典型协议</td>
+<td>RIPv1&#x2F;RIPv2</td>
+<td>OSPF、IS-IS</td>
+</tr>
+</tbody></table>
+<p><strong>关键区别</strong>：距离矢量协议像”道听途说”——A 告诉 B”我到 X 要 2 跳”，B 就记下”经 A 到 X 要 3 跳”，但 B 并不知道 X 具体在哪、路径上还有谁。链路状态协议像”人手一张地图”——每台路由器把”我直连了哪些网段、代价多少”泛洪给全网，最终每台路由器都拼出<strong>完整的网络拓扑图</strong>，再自己用 SPF 算法算最短路径。</p>
+<p>正因为每台路由器都有完整地图、都独立计算，OSPF 天然<strong>无环路</strong>（SPF 算法生成的是树，树没有环），收敛也更快。</p>
+<h3 id="6-1-4-SPF-算法（Dijkstra）"><a href="#6-1-4-SPF-算法（Dijkstra）" class="headerlink" title="6.1.4 SPF 算法（Dijkstra）"></a>6.1.4 SPF 算法（Dijkstra）</h3><p>SPF（Shortest Path First）算法的核心思想：</p>
+<ol>
+<li>把全网拓扑抽象成一张带权无向图：路由器是节点，链路是边，Cost 是边的权值。</li>
+<li>以自己为根，逐步选择”当前距离根最近、且未确定”的节点，把它加入最短路径树。</li>
+<li>直到所有节点都被加入，得到以自己为根的最短路径树（SPT）。</li>
+<li>根据树计算去往每个目的网段的最优下一跳和总 Cost。</li>
+</ol>
+<p>用一个简单例子说明：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">      R1</span><br><span class="line">    /    \</span><br><span class="line"> 10/      \10</span><br><span class="line">  /        \</span><br><span class="line">R2----------R3</span><br><span class="line">      5</span><br></pre></td></tr></table></figure>
+
+<p>从 R1 出发：</p>
+<ul>
+<li>到 R2 直连代价 10，经 R3 到 R2 代价 10 + 5 &#x3D; 15，选直连 10；</li>
+<li>到 R3 直连代价 10，经 R2 到 R3 代价 10 + 5 &#x3D; 15，选直连 10。</li>
+</ul>
+<p>如果 R1—R3 的链路代价改成 20，则 R1 到 R3 会选 R1→R2→R3（15），而不是直连（20）。这就是 SPF 根据 Cost 自动选路的过程。</p>
+<blockquote>
+<p>注意：SPF 计算的是”以自己为根”的树，每台路由器的视角不同，但最终转发路径是一致的、无环的。</p>
+</blockquote>
+<h3 id="6-1-5-OSPF-的五大特点"><a href="#6-1-5-OSPF-的五大特点" class="headerlink" title="6.1.5 OSPF 的五大特点"></a>6.1.5 OSPF 的五大特点</h3><ol>
+<li><strong>无环路</strong>：SPF 生成最短路径树，天然无环。</li>
+<li><strong>收敛快</strong>：链路变化时只泛洪变化的 LSA，触发局部 SPF 计算，通常秒级收敛。</li>
+<li><strong>分层设计</strong>：通过区域（Area）把大网络拆小，减少 LSA 泛洪范围和 SPF 计算量。</li>
+<li><strong>支持 VLSM&#x2F;CIDR</strong>：LSA 中携带掩码，支持无类地址和路由汇总。</li>
+<li><strong>支持认证</strong>：区域级或接口级认证，防止非法路由器加入。</li>
+<li><strong>触发更新 + 周期刷新</strong>：链路变化立即泛洪，同时每 30 分钟刷新一次 LSA（默认），保证 LSDB 最终一致。</li>
+</ol>
+<h3 id="6-1-6-OSPF-核心术语"><a href="#6-1-6-OSPF-核心术语" class="headerlink" title="6.1.6 OSPF 核心术语"></a>6.1.6 OSPF 核心术语</h3><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>英文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>邻居</td>
+<td>Neighbor</td>
+<td>收到对方 Hello 报文、参数匹配的路由器</td>
+</tr>
+<tr>
+<td>邻接</td>
+<td>Adjacency</td>
+<td>邻居之间完成 LSDB 同步，达到 Full 状态</td>
+</tr>
+<tr>
+<td>LSA</td>
+<td>Link State Advertisement</td>
+<td>链路状态通告，描述拓扑或路由信息</td>
+</tr>
+<tr>
+<td>LSDB</td>
+<td>Link State Database</td>
+<td>链路状态数据库，存放所有 LSA</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>Area</td>
+<td>OSPF 的逻辑分组，Area 0 为骨干</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Metric</td>
+<td>接口开销，用于 SPF 计算</td>
+</tr>
+<tr>
+<td>Router ID</td>
+<td>Router Identifier</td>
+<td>路由器的唯一标识，32 位，类似 IP 格式</td>
+</tr>
+<tr>
+<td>DR&#x2F;BDR</td>
+<td>Designated Router &#x2F; Backup DR</td>
+<td>广播网络中的指定路由器&#x2F;备份指定路由器</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="6-2-Router-ID"><a href="#6-2-Router-ID" class="headerlink" title="6.2 Router ID"></a>6.2 Router ID</h2><h3 id="6-2-1-Router-ID-的作用"><a href="#6-2-1-Router-ID-的作用" class="headerlink" title="6.2.1 Router ID 的作用"></a>6.2.1 Router ID 的作用</h3><p>Router ID 是一个 32 位标识符，格式与 IP 地址相同（如 1.1.1.1），用于在 OSPF 域内<strong>唯一标识一台路由器</strong>。它出现在：</p>
+<ul>
+<li>Hello 报文中（邻居用它识别彼此）；</li>
+<li>LSA 的 AdvRouter 字段中（标识这条 LSA 是谁产生的）；</li>
+<li>DR&#x2F;BDR 选举中（优先级相同时比较 Router ID）。</li>
+</ul>
+<p>Router ID 不是 IP 地址，不要求可达，但必须<strong>全网唯一</strong>。</p>
+<h3 id="6-2-2-选取规则（按优先级从高到低）"><a href="#6-2-2-选取规则（按优先级从高到低）" class="headerlink" title="6.2.2 选取规则（按优先级从高到低）"></a>6.2.2 选取规则（按优先级从高到低）</h3><ol>
+<li><strong>手工配置的 Router ID</strong>（<code>ospf 1 router-id x.x.x.x</code>）优先级最高。</li>
+<li>若未手工配置，则选择<strong>所有 LoopBack 接口中 IP 地址最大的</strong>作为 Router ID。</li>
+<li>若没有 LoopBack 接口，则选择<strong>所有物理接口中 IP 地址最大的</strong>作为 Router ID。</li>
+<li>若设备没有任何接口配置 IP，Router ID 为 0.0.0.0，OSPF 无法正常建立邻居。</li>
+</ol>
+<blockquote>
+<p>记忆口诀：<strong>手工 &gt; LoopBack 最大 &gt; 物理接口最大</strong>。</p>
+</blockquote>
+<p><strong>举例</strong>：某路由器有 LoopBack0 10.1.1.1、LoopBack1 10.1.1.2、G0&#x2F;0&#x2F;0 192.168.1.1、G0&#x2F;0&#x2F;1 192.168.2.1，未手工配置 Router ID，则 Router ID 为 <strong>10.1.1.2</strong>（LoopBack 中最大）。</p>
+<h3 id="6-2-3-为什么推荐手工配置-Router-ID"><a href="#6-2-3-为什么推荐手工配置-Router-ID" class="headerlink" title="6.2.3 为什么推荐手工配置 Router ID"></a>6.2.3 为什么推荐手工配置 Router ID</h3><ul>
+<li>自动选取依赖接口 IP，接口增删、IP 变更可能导致 Router ID 变化，进而引起邻居重建、LSA 重新泛洪。</li>
+<li>手工配置的 Router ID 稳定、可规划，便于排错和审计。</li>
+<li>工程规范通常用 LoopBack0 的地址作为 Router ID，例如 1.1.1.1、2.2.2.2。</li>
+</ul>
+<h3 id="6-2-4-配置与修改"><a href="#6-2-4-配置与修改" class="headerlink" title="6.2.4 配置与修改"></a>6.2.4 配置与修改</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 OSPF 进程并指定 Router ID</span></span><br><span class="line">[Huawei] ospf 1 router-id 1.1.1.1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前 Router ID</span></span><br><span class="line">[Huawei] display ospf brief</span><br></pre></td></tr></table></figure>
+
+<p>修改 Router ID 后，已建立的邻居不会立即使用新 ID，需要重启 OSPF 进程或重置邻居才能生效：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 重置 OSPF 进程（会中断邻居，生产环境慎用）</span></span><br><span class="line">&lt;Huawei&gt; reset ospf process</span><br></pre></td></tr></table></figure>
+
+<p>系统会提示确认，输入 <code>Y</code> 即可。</p>
+<h3 id="6-2-5-Router-ID-冲突的后果"><a href="#6-2-5-Router-ID-冲突的后果" class="headerlink" title="6.2.5 Router ID 冲突的后果"></a>6.2.5 Router ID 冲突的后果</h3><p>如果两台路由器配置了相同的 Router ID：</p>
+<ul>
+<li>邻居关系可能反复建立、断开；</li>
+<li>LSA 的 AdvRouter 冲突，LSDB 出现异常；</li>
+<li>路由计算错误，网络不稳定。</li>
+</ul>
+<p>排错时用 <code>display ospf peer</code> 查看邻居 Router ID，用 <code>display ospf brief</code> 查看本机 Router ID，确保全网唯一。</p>
+<hr>
+<h2 id="6-3-OSPF-区域"><a href="#6-3-OSPF-区域" class="headerlink" title="6.3 OSPF 区域"></a>6.3 OSPF 区域</h2><p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch06_ospf_area.png" alt="OSPF骨干区域与普通区域、ABR&#x2F;ASBR示意图"></p>
+<h3 id="6-3-1-为什么划分区域"><a href="#6-3-1-为什么划分区域" class="headerlink" title="6.3.1 为什么划分区域"></a>6.3.1 为什么划分区域</h3><p>如果整个网络只有一个区域，会有三个问题：</p>
+<ol>
+<li><strong>LSDB 过大</strong>：每台路由器都要保存全网所有 LSA，内存压力大。</li>
+<li><strong>SPF 计算频繁</strong>：任何一条链路抖动，全网所有路由器都要重新计算 SPF，CPU 压力大。</li>
+<li><strong>泛洪范围过大</strong>：LSA 泛洪到全网，占用大量带宽。</li>
+</ol>
+<p>OSPF 通过**区域（Area）**把网络分成多个逻辑组：</p>
+<ul>
+<li>区域内部的路由器只维护本区域的完整拓扑；</li>
+<li>区域之间的路由由 ABR 汇总后以 Type3 LSA 传递；</li>
+<li>区域内的拓扑变化不会影响其他区域的 SPF 计算。</li>
+</ul>
+<p>这样就把”大网”拆成”小网”，实现了分层和规模扩展。</p>
+<h3 id="6-3-2-骨干区域-Area-0"><a href="#6-3-2-骨干区域-Area-0" class="headerlink" title="6.3.2 骨干区域 Area 0"></a>6.3.2 骨干区域 Area 0</h3><p><strong>Area 0（Area 0.0.0.0）是 OSPF 的骨干区域</strong>，所有其他区域都必须连接到 Area 0。区域间的路由必须经过 Area 0 中转。</p>
+<p>规则：</p>
+<ul>
+<li>所有非骨干区域（Area 1、Area 2……）必须与 Area 0 直接相连；</li>
+<li>如果物理上无法直连，需要用**虚连接（Virtual Link）**逻辑上接到 Area 0；</li>
+<li>Area 0 负责汇总和传递区域间路由，是 OSPF 的”中枢”。</li>
+</ul>
+<h3 id="6-3-3-路由器角色"><a href="#6-3-3-路由器角色" class="headerlink" title="6.3.3 路由器角色"></a>6.3.3 路由器角色</h3><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>定义</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内部路由器（Internal Router）</td>
+<td>所有接口都在同一个区域</td>
+<td>只维护本区域 LSDB</td>
+</tr>
+<tr>
+<td>区域边界路由器（ABR，Area Border Router）</td>
+<td>同时连接 Area 0 和至少一个其他区域</td>
+<td>生成 Type3 Summary LSA，做区域间路由汇总</td>
+</tr>
+<tr>
+<td>自治系统边界路由器（ASBR，AS Boundary Router）</td>
+<td>连接 OSPF 域与其他路由域（如静态、BGP、RIP）</td>
+<td>生成 Type5 External LSA，引入外部路由</td>
+</tr>
+<tr>
+<td>骨干路由器（Backbone Router）</td>
+<td>至少一个接口在 Area 0</td>
+<td>包括 Area 0 内部路由器和 ABR</td>
+</tr>
+</tbody></table>
+<p>一台路由器可以同时是 ABR 和 ASBR。</p>
+<h3 id="6-3-4-区域-ID-的表示"><a href="#6-3-4-区域-ID-的表示" class="headerlink" title="6.3.4 区域 ID 的表示"></a>6.3.4 区域 ID 的表示</h3><p>区域 ID 是一个 32 位数，可以用两种写法：</p>
+<ul>
+<li>十进制：<code>area 0</code>、<code>area 1</code>、<code>area 2</code></li>
+<li>点分十进制：<code>area 0.0.0.0</code>、<code>area 0.0.0.1</code></li>
+</ul>
+<p><code>area 0</code> 与 <code>area 0.0.0.0</code> 等价；<code>area 1</code> 与 <code>area 0.0.0.1</code> 等价。</p>
+<blockquote>
+<p>注意：区域 ID 不是 IP 地址，不要求可达，只是一个逻辑编号。</p>
+</blockquote>
+<h3 id="6-3-5-多区域设计原则"><a href="#6-3-5-多区域设计原则" class="headerlink" title="6.3.5 多区域设计原则"></a>6.3.5 多区域设计原则</h3><ol>
+<li>Area 0 必须存在且连续（不能出现两个不相连的 Area 0）。</li>
+<li>非骨干区域必须直连 Area 0，否则需虚连接。</li>
+<li>区域划分应按地理&#x2F;功能聚合，减少跨区域流量。</li>
+<li>ABR 上做路由汇总，减少 Type3 LSA 数量。</li>
+<li>末梢区域（Stub&#x2F;NSSA）可进一步减少 LSA，但 HCIA 阶段了解概念即可。</li>
+</ol>
+<hr>
+<h2 id="6-4-OSPF-五种报文"><a href="#6-4-OSPF-五种报文" class="headerlink" title="6.4 OSPF 五种报文"></a>6.4 OSPF 五种报文</h2><h3 id="6-4-1-报文封装与类型"><a href="#6-4-1-报文封装与类型" class="headerlink" title="6.4.1 报文封装与类型"></a>6.4.1 报文封装与类型</h3><p>OSPF 报文直接封装在 IP 报文中，<strong>IP 协议号为 89</strong>，不使用 TCP&#x2F;UDP 端口。常见目的地址：</p>
+<ul>
+<li><strong>224.0.0.5</strong>：AllSPFRouters，所有运行 OSPF 的路由器都会监听。</li>
+<li><strong>224.0.0.6</strong>：AllDRouters，只有 DR&#x2F;BDR 监听。</li>
+</ul>
+<p>OSPF 共有五种报文：</p>
+<table>
+<thead>
+<tr>
+<th>类型号</th>
+<th>报文名称</th>
+<th>英文</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hello</td>
+<td>Hello Packet</td>
+<td>发现邻居、维持邻居关系、选举 DR&#x2F;BDR</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DD</td>
+<td>Database Description</td>
+<td>描述本地 LSDB 摘要，用于数据库同步</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LSR</td>
+<td>Link State Request</td>
+<td>请求缺失的 LSA 明细</td>
+</tr>
+<tr>
+<td>4</td>
+<td>LSU</td>
+<td>Link State Update</td>
+<td>携带完整 LSA，回复 LSR 或泛洪更新</td>
+</tr>
+<tr>
+<td>5</td>
+<td>LSAck</td>
+<td>Link State Acknowledgment</td>
+<td>确认收到 LSU，保证可靠泛洪</td>
+</tr>
+</tbody></table>
+<h3 id="6-4-2-Hello-报文（Type-1）"><a href="#6-4-2-Hello-报文（Type-1）" class="headerlink" title="6.4.2 Hello 报文（Type 1）"></a>6.4.2 Hello 报文（Type 1）</h3><p>Hello 报文是 OSPF 的”心跳”，周期性发送（广播网络默认 10 秒）。它携带：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Router ID</td>
+<td>发送方标识</td>
+</tr>
+<tr>
+<td>Area ID</td>
+<td>所属区域，必须与邻居一致</td>
+</tr>
+<tr>
+<td>Hello Interval</td>
+<td>Hello 发送周期，必须与邻居一致</td>
+</tr>
+<tr>
+<td>Dead Interval</td>
+<td>邻居失效时间，通常为 Hello 的 4 倍</td>
+</tr>
+<tr>
+<td>Neighbor List</td>
+<td>已发现的邻居 Router ID 列表</td>
+</tr>
+<tr>
+<td>DR&#x2F;BDR</td>
+<td>当前网段的 DR&#x2F;BDR</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>接口 DR 优先级</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>认证信息（若启用）</td>
+</tr>
+<tr>
+<td>Stub Area Flag</td>
+<td>是否为末梢区域</td>
+</tr>
+</tbody></table>
+<p>Hello 的三大作用：</p>
+<ol>
+<li><strong>发现邻居</strong>：通过组播发送，收到的一方把对方加入邻居列表。</li>
+<li><strong>维持邻居</strong>：周期发送，Dead 时间内收不到就认为邻居失效。</li>
+<li><strong>选举 DR&#x2F;BDR</strong>：携带优先级和 Router ID，用于选举。</li>
+</ol>
+<h3 id="6-4-3-DD-报文（Type-2）"><a href="#6-4-3-DD-报文（Type-2）" class="headerlink" title="6.4.3 DD 报文（Type 2）"></a>6.4.3 DD 报文（Type 2）</h3><p>DD（Database Description）报文用于<strong>交换 LSDB 摘要</strong>。它不包含完整 LSA，只包含每条 LSA 的头部（类型、Link State ID、AdvRouter、序列号），相当于”目录”。</p>
+<p>DD 交换前要先选举主从（Master&#x2F;Slave）：</p>
+<ul>
+<li>Router ID 大的一方成为 Master，负责控制序列号；</li>
+<li>双方通过 DD 报文的序列号确认收发的先后顺序。</li>
+</ul>
+<h3 id="6-4-4-LSR-报文（Type-3）"><a href="#6-4-4-LSR-报文（Type-3）" class="headerlink" title="6.4.4 LSR 报文（Type 3）"></a>6.4.4 LSR 报文（Type 3）</h3><p>LSR（Link State Request）用于<strong>请求缺失的 LSA 明细</strong>。当路由器通过 DD 发现自己没有某条 LSA 时，就发送 LSR，列出需要的 LSA 三元组（Type、Link State ID、AdvRouter）。</p>
+<h3 id="6-4-5-LSU-报文（Type-4）"><a href="#6-4-5-LSU-报文（Type-4）" class="headerlink" title="6.4.5 LSU 报文（Type 4）"></a>6.4.5 LSU 报文（Type 4）</h3><p>LSU（Link State Update）携带<strong>完整的 LSA</strong>，用于：</p>
+<ul>
+<li>回复 LSR；</li>
+<li>链路状态变化时主动泛洪；</li>
+<li>周期刷新（默认每 30 分钟）。</li>
+</ul>
+<p>一个 LSU 可以携带多条 LSA。</p>
+<h3 id="6-4-6-LSAck-报文（Type-5）"><a href="#6-4-6-LSAck-报文（Type-5）" class="headerlink" title="6.4.6 LSAck 报文（Type 5）"></a>6.4.6 LSAck 报文（Type 5）</h3><p>LSAck（Link State Acknowledgment）用于<strong>确认收到 LSU</strong>。OSPF 的泛洪是可靠的：收到 LSU 后必须回 LSAck，否则发送方会重传。</p>
+<h3 id="6-4-7-报文交互流程（邻居建立到-LSDB-同步）"><a href="#6-4-7-报文交互流程（邻居建立到-LSDB-同步）" class="headerlink" title="6.4.7 报文交互流程（邻居建立到 LSDB 同步）"></a>6.4.7 报文交互流程（邻居建立到 LSDB 同步）</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">R1                                R2</span><br><span class="line"> |------ Hello (224.0.0.5) -------&gt;|   发现邻居，进入 Init</span><br><span class="line"> |&lt;----- Hello (含 R1 Router ID) ---|   进入 2-Way</span><br><span class="line"> |------ DD (ExStart, 选主从) -----&gt;|</span><br><span class="line"> |&lt;----- DD (Exchange, 交换摘要) ----|</span><br><span class="line"> |------ LSR (请求缺失 LSA) --------&gt;|</span><br><span class="line"> |&lt;----- LSU (发送完整 LSA) ---------|</span><br><span class="line"> |------ LSAck (确认) --------------&gt;|</span><br><span class="line"> |             ...                 |</span><br><span class="line"> |            Full（LSDB 同步完成）  |</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="6-5-Hello-报文参数"><a href="#6-5-Hello-报文参数" class="headerlink" title="6.5 Hello 报文参数"></a>6.5 Hello 报文参数</h2><h3 id="6-5-1-Hello-与-Dead-定时器"><a href="#6-5-1-Hello-与-Dead-定时器" class="headerlink" title="6.5.1 Hello 与 Dead 定时器"></a>6.5.1 Hello 与 Dead 定时器</h3><table>
+<thead>
+<tr>
+<th>网络类型</th>
+<th>Hello Interval</th>
+<th>Dead Interval</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>广播型（Broadcast，以太网）</td>
+<td>10 秒</td>
+<td>40 秒</td>
+</tr>
+<tr>
+<td>点对点（P2P）</td>
+<td>10 秒</td>
+<td>40 秒</td>
+</tr>
+<tr>
+<td>NBMA</td>
+<td>30 秒</td>
+<td>120 秒</td>
+</tr>
+<tr>
+<td>点对多点（P2MP）</td>
+<td>30 秒</td>
+<td>120 秒</td>
+</tr>
+</tbody></table>
+<p>Dead Interval 默认为 Hello Interval 的 4 倍。邻居双方这两个值<strong>必须一致</strong>，否则邻居无法建立。</p>
+<p>修改命令（接口视图）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 修改 Hello 定时器为 10 秒</span></span><br><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf timer hello 10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修改 Dead 定时器为 40 秒</span></span><br><span class="line"> ospf timer dead 40</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：修改 Hello 会自动按 4 倍调整 Dead，反之修改 Dead 不会自动调整 Hello。实际配置建议保持默认，除非有特殊需求。</p>
+</blockquote>
+<h3 id="6-5-2-OSPF-网络类型"><a href="#6-5-2-OSPF-网络类型" class="headerlink" title="6.5.2 OSPF 网络类型"></a>6.5.2 OSPF 网络类型</h3><table>
+<thead>
+<tr>
+<th>网络类型</th>
+<th>典型链路</th>
+<th>是否选举 DR</th>
+<th>Hello&#x2F;Dead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Broadcast</td>
+<td>以太网</td>
+<td>是</td>
+<td>10&#x2F;40</td>
+</tr>
+<tr>
+<td>Point-to-Point</td>
+<td>PPP、HDLC 串口</td>
+<td>否</td>
+<td>10&#x2F;40</td>
+</tr>
+<tr>
+<td>NBMA</td>
+<td>Frame Relay、ATM</td>
+<td>是</td>
+<td>30&#x2F;120</td>
+</tr>
+<tr>
+<td>Point-to-Multipoint</td>
+<td>部分专线&#x2F;隧道</td>
+<td>否</td>
+<td>30&#x2F;120</td>
+</tr>
+</tbody></table>
+<p>以太网默认是 Broadcast，会选举 DR&#x2F;BDR；串口默认是 P2P，不选举 DR&#x2F;BDR。</p>
+<p>查看接口网络类型：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">display ospf interface GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>修改网络类型：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf network-type broadcast</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>网络类型不一致会导致邻居无法建立，或 DR 选举行为异常，是排错重点之一。</p>
+</blockquote>
+<h3 id="6-5-3-Hello-参数必须一致的字段"><a href="#6-5-3-Hello-参数必须一致的字段" class="headerlink" title="6.5.3 Hello 参数必须一致的字段"></a>6.5.3 Hello 参数必须一致的字段</h3><p>两台路由器要建立邻居，以下字段必须一致：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>不一致的后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Area ID</td>
+<td>邻居停留在 Down，无法建立</td>
+</tr>
+<tr>
+<td>Hello Interval</td>
+<td>邻居无法建立</td>
+</tr>
+<tr>
+<td>Dead Interval</td>
+<td>邻居无法建立</td>
+</tr>
+<tr>
+<td>认证方式&#x2F;密钥</td>
+<td>邻居无法建立（可能反复 Init）</td>
+</tr>
+<tr>
+<td>网络类型</td>
+<td>邻居无法建立或状态异常</td>
+</tr>
+<tr>
+<td>Stub Area Flag</td>
+<td>邻居无法建立</td>
+</tr>
+<tr>
+<td>广播网络中的掩码</td>
+<td>邻居无法建立（以太网要求掩码一致）</td>
+</tr>
+</tbody></table>
+<p>Router ID 不要求一致（必须唯一），但优先级可以不同。</p>
+<h3 id="6-5-4-组播地址与单播"><a href="#6-5-4-组播地址与单播" class="headerlink" title="6.5.4 组播地址与单播"></a>6.5.4 组播地址与单播</h3><ul>
+<li>Hello 默认发往 224.0.0.5，所有 OSPF 路由器都能收到。</li>
+<li>在 Broadcast 网络中，非 DR&#x2F;BDR 之间的 DD&#x2F;LSU 等报文可能通过组播或单播发送；DR 使用 224.0.0.5 向所有邻居泛洪，DRother 使用组播向 DR&#x2F;BDR 发送。</li>
+<li>在 NBMA 网络中，需要手工指定邻居（<code>peer x.x.x.x</code>），使用单播建立邻居。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># NBMA 网络下手工指定邻居</span></span><br><span class="line">[Huawei] ospf 1</span><br><span class="line">[Huawei-ospf-1] peer 10.0.1.2</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="6-6-邻居状态机"><a href="#6-6-邻居状态机" class="headerlink" title="6.6 邻居状态机"></a>6.6 邻居状态机</h2><p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch06_ospf_state.png" alt="OSPF邻居状态机Down到Full七个状态转换示意图"></p>
+<p>OSPF 邻居建立要经历七个状态（NBMA 还有 Attempt，HCIA 了解即可）。理解每个状态的含义，是排错的关键。</p>
+<h3 id="6-6-1-Down"><a href="#6-6-1-Down" class="headerlink" title="6.6.1 Down"></a>6.6.1 Down</h3><p>初始状态。路由器还没有收到任何来自邻居的 Hello 报文。</p>
+<ul>
+<li>含义：双方”互不相识”。</li>
+<li>正常现象：刚配置 OSPF、接口刚 up 时短暂处于 Down。</li>
+<li>异常：长期 Down，说明 Hello 发不出去或收不到（接口 down、组播被阻断、区域&#x2F;认证不匹配导致 Hello 被丢弃）。</li>
+</ul>
+<h3 id="6-6-2-Init"><a href="#6-6-2-Init" class="headerlink" title="6.6.2 Init"></a>6.6.2 Init</h3><p>收到对方的 Hello，但<strong>自己的 Router ID 没有出现在对方的 Neighbor List 中</strong>。</p>
+<ul>
+<li>含义：”我听到你了，但你还没听到我。”</li>
+<li>常见原因：单向通信（一边能收到 Hello，另一边收不到）、认证只配了一端、组播被 ACL 拦截。</li>
+<li>正常情况：短暂经过，随后进入 2-Way。</li>
+</ul>
+<h3 id="6-6-3-2-Way"><a href="#6-6-3-2-Way" class="headerlink" title="6.6.3 2-Way"></a>6.6.3 2-Way</h3><p>双方都在对方的 Hello 邻居列表中看到了自己的 Router ID。</p>
+<ul>
+<li>含义：双向通信正常，邻居关系建立。</li>
+<li>在广播网络中，<strong>DRother 之间会稳定停留在 2-Way</strong>，这是正常现象，因为非 DR&#x2F;BDR 之间不需要同步 LSDB。</li>
+<li>如果期望建立邻接却停在 2-Way，检查 DR 选举（是否 priority 为 0、是否应该成为 DR&#x2F;BDR）。</li>
+</ul>
+<h3 id="6-6-4-ExStart"><a href="#6-6-4-ExStart" class="headerlink" title="6.6.4 ExStart"></a>6.6.4 ExStart</h3><p>开始交换 DD 报文，选举主从（Master&#x2F;Slave）。</p>
+<ul>
+<li>双方比较 Router ID，大者为 Master，负责控制 DD 序列号。</li>
+<li>此状态会协商 DD 报文的初始序列号、MTU 等。</li>
+<li><strong>卡在 ExStart 的典型原因：MTU 不一致</strong>。华为设备默认不检查 MTU，但某些厂商&#x2F;配置会检查，MTU 不一致会导致 DD 无法正常交换。</li>
+</ul>
+<h3 id="6-6-5-Exchange"><a href="#6-6-5-Exchange" class="headerlink" title="6.6.5 Exchange"></a>6.6.5 Exchange</h3><p>双方互相发送 DD 报文，交换 LSDB 摘要（LSA 头部列表）。</p>
+<ul>
+<li>含义：”我知道你有哪些 LSA，你也知道我有哪些。”</li>
+<li>此状态结束后，双方都知道对方缺少哪些 LSA。</li>
+</ul>
+<h3 id="6-6-6-Loading"><a href="#6-6-6-Loading" class="headerlink" title="6.6.6 Loading"></a>6.6.6 Loading</h3><p>根据 DD 摘要，向对方发送 LSR 请求缺失的 LSA，对方用 LSU 回复。</p>
+<ul>
+<li>含义：”把你有的、我没有的 LSA 发给我。”</li>
+<li>如果一直卡在 Loading，可能是 LSA 请求&#x2F;响应异常、MTU 问题、LSDB 损坏。</li>
+</ul>
+<h3 id="6-6-7-Full"><a href="#6-6-7-Full" class="headerlink" title="6.6.7 Full"></a>6.6.7 Full</h3><p>双方 LSDB 完全同步，形成**邻接（Adjacency）**关系。</p>
+<ul>
+<li>含义：可以基于相同的拓扑数据库独立计算 SPF。</li>
+<li>只有 Full 状态的邻居才会参与路由计算。</li>
+<li>在广播网络中，DR&#x2F;BDR 与所有 DRother 都达到 Full；DRother 之间停留在 2-Way。</li>
+</ul>
+<h3 id="6-6-8-状态汇总与排错对照"><a href="#6-6-8-状态汇总与排错对照" class="headerlink" title="6.6.8 状态汇总与排错对照"></a>6.6.8 状态汇总与排错对照</h3><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+<th>卡在此状态的常见原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Down</td>
+<td>未收到 Hello</td>
+<td>接口 down、IP 不通、组播阻断、区域不匹配</td>
+</tr>
+<tr>
+<td>Init</td>
+<td>收到 Hello 但对方未看到自己</td>
+<td>单向通信、认证只配一端、ACL</td>
+</tr>
+<tr>
+<td>2-Way</td>
+<td>双向邻居建立</td>
+<td>正常（DRother 之间）；异常时查 DR 选举</td>
+</tr>
+<tr>
+<td>ExStart</td>
+<td>选主从、协商 DD</td>
+<td>MTU 不一致、Router ID 冲突</td>
+</tr>
+<tr>
+<td>Exchange</td>
+<td>交换 LSDB 摘要</td>
+<td>MTU、DD 序列号异常</td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>请求缺失 LSA</td>
+<td>LSA 请求&#x2F;响应失败、LSDB 异常</td>
+</tr>
+<tr>
+<td>Full</td>
+<td>邻接完成</td>
+<td>正常</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>排错口诀：<strong>Down 查链路，Init 查单向，2-Way 查选举，ExStart 查 MTU，Loading 查 LSA。</strong></p>
+</blockquote>
+<h3 id="6-6-9-邻居（Neighbor）与邻接（Adjacency）的区别"><a href="#6-6-9-邻居（Neighbor）与邻接（Adjacency）的区别" class="headerlink" title="6.6.9 邻居（Neighbor）与邻接（Adjacency）的区别"></a>6.6.9 邻居（Neighbor）与邻接（Adjacency）的区别</h3><ul>
+<li><strong>邻居</strong>：收到 Hello、参数匹配即可，状态至少 2-Way。</li>
+<li><strong>邻接</strong>：LSDB 同步完成，状态为 Full。</li>
+</ul>
+<p>在广播网络中，不是所有邻居都成为邻接：DR&#x2F;BDR 与所有 DRother 建立邻接，DRother 之间只保持邻居关系（2-Way）。这样做的目的是减少邻居关系数量（N 台路由器若全互联需 N(N−1)&#x2F;2 个邻接，有了 DR 只需 2N−3 个左右）。</p>
+<hr>
+<h2 id="6-7-DR-BDR-选举"><a href="#6-7-DR-BDR-选举" class="headerlink" title="6.7 DR&#x2F;BDR 选举"></a>6.7 DR&#x2F;BDR 选举</h2><p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch06_dr_bdr.png" alt="OSPF广播网络中DR、BDR与DRother关系示意图"></p>
+<h3 id="6-7-1-为什么需要-DR-BDR"><a href="#6-7-1-为什么需要-DR-BDR" class="headerlink" title="6.7.1 为什么需要 DR&#x2F;BDR"></a>6.7.1 为什么需要 DR&#x2F;BDR</h3><p>在广播型网络（如以太网）中，如果 N 台路由器两两建立邻接，需要 N(N−1)&#x2F;2 个邻接关系。10 台路由器就是 45 个邻接，每台都要向其他 9 台泛洪 LSA，开销巨大。</p>
+<p>OSPF 的解决方案：在广播网络中选出一台 <strong>DR（Designated Router，指定路由器）</strong> 和一台 <strong>BDR（Backup DR，备份指定路由器）</strong>，所有路由器只与 DR&#x2F;BDR 建立 Full 邻接；DRother 之间只保持 2-Way。</p>
+<ul>
+<li>DR 负责代表本网段生成 Type2 Network LSA，并向所有邻居泛洪。</li>
+<li>BDR 监听 DR 的状态，DR 失效时接管。</li>
+<li>DRother 只与 DR&#x2F;BDR 交换 LSA，彼此不建立邻接。</li>
+</ul>
+<p>这样邻接数量从 N(N−1)&#x2F;2 降到约 2N−3，大幅减少泛洪开销。</p>
+<h3 id="6-7-2-三种角色"><a href="#6-7-2-三种角色" class="headerlink" title="6.7.2 三种角色"></a>6.7.2 三种角色</h3><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>说明</th>
+<th>与其他路由器的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DR</td>
+<td>指定路由器，网段内唯一</td>
+<td>与所有 DRother、BDR 建立 Full</td>
+</tr>
+<tr>
+<td>BDR</td>
+<td>备份指定路由器，网段内唯一</td>
+<td>与所有 DRother、DR 建立 Full</td>
+</tr>
+<tr>
+<td>DRother</td>
+<td>非 DR&#x2F;BDR 的路由器</td>
+<td>与 DR、BDR 建立 Full；与其他 DRother 保持 2-Way</td>
+</tr>
+</tbody></table>
+<h3 id="6-7-3-选举规则"><a href="#6-7-3-选举规则" class="headerlink" title="6.7.3 选举规则"></a>6.7.3 选举规则</h3><p>DR&#x2F;BDR 选举发生在广播&#x2F;NBMA 网络中，规则如下：</p>
+<ol>
+<li><strong>比较接口优先级（Priority）</strong>：数值越大越优先，默认 1，范围 0～255。</li>
+<li><strong>优先级相同，比较 Router ID</strong>：Router ID 越大越优先。</li>
+<li><strong>Priority &#x3D; 0 的接口不参与选举</strong>，永远不会成为 DR&#x2F;BDR。</li>
+<li><strong>选举是非抢占的</strong>：一旦 DR&#x2F;BDR 选定，即使有更高优先级的路由器后来加入，也不会立即抢占，除非 DR&#x2F;BDR 失效或 OSPF 进程重启。</li>
+</ol>
+<p>选举过程：</p>
+<ul>
+<li>先选 BDR，再选 DR（实际实现中同时考虑）；</li>
+<li>优先级最高的成为 DR，次高的成为 BDR；</li>
+<li>其余为 DRother。</li>
+</ul>
+<blockquote>
+<p>注意：DR&#x2F;BDR 是<strong>按接口&#x2F;网段</strong>选举的，不是按路由器。一台路由器在不同网段可能是不同角色。</p>
+</blockquote>
+<h3 id="6-7-4-组播地址"><a href="#6-7-4-组播地址" class="headerlink" title="6.7.4 组播地址"></a>6.7.4 组播地址</h3><table>
+<thead>
+<tr>
+<th>地址</th>
+<th>名称</th>
+<th>使用者</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>224.0.0.5</td>
+<td>AllSPFRouters</td>
+<td>所有 OSPF 路由器监听；DR 用它泛洪</td>
+</tr>
+<tr>
+<td>224.0.0.6</td>
+<td>AllDRouters</td>
+<td>只有 DR&#x2F;BDR 监听；DRother 用它向 DR&#x2F;BDR 发送</td>
+</tr>
+</tbody></table>
+<h3 id="6-7-5-配置接口优先级"><a href="#6-7-5-配置接口优先级" class="headerlink" title="6.7.5 配置接口优先级"></a>6.7.5 配置接口优先级</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入接口视图</span></span><br><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置 DR 优先级为 100（默认 1，越大越优先）</span></span><br><span class="line">ospf dr-priority 100</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置为 0，表示不参与 DR/BDR 选举</span></span><br><span class="line">ospf dr-priority 0</span><br></pre></td></tr></table></figure>
+
+<p>修改优先级后，已选出的 DR&#x2F;BDR 不会立即变化（非抢占），需要重启 OSPF 进程或等待 DR 失效：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reset ospf process</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-7-6-验证-DR-BDR"><a href="#6-7-6-验证-DR-BDR" class="headerlink" title="6.7.6 验证 DR&#x2F;BDR"></a>6.7.6 验证 DR&#x2F;BDR</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看接口的 OSPF 状态，包含 DR/BDR 信息</span></span><br><span class="line">display ospf interface GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>输出示例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">GigabitEthernet0/0/0 is up</span><br><span class="line">  Area: 0.0.0.0</span><br><span class="line">  Type: Broadcast</span><br><span class="line">  MTU: 1500</span><br><span class="line">  Cost: 1</span><br><span class="line">  State: DR</span><br><span class="line">  Priority: 100</span><br><span class="line">  Hello: 10s, Dead: 40s</span><br><span class="line">  DR: 10.0.1.1, BDR: 10.0.1.2</span><br><span class="line">  Neighbor count: 3</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看邻居及其角色</span></span><br><span class="line">display ospf peer brief</span><br></pre></td></tr></table></figure>
+
+<p>输出中 State 为 Full 的是邻接，2-Way 的是 DRother 之间。</p>
+<h3 id="6-7-7-DR-选举的常见误区"><a href="#6-7-7-DR-选举的常见误区" class="headerlink" title="6.7.7 DR 选举的常见误区"></a>6.7.7 DR 选举的常见误区</h3><table>
+<thead>
+<tr>
+<th>误区</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>优先级高的路由器一定是 DR</td>
+<td>只有在选举时参与才有效；非抢占，后来者不会立即抢占</td>
+</tr>
+<tr>
+<td>DR 是路由器的属性</td>
+<td>DR 是按接口&#x2F;网段选举的，一台路由器不同接口角色可能不同</td>
+</tr>
+<tr>
+<td>所有邻居都会达到 Full</td>
+<td>DRother 之间保持 2-Way，只有 DR&#x2F;BDR 相关邻接为 Full</td>
+</tr>
+<tr>
+<td>Priority 0 只是不参选 DR</td>
+<td>连 BDR 也不参选，永远是 DRother</td>
+</tr>
+<tr>
+<td>重启接口就会重新选举</td>
+<td>需要 DR&#x2F;BDR 失效或 OSPF 进程重启才重新选举</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="6-8-LSA-类型"><a href="#6-8-LSA-类型" class="headerlink" title="6.8 LSA 类型"></a>6.8 LSA 类型</h2><h3 id="6-8-1-LSA-与-LSDB"><a href="#6-8-1-LSA-与-LSDB" class="headerlink" title="6.8.1 LSA 与 LSDB"></a>6.8.1 LSA 与 LSDB</h3><p>LSA（Link State Advertisement）是 OSPF 描述拓扑和路由的基本单位。每台路由器把本地直连链路、邻居信息封装成 LSA，泛洪给全网；所有 LSA 汇总起来就是 <strong>LSDB（链路状态数据库）</strong>。</p>
+<p>LSDB 中的每条 LSA 由三元组唯一标识：</p>
+<ul>
+<li><strong>Type</strong>：LSA 类型（1、2、3、5……）</li>
+<li><strong>Link State ID</strong>：链路状态 ID（含义随类型变化）</li>
+<li><strong>AdvRouter</strong>：产生该 LSA 的路由器 Router ID</li>
+</ul>
+<h3 id="6-8-2-常见-LSA-类型"><a href="#6-8-2-常见-LSA-类型" class="headerlink" title="6.8.2 常见 LSA 类型"></a>6.8.2 常见 LSA 类型</h3><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>名称</th>
+<th>产生者</th>
+<th>泛洪范围</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Router LSA</td>
+<td>每台 OSPF 路由器</td>
+<td>本区域</td>
+<td>本路由器的直连链路、接口 Cost、邻居</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network LSA</td>
+<td>DR</td>
+<td>本区域</td>
+<td>广播网段的子网掩码、连接到该网段的路由器列表</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Summary LSA</td>
+<td>ABR</td>
+<td>本区域（除源区域）</td>
+<td>区域间路由（目的网段 + Cost）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ASBR Summary LSA</td>
+<td>ABR</td>
+<td>本区域（除源区域）</td>
+<td>告诉其他区域”ASBR 在哪里”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>External LSA</td>
+<td>ASBR</td>
+<td>整个 OSPF 域（除 Stub&#x2F;NSSA）</td>
+<td>外部路由（如引入的静态、BGP 路由）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>NSSA External LSA</td>
+<td>NSSA 内的 ASBR</td>
+<td>本 NSSA 区域</td>
+<td>NSSA 区域内的外部路由</td>
+</tr>
+</tbody></table>
+<p>HCIA 阶段重点掌握 Type1、Type2、Type3、Type5，了解 Type4、Type7。</p>
+<h3 id="6-8-3-Type1-Router-LSA"><a href="#6-8-3-Type1-Router-LSA" class="headerlink" title="6.8.3 Type1 Router LSA"></a>6.8.3 Type1 Router LSA</h3><ul>
+<li>每台 OSPF 路由器都会产生，描述”我是谁、我连了哪些链路、每条链路的 Cost 是多少、邻居是谁”。</li>
+<li>只在本区域内泛洪，不出区域。</li>
+<li>Link State ID &#x3D; 产生者的 Router ID。</li>
+<li>通过 <code>display ospf lsdb router</code> 查看。</li>
+</ul>
+<h3 id="6-8-4-Type2-Network-LSA"><a href="#6-8-4-Type2-Network-LSA" class="headerlink" title="6.8.4 Type2 Network LSA"></a>6.8.4 Type2 Network LSA</h3><ul>
+<li>由 <strong>DR</strong> 产生，描述广播网段（如以太网）的拓扑。</li>
+<li>包含：该网段的子网掩码、连接到该网段的所有路由器（包括 DR 自己）。</li>
+<li>只在本区域内泛洪。</li>
+<li>Link State ID &#x3D; DR 的接口 IP 地址。</li>
+<li>通过 <code>display ospf lsdb network</code> 查看。</li>
+</ul>
+<blockquote>
+<p>为什么需要 Type2：广播网段上有多台路由器，Type1 只能描述”我连了这个网段”，无法描述”这个网段上还有谁”，Type2 补充了网段的完整成员列表和掩码。</p>
+</blockquote>
+<h3 id="6-8-5-Type3-Summary-LSA"><a href="#6-8-5-Type3-Summary-LSA" class="headerlink" title="6.8.5 Type3 Summary LSA"></a>6.8.5 Type3 Summary LSA</h3><ul>
+<li>由 <strong>ABR</strong> 产生，用于把<strong>本区域的网段</strong>通告给其他区域。</li>
+<li>描述”去往某个网段，经过我这个 ABR，Cost 是多少”。</li>
+<li>只在其他区域泛洪，不会回到源区域。</li>
+<li>Link State ID &#x3D; 目的网络地址。</li>
+<li>通过 <code>display ospf lsdb summary</code> 查看。</li>
+</ul>
+<blockquote>
+<p>注意：Type3 是”路由信息”，不是”拓扑信息”。区域内的路由器通过 Type3 知道”去其他区域走哪个 ABR”，但不知道其他区域的内部拓扑。</p>
+</blockquote>
+<h3 id="6-8-6-Type4-ASBR-Summary-LSA"><a href="#6-8-6-Type4-ASBR-Summary-LSA" class="headerlink" title="6.8.6 Type4 ASBR Summary LSA"></a>6.8.6 Type4 ASBR Summary LSA</h3><ul>
+<li>由 ABR 产生，告诉其他区域”ASBR 在哪里”。</li>
+<li>当其他区域的路由器要访问 Type5 外部路由时，需要先通过 Type4 找到 ASBR。</li>
+<li>Link State ID &#x3D; ASBR 的 Router ID。</li>
+<li>通过 <code>display ospf lsdb asbr</code> 查看。</li>
+</ul>
+<h3 id="6-8-7-Type5-External-LSA"><a href="#6-8-7-Type5-External-LSA" class="headerlink" title="6.8.7 Type5 External LSA"></a>6.8.7 Type5 External LSA</h3><ul>
+<li>由 <strong>ASBR</strong> 产生，描述 OSPF 域外的路由（如引入的静态路由、BGP 路由、RIP 路由）。</li>
+<li>泛洪到整个 OSPF 域（Stub 区域除外）。</li>
+<li>包含外部路由的目的网段、掩码、Cost、Forwarding Address、External Metric Type（Type1&#x2F;Type2）。</li>
+<li>Link State ID &#x3D; 外部目的网络地址。</li>
+<li>通过 <code>display ospf lsdb ase</code> 查看。</li>
+</ul>
+<h3 id="6-8-8-Type7-NSSA-External-LSA"><a href="#6-8-8-Type7-NSSA-External-LSA" class="headerlink" title="6.8.8 Type7 NSSA External LSA"></a>6.8.8 Type7 NSSA External LSA</h3><ul>
+<li>在 NSSA（Not-So-Stubby Area）区域中，ASBR 不能用 Type5（因为 NSSA 不允许 Type5 进入），改用 Type7 在本区域泛洪，再由 ABR 转换为 Type5 传出。</li>
+<li>HCIA 阶段了解即可。</li>
+</ul>
+<h3 id="6-8-9-LSDB-查看命令"><a href="#6-8-9-LSDB-查看命令" class="headerlink" title="6.8.9 LSDB 查看命令"></a>6.8.9 LSDB 查看命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看 LSDB 概要</span></span><br><span class="line">display ospf lsdb</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只看 Router LSA（Type1）</span></span><br><span class="line">display ospf lsdb router</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只看 Network LSA（Type2）</span></span><br><span class="line">display ospf lsdb network</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只看 Summary LSA（Type3）</span></span><br><span class="line">display ospf lsdb summary</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只看 ASBR Summary LSA（Type4）</span></span><br><span class="line">display ospf lsdb asbr</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只看 External LSA（Type5）</span></span><br><span class="line">display ospf lsdb ase</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看某条 LSA 的详细信息</span></span><br><span class="line">display ospf lsdb router 2.2.2.2</span><br></pre></td></tr></table></figure>
+
+<p><code>display ospf lsdb</code> 输出示例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">OSPF Process 1 with Router ID 1.1.1.1</span><br><span class="line">                 Link State Database</span><br><span class="line"></span><br><span class="line">                         Area: 0.0.0.0</span><br><span class="line"> Type      LinkState ID    AdvRouter          Age  Len   Sequence   Metric</span><br><span class="line"> Router    2.2.2.2         2.2.2.2           120  36    80000003       1</span><br><span class="line"> Router    1.1.1.1         1.1.1.1           115  48    80000004       1</span><br><span class="line"> Network   10.0.1.1        1.1.1.1           118  32    80000002       0</span><br></pre></td></tr></table></figure>
+
+<p>字段含义：</p>
+<ul>
+<li><strong>Type</strong>：LSA 类型名称。</li>
+<li><strong>LinkState ID</strong>：链路状态 ID。</li>
+<li><strong>AdvRouter</strong>：产生者 Router ID。</li>
+<li><strong>Age</strong>：LSA 年龄（秒），最大 3600。</li>
+<li><strong>Len</strong>：LSA 长度。</li>
+<li><strong>Sequence</strong>：序列号，越大越新。</li>
+<li><strong>Metric</strong>：度量值。</li>
+</ul>
+<hr>
+<h2 id="6-9-Cost-计算与修改"><a href="#6-9-Cost-计算与修改" class="headerlink" title="6.9 Cost 计算与修改"></a>6.9 Cost 计算与修改</h2><h3 id="6-9-1-Cost-计算公式"><a href="#6-9-1-Cost-计算公式" class="headerlink" title="6.9.1 Cost 计算公式"></a>6.9.1 Cost 计算公式</h3><p>华为 OSPF 默认的 Cost 计算公式：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Cost = 参考带宽 / 接口带宽</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>参考带宽默认 <strong>100 Mbps</strong>（<code>bandwidth-reference 100</code>）。</li>
+<li>计算结果取整数部分，<strong>最小为 1</strong>（即使带宽大于参考带宽，Cost 也不小于 1）。</li>
+</ul>
+<p>常见接口的默认 Cost：</p>
+<table>
+<thead>
+<tr>
+<th>接口带宽</th>
+<th>计算</th>
+<th>默认 Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 Mbps</td>
+<td>100&#x2F;10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>100 Mbps</td>
+<td>100&#x2F;100</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1000 Mbps（GE）</td>
+<td>100&#x2F;1000 &#x3D; 0.1，取最小 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2.048 Mbps（E1）</td>
+<td>100&#x2F;2.048 ≈ 48.8，取整</td>
+<td>48</td>
+</tr>
+<tr>
+<td>64 kbps</td>
+<td>100&#x2F;0.064 ≈ 1562</td>
+<td>1562</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注意：GE 和 100M 接口的 Cost 都是 1，无法区分。如果网络中同时有 GE 和 100M，需要修改参考带宽或手工指定 Cost，否则 SPF 无法体现带宽差异。</p>
+</blockquote>
+<h3 id="6-9-2-路径-Cost-的累加"><a href="#6-9-2-路径-Cost-的累加" class="headerlink" title="6.9.2 路径 Cost 的累加"></a>6.9.2 路径 Cost 的累加</h3><p>OSPF 计算去往某个目的网段的 Cost 时，累加<strong>路径上所有出接口的 Cost</strong>（不包括入接口）。</p>
+<p>例如 R1—R2—R3 串联：</p>
+<ul>
+<li>R1 G0&#x2F;0&#x2F;0 Cost 1；</li>
+<li>R2 G0&#x2F;0&#x2F;1 Cost 10；</li>
+<li>R3 的业务网段直连 Cost 1。</li>
+</ul>
+<p>R1 去往 R3 业务网段的 Cost &#x3D; 1 + 10 + 1 &#x3D; 12（具体以实际接口 Cost 为准）。</p>
+<h3 id="6-9-3-修改参考带宽"><a href="#6-9-3-修改参考带宽" class="headerlink" title="6.9.3 修改参考带宽"></a>6.9.3 修改参考带宽</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 OSPF 进程</span></span><br><span class="line">ospf 1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将参考带宽改为 10000 Mbps（10 Gbps）</span></span><br><span class="line">bandwidth-reference 10000</span><br></pre></td></tr></table></figure>
+
+<p>修改后：</p>
+<ul>
+<li>GE 接口 Cost &#x3D; 10000&#x2F;1000 &#x3D; 10；</li>
+<li>100M 接口 Cost &#x3D; 10000&#x2F;100 &#x3D; 100；</li>
+<li>10M 接口 Cost &#x3D; 10000&#x2F;10 &#x3D; 1000。</li>
+</ul>
+<blockquote>
+<p>参考带宽必须<strong>全网一致</strong>，否则各路由器计算的 Cost 不统一，可能导致次优路径或环路。</p>
+</blockquote>
+<h3 id="6-9-4-手工指定接口-Cost"><a href="#6-9-4-手工指定接口-Cost" class="headerlink" title="6.9.4 手工指定接口 Cost"></a>6.9.4 手工指定接口 Cost</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf cost 50</span><br></pre></td></tr></table></figure>
+
+<p>手工 Cost 优先级高于自动计算，适合精确控制选路。取值范围 1～65535。</p>
+<h3 id="6-9-5-修改接口带宽"><a href="#6-9-5-修改接口带宽" class="headerlink" title="6.9.5 修改接口带宽"></a>6.9.5 修改接口带宽</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> bandwidth 1000</span><br></pre></td></tr></table></figure>
+
+<p><code>bandwidth</code> 命令只影响 OSPF Cost 计算等，不改变物理带宽。修改后 OSPF Cost 会按新带宽重新计算（需确保参考带宽一致）。</p>
+<h3 id="6-9-6-验证-Cost"><a href="#6-9-6-验证-Cost" class="headerlink" title="6.9.6 验证 Cost"></a>6.9.6 验证 Cost</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看接口的 OSPF Cost</span></span><br><span class="line">display ospf interface GigabitEthernet0/0/0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 OSPF 路由及其 Cost</span></span><br><span class="line">display ospf routing</span><br></pre></td></tr></table></figure>
+
+<p><code>display ospf routing</code> 输出示例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Routing for Network</span><br><span class="line">Destination        Cost  Type       NextHop         AdvRouter       Area</span><br><span class="line">192.168.3.0/24     12    Stub       10.0.23.3       3.3.3.3         0.0.0.0</span><br><span class="line">10.0.23.0/24       11    Transit    10.0.23.3       3.3.3.3         0.0.0.0</span><br><span class="line">192.168.1.0/24     1     Stub       0.0.0.0         1.1.1.1         0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Cost</strong>：到达目的网段的总开销。</li>
+<li><strong>Type</strong>：Stub（末梢网段）、Transit（传输网段）。</li>
+<li><strong>NextHop</strong>：下一跳。</li>
+<li><strong>AdvRouter</strong>：通告该路由的路由器。</li>
+</ul>
+<hr>
+<h2 id="6-10-单区域-OSPF-配置"><a href="#6-10-单区域-OSPF-配置" class="headerlink" title="6.10 单区域 OSPF 配置"></a>6.10 单区域 OSPF 配置</h2><h3 id="6-10-1-配置命令结构"><a href="#6-10-1-配置命令结构" class="headerlink" title="6.10.1 配置命令结构"></a>6.10.1 配置命令结构</h3><p>华为 VRP 配置 OSPF 的基本结构：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ospf &lt;进程号&gt; [router-id &lt;Router ID&gt;]</span><br><span class="line"> area &lt;区域号&gt;</span><br><span class="line">  network &lt;网络地址&gt; &lt;反掩码&gt;</span><br></pre></td></tr></table></figure>
+
+<p>示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动 OSPF 进程 1，指定 Router ID</span></span><br><span class="line">ospf 1 router-id 1.1.1.1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入骨干区域 0</span></span><br><span class="line">area 0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 宣告 10.0.12.0/24 网段</span></span><br><span class="line">network 10.0.12.0 0.0.0.255</span><br><span class="line"></span><br><span class="line"><span class="comment"># 宣告 192.168.1.0/24 网段</span></span><br><span class="line">network 192.168.1.0 0.0.0.255</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-10-2-network-命令与反掩码"><a href="#6-10-2-network-命令与反掩码" class="headerlink" title="6.10.2 network 命令与反掩码"></a>6.10.2 network 命令与反掩码</h3><p><code>network</code> 命令后面的掩码是<strong>反掩码（Wildcard Mask）</strong>，不是子网掩码。</p>
+<p>反掩码 &#x3D; 255.255.255.255 − 子网掩码</p>
+<table>
+<thead>
+<tr>
+<th>子网掩码</th>
+<th>前缀</th>
+<th>反掩码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>255.255.255.0</td>
+<td>&#x2F;24</td>
+<td>0.0.0.255</td>
+</tr>
+<tr>
+<td>255.255.0.0</td>
+<td>&#x2F;16</td>
+<td>0.0.255.255</td>
+</tr>
+<tr>
+<td>255.255.255.128</td>
+<td>&#x2F;25</td>
+<td>0.0.0.127</td>
+</tr>
+<tr>
+<td>255.255.255.252</td>
+<td>&#x2F;30</td>
+<td>0.0.0.3</td>
+</tr>
+<tr>
+<td>255.255.255.255</td>
+<td>&#x2F;32</td>
+<td>0.0.0.0</td>
+</tr>
+</tbody></table>
+<p>反掩码中为 0 的位表示”必须匹配”，为 1 的位表示”不关心”。例如：</p>
+<ul>
+<li><code>network 10.0.12.0 0.0.0.255</code>：匹配 10.0.12.0～10.0.12.255 的所有接口；</li>
+<li><code>network 10.0.0.0 0.0.255.255</code>：匹配 10.0.x.x 的所有接口；</li>
+<li><code>network 0.0.0.0 255.255.255.255</code>：匹配所有接口（常用于实验，不推荐生产使用）。</li>
+</ul>
+<p><strong>network 命令的作用</strong>：</p>
+<ol>
+<li>找出 IP 地址落在该范围内的接口；</li>
+<li>在这些接口上启用 OSPF；</li>
+<li>把这些接口所在网段作为 Stub 网段通告出去。</li>
+</ol>
+<blockquote>
+<p>注意：network 命令不是”直接通告一条路由”，而是”按接口启用 OSPF 并通告直连网段”。如果接口 IP 不在 network 范围内，该接口不会运行 OSPF。</p>
+</blockquote>
+<h3 id="6-10-3-接口下使能-OSPF"><a href="#6-10-3-接口下使能-OSPF" class="headerlink" title="6.10.3 接口下使能 OSPF"></a>6.10.3 接口下使能 OSPF</h3><p>除了在 OSPF 区域视图下用 <code>network</code>，也可以在接口视图下直接使能：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ip address 10.0.12.1 255.255.255.0</span><br><span class="line"> ospf <span class="built_in">enable</span> 1 area 0</span><br></pre></td></tr></table></figure>
+
+<p>这种方式更直观：哪个接口需要运行 OSPF，就在哪个接口上开启。两种方式效果等价，选一种即可。</p>
+<h3 id="6-10-4-完整配置示例（两台路由器）"><a href="#6-10-4-完整配置示例（两台路由器）" class="headerlink" title="6.10.4 完整配置示例（两台路由器）"></a>6.10.4 完整配置示例（两台路由器）</h3><p>拓扑：R1 与 R2 通过 10.0.12.0&#x2F;24 互联，各自有一个 LoopBack 业务网段。</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.1&#x2F;24</td>
+<td>互联</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack0</td>
+<td>192.168.1.1&#x2F;24</td>
+<td>业务网段</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.2&#x2F;24</td>
+<td>互联</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>LoopBack0</td>
+<td>192.168.2.1&#x2F;24</td>
+<td>业务网段</td>
+</tr>
+</tbody></table>
+<p><strong>R1：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 10.0.12.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R1] interface LoopBack0</span><br><span class="line">[R1-LoopBack0] ip address 192.168.1.1 255.255.255.0</span><br><span class="line">[R1-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R1] ospf 1 router-id 1.1.1.1</span><br><span class="line">[R1-ospf-1] area 0</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 192.168.1.0 0.0.0.255</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R1-ospf-1] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 10.0.12.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R2] interface LoopBack0</span><br><span class="line">[R2-LoopBack0] ip address 192.168.2.1 255.255.255.0</span><br><span class="line">[R2-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R2] ospf 1 router-id 2.2.2.2</span><br><span class="line">[R2-ospf-1] area 0</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] network 192.168.2.0 0.0.0.255</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R2-ospf-1] quit</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-10-5-配置检查"><a href="#6-10-5-配置检查" class="headerlink" title="6.10.5 配置检查"></a>6.10.5 配置检查</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看 OSPF 进程概要</span></span><br><span class="line">[R1] display ospf brief</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看邻居</span></span><br><span class="line">[R1] display ospf peer brief</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 OSPF 路由</span></span><br><span class="line">[R1] display ospf routing</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看路由表</span></span><br><span class="line">[R1] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>正常情况下，R1 的邻居表中应出现 2.2.2.2，状态 Full；路由表中应出现 192.168.2.0&#x2F;24，Proto 为 OSPF，Pre 为 10。</p>
+<hr>
+<h2 id="6-11-被动接口"><a href="#6-11-被动接口" class="headerlink" title="6.11 被动接口"></a>6.11 被动接口</h2><h3 id="6-11-1-为什么需要被动接口"><a href="#6-11-1-为什么需要被动接口" class="headerlink" title="6.11.1 为什么需要被动接口"></a>6.11.1 为什么需要被动接口</h3><p>OSPF 会在所有启用了 OSPF 的接口上周期发送 Hello 报文。对于连接用户终端、服务器、PC 的接口（没有 OSPF 邻居），发送 Hello 完全没有意义，反而带来三个问题：</p>
+<ol>
+<li>浪费带宽和 CPU；</li>
+<li>暴露 OSPF 信息，存在安全风险；</li>
+<li>可能被恶意设备利用，伪造 Hello 加入 OSPF。</li>
+</ol>
+<p><strong>被动接口（Silent Interface）</strong> 的解决方案：接口仍然参与 OSPF，其直连网段仍然被通告，但<strong>不发送、不接收 Hello 报文</strong>，因此不会建立邻居。</p>
+<h3 id="6-11-2-配置"><a href="#6-11-2-配置" class="headerlink" title="6.11.2 配置"></a>6.11.2 配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 OSPF 进程</span></span><br><span class="line">ospf 1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将指定接口设置为被动接口</span></span><br><span class="line">silent-interface GigabitEthernet0/0/1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者将所有接口设为被动，再逐个放开需要建立邻居的接口</span></span><br><span class="line">silent-interface all</span><br><span class="line">undo silent-interface GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>推荐做法：<code>silent-interface all</code> + <code>undo silent-interface &lt;互联接口&gt;</code>，这样只让真正需要建立邻居的接口发送 Hello，最安全。</p>
+</blockquote>
+<h3 id="6-11-3-验证"><a href="#6-11-3-验证" class="headerlink" title="6.11.3 验证"></a>6.11.3 验证</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看接口 OSPF 状态</span></span><br><span class="line">display ospf interface GigabitEthernet0/0/1</span><br></pre></td></tr></table></figure>
+
+<p>输出中会显示：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">GigabitEthernet0/0/1 is up</span><br><span class="line">  Area: 0.0.0.0</span><br><span class="line">  Type: Broadcast</span><br><span class="line">  State: Passive</span><br><span class="line">  ...</span><br></pre></td></tr></table></figure>
+
+<p>State 为 Passive 表示该接口不发送 Hello。用 <code>display ospf interface</code> 可以看到所有接口的状态列表。</p>
+<h3 id="6-11-4-被动接口的注意事项"><a href="#6-11-4-被动接口的注意事项" class="headerlink" title="6.11.4 被动接口的注意事项"></a>6.11.4 被动接口的注意事项</h3><table>
+<thead>
+<tr>
+<th>注意点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仍然通告网段</td>
+<td>被动接口的直连网段仍会出现在 Router LSA 中</td>
+</tr>
+<tr>
+<td>不建立邻居</td>
+<td>即使对端也是 OSPF 路由器，也不会建立邻居</td>
+</tr>
+<tr>
+<td>不要配在互联接口</td>
+<td>否则邻居无法建立，路由不通</td>
+</tr>
+<tr>
+<td>与静默接口的区别</td>
+<td>华为文档中 silent-interface 即被动接口，二者是同一个概念</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="6-12-区域认证"><a href="#6-12-区域认证" class="headerlink" title="6.12 区域认证"></a>6.12 区域认证</h2><h3 id="6-12-1-为什么需要认证"><a href="#6-12-1-为什么需要认证" class="headerlink" title="6.12.1 为什么需要认证"></a>6.12.1 为什么需要认证</h3><p>OSPF 默认不认证，任何一台设备只要接口 IP 在同一网段、区域 ID 一致，就能加入 OSPF，可能：</p>
+<ul>
+<li>伪造路由，劫持流量；</li>
+<li>泛洪大量 LSA，耗尽 CPU&#x2F;内存；</li>
+<li>造成路由震荡。</li>
+</ul>
+<p>OSPF 认证用于确认”对方是合法的 OSPF 路由器”，只有认证通过的 Hello 才会被处理。</p>
+<h3 id="6-12-2-认证类型"><a href="#6-12-2-认证类型" class="headerlink" title="6.12.2 认证类型"></a>6.12.2 认证类型</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>说明</th>
+<th>安全性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不认证（Null）</td>
+<td>默认，不校验</td>
+<td>无</td>
+</tr>
+<tr>
+<td>明文认证（Simple）</td>
+<td>密码以明文放在 Hello 中</td>
+<td>低，可被抓包看到</td>
+</tr>
+<tr>
+<td>MD5 认证</td>
+<td>密码经 MD5 哈希，携带 Key ID</td>
+<td>中，推荐</td>
+</tr>
+<tr>
+<td>HMAC-SHA256</td>
+<td>更安全的哈希算法</td>
+<td>高，较新设备支持</td>
+</tr>
+</tbody></table>
+<p>HCIA 阶段重点掌握明文和 MD5。</p>
+<h3 id="6-12-3-区域认证配置（MD5）"><a href="#6-12-3-区域认证配置（MD5）" class="headerlink" title="6.12.3 区域认证配置（MD5）"></a>6.12.3 区域认证配置（MD5）</h3><p><strong>第一步：在区域视图开启认证</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ospf 1</span><br><span class="line"> area 0</span><br><span class="line">  authentication-mode md5</span><br></pre></td></tr></table></figure>
+
+<p><strong>第二步：在接口视图配置密钥</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf authentication-mode md5 1 cipher Huawei@123</span><br></pre></td></tr></table></figure>
+
+<p>参数说明：</p>
+<ul>
+<li><code>md5</code>：认证算法；</li>
+<li><code>1</code>：Key ID，范围 1～255，双方必须一致；</li>
+<li><code>cipher</code>：表示密码以密文形式保存在配置文件中；</li>
+<li><code>Huawei@123</code>：认证密码，双方必须完全一致。</li>
+</ul>
+<blockquote>
+<p>注意：区域认证模式下，区域内<strong>所有</strong>接口都需要配置相同的认证方式和密钥（Key ID 可以不同，但密码必须一致）。只配一端会导致邻居无法建立。</p>
+</blockquote>
+<h3 id="6-12-4-接口认证配置"><a href="#6-12-4-接口认证配置" class="headerlink" title="6.12.4 接口认证配置"></a>6.12.4 接口认证配置</h3><p>如果只想对某些接口认证，可以只用接口级配置，不加区域认证：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf authentication-mode md5 1 cipher Huawei@123</span><br></pre></td></tr></table></figure>
+
+<p>接口认证的优先级高于区域认证；如果同时配置，以接口为准。</p>
+<h3 id="6-12-5-明文认证配置"><a href="#6-12-5-明文认证配置" class="headerlink" title="6.12.5 明文认证配置"></a>6.12.5 明文认证配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 区域视图</span></span><br><span class="line">ospf 1</span><br><span class="line"> area 0</span><br><span class="line">  authentication-mode simple</span><br><span class="line"></span><br><span class="line"><span class="comment"># 接口视图</span></span><br><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf authentication-mode simple cipher Huawei@123</span><br></pre></td></tr></table></figure>
+
+<p>明文认证的密码在网络中可见，只适合实验环境，生产环境建议使用 MD5 或 HMAC-SHA256。</p>
+<h3 id="6-12-6-验证认证是否生效"><a href="#6-12-6-验证认证是否生效" class="headerlink" title="6.12.6 验证认证是否生效"></a>6.12.6 验证认证是否生效</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看邻居状态</span></span><br><span class="line">display ospf peer brief</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 OSPF 错误统计（认证失败会计入）</span></span><br><span class="line">display ospf error</span><br></pre></td></tr></table></figure>
+
+<p>认证不一致时，邻居无法建立，通常停留在 Down 或 Init，<code>display ospf error</code> 中会看到认证失败计数增加。</p>
+<h3 id="6-12-7-认证配置的常见错误"><a href="#6-12-7-认证配置的常见错误" class="headerlink" title="6.12.7 认证配置的常见错误"></a>6.12.7 认证配置的常见错误</h3><table>
+<thead>
+<tr>
+<th>错误</th>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只配一端认证</td>
+<td>邻居 Down&#x2F;Init</td>
+<td>两端都配</td>
+</tr>
+<tr>
+<td>密码不一致</td>
+<td>邻居 Down&#x2F;Init</td>
+<td>核对密码，注意大小写</td>
+</tr>
+<tr>
+<td>Key ID 不一致</td>
+<td>邻居 Down&#x2F;Init</td>
+<td>两端 Key ID 保持一致</td>
+</tr>
+<tr>
+<td>算法不一致（simple vs md5）</td>
+<td>邻居 Down</td>
+<td>统一算法</td>
+</tr>
+<tr>
+<td>区域认证开了但接口没配密钥</td>
+<td>邻居 Down</td>
+<td>接口补配密钥</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="6-13-OSPF-验证命令"><a href="#6-13-OSPF-验证命令" class="headerlink" title="6.13 OSPF 验证命令"></a>6.13 OSPF 验证命令</h2><h3 id="6-13-1-命令汇总"><a href="#6-13-1-命令汇总" class="headerlink" title="6.13.1 命令汇总"></a>6.13.1 命令汇总</h3><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>重点看什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>display ospf peer brief</code></td>
+<td>查看邻居概要</td>
+<td>邻居 Router ID、状态、接口</td>
+</tr>
+<tr>
+<td><code>display ospf peer</code></td>
+<td>查看邻居详细信息</td>
+<td>状态、DR&#x2F;BDR、Dead 时间、区域</td>
+</tr>
+<tr>
+<td><code>display ospf lsdb</code></td>
+<td>查看 LSDB</td>
+<td>LSA 类型、数量、Age、序列号</td>
+</tr>
+<tr>
+<td><code>display ospf routing</code></td>
+<td>查看 OSPF 路由</td>
+<td>目的网段、Cost、下一跳、区域</td>
+</tr>
+<tr>
+<td><code>display ospf interface</code></td>
+<td>查看 OSPF 接口</td>
+<td>网络类型、状态、Cost、Hello&#x2F;Dead、DR&#x2F;BDR</td>
+</tr>
+<tr>
+<td><code>display ospf brief</code></td>
+<td>查看 OSPF 进程概要</td>
+<td>Router ID、进程号、区域数、SPF 统计</td>
+</tr>
+<tr>
+<td><code>display ospf error</code></td>
+<td>查看 OSPF 错误统计</td>
+<td>认证失败、Hello 错误、MTU 错误</td>
+</tr>
+<tr>
+<td><code>display ospf abr-asbr</code></td>
+<td>查看 ABR&#x2F;ASBR 信息</td>
+<td>多区域场景使用</td>
+</tr>
+</tbody></table>
+<h3 id="6-13-2-display-ospf-peer-brief"><a href="#6-13-2-display-ospf-peer-brief" class="headerlink" title="6.13.2 display ospf peer brief"></a>6.13.2 <code>display ospf peer brief</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf peer brief</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">OSPF Process 1 with Router ID 1.1.1.1</span><br><span class="line">                  Peer Statistic Information</span><br><span class="line">------------------------------------------------------------------------------</span><br><span class="line">Area Id          Interface                        Neighbor id      State</span><br><span class="line">0.0.0.0          GigabitEthernet0/0/0             2.2.2.2          Full</span><br><span class="line">0.0.0.0          GigabitEthernet0/0/0             3.3.3.3          Full</span><br><span class="line">0.0.0.0          GigabitEthernet0/0/0             4.4.4.4          2-Way</span><br><span class="line">------------------------------------------------------------------------------</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Area Id</strong>：邻居所属区域。</li>
+<li><strong>Interface</strong>：本机与邻居相连的接口。</li>
+<li><strong>Neighbor id</strong>：邻居的 Router ID。</li>
+<li><strong>State</strong>：邻居状态，Full 为邻接，2-Way 为普通邻居。</li>
+</ul>
+<h3 id="6-13-3-display-ospf-peer"><a href="#6-13-3-display-ospf-peer" class="headerlink" title="6.13.3 display ospf peer"></a>6.13.3 <code>display ospf peer</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf peer</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">OSPF Process 1 with Router ID 1.1.1.1</span><br><span class="line">                 Neighbors</span><br><span class="line"></span><br><span class="line">Area 0.0.0.0 interface 10.0.1.1(GigabitEthernet0/0/0)&#x27;s neighbors</span><br><span class="line"> Router ID: 2.2.2.2          Address: 10.0.1.2</span><br><span class="line">   State: Full  Mode: Nbr is BDR</span><br><span class="line">   DR: 10.0.1.1  BDR: 10.0.1.2  MTU: 0</span><br><span class="line">   Dead timer due in 00:00:36</span><br><span class="line">   Neighbor is up for 00:12:45</span><br><span class="line">   Authentication Sequence: [ 0 ]</span><br></pre></td></tr></table></figure>
+
+<p>关键字段：</p>
+<ul>
+<li><strong>State</strong>：邻居状态。</li>
+<li><strong>Mode</strong>：邻居的角色（DR&#x2F;BDR&#x2F;DRother）。</li>
+<li><strong>DR&#x2F;BDR</strong>：本网段的 DR&#x2F;BDR 地址。</li>
+<li><strong>Dead timer</strong>：邻居失效倒计时。</li>
+<li><strong>Neighbor is up for</strong>：邻居建立时长。</li>
+</ul>
+<h3 id="6-13-4-display-ospf-lsdb"><a href="#6-13-4-display-ospf-lsdb" class="headerlink" title="6.13.4 display ospf lsdb"></a>6.13.4 <code>display ospf lsdb</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R2] display ospf lsdb</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">OSPF Process 1 with Router ID 2.2.2.2</span><br><span class="line">                 Link State Database</span><br><span class="line"></span><br><span class="line">                         Area: 0.0.0.0</span><br><span class="line"> Type      LinkState ID    AdvRouter          Age  Len   Sequence   Metric</span><br><span class="line"> Router    1.1.1.1         1.1.1.1           210  48    80000005       1</span><br><span class="line"> Router    2.2.2.2         2.2.2.2           205  48    80000004       1</span><br><span class="line"> Router    3.3.3.3         3.3.3.3           200  36    80000003       1</span><br><span class="line"> Network   10.0.12.1       1.1.1.1           190  32    80000002       0</span><br><span class="line"> Network   10.0.23.2       2.2.2.2           195  32    80000002       0</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>Type1 Router LSA 每个路由器一条；</li>
+<li>Type2 Network LSA 每个广播网段一条，由 DR 产生；</li>
+<li>单区域中不应出现 Type3&#x2F;Type5。</li>
+</ul>
+<h3 id="6-13-5-display-ospf-routing"><a href="#6-13-5-display-ospf-routing" class="headerlink" title="6.13.5 display ospf routing"></a>6.13.5 <code>display ospf routing</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf routing</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">OSPF Process 1 with Router ID 1.1.1.1</span><br><span class="line">                 Routing Tables</span><br><span class="line"></span><br><span class="line"> Routing for Network</span><br><span class="line"> Destination        Cost  Type       NextHop         AdvRouter       Area</span><br><span class="line"> 192.168.3.0/24     3     Stub       10.0.23.3       3.3.3.3         0.0.0.0</span><br><span class="line"> 192.168.2.0/24     2     Stub       10.0.12.2       2.2.2.2         0.0.0.0</span><br><span class="line"> 192.168.1.0/24     1     Stub       0.0.0.0         1.1.1.1         0.0.0.0</span><br><span class="line"> 10.0.23.0/24       2     Transit    10.0.12.2       2.2.2.2         0.0.0.0</span><br><span class="line"> 10.0.12.0/24       1     Transit    0.0.0.0         1.1.1.1         0.0.0.0</span><br><span class="line"></span><br><span class="line"> Total Nets: 5</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Cost</strong>：到达目的网段的总 Cost；</li>
+<li><strong>Type</strong>：Stub（末梢网段）或 Transit（传输网段）；</li>
+<li><strong>NextHop</strong>：下一跳，0.0.0.0 表示直连；</li>
+<li><strong>AdvRouter</strong>：通告该路由的路由器。</li>
+</ul>
+<h3 id="6-13-6-display-ospf-interface"><a href="#6-13-6-display-ospf-interface" class="headerlink" title="6.13.6 display ospf interface"></a>6.13.6 <code>display ospf interface</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf interface GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">GigabitEthernet0/0/0 is up</span><br><span class="line">  Area: 0.0.0.0</span><br><span class="line">  Type: Broadcast</span><br><span class="line">  MTU: 1500</span><br><span class="line">  Cost: 1</span><br><span class="line">  State: DR</span><br><span class="line">  Priority: 1</span><br><span class="line">  Hello: 10s, Dead: 40s</span><br><span class="line">  DR: 10.0.1.1, BDR: 10.0.1.2</span><br><span class="line">  Neighbor count: 3</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Type</strong>：网络类型。</li>
+<li><strong>Cost</strong>：接口 Cost。</li>
+<li><strong>State</strong>：DR&#x2F;BDR&#x2F;DRother&#x2F;Passive。</li>
+<li><strong>Priority</strong>：DR 优先级。</li>
+<li><strong>Hello&#x2F;Dead</strong>：定时器。</li>
+<li><strong>DR&#x2F;BDR</strong>：本网段的 DR&#x2F;BDR 地址。</li>
+</ul>
+<h3 id="6-13-7-display-ospf-error"><a href="#6-13-7-display-ospf-error" class="headerlink" title="6.13.7 display ospf error"></a>6.13.7 <code>display ospf error</code></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf error</span><br></pre></td></tr></table></figure>
+
+<p>用于统计各类 OSPF 错误，例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">OSPF Process 1 with Router ID 1.1.1.1</span><br><span class="line">                 OSPF Error Statistics</span><br><span class="line"></span><br><span class="line">Bad Checksum                : 0</span><br><span class="line">Bad Version                 : 0</span><br><span class="line">Bad Area ID                 : 3</span><br><span class="line">Bad Authentication          : 12</span><br><span class="line">Packet Too Small            : 0</span><br><span class="line">MTU Mismatch                : 0</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
+
+<p>如果 <code>Bad Authentication</code> 持续增长，说明认证配置不一致；如果 <code>Bad Area ID</code> 增长，说明区域 ID 不匹配。</p>
+<hr>
+<h2 id="6-14-OSPF-排错"><a href="#6-14-OSPF-排错" class="headerlink" title="6.14 OSPF 排错"></a>6.14 OSPF 排错</h2><h3 id="6-14-1-按邻居状态定位问题"><a href="#6-14-1-按邻居状态定位问题" class="headerlink" title="6.14.1 按邻居状态定位问题"></a>6.14.1 按邻居状态定位问题</h3><table>
+<thead>
+<tr>
+<th>卡住的状态</th>
+<th>最可能的原因</th>
+<th>排查命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Down</td>
+<td>接口 down、IP 不通、区域 ID 不匹配、认证不匹配、网络类型不匹配、Hello&#x2F;Dead 不一致</td>
+<td><code>display ospf interface</code>、<code>display ospf error</code></td>
+</tr>
+<tr>
+<td>Init</td>
+<td>单向通信、只配一端认证、ACL 拦截、组播不通</td>
+<td><code>display ospf peer</code>、<code>display ospf error</code></td>
+</tr>
+<tr>
+<td>2-Way</td>
+<td>正常（DRother 之间）；若期望 Full，检查 DR 选举、priority 是否为 0</td>
+<td><code>display ospf interface</code>、<code>display ospf peer</code></td>
+</tr>
+<tr>
+<td>ExStart</td>
+<td>MTU 不一致、Router ID 冲突</td>
+<td><code>display ospf interface</code>、<code>display ospf peer</code></td>
+</tr>
+<tr>
+<td>Exchange</td>
+<td>MTU、DD 序列号异常</td>
+<td><code>display ospf error</code></td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>LSA 请求&#x2F;响应失败、LSDB 异常</td>
+<td><code>display ospf lsdb</code>、<code>display ospf error</code></td>
+</tr>
+<tr>
+<td>Full 但无路由</td>
+<td>network 未正确宣告、路由被过滤、区域不通</td>
+<td><code>display ospf routing</code>、<code>display ip routing-table</code></td>
+</tr>
+</tbody></table>
+<h3 id="6-14-2-邻居起不来的常见原因"><a href="#6-14-2-邻居起不来的常见原因" class="headerlink" title="6.14.2 邻居起不来的常见原因"></a>6.14.2 邻居起不来的常见原因</h3><ol>
+<li><strong>接口未启用 OSPF</strong>：<code>network</code> 范围写错，或接口 IP 不在范围内。</li>
+<li><strong>区域 ID 不一致</strong>：一端 area 0，另一端 area 1。</li>
+<li><strong>Hello&#x2F;Dead 定时器不一致</strong>：一端改过定时器，另一端默认。</li>
+<li><strong>认证不一致</strong>：算法、密码、Key ID 任一不同。</li>
+<li><strong>网络类型不一致</strong>：一端 Broadcast，一端 P2P。</li>
+<li><strong>掩码不一致</strong>（广播网络）：一端 &#x2F;24，一端 &#x2F;25。</li>
+<li><strong>Router ID 冲突</strong>：两台路由器 Router ID 相同。</li>
+<li><strong>MTU 不一致</strong>：导致 ExStart 卡住。</li>
+<li><strong>接口被设为 silent</strong>：不发 Hello。</li>
+<li><strong>二层不通</strong>：VLAN、Trunk、STP、ACL 阻断组播。</li>
+<li><strong>组播被 ACL 拦截</strong>：224.0.0.5&#x2F;6 被过滤。</li>
+<li><strong>物理链路问题</strong>：接口 down、光模块故障。</li>
+</ol>
+<h3 id="6-14-3-排错步骤"><a href="#6-14-3-排错步骤" class="headerlink" title="6.14.3 排错步骤"></a>6.14.3 排错步骤</h3><p><strong>第一步：确认接口与 IP</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">display ip interface brief</span><br><span class="line">display ospf interface</span><br></pre></td></tr></table></figure>
+
+<p>确认接口 up、IP 正确、接口已启用 OSPF、网络类型&#x2F;定时器正确。</p>
+<p><strong>第二步：确认邻居状态</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">display ospf peer brief</span><br><span class="line">display ospf peer</span><br></pre></td></tr></table></figure>
+
+<p>判断卡在哪个状态，对照 6.14.1 定位。</p>
+<p><strong>第三步：确认区域与认证</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">display current-configuration configuration ospf</span><br><span class="line">display ospf error</span><br></pre></td></tr></table></figure>
+
+<p>检查两端的 area、authentication-mode、密钥是否一致。</p>
+<p><strong>第四步：确认底层连通性</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ping &lt;邻居接口IP&gt;</span><br><span class="line">display arp</span><br></pre></td></tr></table></figure>
+
+<p>OSPF 依赖 IP 可达；如果 ping 不通，先解决二层&#x2F;三层直连问题。</p>
+<p><strong>第五步：确认 LSDB 与路由</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">display ospf lsdb</span><br><span class="line">display ospf routing</span><br><span class="line">display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>邻居 Full 但路由缺失，检查 network 宣告、区域划分、路由过滤。</p>
+<h3 id="6-14-4-排错案例"><a href="#6-14-4-排错案例" class="headerlink" title="6.14.4 排错案例"></a>6.14.4 排错案例</h3><p><strong>案例 1：邻居停留在 Init</strong></p>
+<p>现象：R1 与 R2 直连，R1 看到 R2 停在 Init，R2 看不到 R1。</p>
+<p>排查：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf error</span><br><span class="line"><span class="comment"># 若 Bad Authentication 增长 → 认证不一致</span></span><br><span class="line">[R1] display current-configuration configuration ospf</span><br><span class="line"><span class="comment"># 检查 area 与 authentication-mode</span></span><br></pre></td></tr></table></figure>
+
+<p>结论：R2 配了认证，R1 没配，R1 丢弃 R2 的 Hello，R2 收不到 R1 的回应（或反之），状态停在 Init。两端补齐认证后恢复。</p>
+<p><strong>案例 2：邻居停留在 ExStart</strong></p>
+<p>现象：两台路由器互相能看到，但一直 ExStart。</p>
+<p>原因：MTU 不一致，DD 报文协商失败。</p>
+<p>排查：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">display ospf interface GigabitEthernet0/0/0</span><br><span class="line"><span class="comment"># 查看 MTU 字段</span></span><br><span class="line">display interface GigabitEthernet0/0/0</span><br><span class="line"><span class="comment"># 查看接口实际 MTU</span></span><br></pre></td></tr></table></figure>
+
+<p>处理：统一两端 MTU，或在一端关闭 MTU 检查（华为默认不检查，若开启需注意）。</p>
+<p><strong>案例 3：邻居 Full 但没有路由</strong></p>
+<p>现象：<code>display ospf peer brief</code> 显示 Full，但 <code>display ip routing-table</code> 没有对端网段。</p>
+<p>排查：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">display ospf lsdb</span><br><span class="line"><span class="comment"># 看是否有对端的 Router LSA 和对应网段</span></span><br><span class="line">display ospf routing</span><br><span class="line"><span class="comment"># 看 OSPF 是否计算出该路由</span></span><br><span class="line">display current-configuration configuration ospf</span><br><span class="line"><span class="comment"># 检查 network 是否宣告了该网段</span></span><br></pre></td></tr></table></figure>
+
+<p>常见原因：对端接口没有加入 OSPF（network 写错），或接口被 silent，或路由被过滤。</p>
+<p><strong>案例 4：DR 不是预期的路由器</strong></p>
+<p>现象：期望 R1 做 DR，实际 R3 做 DR。</p>
+<p>原因：DR 选举非抢占，R3 先启动并当选；或 R1 优先级没配置&#x2F;配置后未重启进程。</p>
+<p>处理：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf dr-priority 100</span><br><span class="line">quit</span><br><span class="line">reset ospf process</span><br></pre></td></tr></table></figure>
+
+<p>重启后重新选举。</p>
+<hr>
+<h2 id="6-15-实验一：单区域-OSPF-基础"><a href="#6-15-实验一：单区域-OSPF-基础" class="headerlink" title="6.15 实验一：单区域 OSPF 基础"></a>6.15 实验一：单区域 OSPF 基础</h2><h3 id="6-15-1-拓扑说明"><a href="#6-15-1-拓扑说明" class="headerlink" title="6.15.1 拓扑说明"></a>6.15.1 拓扑说明</h3><p>三台路由器串联，全部属于 Area 0，各自用一个 LoopBack 模拟业务网段，两端各挂一台 PC。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PC1 --- 192.168.1.0/24 --- R1 --- 10.0.12.0/24 --- R2 --- 10.0.23.0/24 --- R3 --- 192.168.3.0/24 --- PC2</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>掩码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.1</td>
+<td>255.255.255.0</td>
+<td>连接 R2</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack0</td>
+<td>192.168.1.1</td>
+<td>255.255.255.0</td>
+<td>业务网段</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.2</td>
+<td>255.255.255.0</td>
+<td>连接 R1</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>10.0.23.2</td>
+<td>255.255.255.0</td>
+<td>连接 R3</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>LoopBack0</td>
+<td>192.168.2.1</td>
+<td>255.255.255.0</td>
+<td>业务网段</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.23.3</td>
+<td>255.255.255.0</td>
+<td>连接 R2</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>LoopBack0</td>
+<td>192.168.3.1</td>
+<td>255.255.255.0</td>
+<td>业务网段</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.1.10</td>
+<td>255.255.255.0</td>
+<td>网关 192.168.1.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.3.10</td>
+<td>255.255.255.0</td>
+<td>网关 192.168.3.1</td>
+</tr>
+</tbody></table>
+<h3 id="6-15-2-配置思路"><a href="#6-15-2-配置思路" class="headerlink" title="6.15.2 配置思路"></a>6.15.2 配置思路</h3><ol>
+<li>配置所有接口 IP 和 LoopBack。</li>
+<li>每台路由器启动 OSPF 进程 1，手工指定 Router ID（1.1.1.1、2.2.2.2、3.3.3.3）。</li>
+<li>所有网段都宣告进 Area 0。</li>
+<li>等待邻居建立（广播网络约 40 秒），检查是否 Full。</li>
+<li>查看 LSDB 和 OSPF 路由，确认全网互通。</li>
+<li>用 PC 互 ping、tracert 验证。</li>
+</ol>
+<h3 id="6-15-3-逐台设备完整配置"><a href="#6-15-3-逐台设备完整配置" class="headerlink" title="6.15.3 逐台设备完整配置"></a>6.15.3 逐台设备完整配置</h3><p><strong>R1：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 10.0.12.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R1] interface LoopBack0</span><br><span class="line">[R1-LoopBack0] ip address 192.168.1.1 255.255.255.0</span><br><span class="line">[R1-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R1] ospf 1 router-id 1.1.1.1</span><br><span class="line">[R1-ospf-1] area 0</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 192.168.1.0 0.0.0.255</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R1-ospf-1] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 10.0.12.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/1</span><br><span class="line">[R2-GigabitEthernet0/0/1] ip address 10.0.23.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line">[R2] interface LoopBack0</span><br><span class="line">[R2-LoopBack0] ip address 192.168.2.1 255.255.255.0</span><br><span class="line">[R2-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R2] ospf 1 router-id 2.2.2.2</span><br><span class="line">[R2-ospf-1] area 0</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] network 10.0.23.0 0.0.0.255</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] network 192.168.2.0 0.0.0.255</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R2-ospf-1] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>R3：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R3</span><br><span class="line"></span><br><span class="line">[R3] interface GigabitEthernet0/0/0</span><br><span class="line">[R3-GigabitEthernet0/0/0] ip address 10.0.23.3 255.255.255.0</span><br><span class="line">[R3-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R3-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R3] interface LoopBack0</span><br><span class="line">[R3-LoopBack0] ip address 192.168.3.1 255.255.255.0</span><br><span class="line">[R3-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R3] ospf 1 router-id 3.3.3.3</span><br><span class="line">[R3-ospf-1] area 0</span><br><span class="line">[R3-ospf-1-area-0.0.0.0] network 10.0.23.0 0.0.0.255</span><br><span class="line">[R3-ospf-1-area-0.0.0.0] network 192.168.3.0 0.0.0.255</span><br><span class="line">[R3-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R3-ospf-1] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 配置</strong>：</p>
+<ul>
+<li>PC1：192.168.1.10 &#x2F; 255.255.255.0，网关 192.168.1.1。</li>
+<li>PC2：192.168.3.10 &#x2F; 255.255.255.0，网关 192.168.3.1。</li>
+</ul>
+<h3 id="6-15-4-验证命令及预期输出"><a href="#6-15-4-验证命令及预期输出" class="headerlink" title="6.15.4 验证命令及预期输出"></a>6.15.4 验证命令及预期输出</h3><p><strong>（1）查看邻居</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf peer brief</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">OSPF Process 1 with Router ID 1.1.1.1</span><br><span class="line">                  Peer Statistic Information</span><br><span class="line">------------------------------------------------------------------------------</span><br><span class="line">Area Id          Interface                        Neighbor id      State</span><br><span class="line">0.0.0.0          GigabitEthernet0/0/0             2.2.2.2          Full</span><br><span class="line">------------------------------------------------------------------------------</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R2] display ospf peer brief</span><br></pre></td></tr></table></figure>
+
+<p>预期看到两个 Full 邻居：1.1.1.1 和 3.3.3.3。</p>
+<p><strong>（2）查看 LSDB</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R2] display ospf lsdb</span><br></pre></td></tr></table></figure>
+
+<p>预期包含：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Type      LinkState ID    AdvRouter          Age  Len   Sequence   Metric</span><br><span class="line">Router    1.1.1.1         1.1.1.1           120  48    80000005       1</span><br><span class="line">Router    2.2.2.2         2.2.2.2           115  48    80000004       1</span><br><span class="line">Router    3.3.3.3         3.3.3.3           110  36    80000003       1</span><br><span class="line">Network   10.0.12.1       1.1.1.1           100  32    80000002       0</span><br><span class="line">Network   10.0.23.2       2.2.2.2           105  32    80000002       0</span><br></pre></td></tr></table></figure>
+
+<p>说明三台路由器的 Router LSA 都已收到，两个广播网段各有一条 Network LSA。</p>
+<p><strong>（3）查看 OSPF 路由</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf routing</span><br></pre></td></tr></table></figure>
+
+<p>预期能看到 192.168.2.0&#x2F;24、192.168.3.0&#x2F;24、10.0.23.0&#x2F;24 等 OSPF 路由，Cost 随路径累加。</p>
+<p><strong>（4）查看路由表</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>预期关键表项：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">   10.0.12.0/24      Direct  0    0           D   10.0.12.1       GigabitEthernet0/0/0</span><br><span class="line">   10.0.23.0/24      OSPF    10   2           D   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">  192.168.1.0/24     Direct  0    0           D   192.168.1.1     LoopBack0</span><br><span class="line">  192.168.2.0/24     OSPF    10   2           D   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">  192.168.3.0/24     OSPF    10   3           D   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>OSPF 路由的 Pre 为 10，Cost 为路径累加值（具体数值以设备为准）。</p>
+<p><strong>（5）连通性测试</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] ping -a 192.168.1.1 192.168.3.1</span><br></pre></td></tr></table></figure>
+
+<p>或在 PC1 上执行：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ping 192.168.3.10</span><br></pre></td></tr></table></figure>
+
+<p>预期 5 发 5 收，0% 丢包。</p>
+<p><strong>（6）路径追踪</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] tracert 192.168.3.10</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">traceroute to 192.168.3.10, max hops: 30, packet length: 40, press CTRL_C to break</span><br><span class="line"> 1  10.0.12.2    10 ms  10 ms  10 ms</span><br><span class="line"> 2  10.0.23.3    20 ms  20 ms  20 ms</span><br><span class="line"> 3  192.168.3.10 30 ms  30 ms  30 ms</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-15-5-排错思路"><a href="#6-15-5-排错思路" class="headerlink" title="6.15.5 排错思路"></a>6.15.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>邻居一直 Down</td>
+<td>接口未启用 OSPF、区域不一致、认证不一致</td>
+<td><code>display ospf interface</code>、<code>display ospf error</code></td>
+</tr>
+<tr>
+<td>邻居停在 Init</td>
+<td>单向通信、只配一端认证</td>
+<td>检查两端认证与 ACL</td>
+</tr>
+<tr>
+<td>邻居 Full 但没有路由</td>
+<td>network 未宣告对端网段、接口被 silent</td>
+<td><code>display ospf lsdb</code>、<code>display ospf routing</code></td>
+</tr>
+<tr>
+<td>PC1 不通 PC2</td>
+<td>PC 网关错误、R3 未宣告业务网段</td>
+<td>检查 PC 网关、OSPF network</td>
+</tr>
+<tr>
+<td>路由表有 OSPF 路由但不通</td>
+<td>回程路由缺失、ACL</td>
+<td>两端查路由、<code>tracert</code></td>
+</tr>
+<tr>
+<td>邻居反复 Up&#x2F;Down</td>
+<td>Router ID 冲突、链路抖动、MTU 不一致</td>
+<td><code>display ospf error</code>、<code>display interface</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="6-16-实验二：DR-BDR-认证-被动接口-Cost-综合实验"><a href="#6-16-实验二：DR-BDR-认证-被动接口-Cost-综合实验" class="headerlink" title="6.16 实验二：DR&#x2F;BDR + 认证 + 被动接口 + Cost 综合实验"></a>6.16 实验二：DR&#x2F;BDR + 认证 + 被动接口 + Cost 综合实验</h2><h3 id="6-16-1-拓扑说明"><a href="#6-16-1-拓扑说明" class="headerlink" title="6.16.1 拓扑说明"></a>6.16.1 拓扑说明</h3><p>四台路由器连接在同一台二层交换机上，组成一个广播网段 10.0.1.0&#x2F;24；R1 另有一个用户网段 192.168.10.0&#x2F;24，接口配置为被动接口。所有路由器都在 Area 0，启用 MD5 区域认证。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"> R1 (DR) ----\</span><br><span class="line"> R2 (BDR) ----\</span><br><span class="line"> R3 (DRother)-- 交换机 --- 10.0.1.0/24</span><br><span class="line"> R4 (DRother)--/</span><br><span class="line">   |</span><br><span class="line">192.168.10.0/24 --- PC1</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>掩码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.1.1</td>
+<td>255.255.255.0</td>
+<td>广播网段，DR 优先级 100</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>192.168.10.1</td>
+<td>255.255.255.0</td>
+<td>用户网段，被动接口</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack0</td>
+<td>1.1.1.1</td>
+<td>255.255.255.255</td>
+<td>Router ID&#x2F;业务地址</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.1.2</td>
+<td>255.255.255.0</td>
+<td>DR 优先级 50</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>LoopBack0</td>
+<td>2.2.2.2</td>
+<td>255.255.255.255</td>
+<td>业务地址</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.1.3</td>
+<td>255.255.255.0</td>
+<td>默认优先级 1</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>LoopBack0</td>
+<td>3.3.3.3</td>
+<td>255.255.255.255</td>
+<td>业务地址</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.1.4</td>
+<td>255.255.255.0</td>
+<td>默认优先级 1</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>LoopBack0</td>
+<td>4.4.4.4</td>
+<td>255.255.255.255</td>
+<td>业务地址</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.10.10</td>
+<td>255.255.255.0</td>
+<td>网关 192.168.10.1</td>
+</tr>
+</tbody></table>
+<h3 id="6-16-2-配置思路"><a href="#6-16-2-配置思路" class="headerlink" title="6.16.2 配置思路"></a>6.16.2 配置思路</h3><ol>
+<li>交换机使用默认配置即可（所有端口在同一 VLAN），无需额外配置。</li>
+<li>配置各接口 IP 和 LoopBack。</li>
+<li>在 R1、R2 的 G0&#x2F;0&#x2F;0 上设置 DR 优先级（100、50），R3&#x2F;R4 保持默认 1。</li>
+<li>所有路由器启动 OSPF 进程，Router ID 分别为 1.1.1.1～4.4.4.4。</li>
+<li>区域 0 开启 MD5 认证，各接口配置相同的 Key ID 和密码。</li>
+<li>R1 将 G0&#x2F;0&#x2F;1 设置为被动接口，只通告网段、不发 Hello。</li>
+<li>等待选举完成，验证 DR&#x2F;BDR 和邻居状态。</li>
+<li>修改 R1 的接口 Cost，观察 OSPF 路由 Cost 变化。</li>
+<li>故意修改 R4 的认证密钥，观察邻居断开，再恢复。</li>
+</ol>
+<h3 id="6-16-3-逐台设备完整配置"><a href="#6-16-3-逐台设备完整配置" class="headerlink" title="6.16.3 逐台设备完整配置"></a>6.16.3 逐台设备完整配置</h3><p><strong>R1：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 10.0.1.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] ospf dr-priority 100</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/1</span><br><span class="line">[R1-GigabitEthernet0/0/1] ip address 192.168.10.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line">[R1] interface LoopBack0</span><br><span class="line">[R1-LoopBack0] ip address 1.1.1.1 255.255.255.255</span><br><span class="line">[R1-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R1] ospf 1 router-id 1.1.1.1</span><br><span class="line">[R1-ospf-1] area 0</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] authentication-mode md5</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 10.0.1.0 0.0.0.255</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 192.168.10.0 0.0.0.255</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] network 1.1.1.1 0.0.0.0</span><br><span class="line">[R1-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R1-ospf-1] silent-interface GigabitEthernet0/0/1</span><br><span class="line">[R1-ospf-1] quit</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ospf authentication-mode md5 1 cipher Huawei@123</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 10.0.1.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] ospf dr-priority 50</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R2] interface LoopBack0</span><br><span class="line">[R2-LoopBack0] ip address 2.2.2.2 255.255.255.255</span><br><span class="line">[R2-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R2] ospf 1 router-id 2.2.2.2</span><br><span class="line">[R2-ospf-1] area 0</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] authentication-mode md5</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] network 10.0.1.0 0.0.0.255</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] network 2.2.2.2 0.0.0.0</span><br><span class="line">[R2-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R2-ospf-1] quit</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ospf authentication-mode md5 1 cipher Huawei@123</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>R3：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R3</span><br><span class="line"></span><br><span class="line">[R3] interface GigabitEthernet0/0/0</span><br><span class="line">[R3-GigabitEthernet0/0/0] ip address 10.0.1.3 255.255.255.0</span><br><span class="line">[R3-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R3-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R3] interface LoopBack0</span><br><span class="line">[R3-LoopBack0] ip address 3.3.3.3 255.255.255.255</span><br><span class="line">[R3-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R3] ospf 1 router-id 3.3.3.3</span><br><span class="line">[R3-ospf-1] area 0</span><br><span class="line">[R3-ospf-1-area-0.0.0.0] authentication-mode md5</span><br><span class="line">[R3-ospf-1-area-0.0.0.0] network 10.0.1.0 0.0.0.255</span><br><span class="line">[R3-ospf-1-area-0.0.0.0] network 3.3.3.3 0.0.0.0</span><br><span class="line">[R3-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R3-ospf-1] quit</span><br><span class="line"></span><br><span class="line">[R3] interface GigabitEthernet0/0/0</span><br><span class="line">[R3-GigabitEthernet0/0/0] ospf authentication-mode md5 1 cipher Huawei@123</span><br><span class="line">[R3-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>R4：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R4</span><br><span class="line"></span><br><span class="line">[R4] interface GigabitEthernet0/0/0</span><br><span class="line">[R4-GigabitEthernet0/0/0] ip address 10.0.1.4 255.255.255.0</span><br><span class="line">[R4-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R4-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R4] interface LoopBack0</span><br><span class="line">[R4-LoopBack0] ip address 4.4.4.4 255.255.255.255</span><br><span class="line">[R4-LoopBack0] quit</span><br><span class="line"></span><br><span class="line">[R4] ospf 1 router-id 4.4.4.4</span><br><span class="line">[R4-ospf-1] area 0</span><br><span class="line">[R4-ospf-1-area-0.0.0.0] authentication-mode md5</span><br><span class="line">[R4-ospf-1-area-0.0.0.0] network 10.0.1.0 0.0.0.255</span><br><span class="line">[R4-ospf-1-area-0.0.0.0] network 4.4.4.4 0.0.0.0</span><br><span class="line">[R4-ospf-1-area-0.0.0.0] quit</span><br><span class="line">[R4-ospf-1] quit</span><br><span class="line"></span><br><span class="line">[R4] interface GigabitEthernet0/0/0</span><br><span class="line">[R4-GigabitEthernet0/0/0] ospf authentication-mode md5 1 cipher Huawei@123</span><br><span class="line">[R4-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 配置</strong>：192.168.10.10 &#x2F; 255.255.255.0，网关 192.168.10.1。</p>
+<blockquote>
+<p>配置顺序建议：先配优先级和 IP，再启用 OSPF 和认证，最后配置被动接口。若邻居已建立后再改优先级，需要 <code>reset ospf process</code> 才会重新选举。</p>
+</blockquote>
+<h3 id="6-16-4-验证命令及预期输出"><a href="#6-16-4-验证命令及预期输出" class="headerlink" title="6.16.4 验证命令及预期输出"></a>6.16.4 验证命令及预期输出</h3><p><strong>（1）查看 DR&#x2F;BDR</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf interface GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">GigabitEthernet0/0/0 is up</span><br><span class="line">  Area: 0.0.0.0</span><br><span class="line">  Type: Broadcast</span><br><span class="line">  MTU: 1500</span><br><span class="line">  Cost: 1</span><br><span class="line">  State: DR</span><br><span class="line">  Priority: 100</span><br><span class="line">  Hello: 10s, Dead: 40s</span><br><span class="line">  DR: 10.0.1.1, BDR: 10.0.1.2</span><br><span class="line">  Neighbor count: 3</span><br></pre></td></tr></table></figure>
+
+<p>R1 为 DR，R2 为 BDR。</p>
+<p><strong>（2）查看 R3 的邻居状态</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R3] display ospf peer brief</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Area Id          Interface                        Neighbor id      State</span><br><span class="line">0.0.0.0          GigabitEthernet0/0/0             1.1.1.1          Full</span><br><span class="line">0.0.0.0          GigabitEthernet0/0/0             2.2.2.2          Full</span><br><span class="line">0.0.0.0          GigabitEthernet0/0/0             4.4.4.4          2-Way</span><br></pre></td></tr></table></figure>
+
+<p>R3 与 DR（R1）、BDR（R2）为 Full；与同为 DRother 的 R4 保持 2-Way，这是正常现象。</p>
+<p><strong>（3）查看 LSDB</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf lsdb</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Type      LinkState ID    AdvRouter          Age  Len   Sequence   Metric</span><br><span class="line">Router    1.1.1.1         1.1.1.1           200  48    80000006       1</span><br><span class="line">Router    2.2.2.2         2.2.2.2           195  48    80000005       1</span><br><span class="line">Router    3.3.3.3         3.3.3.3           190  36    80000004       1</span><br><span class="line">Router    4.4.4.4         4.4.4.4           185  36    80000004       1</span><br><span class="line">Network   10.0.1.1        1.1.1.1           180  32    80000003       0</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>4 条 Type1 Router LSA；</li>
+<li>1 条 Type2 Network LSA（由 DR R1 产生，LinkState ID 为 10.0.1.1）；</li>
+<li>单区域没有 Type3&#x2F;Type5。</li>
+</ul>
+<p><strong>（4）验证被动接口</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf interface</span><br></pre></td></tr></table></figure>
+
+<p>预期 G0&#x2F;0&#x2F;1 显示 <code>State: Passive</code>，且 R1 的 LSDB 中仍然包含 192.168.10.0&#x2F;24 网段。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ospf interface GigabitEthernet0/0/1</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">GigabitEthernet0/0/1 is up</span><br><span class="line">  Area: 0.0.0.0</span><br><span class="line">  Type: Broadcast</span><br><span class="line">  Cost: 1</span><br><span class="line">  State: Passive</span><br><span class="line">  ...</span><br></pre></td></tr></table></figure>
+
+<p><strong>（5）连通性测试</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># R4 ping R1 的用户网段 PC</span></span><br><span class="line">[R4] ping -a 4.4.4.4 192.168.10.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># R2 ping R4 的 LoopBack</span></span><br><span class="line">[R2] ping -a 2.2.2.2 4.4.4.4</span><br></pre></td></tr></table></figure>
+
+<p>预期全部通。</p>
+<p><strong>（6）修改 Cost 并观察</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 将 R1 G0/0/0 的 OSPF Cost 改为 100</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ospf cost 100</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看接口 Cost</span></span><br><span class="line">[R1] display ospf interface GigabitEthernet0/0/0</span><br><span class="line"><span class="comment"># 预期 Cost: 100</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 R1 的 OSPF 路由，去往其他 LoopBack 的 Cost 应变为约 100</span></span><br><span class="line">[R1] display ospf routing</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Destination        Cost  Type       NextHop         AdvRouter       Area</span><br><span class="line">2.2.2.2/32         100   Stub       10.0.1.2        2.2.2.2         0.0.0.0</span><br><span class="line">3.3.3.3/32         100   Stub       10.0.1.3        3.3.3.3         0.0.0.0</span><br><span class="line">4.4.4.4/32         100   Stub       10.0.1.4        4.4.4.4         0.0.0.0</span><br><span class="line">192.168.10.0/24    1     Stub       0.0.0.0         1.1.1.1         0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<p>恢复默认：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo ospf cost</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>（7）认证不一致实验</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 R4 上把密码改错</span></span><br><span class="line">[R4] interface GigabitEthernet0/0/0</span><br><span class="line">[R4-GigabitEthernet0/0/0] ospf authentication-mode md5 1 cipher Wrong@456</span><br><span class="line">[R4-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 等待约 40 秒（Dead 时间）后查看</span></span><br><span class="line">[R3] display ospf peer brief</span><br><span class="line"><span class="comment"># 预期看不到 4.4.4.4，或状态变为 Down</span></span><br><span class="line"></span><br><span class="line">[R3] display ospf error</span><br><span class="line"><span class="comment"># 预期 Bad Authentication 计数增长</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 恢复正确密码</span></span><br><span class="line">[R4] interface GigabitEthernet0/0/0</span><br><span class="line">[R4-GigabitEthernet0/0/0] ospf authentication-mode md5 1 cipher Huawei@123</span><br><span class="line">[R4-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 再等待约 40 秒，邻居应重新 Full</span></span><br><span class="line">[R3] display ospf peer brief</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-16-5-排错思路"><a href="#6-16-5-排错思路" class="headerlink" title="6.16.5 排错思路"></a>6.16.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>邻居一直 Down</td>
+<td>认证不一致、区域不一致、网络类型不一致</td>
+<td><code>display ospf error</code> 看 Bad Authentication&#x2F;Bad Area ID</td>
+</tr>
+<tr>
+<td>邻居停在 Init</td>
+<td>一端配了认证、另一端没配，或 ACL 单向拦截</td>
+<td>两端统一认证，检查 ACL</td>
+</tr>
+<tr>
+<td>邻居停在 ExStart</td>
+<td>MTU 不一致、Router ID 冲突</td>
+<td>统一 MTU，检查 Router ID 唯一性</td>
+</tr>
+<tr>
+<td>R4 与 R3 是 2-Way</td>
+<td>正常，二者都是 DRother</td>
+<td>无需处理</td>
+</tr>
+<tr>
+<td>R1 没有成为 DR</td>
+<td>优先级配置后未重启进程，或 R3 先当选（非抢占）</td>
+<td><code>reset ospf process</code> 重新选举</td>
+</tr>
+<tr>
+<td>被动接口导致邻居不通</td>
+<td>误把互联接口设为 silent</td>
+<td><code>undo silent-interface</code> 恢复</td>
+</tr>
+<tr>
+<td>修改 Cost 后路径异常</td>
+<td>参考带宽不一致或 Cost 设置过大</td>
+<td>全网统一参考带宽，检查 <code>display ospf interface</code></td>
+</tr>
+<tr>
+<td>认证恢复后邻居仍不通</td>
+<td>Dead 计时未到、密钥仍有误</td>
+<td>等待 40 秒，核对密码&#x2F;Key ID</td>
+</tr>
+<tr>
+<td>PC1 不通</td>
+<td>R1 未通告 192.168.10.0&#x2F;24、PC 网关错误</td>
+<td><code>display ospf lsdb</code> 看是否有该网段，检查 PC 网关</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="本章小结"><a href="#本章小结" class="headerlink" title="本章小结"></a>本章小结</h2><ol>
+<li><strong>OSPF 是链路状态协议</strong>：每台路由器泛洪 LSA，拼出全网拓扑，独立运行 SPF 算法，天然无环、收敛快。</li>
+<li><strong>Router ID 选取</strong>：手工 &gt; LoopBack 最大 &gt; 物理接口最大；必须全网唯一，推荐手工配置。</li>
+<li><strong>区域设计</strong>：Area 0 为骨干，非骨干必须直连 Area 0；ABR 连接骨干与普通区域，ASBR 引入外部路由。</li>
+<li><strong>五种报文</strong>：Hello(1) 发现&#x2F;维持邻居、DD(2) 交换 LSDB 摘要、LSR(3) 请求 LSA、LSU(4) 携带完整 LSA、LSAck(5) 确认。</li>
+<li><strong>Hello 参数</strong>：Broadcast&#x2F;P2P 为 10&#x2F;40 秒，NBMA&#x2F;P2MP 为 30&#x2F;120 秒；区域、定时器、认证、网络类型、掩码必须一致。</li>
+<li><strong>邻居状态机</strong>：Down → Init → 2-Way → ExStart → Exchange → Loading → Full；不同状态对应不同故障。</li>
+<li><strong>DR&#x2F;BDR 选举</strong>：比较优先级（默认 1，0 不参选），相同比 Router ID，大者优先，非抢占；DRother 之间保持 2-Way。</li>
+<li><strong>组播地址</strong>：224.0.0.5（所有 OSPF 路由器）、224.0.0.6（DR&#x2F;BDR）。</li>
+<li><strong>LSA 类型</strong>：Type1 Router、Type2 Network、Type3 Summary、Type4 ASBR Summary、Type5 External、Type7 NSSA。</li>
+<li><strong>Cost</strong>：默认 100 Mbps ÷ 带宽，最小 1，按出接口累加；可改参考带宽、接口带宽或手工 <code>ospf cost</code>。</li>
+<li><strong>配置</strong>：<code>ospf 1 router-id x.x.x.x</code> → <code>area 0</code> → <code>network 目的 反掩码</code>；接口下也可 <code>ospf enable 1 area 0</code>。</li>
+<li><strong>被动接口</strong>：<code>silent-interface</code> 只通告网段、不发 Hello，适合用户侧接口。</li>
+<li><strong>认证</strong>：区域 <code>authentication-mode md5/simple</code> + 接口 <code>ospf authentication-mode ...</code>，两端必须一致。</li>
+<li><strong>验证命令</strong>：<code>display ospf peer brief</code>、<code>display ospf lsdb</code>、<code>display ospf routing</code>、<code>display ospf interface</code>、<code>display ospf error</code>。</li>
+</ol>
+<p><strong>核心配置模板：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 基础单区域 OSPF</span></span><br><span class="line">ospf 1 router-id 1.1.1.1</span><br><span class="line"> area 0</span><br><span class="line">  network 10.0.12.0 0.0.0.255</span><br><span class="line">  network 192.168.1.0 0.0.0.255</span><br><span class="line"></span><br><span class="line"><span class="comment"># 被动接口</span></span><br><span class="line">ospf 1</span><br><span class="line"> silent-interface GigabitEthernet0/0/1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 区域 MD5 认证</span></span><br><span class="line">ospf 1</span><br><span class="line"> area 0</span><br><span class="line">  authentication-mode md5</span><br><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf authentication-mode md5 1 cipher Huawei@123</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修改 Cost</span></span><br><span class="line">interface GigabitEthernet0/0/0</span><br><span class="line"> ospf cost 100</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="考点提示与常见问题"><a href="#考点提示与常见问题" class="headerlink" title="考点提示与常见问题"></a>考点提示与常见问题</h2><h3 id="一、高频考点"><a href="#一、高频考点" class="headerlink" title="一、高频考点"></a>一、高频考点</h3><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>常见问法</th>
+<th>记忆要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OSPF 特点</td>
+<td>为什么 OSPF 无环</td>
+<td>链路状态 + SPF 树</td>
+</tr>
+<tr>
+<td>Router ID</td>
+<td>如何选取</td>
+<td>手工 &gt; LoopBack 最大 &gt; 物理口最大</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>Area 0 的作用</td>
+<td>骨干区域，非骨干必须连接</td>
+</tr>
+<tr>
+<td>报文类型</td>
+<td>Hello&#x2F;DD&#x2F;LSR&#x2F;LSU&#x2F;LSAck 的类型号</td>
+<td>1&#x2F;2&#x2F;3&#x2F;4&#x2F;5</td>
+</tr>
+<tr>
+<td>Hello 定时器</td>
+<td>广播网络 Hello&#x2F;Dead 是多少</td>
+<td>10&#x2F;40 秒</td>
+</tr>
+<tr>
+<td>邻居状态</td>
+<td>状态顺序、卡在 ExStart 原因</td>
+<td>Down→Init→2-Way→ExStart→Exchange→Loading→Full</td>
+</tr>
+<tr>
+<td>DR 选举</td>
+<td>优先级相同怎么选</td>
+<td>比 Router ID，大者优先</td>
+</tr>
+<tr>
+<td>DRother</td>
+<td>为什么停留在 2-Way</td>
+<td>不需要互相同步 LSDB</td>
+</tr>
+<tr>
+<td>组播地址</td>
+<td>224.0.0.5&#x2F;224.0.0.6 的用途</td>
+<td>所有 OSPF&#x2F;DR-BDR</td>
+</tr>
+<tr>
+<td>LSA 类型</td>
+<td>Type1&#x2F;2&#x2F;3&#x2F;5 谁产生、范围</td>
+<td>Router&#x2F;Network&#x2F;Summary&#x2F;External</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>如何计算、如何修改</td>
+<td>100M&#x2F;带宽，最小 1</td>
+</tr>
+<tr>
+<td>被动接口</td>
+<td>作用</td>
+<td>不通告 Hello，仍通告网段</td>
+</tr>
+<tr>
+<td>认证</td>
+<td>认证不一致的现象</td>
+<td>邻居 Down&#x2F;Init，Bad Authentication 增长</td>
+</tr>
+<tr>
+<td>验证命令</td>
+<td>查看邻居&#x2F;LSDB&#x2F;路由</td>
+<td>peer brief &#x2F; lsdb &#x2F; routing</td>
+</tr>
+</tbody></table>
+<h3 id="二、常见问题-FAQ"><a href="#二、常见问题-FAQ" class="headerlink" title="二、常见问题 FAQ"></a>二、常见问题 FAQ</h3><p><strong>Q1：OSPF 的 Router ID 可以随便配吗？</strong></p>
+<p>A：格式上可以是任意 32 位数（如 0.0.0.1），但必须<strong>全网唯一</strong>，且建议使用 LoopBack0 的地址，便于识别和稳定。Router ID 不要求可达。</p>
+<p><strong>Q2：为什么两台路由器直连却建立不了邻居？</strong></p>
+<p>A：按顺序检查：接口是否 up、IP 是否同网段、是否都启用了 OSPF、区域 ID 是否一致、Hello&#x2F;Dead 是否一致、认证是否一致、网络类型是否一致、是否被设为 silent、ACL 是否拦截 224.0.0.5&#x2F;6。</p>
+<p><strong>Q3：邻居停在 2-Way 是故障吗？</strong></p>
+<p>A：不一定。广播网络中 DRother 之间正常就是 2-Way；只有 DR&#x2F;BDR 与所有路由器之间才需要 Full。如果期望某台路由器成为 DR&#x2F;BDR 却停在 2-Way，检查优先级和选举。</p>
+<p><strong>Q4：DR 选举是抢占的吗？</strong></p>
+<p>A：不是。DR&#x2F;BDR 一旦选出，不会因为新加入更高优先级的路由器而立即改变；需要 DR&#x2F;BDR 失效或重启 OSPF 进程才会重新选举。</p>
+<p><strong>Q5：为什么 GE 接口和 100M 接口的 OSPF Cost 都是 1？</strong></p>
+<p>A：默认参考带宽是 100 Mbps，GE 的 100&#x2F;1000 小于 1，按最小值 1 处理。若需区分，修改 <code>bandwidth-reference</code>（如 10000）或手工 <code>ospf cost</code>。</p>
+<p><strong>Q6：被动接口还会通告网段吗？</strong></p>
+<p>A：会。被动接口只是不发送&#x2F;接收 Hello，不建立邻居；其直连网段仍会出现在 Router LSA 中，被其他路由器学习。</p>
+<p><strong>Q7：Type3 LSA 是谁产生的？</strong></p>
+<p>A：ABR。ABR 把一个区域的网段汇总后以 Type3 通告到其他区域。区域内部路由器不会产生 Type3。</p>
+<p><strong>Q8：Type5 LSA 为什么有些区域看不到？</strong></p>
+<p>A：Type5 由 ASBR 产生，泛洪到整个 OSPF 域，但 Stub 区域和 NSSA 区域不允许 Type5 进入；NSSA 用 Type7 替代。</p>
+<p><strong>Q9：邻居 Full 了，为什么路由表里没有对端网段？</strong></p>
+<p>A：Full 只说明 LSDB 同步完成，不代表路由一定被计算&#x2F;优选。检查对端是否用 network 宣告了该网段、是否被 silent、是否有路由过滤、是否被其他更优路由压制。</p>
+<p><strong>Q10：区域认证和接口认证有什么区别？</strong></p>
+<p>A：区域认证在 <code>area</code> 视图开启，作用于该区域所有接口，接口还需配置密钥；接口认证只作用于单个接口。接口认证优先级更高，二者同时存在时以接口为准。</p>
+<p><strong>Q11：修改了 Router ID 或优先级，为什么没生效？</strong></p>
+<p>A：Router ID 和 DR 优先级的变化不会立即影响已建立的邻居&#x2F;选举。需要 <code>reset ospf process</code> 重启 OSPF 进程（会短暂中断邻居），或等待 DR&#x2F;BDR 失效后重新选举。</p>
+<p><strong>Q12：OSPF 支持 IPv6 吗？</strong></p>
+<p>A：支持。IPv6 使用 OSPFv3（RFC 5340），基本思想相同，但报文封装在 IPv6 中，使用链路本地地址建立邻居，Router ID 仍为 32 位。HCIA-Datacom 阶段了解即可。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/">https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/OSPF%E5%9F%BA%E7%A1%80/">OSPF基础</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/" title="HCIA第五章-IP路由基础"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第五章-IP路由基础</div></div><div class="info-2"><div class="info-item-1">第5章 IP路由基础本章学习目标 理解”路由”的本质：路由器如何知道一个目的网络该往哪里送。 能读懂路由表的每一个字段：Destination&#x2F;Mask、Proto、Pre、Cost、NextHop、Interface、Flags。 分清直连路由、静态路由、动态路由三种来源，理解直连路由形成的条件。 记住常见路由协议的默认优先级，理解”先比优先级、再比度量值”的选路规则。 掌握最长匹配原则，能根据路由表判断一个具体目的 IP 会走哪条路由。 能完整配置静态路由，分清”下一跳”和”出接口”两种写法的适用场景。 掌握默认路由、浮动静态路由、路由递归、路由汇总的原理与配置。 能熟练使用 display ip routing-table 系列命令查看路由，并独立排查静态路由故障。   5.1 路由的概念5.1.1 什么是路由路由（Routing） 是路由器为 IP 报文选择路径、并把它从入接口转发到出接口的过程。路由器之所以能连接不同网段，就是因为它维护着一张路由表（Routing Table），表中记录了”去往某个目的网络，应该从哪个接口、交给哪个下一跳”。 可以把路由表理解...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC6%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80"><span class="toc-number">1.</span> <span class="toc-text">第6章 OSPF基础</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-1-OSPF-%E6%A6%82%E8%BF%B0"><span class="toc-number">1.2.</span> <span class="toc-text">6.1 OSPF 概述</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%8A%A8%E6%80%81%E8%B7%AF%E7%94%B1%E5%8D%8F%E8%AE%AE"><span class="toc-number">1.2.1.</span> <span class="toc-text">6.1.1 为什么需要动态路由协议</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-2-OSPF-%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%AE%9A%E4%BD%8D"><span class="toc-number">1.2.2.</span> <span class="toc-text">6.1.2 OSPF 的基本定位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-3-%E9%93%BE%E8%B7%AF%E7%8A%B6%E6%80%81-vs-%E8%B7%9D%E7%A6%BB%E7%9F%A2%E9%87%8F"><span class="toc-number">1.2.3.</span> <span class="toc-text">6.1.3 链路状态 vs 距离矢量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-4-SPF-%E7%AE%97%E6%B3%95%EF%BC%88Dijkstra%EF%BC%89"><span class="toc-number">1.2.4.</span> <span class="toc-text">6.1.4 SPF 算法（Dijkstra）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-5-OSPF-%E7%9A%84%E4%BA%94%E5%A4%A7%E7%89%B9%E7%82%B9"><span class="toc-number">1.2.5.</span> <span class="toc-text">6.1.5 OSPF 的五大特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-6-OSPF-%E6%A0%B8%E5%BF%83%E6%9C%AF%E8%AF%AD"><span class="toc-number">1.2.6.</span> <span class="toc-text">6.1.6 OSPF 核心术语</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-2-Router-ID"><span class="toc-number">1.3.</span> <span class="toc-text">6.2 Router ID</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-1-Router-ID-%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="toc-number">1.3.1.</span> <span class="toc-text">6.2.1 Router ID 的作用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-2-%E9%80%89%E5%8F%96%E8%A7%84%E5%88%99%EF%BC%88%E6%8C%89%E4%BC%98%E5%85%88%E7%BA%A7%E4%BB%8E%E9%AB%98%E5%88%B0%E4%BD%8E%EF%BC%89"><span class="toc-number">1.3.2.</span> <span class="toc-text">6.2.2 选取规则（按优先级从高到低）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-3-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8E%A8%E8%8D%90%E6%89%8B%E5%B7%A5%E9%85%8D%E7%BD%AE-Router-ID"><span class="toc-number">1.3.3.</span> <span class="toc-text">6.2.3 为什么推荐手工配置 Router ID</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-4-%E9%85%8D%E7%BD%AE%E4%B8%8E%E4%BF%AE%E6%94%B9"><span class="toc-number">1.3.4.</span> <span class="toc-text">6.2.4 配置与修改</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-5-Router-ID-%E5%86%B2%E7%AA%81%E7%9A%84%E5%90%8E%E6%9E%9C"><span class="toc-number">1.3.5.</span> <span class="toc-text">6.2.5 Router ID 冲突的后果</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-3-OSPF-%E5%8C%BA%E5%9F%9F"><span class="toc-number">1.4.</span> <span class="toc-text">6.3 OSPF 区域</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%88%92%E5%88%86%E5%8C%BA%E5%9F%9F"><span class="toc-number">1.4.1.</span> <span class="toc-text">6.3.1 为什么划分区域</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-2-%E9%AA%A8%E5%B9%B2%E5%8C%BA%E5%9F%9F-Area-0"><span class="toc-number">1.4.2.</span> <span class="toc-text">6.3.2 骨干区域 Area 0</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-3-%E8%B7%AF%E7%94%B1%E5%99%A8%E8%A7%92%E8%89%B2"><span class="toc-number">1.4.3.</span> <span class="toc-text">6.3.3 路由器角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-4-%E5%8C%BA%E5%9F%9F-ID-%E7%9A%84%E8%A1%A8%E7%A4%BA"><span class="toc-number">1.4.4.</span> <span class="toc-text">6.3.4 区域 ID 的表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-5-%E5%A4%9A%E5%8C%BA%E5%9F%9F%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99"><span class="toc-number">1.4.5.</span> <span class="toc-text">6.3.5 多区域设计原则</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-4-OSPF-%E4%BA%94%E7%A7%8D%E6%8A%A5%E6%96%87"><span class="toc-number">1.5.</span> <span class="toc-text">6.4 OSPF 五种报文</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-1-%E6%8A%A5%E6%96%87%E5%B0%81%E8%A3%85%E4%B8%8E%E7%B1%BB%E5%9E%8B"><span class="toc-number">1.5.1.</span> <span class="toc-text">6.4.1 报文封装与类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-2-Hello-%E6%8A%A5%E6%96%87%EF%BC%88Type-1%EF%BC%89"><span class="toc-number">1.5.2.</span> <span class="toc-text">6.4.2 Hello 报文（Type 1）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-3-DD-%E6%8A%A5%E6%96%87%EF%BC%88Type-2%EF%BC%89"><span class="toc-number">1.5.3.</span> <span class="toc-text">6.4.3 DD 报文（Type 2）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-4-LSR-%E6%8A%A5%E6%96%87%EF%BC%88Type-3%EF%BC%89"><span class="toc-number">1.5.4.</span> <span class="toc-text">6.4.4 LSR 报文（Type 3）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-5-LSU-%E6%8A%A5%E6%96%87%EF%BC%88Type-4%EF%BC%89"><span class="toc-number">1.5.5.</span> <span class="toc-text">6.4.5 LSU 报文（Type 4）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-6-LSAck-%E6%8A%A5%E6%96%87%EF%BC%88Type-5%EF%BC%89"><span class="toc-number">1.5.6.</span> <span class="toc-text">6.4.6 LSAck 报文（Type 5）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-7-%E6%8A%A5%E6%96%87%E4%BA%A4%E4%BA%92%E6%B5%81%E7%A8%8B%EF%BC%88%E9%82%BB%E5%B1%85%E5%BB%BA%E7%AB%8B%E5%88%B0-LSDB-%E5%90%8C%E6%AD%A5%EF%BC%89"><span class="toc-number">1.5.7.</span> <span class="toc-text">6.4.7 报文交互流程（邻居建立到 LSDB 同步）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-5-Hello-%E6%8A%A5%E6%96%87%E5%8F%82%E6%95%B0"><span class="toc-number">1.6.</span> <span class="toc-text">6.5 Hello 报文参数</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-1-Hello-%E4%B8%8E-Dead-%E5%AE%9A%E6%97%B6%E5%99%A8"><span class="toc-number">1.6.1.</span> <span class="toc-text">6.5.1 Hello 与 Dead 定时器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-2-OSPF-%E7%BD%91%E7%BB%9C%E7%B1%BB%E5%9E%8B"><span class="toc-number">1.6.2.</span> <span class="toc-text">6.5.2 OSPF 网络类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-3-Hello-%E5%8F%82%E6%95%B0%E5%BF%85%E9%A1%BB%E4%B8%80%E8%87%B4%E7%9A%84%E5%AD%97%E6%AE%B5"><span class="toc-number">1.6.3.</span> <span class="toc-text">6.5.3 Hello 参数必须一致的字段</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-4-%E7%BB%84%E6%92%AD%E5%9C%B0%E5%9D%80%E4%B8%8E%E5%8D%95%E6%92%AD"><span class="toc-number">1.6.4.</span> <span class="toc-text">6.5.4 组播地址与单播</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-6-%E9%82%BB%E5%B1%85%E7%8A%B6%E6%80%81%E6%9C%BA"><span class="toc-number">1.7.</span> <span class="toc-text">6.6 邻居状态机</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-1-Down"><span class="toc-number">1.7.1.</span> <span class="toc-text">6.6.1 Down</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-2-Init"><span class="toc-number">1.7.2.</span> <span class="toc-text">6.6.2 Init</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-3-2-Way"><span class="toc-number">1.7.3.</span> <span class="toc-text">6.6.3 2-Way</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-4-ExStart"><span class="toc-number">1.7.4.</span> <span class="toc-text">6.6.4 ExStart</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-5-Exchange"><span class="toc-number">1.7.5.</span> <span class="toc-text">6.6.5 Exchange</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-6-Loading"><span class="toc-number">1.7.6.</span> <span class="toc-text">6.6.6 Loading</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-7-Full"><span class="toc-number">1.7.7.</span> <span class="toc-text">6.6.7 Full</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-8-%E7%8A%B6%E6%80%81%E6%B1%87%E6%80%BB%E4%B8%8E%E6%8E%92%E9%94%99%E5%AF%B9%E7%85%A7"><span class="toc-number">1.7.8.</span> <span class="toc-text">6.6.8 状态汇总与排错对照</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-9-%E9%82%BB%E5%B1%85%EF%BC%88Neighbor%EF%BC%89%E4%B8%8E%E9%82%BB%E6%8E%A5%EF%BC%88Adjacency%EF%BC%89%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-number">1.7.9.</span> <span class="toc-text">6.6.9 邻居（Neighbor）与邻接（Adjacency）的区别</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-7-DR-BDR-%E9%80%89%E4%B8%BE"><span class="toc-number">1.8.</span> <span class="toc-text">6.7 DR&#x2F;BDR 选举</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-DR-BDR"><span class="toc-number">1.8.1.</span> <span class="toc-text">6.7.1 为什么需要 DR&#x2F;BDR</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-2-%E4%B8%89%E7%A7%8D%E8%A7%92%E8%89%B2"><span class="toc-number">1.8.2.</span> <span class="toc-text">6.7.2 三种角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-3-%E9%80%89%E4%B8%BE%E8%A7%84%E5%88%99"><span class="toc-number">1.8.3.</span> <span class="toc-text">6.7.3 选举规则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-4-%E7%BB%84%E6%92%AD%E5%9C%B0%E5%9D%80"><span class="toc-number">1.8.4.</span> <span class="toc-text">6.7.4 组播地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-5-%E9%85%8D%E7%BD%AE%E6%8E%A5%E5%8F%A3%E4%BC%98%E5%85%88%E7%BA%A7"><span class="toc-number">1.8.5.</span> <span class="toc-text">6.7.5 配置接口优先级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-6-%E9%AA%8C%E8%AF%81-DR-BDR"><span class="toc-number">1.8.6.</span> <span class="toc-text">6.7.6 验证 DR&#x2F;BDR</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-7-DR-%E9%80%89%E4%B8%BE%E7%9A%84%E5%B8%B8%E8%A7%81%E8%AF%AF%E5%8C%BA"><span class="toc-number">1.8.7.</span> <span class="toc-text">6.7.7 DR 选举的常见误区</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-8-LSA-%E7%B1%BB%E5%9E%8B"><span class="toc-number">1.9.</span> <span class="toc-text">6.8 LSA 类型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-1-LSA-%E4%B8%8E-LSDB"><span class="toc-number">1.9.1.</span> <span class="toc-text">6.8.1 LSA 与 LSDB</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-2-%E5%B8%B8%E8%A7%81-LSA-%E7%B1%BB%E5%9E%8B"><span class="toc-number">1.9.2.</span> <span class="toc-text">6.8.2 常见 LSA 类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-3-Type1-Router-LSA"><span class="toc-number">1.9.3.</span> <span class="toc-text">6.8.3 Type1 Router LSA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-4-Type2-Network-LSA"><span class="toc-number">1.9.4.</span> <span class="toc-text">6.8.4 Type2 Network LSA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-5-Type3-Summary-LSA"><span class="toc-number">1.9.5.</span> <span class="toc-text">6.8.5 Type3 Summary LSA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-6-Type4-ASBR-Summary-LSA"><span class="toc-number">1.9.6.</span> <span class="toc-text">6.8.6 Type4 ASBR Summary LSA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-7-Type5-External-LSA"><span class="toc-number">1.9.7.</span> <span class="toc-text">6.8.7 Type5 External LSA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-8-Type7-NSSA-External-LSA"><span class="toc-number">1.9.8.</span> <span class="toc-text">6.8.8 Type7 NSSA External LSA</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-8-9-LSDB-%E6%9F%A5%E7%9C%8B%E5%91%BD%E4%BB%A4"><span class="toc-number">1.9.9.</span> <span class="toc-text">6.8.9 LSDB 查看命令</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-9-Cost-%E8%AE%A1%E7%AE%97%E4%B8%8E%E4%BF%AE%E6%94%B9"><span class="toc-number">1.10.</span> <span class="toc-text">6.9 Cost 计算与修改</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-1-Cost-%E8%AE%A1%E7%AE%97%E5%85%AC%E5%BC%8F"><span class="toc-number">1.10.1.</span> <span class="toc-text">6.9.1 Cost 计算公式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-2-%E8%B7%AF%E5%BE%84-Cost-%E7%9A%84%E7%B4%AF%E5%8A%A0"><span class="toc-number">1.10.2.</span> <span class="toc-text">6.9.2 路径 Cost 的累加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-3-%E4%BF%AE%E6%94%B9%E5%8F%82%E8%80%83%E5%B8%A6%E5%AE%BD"><span class="toc-number">1.10.3.</span> <span class="toc-text">6.9.3 修改参考带宽</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-4-%E6%89%8B%E5%B7%A5%E6%8C%87%E5%AE%9A%E6%8E%A5%E5%8F%A3-Cost"><span class="toc-number">1.10.4.</span> <span class="toc-text">6.9.4 手工指定接口 Cost</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-5-%E4%BF%AE%E6%94%B9%E6%8E%A5%E5%8F%A3%E5%B8%A6%E5%AE%BD"><span class="toc-number">1.10.5.</span> <span class="toc-text">6.9.5 修改接口带宽</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-9-6-%E9%AA%8C%E8%AF%81-Cost"><span class="toc-number">1.10.6.</span> <span class="toc-text">6.9.6 验证 Cost</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-10-%E5%8D%95%E5%8C%BA%E5%9F%9F-OSPF-%E9%85%8D%E7%BD%AE"><span class="toc-number">1.11.</span> <span class="toc-text">6.10 单区域 OSPF 配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-10-1-%E9%85%8D%E7%BD%AE%E5%91%BD%E4%BB%A4%E7%BB%93%E6%9E%84"><span class="toc-number">1.11.1.</span> <span class="toc-text">6.10.1 配置命令结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-10-2-network-%E5%91%BD%E4%BB%A4%E4%B8%8E%E5%8F%8D%E6%8E%A9%E7%A0%81"><span class="toc-number">1.11.2.</span> <span class="toc-text">6.10.2 network 命令与反掩码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-10-3-%E6%8E%A5%E5%8F%A3%E4%B8%8B%E4%BD%BF%E8%83%BD-OSPF"><span class="toc-number">1.11.3.</span> <span class="toc-text">6.10.3 接口下使能 OSPF</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-10-4-%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B%EF%BC%88%E4%B8%A4%E5%8F%B0%E8%B7%AF%E7%94%B1%E5%99%A8%EF%BC%89"><span class="toc-number">1.11.4.</span> <span class="toc-text">6.10.4 完整配置示例（两台路由器）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-10-5-%E9%85%8D%E7%BD%AE%E6%A3%80%E6%9F%A5"><span class="toc-number">1.11.5.</span> <span class="toc-text">6.10.5 配置检查</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-11-%E8%A2%AB%E5%8A%A8%E6%8E%A5%E5%8F%A3"><span class="toc-number">1.12.</span> <span class="toc-text">6.11 被动接口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-11-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E8%A2%AB%E5%8A%A8%E6%8E%A5%E5%8F%A3"><span class="toc-number">1.12.1.</span> <span class="toc-text">6.11.1 为什么需要被动接口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-11-2-%E9%85%8D%E7%BD%AE"><span class="toc-number">1.12.2.</span> <span class="toc-text">6.11.2 配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-11-3-%E9%AA%8C%E8%AF%81"><span class="toc-number">1.12.3.</span> <span class="toc-text">6.11.3 验证</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-11-4-%E8%A2%AB%E5%8A%A8%E6%8E%A5%E5%8F%A3%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-number">1.12.4.</span> <span class="toc-text">6.11.4 被动接口的注意事项</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-12-%E5%8C%BA%E5%9F%9F%E8%AE%A4%E8%AF%81"><span class="toc-number">1.13.</span> <span class="toc-text">6.12 区域认证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-12-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E8%AE%A4%E8%AF%81"><span class="toc-number">1.13.1.</span> <span class="toc-text">6.12.1 为什么需要认证</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-12-2-%E8%AE%A4%E8%AF%81%E7%B1%BB%E5%9E%8B"><span class="toc-number">1.13.2.</span> <span class="toc-text">6.12.2 认证类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-12-3-%E5%8C%BA%E5%9F%9F%E8%AE%A4%E8%AF%81%E9%85%8D%E7%BD%AE%EF%BC%88MD5%EF%BC%89"><span class="toc-number">1.13.3.</span> <span class="toc-text">6.12.3 区域认证配置（MD5）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-12-4-%E6%8E%A5%E5%8F%A3%E8%AE%A4%E8%AF%81%E9%85%8D%E7%BD%AE"><span class="toc-number">1.13.4.</span> <span class="toc-text">6.12.4 接口认证配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-12-5-%E6%98%8E%E6%96%87%E8%AE%A4%E8%AF%81%E9%85%8D%E7%BD%AE"><span class="toc-number">1.13.5.</span> <span class="toc-text">6.12.5 明文认证配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-12-6-%E9%AA%8C%E8%AF%81%E8%AE%A4%E8%AF%81%E6%98%AF%E5%90%A6%E7%94%9F%E6%95%88"><span class="toc-number">1.13.6.</span> <span class="toc-text">6.12.6 验证认证是否生效</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-12-7-%E8%AE%A4%E8%AF%81%E9%85%8D%E7%BD%AE%E7%9A%84%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF"><span class="toc-number">1.13.7.</span> <span class="toc-text">6.12.7 认证配置的常见错误</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-13-OSPF-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4"><span class="toc-number">1.14.</span> <span class="toc-text">6.13 OSPF 验证命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-13-1-%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB"><span class="toc-number">1.14.1.</span> <span class="toc-text">6.13.1 命令汇总</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-13-2-display-ospf-peer-brief"><span class="toc-number">1.14.2.</span> <span class="toc-text">6.13.2 display ospf peer brief</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-13-3-display-ospf-peer"><span class="toc-number">1.14.3.</span> <span class="toc-text">6.13.3 display ospf peer</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-13-4-display-ospf-lsdb"><span class="toc-number">1.14.4.</span> <span class="toc-text">6.13.4 display ospf lsdb</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-13-5-display-ospf-routing"><span class="toc-number">1.14.5.</span> <span class="toc-text">6.13.5 display ospf routing</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-13-6-display-ospf-interface"><span class="toc-number">1.14.6.</span> <span class="toc-text">6.13.6 display ospf interface</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-13-7-display-ospf-error"><span class="toc-number">1.14.7.</span> <span class="toc-text">6.13.7 display ospf error</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-14-OSPF-%E6%8E%92%E9%94%99"><span class="toc-number">1.15.</span> <span class="toc-text">6.14 OSPF 排错</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-14-1-%E6%8C%89%E9%82%BB%E5%B1%85%E7%8A%B6%E6%80%81%E5%AE%9A%E4%BD%8D%E9%97%AE%E9%A2%98"><span class="toc-number">1.15.1.</span> <span class="toc-text">6.14.1 按邻居状态定位问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-14-2-%E9%82%BB%E5%B1%85%E8%B5%B7%E4%B8%8D%E6%9D%A5%E7%9A%84%E5%B8%B8%E8%A7%81%E5%8E%9F%E5%9B%A0"><span class="toc-number">1.15.2.</span> <span class="toc-text">6.14.2 邻居起不来的常见原因</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-14-3-%E6%8E%92%E9%94%99%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.15.3.</span> <span class="toc-text">6.14.3 排错步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-14-4-%E6%8E%92%E9%94%99%E6%A1%88%E4%BE%8B"><span class="toc-number">1.15.4.</span> <span class="toc-text">6.14.4 排错案例</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-15-%E5%AE%9E%E9%AA%8C%E4%B8%80%EF%BC%9A%E5%8D%95%E5%8C%BA%E5%9F%9F-OSPF-%E5%9F%BA%E7%A1%80"><span class="toc-number">1.16.</span> <span class="toc-text">6.15 实验一：单区域 OSPF 基础</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-15-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.16.1.</span> <span class="toc-text">6.15.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-15-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.16.2.</span> <span class="toc-text">6.15.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-15-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.16.3.</span> <span class="toc-text">6.15.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-15-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.16.4.</span> <span class="toc-text">6.15.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-15-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.16.5.</span> <span class="toc-text">6.15.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-16-%E5%AE%9E%E9%AA%8C%E4%BA%8C%EF%BC%9ADR-BDR-%E8%AE%A4%E8%AF%81-%E8%A2%AB%E5%8A%A8%E6%8E%A5%E5%8F%A3-Cost-%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C"><span class="toc-number">1.17.</span> <span class="toc-text">6.16 实验二：DR&#x2F;BDR + 认证 + 被动接口 + Cost 综合实验</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-16-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.17.1.</span> <span class="toc-text">6.16.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-16-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.17.2.</span> <span class="toc-text">6.16.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-16-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.17.3.</span> <span class="toc-text">6.16.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-16-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.17.4.</span> <span class="toc-text">6.16.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-16-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.17.5.</span> <span class="toc-text">6.16.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.18.</span> <span class="toc-text">本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.19.</span> <span class="toc-text">考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9"><span class="toc-number">1.19.1.</span> <span class="toc-text">一、高频考点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-FAQ"><span class="toc-number">1.19.2.</span> <span class="toc-text">二、常见问题 FAQ</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第六章-OSPF基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础">HCIA第六章-OSPF基础</a><time datetime="2026-12-25T15:03:34.000Z" title="发表于 2026-12-25 23:03:34">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/" title="HCIA第五章-IP路由基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第五章-IP路由基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/" title="HCIA第五章-IP路由基础">HCIA第五章-IP路由基础</a><time datetime="2026-12-25T14:52:37.000Z" title="发表于 2026-12-25 22:52:37">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第四章-网络层协议及IP编址"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址">HCIA第四章-网络层协议及IP编址</a><time datetime="2026-12-24T14:12:53.000Z" title="发表于 2026-12-24 22:12:53">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第三章-华为VRP系统"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统">HCIA第三章-华为VRP系统</a><time datetime="2026-12-24T14:09:43.000Z" title="发表于 2026-12-24 22:09:43">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第二章-网络参考模型"/></a><div class="content"><a class="title" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型">HCIA第二章-网络参考模型</a><time datetime="2026-12-22T14:32:49.000Z" title="发表于 2026-12-22 22:32:49">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>

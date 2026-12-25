@@ -1,0 +1,1983 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第五章-IP路由基础 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="HCIA-IP路由基础">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第五章-IP路由基础">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="HCIA-IP路由基础">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-25T14:52:37.000Z">
+<meta property="article:modified_time" content="2026-12-25T14:59:25.678Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="IP路由基础">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第五章-IP路由基础",
+  "url": "https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-25T14:52:37.000Z",
+  "dateModified": "2026-12-25T14:59:25.678Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第五章-IP路由基础',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第五章-IP路由基础</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第五章-IP路由基础</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-25T14:52:37.000Z" title="发表于 2026-12-25 22:52:37">2026-12-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-25T14:59:25.678Z" title="更新于 2026-12-25 22:59:25">2026-12-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第5章-IP路由基础"><a href="#第5章-IP路由基础" class="headerlink" title="第5章 IP路由基础"></a>第5章 IP路由基础</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><ul>
+<li>理解”路由”的本质：路由器如何知道一个目的网络该往哪里送。</li>
+<li>能读懂路由表的每一个字段：Destination&#x2F;Mask、Proto、Pre、Cost、NextHop、Interface、Flags。</li>
+<li>分清直连路由、静态路由、动态路由三种来源，理解直连路由形成的条件。</li>
+<li>记住常见路由协议的默认优先级，理解”先比优先级、再比度量值”的选路规则。</li>
+<li>掌握最长匹配原则，能根据路由表判断一个具体目的 IP 会走哪条路由。</li>
+<li>能完整配置静态路由，分清”下一跳”和”出接口”两种写法的适用场景。</li>
+<li>掌握默认路由、浮动静态路由、路由递归、路由汇总的原理与配置。</li>
+<li>能熟练使用 <code>display ip routing-table</code> 系列命令查看路由，并独立排查静态路由故障。</li>
+</ul>
+<hr>
+<h2 id="5-1-路由的概念"><a href="#5-1-路由的概念" class="headerlink" title="5.1 路由的概念"></a>5.1 路由的概念</h2><h3 id="5-1-1-什么是路由"><a href="#5-1-1-什么是路由" class="headerlink" title="5.1.1 什么是路由"></a>5.1.1 什么是路由</h3><p><strong>路由（Routing）</strong> 是路由器为 IP 报文选择路径、并把它从入接口转发到出接口的过程。路由器之所以能连接不同网段，就是因为它维护着一张<strong>路由表（Routing Table）</strong>，表中记录了”去往某个目的网络，应该从哪个接口、交给哪个下一跳”。</p>
+<p>可以把路由表理解为路口的指路牌：</p>
+<table>
+<thead>
+<tr>
+<th>指路牌信息</th>
+<th>路由表字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目的地片区</td>
+<td>Destination&#x2F;Mask</td>
+<td>目的网络地址和掩码</td>
+</tr>
+<tr>
+<td>走哪条路</td>
+<td>Interface</td>
+<td>从本机哪个接口发出</td>
+</tr>
+<tr>
+<td>下一站交给谁</td>
+<td>NextHop</td>
+<td>下一台路由器的接口 IP</td>
+</tr>
+<tr>
+<td>这条路是谁告诉你的</td>
+<td>Proto</td>
+<td>直连、静态、OSPF、RIP 等</td>
+</tr>
+<tr>
+<td>这条路可信度多高</td>
+<td>Pre</td>
+<td>优先级，越小越可信</td>
+</tr>
+<tr>
+<td>这条路有多远&#x2F;多贵</td>
+<td>Cost</td>
+<td>度量值，同协议内越小越优</td>
+</tr>
+</tbody></table>
+<h3 id="5-1-2-路由的三个核心要素"><a href="#5-1-2-路由的三个核心要素" class="headerlink" title="5.1.2 路由的三个核心要素"></a>5.1.2 路由的三个核心要素</h3><p>一条可用的路由至少包含三个要素：</p>
+<ol>
+<li><strong>目的网络（Destination&#x2F;Mask）</strong>：这条路由能到达哪个网段。例如 192.168.2.0&#x2F;24。</li>
+<li><strong>下一跳（NextHop）</strong>：报文应该交给哪台设备的哪个 IP。例如 10.0.12.2。</li>
+<li><strong>出接口（Interface）</strong>：报文从本机哪个接口发出去。例如 GigabitEthernet0&#x2F;0&#x2F;0。</li>
+</ol>
+<p>有了这三样，路由器就能完成”查表—转发”的动作。至于这条路由是手工写的还是协议学来的，只影响它的来源和优先级，不影响转发逻辑。</p>
+<h3 id="5-1-3-控制平面与转发平面"><a href="#5-1-3-控制平面与转发平面" class="headerlink" title="5.1.3 控制平面与转发平面"></a>5.1.3 控制平面与转发平面</h3><ul>
+<li><strong>控制平面（Control Plane）</strong>：负责”算出路由表”。静态路由由管理员手工写入，动态路由由 OSPF、IS-IS、BGP 等协议计算得出。控制平面消耗 CPU、内存，但不直接转发数据。</li>
+<li><strong>转发平面（Forwarding Plane）</strong>：负责”按表转发”。路由器把优选后的路由下发到 FIB（Forwarding Information Base，转发表），实际转发时查 FIB，通常由硬件（ASIC&#x2F;TCAM）完成，速度快。</li>
+</ul>
+<p>华为设备上：</p>
+<ul>
+<li><code>display ip routing-table</code> 查看的是<strong>路由表（RIB）</strong>，包含所有来源、所有优先级的路由（包括未优选的）。</li>
+<li><code>display fib</code> 查看的是<strong>转发表</strong>，只包含最终优选并下发、真正用于转发的表项。</li>
+</ul>
+<blockquote>
+<p>理解这一点很重要：路由表里”有”一条路由，不代表它一定被用于转发；只有最优的那条才会进入 FIB。</p>
+</blockquote>
+<hr>
+<h2 id="5-2-路由表的关键字段"><a href="#5-2-路由表的关键字段" class="headerlink" title="5.2 路由表的关键字段"></a>5.2 路由表的关键字段</h2><p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch05_routing_table.png" alt="华为VRP路由表各字段含义示意图"></p>
+<p>在华为 VRP 上执行 <code>display ip routing-table</code>，典型输出如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">Route Flags: R - relay, D - download to fib</span><br><span class="line">------------------------------------------------------------------------------</span><br><span class="line">Routing Tables: Public</span><br><span class="line">         Destinations : 12       Routes : 13</span><br><span class="line"></span><br><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">        0.0.0.0/0   Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">       10.0.12.0/24  Direct  0    0           D   10.0.12.1       GigabitEthernet0/0/0</span><br><span class="line">       10.0.12.1/32  Direct  0    0           D   127.0.0.1       GigabitEthernet0/0/0</span><br><span class="line">       10.0.12.255/32 Direct  0    0           D   127.0.0.1       GigabitEthernet0/0/0</span><br><span class="line">     192.168.1.0/24  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">     192.168.2.0/24  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>下面逐字段解释。</p>
+<h3 id="5-2-1-Destination-Mask（目的网络-掩码）"><a href="#5-2-1-Destination-Mask（目的网络-掩码）" class="headerlink" title="5.2.1 Destination&#x2F;Mask（目的网络&#x2F;掩码）"></a>5.2.1 Destination&#x2F;Mask（目的网络&#x2F;掩码）</h3><p>表示这条路由能到达的目的网段，格式为”网络地址&#x2F;前缀长度”。</p>
+<ul>
+<li><code>0.0.0.0/0</code> 表示默认路由，能匹配所有目的地址。</li>
+<li><code>10.0.12.1/32</code> 表示一条主机路由，只匹配 10.0.12.1 这一台主机。</li>
+<li><code>192.168.1.0/24</code> 表示 192.168.1.0～192.168.1.255 这个网段。</li>
+</ul>
+<p>注意：路由表中出现 <code>10.0.12.1/32</code>、<code>10.0.12.255/32</code> 这类表项，是设备为接口地址和广播地址自动生成的<strong>直连主机路由</strong>，属于正常现象。</p>
+<h3 id="5-2-2-Proto（协议-路由来源）"><a href="#5-2-2-Proto（协议-路由来源）" class="headerlink" title="5.2.2 Proto（协议&#x2F;路由来源）"></a>5.2.2 Proto（协议&#x2F;路由来源）</h3><p>标识这条路由是怎么来的。常见取值：</p>
+<table>
+<thead>
+<tr>
+<th>Proto 取值</th>
+<th>含义</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct</td>
+<td>直连路由</td>
+<td>接口配置 IP 且物理&#x2F;协议状态 up 后自动生成</td>
+</tr>
+<tr>
+<td>Static</td>
+<td>静态路由</td>
+<td>管理员用 <code>ip route-static</code> 手工配置</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>OSPF 路由</td>
+<td>由 OSPF 协议计算得出</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>RIP 路由</td>
+<td>由 RIP 协议学习</td>
+</tr>
+<tr>
+<td>ISIS</td>
+<td>IS-IS 路由</td>
+<td>由 IS-IS 协议学习</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>BGP 路由</td>
+<td>由 BGP 学习</td>
+</tr>
+<tr>
+<td>UNR</td>
+<td>用户网络路由</td>
+<td>用户自定义的静态路由（较少见）</td>
+</tr>
+</tbody></table>
+<h3 id="5-2-3-Pre（Preference，优先级-管理距离）"><a href="#5-2-3-Pre（Preference，优先级-管理距离）" class="headerlink" title="5.2.3 Pre（Preference，优先级&#x2F;管理距离）"></a>5.2.3 Pre（Preference，优先级&#x2F;管理距离）</h3><p>当<strong>多个不同来源</strong>的路由都能到达同一个目的网络时，路由器先比较优先级，<strong>数值越小越优先</strong>。</p>
+<p>华为设备的默认优先级：</p>
+<table>
+<thead>
+<tr>
+<th>路由来源</th>
+<th>默认优先级（Pre）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直连路由 Direct</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OSPF 内部路由</td>
+<td>10</td>
+</tr>
+<tr>
+<td>IS-IS 路由</td>
+<td>15</td>
+</tr>
+<tr>
+<td>静态路由 Static</td>
+<td>60</td>
+</tr>
+<tr>
+<td>RIP 路由</td>
+<td>100</td>
+</tr>
+<tr>
+<td>OSPF 外部路由（ASE）</td>
+<td>150</td>
+</tr>
+<tr>
+<td>BGP 路由</td>
+<td>255</td>
+</tr>
+</tbody></table>
+<p>这张表是 HCIA 的必考内容，建议按”直连 0、OSPF 10、IS-IS 15、静态 60、RIP 100、OSPF 外部 150、BGP 255”顺序背下来。</p>
+<p><strong>优先级比较规则：</strong></p>
+<ol>
+<li>不同协议之间，只比 Pre，数值小者优选。</li>
+<li>同一协议内部，Pre 相同，再比 Cost，数值小者优选。</li>
+<li>Pre 和 Cost 都相同，形成<strong>等价路由（ECMP）</strong>，流量可以负载分担。</li>
+</ol>
+<p>例如：一条静态路由（Pre 60）和一条 OSPF 路由（Pre 10）同时存在，即使静态路由的 Cost 更小，也会优选 OSPF，因为 10 &lt; 60。</p>
+<h3 id="5-2-4-Cost（度量值-开销）"><a href="#5-2-4-Cost（度量值-开销）" class="headerlink" title="5.2.4 Cost（度量值&#x2F;开销）"></a>5.2.4 Cost（度量值&#x2F;开销）</h3><p>Cost 表示到达目的网络的”代价”，<strong>只在同一协议内部比较</strong>，数值越小越优。</p>
+<p>不同协议的度量方式完全不同：</p>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>度量值含义</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>静态路由</td>
+<td>固定为 0</td>
+<td>不做度量比较</td>
+</tr>
+<tr>
+<td>直连路由</td>
+<td>固定为 0</td>
+<td>直连最优</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>跳数（Hop Count）</td>
+<td>最大 15 跳，16 表示不可达</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>带宽开销</td>
+<td>默认 100 Mbps ÷ 接口带宽，最小为 1</td>
+</tr>
+<tr>
+<td>IS-IS</td>
+<td>开销</td>
+<td>默认每个接口 10，可手工修改</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>路径属性</td>
+<td>使用 AS_PATH、Local_Pref 等选路</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>关键：<strong>不同协议的 Cost 没有可比性</strong>。一条 OSPF 路由 Cost&#x3D;100 和一条 RIP 路由 Cost&#x3D;2，不能直接比较大小，必须先比 Pre。</p>
+</blockquote>
+<h3 id="5-2-5-NextHop（下一跳）"><a href="#5-2-5-NextHop（下一跳）" class="headerlink" title="5.2.5 NextHop（下一跳）"></a>5.2.5 NextHop（下一跳）</h3><p>报文离开本机后，要交给的下一台设备的接口 IP。</p>
+<ul>
+<li>直连路由的 NextHop 通常是本接口 IP（表示直接送达）。</li>
+<li>静态路由的 NextHop 由管理员指定。</li>
+<li>动态路由的 NextHop 由协议计算得出。</li>
+</ul>
+<p>NextHop 必须是<strong>可达的</strong>，否则这条路由不会真正生效（详见 5.11 路由递归）。</p>
+<h3 id="5-2-6-Interface（出接口）"><a href="#5-2-6-Interface（出接口）" class="headerlink" title="5.2.6 Interface（出接口）"></a>5.2.6 Interface（出接口）</h3><p>报文从本机的哪个接口发出去。例如 GigabitEthernet0&#x2F;0&#x2F;0。</p>
+<p>在以太网环境中，只有 NextHop 没有 Interface 也可以，路由器会通过递归查找确定出接口；但两者都有时，转发效率最高。</p>
+<h3 id="5-2-7-Flags（路由标志）"><a href="#5-2-7-Flags（路由标志）" class="headerlink" title="5.2.7 Flags（路由标志）"></a>5.2.7 Flags（路由标志）</h3><p>Flags 是若干个字母的组合，表示这条路由的状态：</p>
+<table>
+<thead>
+<tr>
+<th>标志</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R（Relay）</td>
+<td>该路由的下一跳需要递归查找</td>
+</tr>
+<tr>
+<td>D（Download to FIB）</td>
+<td>该路由已下发到转发表，可用于转发</td>
+</tr>
+<tr>
+<td>U（Usable）</td>
+<td>该路由当前可用</td>
+</tr>
+<tr>
+<td>G（Gateway）</td>
+<td>该路由下一跳是网关（非直连）</td>
+</tr>
+<tr>
+<td>H（Host）</td>
+<td>主机路由（&#x2F;32）</td>
+</tr>
+<tr>
+<td>B（Blackhole）</td>
+<td>黑洞路由，报文被丢弃</td>
+</tr>
+</tbody></table>
+<p>常见组合：</p>
+<ul>
+<li><code>D</code>：直连路由，已下发，直接可用。</li>
+<li><code>RD</code>：静态&#x2F;动态路由，已下发 FIB。</li>
+<li><code>RDB</code>：指向 NULL0 的黑洞路由。</li>
+</ul>
+<blockquote>
+<p>如果一条路由只有 <code>R</code> 没有 <code>D</code>，说明它还没有被优选或下一跳不可达，不会用于转发。</p>
+</blockquote>
+<hr>
+<h2 id="5-3-路由的来源"><a href="#5-3-路由的来源" class="headerlink" title="5.3 路由的来源"></a>5.3 路由的来源</h2><h3 id="5-3-1-三种来源对比"><a href="#5-3-1-三种来源对比" class="headerlink" title="5.3.1 三种来源对比"></a>5.3.1 三种来源对比</h3><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>生成方式</th>
+<th>优点</th>
+<th>缺点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直连路由</td>
+<td>接口 up + 配置 IP 自动生成</td>
+<td>无需配置、最可靠</td>
+<td>只能覆盖直连网段</td>
+<td>所有路由器</td>
+</tr>
+<tr>
+<td>静态路由</td>
+<td>管理员手工配置</td>
+<td>简单、可控、不占带宽</td>
+<td>不能自动适应拓扑变化、规模大时难维护</td>
+<td>小型网络、末梢网络、默认路由</td>
+</tr>
+<tr>
+<td>动态路由</td>
+<td>协议自动计算（OSPF&#x2F;IS-IS&#x2F;BGP&#x2F;RIP）</td>
+<td>自动收敛、适合大型网络</td>
+<td>配置复杂、占用 CPU&#x2F;带宽</td>
+<td>中大型企业网、运营商网络</td>
+</tr>
+</tbody></table>
+<h3 id="5-3-2-直连路由的形成条件"><a href="#5-3-2-直连路由的形成条件" class="headerlink" title="5.3.2 直连路由的形成条件"></a>5.3.2 直连路由的形成条件</h3><p>一条直连路由要出现在路由表中，必须同时满足：</p>
+<ol>
+<li>接口配置了 IP 地址和掩码；</li>
+<li>接口的<strong>物理状态（Physical）为 up</strong>（网线接好、光模块正常、对端设备开启）；</li>
+<li>接口的<strong>协议状态（Protocol）为 up</strong>（链路层协商成功）。</li>
+</ol>
+<p>只有 <code>Physical</code> 和 <code>Protocol</code> 都是 up，接口才会生成直连路由。</p>
+<p>验证命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看接口 IP 与物理/协议状态</span></span><br><span class="line">display ip interface brief</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看某个接口的详细 IP 信息</span></span><br><span class="line">display ip interface GigabitEthernet0/0/0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看接口的物理与链路状态</span></span><br><span class="line">display interface GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p><code>display ip interface brief</code> 的输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Interface                         IP Address/Mask      Physical   Protocol</span><br><span class="line">GigabitEthernet0/0/0              10.0.12.1/24         up         up</span><br><span class="line">GigabitEthernet0/0/1              10.0.13.1/24         down       down</span><br><span class="line">LoopBack0                         1.1.1.1/32           up         up(s)</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>G0&#x2F;0&#x2F;1 的 Physical 为 down，说明物理链路不通（网线没接、对端关机、接口被 shutdown）。</li>
+<li>LoopBack 接口的 Protocol 显示 <code>up(s)</code>，s 表示 spoofing，即环回接口没有真实物理链路，只要配置 IP 就视为 up。</li>
+</ul>
+<blockquote>
+<p>常见坑：接口配了 IP 但忘记 <code>undo shutdown</code>，或者对端接口没配 IP&#x2F;没开启，直连路由就不会出现。</p>
+</blockquote>
+<h3 id="5-3-3-静态路由的特点"><a href="#5-3-3-静态路由的特点" class="headerlink" title="5.3.3 静态路由的特点"></a>5.3.3 静态路由的特点</h3><ul>
+<li>由管理员逐条写入，<strong>不占用链路带宽</strong>，不消耗 CPU 计算。</li>
+<li>默认优先级 60，高于 RIP（100），低于 OSPF（10）。</li>
+<li><strong>不会自动感知拓扑变化</strong>：链路断了，静态路由不会自动消失（除非出接口 down 导致路由失效），需要管理员干预或配合浮动静态路由&#x2F;BFD。</li>
+<li>适合：小型网络、末梢网络（Stub）、默认路由出口、需要精确控制流量的场景。</li>
+</ul>
+<h3 id="5-3-4-动态路由的特点"><a href="#5-3-4-动态路由的特点" class="headerlink" title="5.3.4 动态路由的特点"></a>5.3.4 动态路由的特点</h3><ul>
+<li>路由器之间通过协议报文交换路由信息，自动计算最优路径。</li>
+<li>拓扑变化时能<strong>自动收敛</strong>，适合中大型网络。</li>
+<li>需要规划区域、Router ID、网络类型等，配置和排错复杂度高。</li>
+<li>常见协议：OSPF（企业网主流）、IS-IS（运营商主流）、BGP（跨域&#x2F;互联网）、RIP（已较少使用）。</li>
+</ul>
+<blockquote>
+<p>本章重点讲静态路由；OSPF 将在第 6 章详细展开。</p>
+</blockquote>
+<hr>
+<h2 id="5-4-路由优先级（管理距离）"><a href="#5-4-路由优先级（管理距离）" class="headerlink" title="5.4 路由优先级（管理距离）"></a>5.4 路由优先级（管理距离）</h2><h3 id="5-4-1-为什么需要优先级"><a href="#5-4-1-为什么需要优先级" class="headerlink" title="5.4.1 为什么需要优先级"></a>5.4.1 为什么需要优先级</h3><p>同一个目的网络，可能同时从多个来源学到路由。例如：</p>
+<ul>
+<li>直连网段 192.168.1.0&#x2F;24（Direct，Pre 0）；</li>
+<li>管理员又手工写了一条 192.168.1.0&#x2F;24 的静态路由（Static，Pre 60）；</li>
+<li>OSPF 邻居也通告了 192.168.1.0&#x2F;24（OSPF，Pre 10）。</li>
+</ul>
+<p>三者的目的网络完全相同，但来源不同。路由器必须有一套统一的”可信度排序”，否则无法决定把哪条下发到 FIB。这套排序就是<strong>优先级（Preference）</strong>，在 Cisco 体系中称为<strong>管理距离（Administrative Distance，AD）</strong>。</p>
+<p>规则非常简单：<strong>Pre 值越小，优先级越高，越可信。</strong></p>
+<h3 id="5-4-2-默认优先级表（必须背）"><a href="#5-4-2-默认优先级表（必须背）" class="headerlink" title="5.4.2 默认优先级表（必须背）"></a>5.4.2 默认优先级表（必须背）</h3><table>
+<thead>
+<tr>
+<th>路由类型</th>
+<th>华为默认 Pre</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直连 Direct</td>
+<td>0</td>
+<td>最可信，接口直接相连</td>
+</tr>
+<tr>
+<td>OSPF 内部</td>
+<td>10</td>
+<td>企业网最常用</td>
+</tr>
+<tr>
+<td>IS-IS</td>
+<td>15</td>
+<td>运营商常用</td>
+</tr>
+<tr>
+<td>静态 Static</td>
+<td>60</td>
+<td>手工配置</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>100</td>
+<td>距离矢量，最大 15 跳</td>
+</tr>
+<tr>
+<td>OSPF 外部（ASE）</td>
+<td>150</td>
+<td>从其他协议引入的 OSPF 路由</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>255</td>
+<td>最不可信，通常需要策略选路</td>
+</tr>
+</tbody></table>
+<p>记忆口诀：<strong>“直连 0，OSPF 10，IS-IS 15，静态 60，RIP 100，OSPF 外部 150，BGP 255”</strong>。</p>
+<h3 id="5-4-3-优先级比较示例"><a href="#5-4-3-优先级比较示例" class="headerlink" title="5.4.3 优先级比较示例"></a>5.4.3 优先级比较示例</h3><p>假设 R1 上有如下三条去往 192.168.2.0&#x2F;24 的路由：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>Pre</th>
+<th>Cost</th>
+<th>是否优选</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直连</td>
+<td>0</td>
+<td>0</td>
+<td>是（如果该网段真的直连）</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>10</td>
+<td>20</td>
+<td>否</td>
+</tr>
+<tr>
+<td>静态</td>
+<td>60</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>100</td>
+<td>2</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<p>优选直连。如果直连不存在，则优选 OSPF，即使静态路由的 Cost 为 0 也没用——<strong>先比 Pre，再比 Cost</strong>。</p>
+<h3 id="5-4-4-修改静态路由的优先级"><a href="#5-4-4-修改静态路由的优先级" class="headerlink" title="5.4.4 修改静态路由的优先级"></a>5.4.4 修改静态路由的优先级</h3><p>静态路由可以在配置时用 <code>preference</code> 参数修改优先级：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 将静态路由优先级改为 80（默认 60）</span></span><br><span class="line">ip route-static 192.168.2.0 255.255.255.0 10.0.12.2 preference 80</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看修改后的路由表</span></span><br><span class="line">display ip routing-table protocol static</span><br></pre></td></tr></table></figure>
+
+<p>修改优先级最常见的用途就是做<strong>浮动静态路由</strong>（见 5.10）。</p>
+<blockquote>
+<p>注意：优先级的取值范围是 1～255，数值越小越优先。不能配置为 0（0 保留给直连）。</p>
+</blockquote>
+<hr>
+<h2 id="5-5-度量值-Cost"><a href="#5-5-度量值-Cost" class="headerlink" title="5.5 度量值 Cost"></a>5.5 度量值 Cost</h2><h3 id="5-5-1-为什么有了优先级还要度量值"><a href="#5-5-1-为什么有了优先级还要度量值" class="headerlink" title="5.5.1 为什么有了优先级还要度量值"></a>5.5.1 为什么有了优先级还要度量值</h3><p>优先级解决的是”不同来源之间选谁”；但如果是<strong>同一个协议</strong>学到了多条去往同一目的网络的路由，优先级相同，就需要比较”哪条路径更近&#x2F;更优”，这就是度量值（Cost&#x2F;Metric）。</p>
+<p>例如 OSPF 从两条路径都学到 192.168.2.0&#x2F;24：</p>
+<ul>
+<li>路径 A：经过 2 台路由器，总开销 20；</li>
+<li>路径 B：经过 3 台路由器，总开销 30。</li>
+</ul>
+<p>Pre 都是 10，于是比较 Cost，选 20 的路径 A。</p>
+<h3 id="5-5-2-不同协议的度量值"><a href="#5-5-2-不同协议的度量值" class="headerlink" title="5.5.2 不同协议的度量值"></a>5.5.2 不同协议的度量值</h3><table>
+<thead>
+<tr>
+<th>协议</th>
+<th>度量值</th>
+<th>计算方式</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RIP</td>
+<td>跳数</td>
+<td>每经过一台路由器加 1</td>
+<td>最大 15，16 为不可达</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>开销</td>
+<td>参考带宽 ÷ 接口带宽，累加</td>
+<td>默认参考带宽 100 Mbps</td>
+</tr>
+<tr>
+<td>IS-IS</td>
+<td>开销</td>
+<td>默认每接口 10，可手工改</td>
+<td>宽度量可支持更大值</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>路径属性</td>
+<td>AS_PATH 短优先、Local_Pref 高优先等</td>
+<td>不是简单的数值</td>
+</tr>
+</tbody></table>
+<h3 id="5-5-3-Cost-比较的两个前提"><a href="#5-5-3-Cost-比较的两个前提" class="headerlink" title="5.5.3 Cost 比较的两个前提"></a>5.5.3 Cost 比较的两个前提</h3><ol>
+<li><strong>必须是同一协议</strong>：OSPF 的 Cost 和 RIP 的跳数没有可比性。</li>
+<li><strong>必须 Pre 相同</strong>：如果 Pre 不同，直接由 Pre 决定，轮不到 Cost。</li>
+</ol>
+<h3 id="5-5-4-等价路由（ECMP）"><a href="#5-5-4-等价路由（ECMP）" class="headerlink" title="5.5.4 等价路由（ECMP）"></a>5.5.4 等价路由（ECMP）</h3><p>如果目的网络相同、Pre 相同、Cost 也相同，且下一跳不同，路由器会把这些路由都放入 FIB，形成<strong>等价路由</strong>，流量按一定算法（如逐流负载分担）分摊到多条链路。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line">192.168.2.0/24      OSPF    10   20          D   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">192.168.2.0/24      OSPF    10   20          D   10.0.13.2       GigabitEthernet0/0/1</span><br></pre></td></tr></table></figure>
+
+<p>两条 OSPF 路由 Pre、Cost 完全相同，形成负载分担。</p>
+<hr>
+<h2 id="5-6-最长匹配原则"><a href="#5-6-最长匹配原则" class="headerlink" title="5.6 最长匹配原则"></a>5.6 最长匹配原则</h2><h3 id="5-6-1-什么是”最长匹配”"><a href="#5-6-1-什么是”最长匹配”" class="headerlink" title="5.6.1 什么是”最长匹配”"></a>5.6.1 什么是”最长匹配”</h3><p>路由器收到一个 IP 包后，拿<strong>目的 IP 地址</strong>去路由表中逐条比对。可能有多条路由都能”覆盖”这个目的地址，此时路由器选择<strong>掩码最长（最精确）<strong>的那条，这就是</strong>最长匹配（Longest Prefix Match）</strong>。</p>
+<p>规则优先级：</p>
+<ol>
+<li><strong>主机路由（&#x2F;32）最优先</strong>；</li>
+<li>其次是比较各条路由的前缀长度，<strong>前缀越长越优先</strong>；</li>
+<li>默认路由 0.0.0.0&#x2F;0 前缀最短，<strong>最后才被选中</strong>；</li>
+<li>如果连默认路由都没有，报文被丢弃，并回送 ICMP 网络不可达。</li>
+</ol>
+<blockquote>
+<p>注意：最长匹配发生在<strong>同一路由表内</strong>，与 Pre 无关。即使一条 &#x2F;24 的静态路由 Pre 是 60，一条 &#x2F;8 的 OSPF 路由 Pre 是 10，访问 &#x2F;24 内的地址时仍然选 &#x2F;24 的静态路由，因为它更精确。</p>
+</blockquote>
+<h3 id="5-6-2-最长匹配示例"><a href="#5-6-2-最长匹配示例" class="headerlink" title="5.6.2 最长匹配示例"></a>5.6.2 最长匹配示例</h3><p>路由表如下：</p>
+<table>
+<thead>
+<tr>
+<th>目的网络</th>
+<th>下一跳</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.0.0.0&#x2F;0</td>
+<td>10.0.12.2</td>
+<td>默认路由</td>
+</tr>
+<tr>
+<td>10.0.0.0&#x2F;8</td>
+<td>10.0.12.2</td>
+<td>A 公司大网段</td>
+</tr>
+<tr>
+<td>10.1.0.0&#x2F;16</td>
+<td>10.0.13.2</td>
+<td>B 部门网段</td>
+</tr>
+<tr>
+<td>10.1.1.0&#x2F;24</td>
+<td>10.0.14.2</td>
+<td>C 小组网段</td>
+</tr>
+<tr>
+<td>10.1.1.5&#x2F;32</td>
+<td>10.0.15.2</td>
+<td>某台服务器主机路由</td>
+</tr>
+</tbody></table>
+<p>判断下列目的地址走哪条路由：</p>
+<table>
+<thead>
+<tr>
+<th>目的 IP</th>
+<th>匹配的路由</th>
+<th>选择原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10.1.1.5</td>
+<td>10.1.1.5&#x2F;32</td>
+<td>主机路由最长，最精确</td>
+</tr>
+<tr>
+<td>10.1.1.100</td>
+<td>10.1.1.0&#x2F;24</td>
+<td>匹配 &#x2F;24，比 &#x2F;16、&#x2F;8 更长</td>
+</tr>
+<tr>
+<td>10.1.2.100</td>
+<td>10.1.0.0&#x2F;16</td>
+<td>不匹配 &#x2F;24，匹配 &#x2F;16</td>
+</tr>
+<tr>
+<td>10.2.3.4</td>
+<td>10.0.0.0&#x2F;8</td>
+<td>只匹配 &#x2F;8</td>
+</tr>
+<tr>
+<td>8.8.8.8</td>
+<td>0.0.0.0&#x2F;0</td>
+<td>其他都不匹配，走默认</td>
+</tr>
+</tbody></table>
+<h3 id="5-6-3-为什么必须最长匹配"><a href="#5-6-3-为什么必须最长匹配" class="headerlink" title="5.6.3 为什么必须最长匹配"></a>5.6.3 为什么必须最长匹配</h3><p>因为 CIDR 和路由汇总会让路由表出现”大网段包含小网段”的情况。例如总部有一条汇总路由 192.168.0.0&#x2F;22，下面又有一台路由器通告明细 192.168.1.0&#x2F;24。访问 192.168.1.10 时，必须走更精确的 &#x2F;24，否则可能绕路甚至丢包。</p>
+<p>最长匹配是”<strong>精确优先</strong>“的体现，也是默认路由能够安全存在的前提：默认路由前缀最短，只在没有其他匹配时才生效。</p>
+<h3 id="5-6-4-路由查找过程"><a href="#5-6-4-路由查找过程" class="headerlink" title="5.6.4 路由查找过程"></a>5.6.4 路由查找过程</h3><p>路由器转发一个包时，大致经历：</p>
+<ol>
+<li>提取目的 IP；</li>
+<li>在 FIB 中按前缀长度从长到短查找（硬件 TCAM 可并行匹配）；</li>
+<li>命中后得到下一跳和出接口；</li>
+<li>若下一跳非直连，先递归解析出直连下一跳（路由递归）；</li>
+<li>通过 ARP 获得下一跳 MAC，重新封装二层帧；</li>
+<li>TTL 减 1，校验和重算，从出接口发出。</li>
+</ol>
+<blockquote>
+<p>实际设备为了性能，通常使用最长前缀匹配的硬件算法，但逻辑上等价于”从 &#x2F;32 到 &#x2F;0 依次查找”。</p>
+</blockquote>
+<hr>
+<h2 id="5-7-路由转发过程（逐跳）"><a href="#5-7-路由转发过程（逐跳）" class="headerlink" title="5.7 路由转发过程（逐跳）"></a>5.7 路由转发过程（逐跳）</h2><h3 id="5-7-1-逐跳转发（Hop-by-Hop）"><a href="#5-7-1-逐跳转发（Hop-by-Hop）" class="headerlink" title="5.7.1 逐跳转发（Hop-by-Hop）"></a>5.7.1 逐跳转发（Hop-by-Hop）</h3><p>IP 网络采用<strong>逐跳转发</strong>：每一台路由器只负责把包交给”下一跳”，不关心整条路径。源主机只知道默认网关，中间每台路由器只知道自己的下一跳，目的主机只知道回程网关。</p>
+<p>这带来两个重要结论：</p>
+<ol>
+<li><strong>每一跳都要独立查路由表</strong>，路径上的路由必须”有去有回”。</li>
+<li><strong>每一跳都会重写二层帧头</strong>（源&#x2F;目的 MAC 变化），但 IP 头基本不变（TTL 和校验和除外）。</li>
+</ol>
+<h3 id="5-7-2-每一跳具体做了什么"><a href="#5-7-2-每一跳具体做了什么" class="headerlink" title="5.7.2 每一跳具体做了什么"></a>5.7.2 每一跳具体做了什么</h3><p>以 PC1（192.168.1.10）访问 PC2（192.168.3.10）为例，路径为 PC1 → R1 → R2 → R3 → PC2：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>设备</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>PC1</td>
+<td>判断目的不同网段，查默认路由，ARP 网关 R1 的 MAC</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PC1</td>
+<td>封装帧：源 MAC&#x3D;PC1，目的 MAC&#x3D;R1；IP：源 192.168.1.10，目的 192.168.3.10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>R1</td>
+<td>收帧、拆帧、查路由表，命中 192.168.3.0&#x2F;24 → 下一跳 10.0.12.2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R1</td>
+<td>TTL 减 1，重算校验和，ARP R2 的 MAC，重新封装后从 G0&#x2F;0&#x2F;0 发出</td>
+</tr>
+<tr>
+<td>5</td>
+<td>R2</td>
+<td>同样查表、TTL 减 1、重封装，交给 R3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R3</td>
+<td>查表发现 192.168.3.0&#x2F;24 直连，ARP PC2 的 MAC，直接发给 PC2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PC2</td>
+<td>收到包，回包时查自己的默认网关（R3），过程对称</td>
+</tr>
+</tbody></table>
+<h3 id="5-7-3-一个包在网络中的”变化清单”"><a href="#5-7-3-一个包在网络中的”变化清单”" class="headerlink" title="5.7.3 一个包在网络中的”变化清单”"></a>5.7.3 一个包在网络中的”变化清单”</h3><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>是否变化</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>源 IP</td>
+<td>不变（NAT 除外）</td>
+<td>端到端标识发送方</td>
+</tr>
+<tr>
+<td>目的 IP</td>
+<td>不变</td>
+<td>端到端标识接收方</td>
+</tr>
+<tr>
+<td>源 MAC</td>
+<td>每跳变化</td>
+<td>当前发送接口的 MAC</td>
+</tr>
+<tr>
+<td>目的 MAC</td>
+<td>每跳变化</td>
+<td>下一跳接口的 MAC</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>每跳减 1</td>
+<td>防环</td>
+</tr>
+<tr>
+<td>IP 校验和</td>
+<td>每跳重算</td>
+<td>因 TTL 变化</td>
+</tr>
+<tr>
+<td>帧 FCS</td>
+<td>每跳重算</td>
+<td>链路层校验</td>
+</tr>
+</tbody></table>
+<h3 id="5-7-4-为什么”有去无回”就-ping-不通"><a href="#5-7-4-为什么”有去无回”就-ping-不通" class="headerlink" title="5.7.4 为什么”有去无回”就 ping 不通"></a>5.7.4 为什么”有去无回”就 ping 不通</h3><p>ICMP Echo Request 到达目的主机后，目的主机要发送 Echo Reply。如果回程路径上的路由器没有去往源网段的路由，回包会被丢弃，源主机看到的就是 <code>Request time out</code>。</p>
+<p>因此排错时不能只看”去程路由”，必须<strong>两端都检查</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 R1 上看是否有去往目的网段的路由</span></span><br><span class="line">display ip routing-table 192.168.3.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 R3 上看是否有回程路由</span></span><br><span class="line">display ip routing-table 192.168.1.10</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>口诀：<strong>去程看目的，回程看源；路由要成对，缺一就断。</strong></p>
+</blockquote>
+<hr>
+<h2 id="5-8-静态路由配置"><a href="#5-8-静态路由配置" class="headerlink" title="5.8 静态路由配置"></a>5.8 静态路由配置</h2><p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch05_static_route.png" alt="静态路由下一跳与出接口配置示意图"></p>
+<h3 id="5-8-1-命令格式"><a href="#5-8-1-命令格式" class="headerlink" title="5.8.1 命令格式"></a>5.8.1 命令格式</h3><p>华为 VRP 配置静态路由的基本命令：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip route-static &lt;目的网络地址&gt; &lt;掩码&gt; &lt;下一跳地址 | 出接口&gt; [preference &lt;优先级&gt;] [description &lt;描述&gt;]</span><br></pre></td></tr></table></figure>
+
+<p>也可以使用前缀长度写法：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip route-static &lt;目的网络地址&gt; &lt;前缀长度&gt; &lt;下一跳地址 | 出接口&gt; [preference &lt;优先级&gt;]</span><br></pre></td></tr></table></figure>
+
+<p>删除静态路由：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">undo ip route-static &lt;目的网络地址&gt; &lt;掩码&gt; &lt;下一跳地址 | 出接口&gt;</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-8-2-参数逐个解释"><a href="#5-8-2-参数逐个解释" class="headerlink" title="5.8.2 参数逐个解释"></a>5.8.2 参数逐个解释</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>是否必填</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目的网络地址</td>
+<td>必填</td>
+<td>要到达的目标网段</td>
+<td>192.168.2.0</td>
+</tr>
+<tr>
+<td>掩码&#x2F;前缀长度</td>
+<td>必填</td>
+<td>目标网段的掩码</td>
+<td>255.255.255.0 或 24</td>
+</tr>
+<tr>
+<td>下一跳地址</td>
+<td>二选一</td>
+<td>下一台路由器的接口 IP</td>
+<td>10.0.12.2</td>
+</tr>
+<tr>
+<td>出接口</td>
+<td>二选一</td>
+<td>本机发出报文的接口</td>
+<td>GigabitEthernet0&#x2F;0&#x2F;0</td>
+</tr>
+<tr>
+<td>preference</td>
+<td>可选</td>
+<td>路由优先级，默认 60</td>
+<td>preference 80</td>
+</tr>
+<tr>
+<td>description</td>
+<td>可选</td>
+<td>路由描述，便于维护</td>
+<td>description to-branch</td>
+</tr>
+</tbody></table>
+<h3 id="5-8-3-下一跳-vs-出接口：必须讲清的区别"><a href="#5-8-3-下一跳-vs-出接口：必须讲清的区别" class="headerlink" title="5.8.3 下一跳 vs 出接口：必须讲清的区别"></a>5.8.3 下一跳 vs 出接口：必须讲清的区别</h3><p><strong>（1）只写下一跳（推荐用于以太网）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip route-static 192.168.2.0 255.255.255.0 10.0.12.2</span><br></pre></td></tr></table></figure>
+
+<p>路由器会递归查找 10.0.12.2 对应的出接口，并通过 ARP 解析其 MAC。优点：</p>
+<ul>
+<li>语义清晰：明确”交给谁”；</li>
+<li>不依赖具体接口，接口变化时路由仍可能有效；</li>
+<li>适合以太网（广播型网络）。</li>
+</ul>
+<p><strong>（2）只写出接口</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip route-static 192.168.2.0 255.255.255.0 GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>路由器认为”从该接口发出去就能到达目的网段”。在以太网上，这会导致路由器对<strong>每一个目的 IP</strong> 都发 ARP 请求（而不是只对下一跳 ARP），因为路由器不知道下一跳是谁，只能把目的 IP 当作下一跳。这要求对端开启代理 ARP，否则不通。</p>
+<p><strong>（3）同时写下一跳和出接口（以太网推荐写法之一）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip route-static 192.168.2.0 255.255.255.0 GigabitEthernet0/0/0 10.0.12.2</span><br></pre></td></tr></table></figure>
+
+<p>明确指定”从 G0&#x2F;0&#x2F;0 发出，下一跳是 10.0.12.2”，转发效率最高，也避免了逐目的 ARP 的问题。</p>
+<p><strong>（4）适用场景总结</strong></p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>以太网</th>
+<th>PPP&#x2F;HDLC 等点对点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只写下一跳</td>
+<td>推荐</td>
+<td>可用</td>
+<td>需能递归到出接口</td>
+</tr>
+<tr>
+<td>只写出接口</td>
+<td>不推荐（需代理 ARP）</td>
+<td>推荐</td>
+<td>点对点链路没有”下一跳”概念</td>
+</tr>
+<tr>
+<td>下一跳 + 出接口</td>
+<td>推荐</td>
+<td>可用</td>
+<td>最明确、效率最高</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>HCIA 考试常考：”以太网上配置静态路由，只指定出接口会有什么问题？”答案：路由器会对每个目的地址发送 ARP 请求，依赖代理 ARP，且可能产生大量 ARP 表项。</p>
+</blockquote>
+<h3 id="5-8-4-基础配置示例"><a href="#5-8-4-基础配置示例" class="headerlink" title="5.8.4 基础配置示例"></a>5.8.4 基础配置示例</h3><p>拓扑：R1—R2—R3 串联，R1 的 G0&#x2F;0&#x2F;0 为 10.0.12.1&#x2F;24，R2 的 G0&#x2F;0&#x2F;0 为 10.0.12.2&#x2F;24、G0&#x2F;0&#x2F;1 为 10.0.23.2&#x2F;24，R3 的 G0&#x2F;0&#x2F;0 为 10.0.23.3&#x2F;24。R3 上有一个业务网段 192.168.3.0&#x2F;24。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># R1：去往 R3 的业务网段，下一跳为 R2</span></span><br><span class="line">[R1] ip route-static 192.168.3.0 255.255.255.0 10.0.12.2</span><br><span class="line"></span><br><span class="line"><span class="comment"># R3：回程路由，去往 R1 的业务网段 192.168.1.0/24，下一跳为 R2</span></span><br><span class="line">[R3] ip route-static 192.168.1.0 255.255.255.0 10.0.23.2</span><br><span class="line"></span><br><span class="line"><span class="comment"># R2：10.0.12.0/24 和 10.0.23.0/24 都是直连，无需配置</span></span><br></pre></td></tr></table></figure>
+
+<p>配置后查看：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table protocol static</span><br></pre></td></tr></table></figure>
+
+<p>预期输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Public routing table : Static</span><br><span class="line">         Destinations : 1        Routes : 1        Configured Routes : 1</span><br><span class="line"></span><br><span class="line">Static routing table status : &lt;Active&gt;</span><br><span class="line">         Destinations : 1        Routes : 1</span><br><span class="line"></span><br><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">  192.168.3.0/24    Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-8-5-静态路由优缺点"><a href="#5-8-5-静态路由优缺点" class="headerlink" title="5.8.5 静态路由优缺点"></a>5.8.5 静态路由优缺点</h3><table>
+<thead>
+<tr>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配置简单、直观</td>
+<td>拓扑变化需手工调整</td>
+</tr>
+<tr>
+<td>不占用链路带宽、不消耗 CPU</td>
+<td>大型网络配置量大、易出错</td>
+</tr>
+<tr>
+<td>可控性强，便于做策略</td>
+<td>无法自动感知故障（除非配合 BFD&#x2F;NQA）</td>
+</tr>
+<tr>
+<td>适合末梢网络和默认出口</td>
+<td>汇总&#x2F;备份需额外设计</td>
+</tr>
+</tbody></table>
+<h3 id="5-8-6-静态路由的常见配套"><a href="#5-8-6-静态路由的常见配套" class="headerlink" title="5.8.6 静态路由的常见配套"></a>5.8.6 静态路由的常见配套</h3><ul>
+<li><strong>默认路由</strong>：0.0.0.0&#x2F;0，指向出口，简化末梢配置。</li>
+<li><strong>浮动静态路由</strong>：修改 preference 做备份链路。</li>
+<li><strong>路由汇总</strong>：把多条明细合并，减小表项。</li>
+<li><strong>BFD&#x2F;NQA 联动</strong>：检测链路故障，自动切换静态路由（HCIP 内容，了解即可）。</li>
+</ul>
+<hr>
+<h2 id="5-9-默认路由"><a href="#5-9-默认路由" class="headerlink" title="5.9 默认路由"></a>5.9 默认路由</h2><h3 id="5-9-1-概念"><a href="#5-9-1-概念" class="headerlink" title="5.9.1 概念"></a>5.9.1 概念</h3><p>默认路由是目的网络为 <strong>0.0.0.0&#x2F;0</strong> 的特殊静态路由，表示”所有在路由表中找不到更精确匹配的目的地址，都走这条路由”。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip route-static 0.0.0.0 0.0.0.0 10.0.12.2</span><br></pre></td></tr></table></figure>
+
+<p>由于掩码长度为 0，它是最不精确的路由，按最长匹配原则，只有在没有其他路由匹配时才被选中。</p>
+<h3 id="5-9-2-使用场景"><a href="#5-9-2-使用场景" class="headerlink" title="5.9.2 使用场景"></a>5.9.2 使用场景</h3><ol>
+<li><strong>企业出口</strong>：内网路由器只需一条默认路由指向出口防火墙&#x2F;运营商，无需知道互联网所有明细。</li>
+<li><strong>末梢网络（Stub）</strong>：只有一条出口的路由器，用默认路由代替大量静态路由。</li>
+<li><strong>拨号&#x2F;动态 IP 场景</strong>：出口地址不固定时，默认路由比明细路由更灵活。</li>
+</ol>
+<h3 id="5-9-3-默认路由与明细路由共存"><a href="#5-9-3-默认路由与明细路由共存" class="headerlink" title="5.9.3 默认路由与明细路由共存"></a>5.9.3 默认路由与明细路由共存</h3><p>如果同时存在默认路由和明细路由，访问明细网段时走明细，访问其他地址时走默认。例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">0.0.0.0/0        → 10.0.12.2（出口）</span><br><span class="line">192.168.3.0/24   → 10.0.13.2（专线）</span><br></pre></td></tr></table></figure>
+
+<p>访问 192.168.3.10 走专线；访问 8.8.8.8 走默认出口。</p>
+<h3 id="5-9-4-默认路由的风险"><a href="#5-9-4-默认路由的风险" class="headerlink" title="5.9.4 默认路由的风险"></a>5.9.4 默认路由的风险</h3><ul>
+<li><strong>可能形成环路</strong>：两台路由器互相指向对方的默认路由，且没有明细路由时，报文会在两者之间循环，直到 TTL 耗尽。</li>
+<li><strong>可能造成黑洞</strong>：默认路由指向的下一跳不可达，所有未知流量被丢弃。</li>
+<li><strong>不能替代明细路由</strong>：需要精确控制的流量（如专线、备份）仍要写明细。</li>
+</ul>
+<blockquote>
+<p>配置默认路由后，建议用 <code>tracert</code> 验证实际路径，避免”看起来通、实际绕路”。</p>
+</blockquote>
+<hr>
+<h2 id="5-10-浮动静态路由"><a href="#5-10-浮动静态路由" class="headerlink" title="5.10 浮动静态路由"></a>5.10 浮动静态路由</h2><h3 id="5-10-1-原理"><a href="#5-10-1-原理" class="headerlink" title="5.10.1 原理"></a>5.10.1 原理</h3><p>浮动静态路由（Floating Static Route）通过给备份路由设置<strong>更高的 Pre 值</strong>（数值更大、优先级更低），使它在主路由正常时不进入 FIB；当主路由失效时，备份路由”浮上来”接管流量。</p>
+<p>例如：</p>
+<ul>
+<li>主链路：R1 → R2，静态路由默认 Pre 60；</li>
+<li>备份链路：R1 → R3 → R2，静态路由 Pre 80。</li>
+</ul>
+<p>正常情况下只看到 Pre 60 的路由；主链路故障后，Pre 60 的路由消失，Pre 80 的路由被激活。</p>
+<h3 id="5-10-2-配置示例"><a href="#5-10-2-配置示例" class="headerlink" title="5.10.2 配置示例"></a>5.10.2 配置示例</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 主路由：优先走 R2，默认优先级 60</span></span><br><span class="line">[R1] ip route-static 192.168.2.0 255.255.255.0 10.0.12.2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 备份路由：走 R3，优先级改为 80（比主路由低）</span></span><br><span class="line">[R1] ip route-static 192.168.2.0 255.255.255.0 10.0.13.3 preference 80</span><br></pre></td></tr></table></figure>
+
+<p>查看路由表：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table 192.168.2.0</span><br></pre></td></tr></table></figure>
+
+<p>正常时只显示 Pre 60 的主路由（备份路由在路由表中可能不显示，或显示为 inactive，取决于设备实现）。</p>
+<h3 id="5-10-3-验证主备切换"><a href="#5-10-3-验证主备切换" class="headerlink" title="5.10.3 验证主备切换"></a>5.10.3 验证主备切换</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 先确认主路由生效</span></span><br><span class="line">[R1] display ip routing-table 192.168.2.0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 关闭主链路接口，模拟故障</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 再次查看，应看到备份路由（Pre 80）生效</span></span><br><span class="line">[R1] display ip routing-table 192.168.2.0</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 恢复主链路</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 主路由应自动恢复（静态路由不具备抢占概念，主路由重新出现后因 Pre 更优而生效）</span></span><br><span class="line">[R1] display ip routing-table 192.168.2.0</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：静态路由的切换依赖<strong>主路由失效</strong>（出接口 down 或下一跳不可达）。如果主链路只是”质量变差”但接口仍 up，静态路由不会自动切换，需要 BFD&#x2F;NQA 等检测机制。</p>
+</blockquote>
+<h3 id="5-10-4-浮动静态路由的要点"><a href="#5-10-4-浮动静态路由的要点" class="headerlink" title="5.10.4 浮动静态路由的要点"></a>5.10.4 浮动静态路由的要点</h3><table>
+<thead>
+<tr>
+<th>要点</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pre 差值</td>
+<td>备份路由 Pre 必须大于主路由，一般设为 80、100 等</td>
+</tr>
+<tr>
+<td>双向备份</td>
+<td>主备切换需要两端都有回程路由，否则单向不通</td>
+</tr>
+<tr>
+<td>收敛速度</td>
+<td>依赖接口 down 的检测，通常秒级；链路中间故障可能检测不到</td>
+</tr>
+<tr>
+<td>与动态路由配合</td>
+<td>静态备份 OSPF 时，Pre 需大于 10 才能”浮动”</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="5-11-路由递归"><a href="#5-11-路由递归" class="headerlink" title="5.11 路由递归"></a>5.11 路由递归</h2><h3 id="5-11-1-什么是路由递归"><a href="#5-11-1-什么是路由递归" class="headerlink" title="5.11.1 什么是路由递归"></a>5.11.1 什么是路由递归</h3><p>静态路由的下一跳不一定直连。如果下一跳地址本身需要<strong>通过另一条路由</strong>才能到达，路由器就要先查”怎么去下一跳”，再查”怎么去目的网络”，这种层层查找称为<strong>路由递归（Route Recursion）</strong>。</p>
+<p>例如：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 去往 192.168.2.0/24，下一跳是 10.0.23.2（不是直连）</span></span><br><span class="line">[R1] ip route-static 192.168.2.0 255.255.255.0 10.0.23.2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 而去往 10.0.23.0/24，需要经过 10.0.12.2</span></span><br><span class="line">[R1] ip route-static 10.0.23.0 255.255.255.0 10.0.12.2</span><br></pre></td></tr></table></figure>
+
+<p>R1 收到去往 192.168.2.10 的包时：</p>
+<ol>
+<li>命中 192.168.2.0&#x2F;24，下一跳 10.0.23.2；</li>
+<li>发现 10.0.23.2 不是直连，递归查 10.0.23.0&#x2F;24；</li>
+<li>命中 10.0.23.0&#x2F;24，下一跳 10.0.12.2（直连）；</li>
+<li>最终从 G0&#x2F;0&#x2F;0 发出，目的 MAC 为 10.0.12.2。</li>
+</ol>
+<h3 id="5-11-2-递归的层数与限制"><a href="#5-11-2-递归的层数与限制" class="headerlink" title="5.11.2 递归的层数与限制"></a>5.11.2 递归的层数与限制</h3><ul>
+<li>华为设备默认允许一定的递归深度（通常 16 层），超过则路由不生效。</li>
+<li>递归层数越多，转发效率越低，排错越困难。</li>
+<li>工程上建议静态路由的下一跳尽量直连，避免多层递归。</li>
+</ul>
+<h3 id="5-11-3-递归失败的后果"><a href="#5-11-3-递归失败的后果" class="headerlink" title="5.11.3 递归失败的后果"></a>5.11.3 递归失败的后果</h3><p>如果”去往下一跳”的路由不存在，静态路由虽然配置成功，但<strong>不会下发到 FIB</strong>，表现为路由表中可能看不到该路由，或者显示为 inactive。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看路由详细信息，观察递归下一跳</span></span><br><span class="line">[R1] display ip routing-table 192.168.2.0 verbose</span><br></pre></td></tr></table></figure>
+
+<p>输出中会显示：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Destination: 192.168.2.0/24</span><br><span class="line">     NextHop: 10.0.23.2</span><br><span class="line">     ...</span><br><span class="line">     RelayNextHop: 10.0.12.2</span><br><span class="line">     Interface: GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p><code>RelayNextHop</code> 就是递归解析后的直连下一跳。</p>
+<h3 id="5-11-4-路由递归与默认路由"><a href="#5-11-4-路由递归与默认路由" class="headerlink" title="5.11.4 路由递归与默认路由"></a>5.11.4 路由递归与默认路由</h3><p>默认路由也可能参与递归。例如静态路由下一跳是 10.0.23.2，而 10.0.23.0&#x2F;24 没有明细路由，只有默认路由 0.0.0.0&#x2F;0 指向 10.0.12.2，此时会递归到默认路由。这种配置容易形成环路，必须谨慎。</p>
+<blockquote>
+<p>排错提示：静态路由”配了却不生效”，优先检查下一跳是否可达、是否被递归解析到正确的出接口。</p>
+</blockquote>
+<hr>
+<h2 id="5-12-路由汇总（静态）"><a href="#5-12-路由汇总（静态）" class="headerlink" title="5.12 路由汇总（静态）"></a>5.12 路由汇总（静态）</h2><h3 id="5-12-1-为什么需要路由汇总"><a href="#5-12-1-为什么需要路由汇总" class="headerlink" title="5.12.1 为什么需要路由汇总"></a>5.12.1 为什么需要路由汇总</h3><p>当一台路由器下面有多个连续网段时，如果逐条写静态路由，路由表会非常臃肿。例如 R1 下有 192.168.0.0&#x2F;24～192.168.3.0&#x2F;24 四个网段，R2 若逐条写，需要 4 条路由；若汇总成 192.168.0.0&#x2F;22，只需 1 条。</p>
+<p>汇总的好处：</p>
+<ul>
+<li>减少路由表条目，降低内存和查找开销；</li>
+<li>减少路由更新占用的带宽；</li>
+<li>拓扑变化时影响范围更小（只要汇总网段还在，外部路由不抖动）。</li>
+</ul>
+<h3 id="5-12-2-汇总计算方法"><a href="#5-12-2-汇总计算方法" class="headerlink" title="5.12.2 汇总计算方法"></a>5.12.2 汇总计算方法</h3><p>四个网段：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">192.168.0.0/24  → 第三字节 00000000</span><br><span class="line">192.168.1.0/24  → 第三字节 00000001</span><br><span class="line">192.168.2.0/24  → 第三字节 00000010</span><br><span class="line">192.168.3.0/24  → 第三字节 00000011</span><br></pre></td></tr></table></figure>
+
+<p>前 6 位相同，变化的是最后 2 位，因此汇总为 <strong>192.168.0.0&#x2F;22</strong>（掩码 255.255.252.0）。</p>
+<h3 id="5-12-3-配置示例"><a href="#5-12-3-配置示例" class="headerlink" title="5.12.3 配置示例"></a>5.12.3 配置示例</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># R2 上去往 R1 下方四个网段，用一条汇总路由代替四条明细</span></span><br><span class="line">[R2] ip route-static 192.168.0.0 255.255.252.0 10.0.12.1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 如需保留明细路由（更精确控制），也可以同时配置，最长匹配会优先明细</span></span><br><span class="line">[R2] ip route-static 192.168.1.0 255.255.255.0 10.0.12.1</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-12-4-NULL0-防环"><a href="#5-12-4-NULL0-防环" class="headerlink" title="5.12.4 NULL0 防环"></a>5.12.4 NULL0 防环</h3><p>汇总路由可能覆盖一些实际不存在的网段。如果报文目的地址落在汇总范围内、但没有任何明细路由，报文会被发往汇总指向的路由器，可能被再次发回，形成环路。</p>
+<p>解决方法：在汇总路由器上配置一条指向 <strong>NULL0</strong> 的汇总路由，把”没有明细的汇总流量”丢弃，避免环路。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在 R1 上配置指向 NULL0 的汇总路由（丢弃无明细的流量）</span></span><br><span class="line">[R1] ip route-static 192.168.0.0 255.255.252.0 NULL0</span><br></pre></td></tr></table></figure>
+
+<p>NULL0 是一个逻辑黑洞接口，发往它的报文会被直接丢弃，不会产生 ICMP 不可达（除非配置了相应功能）。</p>
+<h3 id="5-12-5-汇总与最长匹配的关系"><a href="#5-12-5-汇总与最长匹配的关系" class="headerlink" title="5.12.5 汇总与最长匹配的关系"></a>5.12.5 汇总与最长匹配的关系</h3><p>汇总路由和明细路由共存时：</p>
+<ul>
+<li>访问明细网段 → 最长匹配选明细；</li>
+<li>访问汇总内但无明细的地址 → 选汇总（可能被 NULL0 丢弃）。</li>
+</ul>
+<p>这正是”汇总要准确、防环要到位”的原因。</p>
+<hr>
+<h2 id="5-13-路由表查看与维护命令"><a href="#5-13-路由表查看与维护命令" class="headerlink" title="5.13 路由表查看与维护命令"></a>5.13 路由表查看与维护命令</h2><h3 id="5-13-1-常用命令汇总"><a href="#5-13-1-常用命令汇总" class="headerlink" title="5.13.1 常用命令汇总"></a>5.13.1 常用命令汇总</h3><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>display ip routing-table</code></td>
+<td>查看全部路由表</td>
+<td>日常检查、确认路由是否存在</td>
+</tr>
+<tr>
+<td><code>display ip routing-table verbose</code></td>
+<td>查看路由表详细信息</td>
+<td>观察递归下一跳、Age、Flags</td>
+</tr>
+<tr>
+<td><code>display ip routing-table protocol static</code></td>
+<td>只看静态路由</td>
+<td>静态路由排错首选</td>
+</tr>
+<tr>
+<td><code>display ip routing-table protocol ospf</code></td>
+<td>只看 OSPF 路由</td>
+<td>验证 OSPF 学习结果</td>
+</tr>
+<tr>
+<td><code>display ip routing-table 192.168.1.1</code></td>
+<td>查看到某个具体目的地址的路由</td>
+<td>验证最长匹配结果</td>
+</tr>
+<tr>
+<td><code>display ip routing-table statistics</code></td>
+<td>查看路由表统计信息</td>
+<td>观察路由数量变化</td>
+</tr>
+<tr>
+<td><code>display fib</code></td>
+<td>查看转发表</td>
+<td>确认路由是否真正下发</td>
+</tr>
+<tr>
+<td><code>display ip interface brief</code></td>
+<td>查看接口 IP 与状态</td>
+<td>排查直连路由不生成</td>
+</tr>
+</tbody></table>
+<h3 id="5-13-2-display-ip-routing-table-输出解读"><a href="#5-13-2-display-ip-routing-table-输出解读" class="headerlink" title="5.13.2 display ip routing-table 输出解读"></a>5.13.2 <code>display ip routing-table</code> 输出解读</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">Route Flags: R - relay, D - download to fib</span><br><span class="line">------------------------------------------------------------------------------</span><br><span class="line">Routing Tables: Public</span><br><span class="line">         Destinations : 8        Routes : 9</span><br><span class="line"></span><br><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">        0.0.0.0/0   Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">       10.0.12.0/24  Direct  0    0           D   10.0.12.1       GigabitEthernet0/0/0</span><br><span class="line">       10.0.12.1/32  Direct  0    0           D   127.0.0.1       GigabitEthernet0/0/0</span><br><span class="line">       10.0.12.255/32 Direct 0    0           D   127.0.0.1       GigabitEthernet0/0/0</span><br><span class="line">     192.168.0.0/24  Direct  0    0           D   192.168.0.1     LoopBack0</span><br><span class="line">     192.168.1.0/24  Direct  0    0           D   192.168.1.1     LoopBack1</span><br><span class="line">     192.168.2.0/22  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>阅读顺序建议：</p>
+<ol>
+<li>先看 <code>Destinations</code> 和 <code>Routes</code>，了解路由规模；</li>
+<li>找目标网段，确认是否存在；</li>
+<li>看 Proto 判断来源；</li>
+<li>看 Pre&#x2F;Cost 判断是否最优；</li>
+<li>看 Flags 是否有 D（已下发）；</li>
+<li>看 NextHop&#x2F;Interface 是否合理。</li>
+</ol>
+<h3 id="5-13-3-查看静态路由"><a href="#5-13-3-查看静态路由" class="headerlink" title="5.13.3 查看静态路由"></a>5.13.3 查看静态路由</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table protocol static</span><br></pre></td></tr></table></figure>
+
+<p>输出分为两部分：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">Public routing table : Static</span><br><span class="line">         Destinations : 2        Routes : 2        Configured Routes : 2</span><br><span class="line"></span><br><span class="line">Static routing table status : &lt;Active&gt;</span><br><span class="line">         Destinations : 2        Routes : 2</span><br><span class="line"></span><br><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">        0.0.0.0/0   Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">     192.168.2.0/22  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line"></span><br><span class="line">Static routing table status : &lt;Inactive&gt;</span><br><span class="line">         Destinations : 0        Routes : 0</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Active</strong>：已生效、已下发 FIB 的路由。</li>
+<li><strong>Inactive</strong>：配置了但未生效的路由（下一跳不可达、递归失败、被更优路由压制等）。</li>
+</ul>
+<blockquote>
+<p>排错时重点看 Inactive 部分，很多”配了不生效”的问题都能在这里找到线索。</p>
+</blockquote>
+<h3 id="5-13-4-查看去往某个目的地址的路由"><a href="#5-13-4-查看去往某个目的地址的路由" class="headerlink" title="5.13.4 查看去往某个目的地址的路由"></a>5.13.4 查看去往某个目的地址的路由</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table 192.168.2.10</span><br></pre></td></tr></table></figure>
+
+<p>输出会直接显示匹配该目的地址的最优路由，等价于验证最长匹配结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Route Flags: R - relay, D - download to fib</span><br><span class="line">------------------------------------------------------------------------------</span><br><span class="line">Summary Count : 1</span><br><span class="line"></span><br><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">     192.168.2.0/24  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-13-5-查看路由详细信息"><a href="#5-13-5-查看路由详细信息" class="headerlink" title="5.13.5 查看路由详细信息"></a>5.13.5 查看路由详细信息</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table 192.168.2.0 verbose</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">Destination: 192.168.2.0/24</span><br><span class="line">     PrefixLength: 24</span><br><span class="line">     NextHop: 10.0.12.2</span><br><span class="line">     Neighbor: 0.0.0.0</span><br><span class="line">     ProcessID: 0</span><br><span class="line">     Label: NULL</span><br><span class="line">     Age: 00:12:35</span><br><span class="line">     Priority: 60</span><br><span class="line">     Preference: 60</span><br><span class="line">     Cost: 0</span><br><span class="line">     RelayNextHop: 10.0.12.2</span><br><span class="line">     TunnelID: 0x0</span><br><span class="line">     Interface: GigabitEthernet0/0/0</span><br><span class="line">     Flags: RD</span><br></pre></td></tr></table></figure>
+
+<p>重点字段：</p>
+<ul>
+<li><strong>Age</strong>：路由存活时间，可用于判断路由是否刚刚重新收敛。</li>
+<li><strong>RelayNextHop</strong>：递归后的直连下一跳。</li>
+<li><strong>Flags</strong>：是否已下发 FIB。</li>
+</ul>
+<h3 id="5-13-6-查看-FIB"><a href="#5-13-6-查看-FIB" class="headerlink" title="5.13.6 查看 FIB"></a>5.13.6 查看 FIB</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display fib</span><br></pre></td></tr></table></figure>
+
+<p>FIB 中只包含真正用于转发的路由。如果路由表里有、FIB 里没有，说明该路由未被优选或未通过递归检查。</p>
+<h3 id="5-13-7-查看路由统计"><a href="#5-13-7-查看路由统计" class="headerlink" title="5.13.7 查看路由统计"></a>5.13.7 查看路由统计</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table statistics</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Route Total: 9   Active: 9   Added: 20   Deleted: 11</span><br></pre></td></tr></table></figure>
+
+<p>可用于观察路由抖动（Added&#x2F;Deleted 频繁增长）。</p>
+<hr>
+<h2 id="5-14-静态路由排错"><a href="#5-14-静态路由排错" class="headerlink" title="5.14 静态路由排错"></a>5.14 静态路由排错</h2><h3 id="5-14-1-排错五步法"><a href="#5-14-1-排错五步法" class="headerlink" title="5.14.1 排错五步法"></a>5.14.1 排错五步法</h3><p><strong>第一步：查接口</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">display ip interface brief</span><br></pre></td></tr></table></figure>
+
+<p>确认相关接口 Physical 和 Protocol 均为 up，IP&#x2F;掩码配置正确。</p>
+<p><strong>第二步：查直连</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>确认直连网段是否生成。若没有，回到第一步。</p>
+<p><strong>第三步：查静态路由</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">display ip routing-table protocol static</span><br></pre></td></tr></table></figure>
+
+<p>确认路由存在、Pre&#x2F;Cost 合理、Flags 含 D。若在 Inactive 中，检查下一跳是否可达。</p>
+<p><strong>第四步：查下一跳与递归</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ping &lt;下一跳地址&gt;</span><br><span class="line">display ip routing-table &lt;下一跳地址&gt;</span><br><span class="line">display arp</span><br></pre></td></tr></table></figure>
+
+<p>下一跳必须能 ping 通，且能解析到出接口和 MAC。</p>
+<p><strong>第五步：查回程与策略</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在目的侧设备查看回程路由</span></span><br><span class="line">display ip routing-table &lt;源网段&gt;</span><br></pre></td></tr></table></figure>
+
+<p>同时检查 ACL、NAT、防火墙策略是否拦截。</p>
+<h3 id="5-14-2-常见故障与原因"><a href="#5-14-2-常见故障与原因" class="headerlink" title="5.14.2 常见故障与原因"></a>5.14.2 常见故障与原因</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路由表里没有静态路由</td>
+<td>命令敲错、掩码写错、未保存</td>
+<td><code>display current-configuration | include route-static</code></td>
+</tr>
+<tr>
+<td>路由在 Inactive 中</td>
+<td>下一跳不可达、递归失败</td>
+<td><code>display ip routing-table protocol static</code></td>
+</tr>
+<tr>
+<td>路由存在但 ping 不通</td>
+<td>缺少回程路由</td>
+<td>在对端 <code>display ip routing-table</code></td>
+</tr>
+<tr>
+<td>能 ping 直连，不能 ping 远端</td>
+<td>静态路由只配了单向</td>
+<td>检查两端配置</td>
+</tr>
+<tr>
+<td>路由频繁抖动</td>
+<td>链路不稳定、ARP 老化、路由环路</td>
+<td><code>display arp</code>、<code>tracert</code></td>
+</tr>
+<tr>
+<td>明明有路由却走了默认路由</td>
+<td>掩码写错导致前缀变短</td>
+<td><code>display ip routing-table &lt;目的IP&gt;</code></td>
+</tr>
+<tr>
+<td>配置了默认路由后环路</td>
+<td>两台设备互指默认路由</td>
+<td><code>tracert</code> 观察循环</td>
+</tr>
+<tr>
+<td>下一跳 ping 不通</td>
+<td>对端接口 down、IP 不在同网段、VLAN 不通</td>
+<td><code>display ip interface brief</code></td>
+</tr>
+</tbody></table>
+<h3 id="5-14-3-排错案例"><a href="#5-14-3-排错案例" class="headerlink" title="5.14.3 排错案例"></a>5.14.3 排错案例</h3><p><strong>现象</strong>：R1 上配置了 <code>ip route-static 192.168.3.0 255.255.255.0 10.0.12.2</code>，但 R1 ping 192.168.3.1 不通。</p>
+<p><strong>排查过程</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 路由是否存在</span></span><br><span class="line">[R1] display ip routing-table protocol static</span><br><span class="line"><span class="comment"># 若显示 192.168.3.0/24 Static 60 RD 10.0.12.2，说明本端路由正常</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 下一跳是否可达</span></span><br><span class="line">[R1] ping 10.0.12.2</span><br><span class="line"><span class="comment"># 不通 → 检查 G0/0/0 与 R2 接口状态、IP 是否同网段、VLAN</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 对端是否有回程路由</span></span><br><span class="line">[R2] display ip routing-table 192.168.1.0</span><br><span class="line"><span class="comment"># 若没有 → R1 的 ICMP 请求能到达 R3，但 R3 的回包无法回到 R1</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>结论</strong>：最常见的原因是”只有去程、没有回程”。静态路由必须两端成对配置。</p>
+<h3 id="5-14-4-排错口诀"><a href="#5-14-4-排错口诀" class="headerlink" title="5.14.4 排错口诀"></a>5.14.4 排错口诀</h3><blockquote>
+<p><strong>一看接口二看表，三 ping 下一跳，四查回程五查 ACL。</strong></p>
+</blockquote>
+<hr>
+<h2 id="5-15-实验一：静态路由基础"><a href="#5-15-实验一：静态路由基础" class="headerlink" title="5.15 实验一：静态路由基础"></a>5.15 实验一：静态路由基础</h2><h3 id="5-15-1-拓扑说明"><a href="#5-15-1-拓扑说明" class="headerlink" title="5.15.1 拓扑说明"></a>5.15.1 拓扑说明</h3><p>三台路由器串联，两端各挂一个业务网段（用 LoopBack 模拟），通过静态路由实现全互通。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PC1 --- 192.168.1.0/24 --- R1 --- 10.0.12.0/24 --- R2 --- 10.0.23.0/24 --- R3 --- 192.168.3.0/24 --- PC2</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>掩码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.1</td>
+<td>255.255.255.0</td>
+<td>连接 R2</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack0</td>
+<td>192.168.1.1</td>
+<td>255.255.255.0</td>
+<td>模拟 R1 侧业务网段</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.2</td>
+<td>255.255.255.0</td>
+<td>连接 R1</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>10.0.23.2</td>
+<td>255.255.255.0</td>
+<td>连接 R3</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.23.3</td>
+<td>255.255.255.0</td>
+<td>连接 R2</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>LoopBack0</td>
+<td>192.168.3.1</td>
+<td>255.255.255.0</td>
+<td>模拟 R3 侧业务网段</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.1.10</td>
+<td>255.255.255.0</td>
+<td>网关 192.168.1.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>Eth0&#x2F;0&#x2F;1</td>
+<td>192.168.3.10</td>
+<td>255.255.255.0</td>
+<td>网关 192.168.3.1</td>
+</tr>
+</tbody></table>
+<h3 id="5-15-2-配置思路"><a href="#5-15-2-配置思路" class="headerlink" title="5.15.2 配置思路"></a>5.15.2 配置思路</h3><ol>
+<li>所有设备改主机名，配置接口 IP 和 LoopBack。</li>
+<li>R2 作为中间设备，两个网段都直连，无需静态路由。</li>
+<li>R1 需要去往 192.168.3.0&#x2F;24 的路由，下一跳 R2 的 10.0.12.2。</li>
+<li>R3 需要去往 192.168.1.0&#x2F;24 的路由，下一跳 R2 的 10.0.23.2。</li>
+<li>若要让 R1&#x2F;R3 的 LoopBack 之间也能互访，还需为 &#x2F;32 主机路由补路。</li>
+<li>用 <code>display ip routing-table protocol static</code> 和 ping 验证。</li>
+</ol>
+<h3 id="5-15-3-逐台设备完整配置"><a href="#5-15-3-逐台设备完整配置" class="headerlink" title="5.15.3 逐台设备完整配置"></a>5.15.3 逐台设备完整配置</h3><p><strong>R1：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 10.0.12.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R1] interface LoopBack0</span><br><span class="line">[R1-LoopBack0] ip address 192.168.1.1 255.255.255.0</span><br><span class="line">[R1-LoopBack0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 去往 R3 业务网段</span></span><br><span class="line">[R1] ip route-static 192.168.3.0 255.255.255.0 10.0.12.2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 去往 R3 的 LoopBack 主机地址（/32）</span></span><br><span class="line">[R1] ip route-static 192.168.3.1 255.255.255.255 10.0.12.2</span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 10.0.12.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/1</span><br><span class="line">[R2-GigabitEthernet0/0/1] ip address 10.0.23.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># R2 两侧均为直连，无需静态路由</span></span><br><span class="line">[R2] quit</span><br><span class="line">&lt;R2&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R3：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R3</span><br><span class="line"></span><br><span class="line">[R3] interface GigabitEthernet0/0/0</span><br><span class="line">[R3-GigabitEthernet0/0/0] ip address 10.0.23.3 255.255.255.0</span><br><span class="line">[R3-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R3-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R3] interface LoopBack0</span><br><span class="line">[R3-LoopBack0] ip address 192.168.3.1 255.255.255.0</span><br><span class="line">[R3-LoopBack0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 回程：去往 R1 业务网段</span></span><br><span class="line">[R3] ip route-static 192.168.1.0 255.255.255.0 10.0.23.2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 回程：去往 R1 的 LoopBack 主机地址</span></span><br><span class="line">[R3] ip route-static 192.168.1.1 255.255.255.255 10.0.23.2</span><br><span class="line">[R3] quit</span><br><span class="line">&lt;R3&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 配置</strong>：</p>
+<ul>
+<li>PC1：192.168.1.10 &#x2F; 255.255.255.0，网关 192.168.1.1。</li>
+<li>PC2：192.168.3.10 &#x2F; 255.255.255.0，网关 192.168.3.1。</li>
+</ul>
+<h3 id="5-15-4-验证命令及预期输出"><a href="#5-15-4-验证命令及预期输出" class="headerlink" title="5.15.4 验证命令及预期输出"></a>5.15.4 验证命令及预期输出</h3><p><strong>（1）查看 R1 静态路由</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table protocol static</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Public routing table : Static</span><br><span class="line">         Destinations : 2        Routes : 2        Configured Routes : 2</span><br><span class="line"></span><br><span class="line">Static routing table status : &lt;Active&gt;</span><br><span class="line">         Destinations : 2        Routes : 2</span><br><span class="line"></span><br><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">     192.168.3.0/24  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br><span class="line">     192.168.3.1/32  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p><strong>（2）查看 R1 完整路由表</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>预期包含：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">       10.0.12.0/24  Direct  0    0           D   10.0.12.1       GigabitEthernet0/0/0</span><br><span class="line">     192.168.1.0/24  Direct  0    0           D   192.168.1.1     LoopBack0</span><br><span class="line">     192.168.3.0/24  Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p><strong>（3）连通性测试</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># R1 ping R3 的业务地址</span></span><br><span class="line">[R1] ping 192.168.3.1</span><br><span class="line"></span><br><span class="line"><span class="comment"># R1 以业务地址为源 ping R3</span></span><br><span class="line">[R1] ping -a 192.168.1.1 192.168.3.1</span><br></pre></td></tr></table></figure>
+
+<p>预期 5 发 5 收，0% 丢包。</p>
+<p><strong>（4）PC 互 ping</strong></p>
+<p>在 PC1 命令行执行：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ping 192.168.3.10</span><br></pre></td></tr></table></figure>
+
+<p>预期通。</p>
+<p><strong>（5）路径追踪</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] tracert 192.168.3.10</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">traceroute to 192.168.3.10, max hops: 30, packet length: 40, press CTRL_C to break</span><br><span class="line"> 1  10.0.12.2    10 ms  10 ms  10 ms</span><br><span class="line"> 2  10.0.23.3    20 ms  20 ms  20 ms</span><br><span class="line"> 3  192.168.3.10 30 ms  30 ms  30 ms</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-15-5-排错思路"><a href="#5-15-5-排错思路" class="headerlink" title="5.15.5 排错思路"></a>5.15.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>故障</th>
+<th>排查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1 ping 10.0.12.2 不通</td>
+<td>检查两端 G0&#x2F;0&#x2F;0 是否 up、IP 是否同网段、是否被 shutdown</td>
+</tr>
+<tr>
+<td>R1 有路由但 ping 192.168.3.1 不通</td>
+<td>检查 R3 是否有回程 192.168.1.0&#x2F;24 和 192.168.1.1&#x2F;32</td>
+</tr>
+<tr>
+<td>PC1 ping 不通网关</td>
+<td>检查 PC 掩码&#x2F;网关、R1 接口、ARP</td>
+</tr>
+<tr>
+<td>PC1 能 ping 网关但 ping 不通 PC2</td>
+<td>检查 R1 去程路由、R3 回程路由、PC2 网关</td>
+</tr>
+<tr>
+<td>tracert 在第二跳中断</td>
+<td>R2 到 R3 链路或 R3 回程路由问题</td>
+</tr>
+<tr>
+<td>路由表中路由显示 Inactive</td>
+<td>下一跳不可达，先 ping 下一跳</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="5-16-实验二：默认路由-浮动静态-路由汇总综合实验"><a href="#5-16-实验二：默认路由-浮动静态-路由汇总综合实验" class="headerlink" title="5.16 实验二：默认路由 + 浮动静态 + 路由汇总综合实验"></a>5.16 实验二：默认路由 + 浮动静态 + 路由汇总综合实验</h2><h3 id="5-16-1-拓扑说明"><a href="#5-16-1-拓扑说明" class="headerlink" title="5.16.1 拓扑说明"></a>5.16.1 拓扑说明</h3><p>R1 为总部，R2 为远端站点，R3 为备份路径。R1 与 R2 之间有主链路（10.0.12.0&#x2F;24）和备份路径（R1—R3—R2）。要求：</p>
+<ul>
+<li>R1 通过<strong>默认路由</strong>访问远端 172.16.2.0&#x2F;24；</li>
+<li>主链路正常时走 R1—R2，主链路故障时自动切换到 R1—R3—R2（<strong>浮动静态路由</strong>）；</li>
+<li>R2 通过<strong>汇总路由 192.168.0.0&#x2F;22</strong> 访问 R1 下方的三个业务网段，并配置备份；</li>
+<li>在 R1 上配置 NULL0 汇总路由防止环路。</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">             10.0.12.0/24（主）</span><br><span class="line">        ┌───────────────────────┐</span><br><span class="line">        │                       │</span><br><span class="line">R1 ─────┘                       └───── R2 ──── 172.16.2.0/24 (Lo0)</span><br><span class="line">│  G0/0/0                          G0/0/1</span><br><span class="line">│</span><br><span class="line">│  G0/0/1  10.0.13.0/24</span><br><span class="line">│</span><br><span class="line">R3 ───────────── 10.0.23.0/24 ──────── R2 G0/0/1</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>掩码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.1</td>
+<td>255.255.255.0</td>
+<td>主链路</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>10.0.13.1</td>
+<td>255.255.255.0</td>
+<td>备份链路</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack0</td>
+<td>192.168.0.1</td>
+<td>255.255.255.0</td>
+<td>业务网段 0</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack1</td>
+<td>192.168.1.1</td>
+<td>255.255.255.0</td>
+<td>业务网段 1</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>LoopBack2</td>
+<td>192.168.2.1</td>
+<td>255.255.255.0</td>
+<td>业务网段 2</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.12.2</td>
+<td>255.255.255.0</td>
+<td>主链路</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>10.0.23.2</td>
+<td>255.255.255.0</td>
+<td>备份链路</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>LoopBack0</td>
+<td>172.16.2.2</td>
+<td>255.255.255.0</td>
+<td>远端业务网段</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0&#x2F;0&#x2F;0</td>
+<td>10.0.13.3</td>
+<td>255.255.255.0</td>
+<td>连接 R1</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>G0&#x2F;0&#x2F;1</td>
+<td>10.0.23.3</td>
+<td>255.255.255.0</td>
+<td>连接 R2</td>
+</tr>
+</tbody></table>
+<h3 id="5-16-2-配置思路"><a href="#5-16-2-配置思路" class="headerlink" title="5.16.2 配置思路"></a>5.16.2 配置思路</h3><ol>
+<li>配置所有接口 IP，LoopBack 模拟业务网段。</li>
+<li>R1 配置两条默认路由：主用下一跳 10.0.12.2（Pre 60），备用下一跳 10.0.13.3（Pre 80）。</li>
+<li>R2 配置两条去往 192.168.0.0&#x2F;22 的汇总路由：主用下一跳 10.0.12.1（Pre 60），备用下一跳 10.0.23.3（Pre 80）。</li>
+<li>R3 配置去往 192.168.0.0&#x2F;22 的路由（下一跳 10.0.13.1）和去往 172.16.2.0&#x2F;24 的路由（下一跳 10.0.23.2），保证备份路径双向可达。</li>
+<li>R1 配置指向 NULL0 的汇总路由，防止汇总范围内的无效地址成环。</li>
+<li>验证正常路径；关闭 R1 的 G0&#x2F;0&#x2F;0，验证切换；恢复后验证回切。</li>
+</ol>
+<h3 id="5-16-3-逐台设备完整配置"><a href="#5-16-3-逐台设备完整配置" class="headerlink" title="5.16.3 逐台设备完整配置"></a>5.16.3 逐台设备完整配置</h3><p><strong>R1：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] ip address 10.0.12.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R1] interface GigabitEthernet0/0/1</span><br><span class="line">[R1-GigabitEthernet0/0/1] ip address 10.0.13.1 255.255.255.0</span><br><span class="line">[R1-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line">[R1] interface LoopBack0</span><br><span class="line">[R1-LoopBack0] ip address 192.168.0.1 255.255.255.0</span><br><span class="line">[R1-LoopBack0] quit</span><br><span class="line">[R1] interface LoopBack1</span><br><span class="line">[R1-LoopBack1] ip address 192.168.1.1 255.255.255.0</span><br><span class="line">[R1-LoopBack1] quit</span><br><span class="line">[R1] interface LoopBack2</span><br><span class="line">[R1-LoopBack2] ip address 192.168.2.1 255.255.255.0</span><br><span class="line">[R1-LoopBack2] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 主默认路由：优先走 R2</span></span><br><span class="line">[R1] ip route-static 0.0.0.0 0.0.0.0 10.0.12.2 description primary-link</span><br><span class="line"></span><br><span class="line"><span class="comment"># 备份默认路由：走 R3，优先级 80</span></span><br><span class="line">[R1] ip route-static 0.0.0.0 0.0.0.0 10.0.13.3 preference 80 description backup-link</span><br><span class="line"></span><br><span class="line"><span class="comment"># 汇总路由指向 NULL0，防止无效地址成环</span></span><br><span class="line">[R1] ip route-static 192.168.0.0 255.255.252.0 NULL0</span><br><span class="line">[R1] quit</span><br><span class="line">&lt;R1&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R2：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R2</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/0</span><br><span class="line">[R2-GigabitEthernet0/0/0] ip address 10.0.12.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R2] interface GigabitEthernet0/0/1</span><br><span class="line">[R2-GigabitEthernet0/0/1] ip address 10.0.23.2 255.255.255.0</span><br><span class="line">[R2-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R2-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line">[R2] interface LoopBack0</span><br><span class="line">[R2-LoopBack0] ip address 172.16.2.2 255.255.255.0</span><br><span class="line">[R2-LoopBack0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 主汇总路由：去往 R1 下方 192.168.0.0/22</span></span><br><span class="line">[R2] ip route-static 192.168.0.0 255.255.252.0 10.0.12.1 description primary-link</span><br><span class="line"></span><br><span class="line"><span class="comment"># 备份汇总路由：主链路故障时走 R3</span></span><br><span class="line">[R2] ip route-static 192.168.0.0 255.255.252.0 10.0.23.3 preference 80 description backup-link</span><br><span class="line">[R2] quit</span><br><span class="line">&lt;R2&gt; save</span><br></pre></td></tr></table></figure>
+
+<p><strong>R3：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R3</span><br><span class="line"></span><br><span class="line">[R3] interface GigabitEthernet0/0/0</span><br><span class="line">[R3-GigabitEthernet0/0/0] ip address 10.0.13.3 255.255.255.0</span><br><span class="line">[R3-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R3-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R3] interface GigabitEthernet0/0/1</span><br><span class="line">[R3-GigabitEthernet0/0/1] ip address 10.0.23.3 255.255.255.0</span><br><span class="line">[R3-GigabitEthernet0/0/1] undo shutdown</span><br><span class="line">[R3-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 备份路径上，R3 需要知道如何去 R1 的业务网段</span></span><br><span class="line">[R3] ip route-static 192.168.0.0 255.255.252.0 10.0.13.1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 备份路径上，R3 需要知道如何去 R2 的远端网段</span></span><br><span class="line">[R3] ip route-static 172.16.2.0 255.255.255.0 10.0.23.2</span><br><span class="line">[R3] quit</span><br><span class="line">&lt;R3&gt; save</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-16-4-验证命令及预期输出"><a href="#5-16-4-验证命令及预期输出" class="headerlink" title="5.16.4 验证命令及预期输出"></a>5.16.4 验证命令及预期输出</h3><p><strong>（1）正常情况：R1 默认路由走主链路</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table 0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">        0.0.0.0/0   Static  60   0          RD   10.0.12.2       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>备份路由 Pre 80 不显示（被主路由压制）。</p>
+<p><strong>（2）正常情况：R2 汇总路由走主链路</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R2] display ip routing-table 192.168.0.0</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">     192.168.0.0/22  Static  60   0          RD   10.0.12.1       GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p><strong>（3）连通性测试</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># R1 ping R2 的远端业务地址</span></span><br><span class="line">[R1] ping -a 192.168.0.1 172.16.2.2</span><br><span class="line"></span><br><span class="line"><span class="comment"># R2 逐一 ping R1 的三个业务网段</span></span><br><span class="line">[R2] ping -a 172.16.2.2 192.168.0.1</span><br><span class="line">[R2] ping -a 172.16.2.2 192.168.1.1</span><br><span class="line">[R2] ping -a 172.16.2.2 192.168.2.1</span><br></pre></td></tr></table></figure>
+
+<p>预期全部通，说明汇总路由生效。</p>
+<p><strong>（4）模拟主链路故障</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 关闭 R1 主链路接口（R2 对应接口会物理 down）</span></span><br><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 R1 默认路由，应切换为 Pre 80、下一跳 10.0.13.3</span></span><br><span class="line">[R1] display ip routing-table 0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">        0.0.0.0/0   Static  80   0          RD   10.0.13.3       GigabitEthernet0/0/1</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看 R2 汇总路由，应切换为 Pre 80、下一跳 10.0.23.3</span></span><br><span class="line">[R2] display ip routing-table 192.168.0.0</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">     192.168.0.0/22  Static  80   0          RD   10.0.23.3       GigabitEthernet0/0/1</span><br></pre></td></tr></table></figure>
+
+<p><strong>（5）故障期间连通性</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] ping -a 192.168.0.1 172.16.2.2</span><br></pre></td></tr></table></figure>
+
+<p>预期仍然通，路径变为 R1 → R3 → R2。用 tracert 验证：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] tracert 172.16.2.2</span><br></pre></td></tr></table></figure>
+
+<p>预期第一跳为 10.0.13.3（R3），而不是 10.0.12.2。</p>
+<p><strong>（6）恢复主链路</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">[R1] interface GigabitEthernet0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line">[R1] display ip routing-table 0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<p>预期主路由（Pre 60）重新生效，下一跳恢复为 10.0.12.2。</p>
+<p><strong>（7）验证 NULL0 防环</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 192.168.3.0/24 并未实际分配，R2 访问它会被 R1 的 NULL0 丢弃</span></span><br><span class="line">[R2] ping 192.168.3.1</span><br></pre></td></tr></table></figure>
+
+<p>预期不通（Request time out），这是<strong>预期行为</strong>，说明汇总范围内的无效地址没有在 R1—R2 之间循环。</p>
+<h3 id="5-16-5-排错思路"><a href="#5-16-5-排错思路" class="headerlink" title="5.16.5 排错思路"></a>5.16.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主链路正常时却走备份</td>
+<td>主路由 Pre 配得比备份大，或主路由未生效</td>
+<td>检查两条 <code>ip route-static</code> 的 preference</td>
+</tr>
+<tr>
+<td>主链路断开后完全不通</td>
+<td>备份路径缺少回程路由（R3 没有 192.168.0.0&#x2F;22 或 172.16.2.0&#x2F;24）</td>
+<td>在 R3 补齐两条静态路由</td>
+</tr>
+<tr>
+<td>切换后单向通</td>
+<td>R2 的备份路由未配置或 Pre 不对</td>
+<td>检查 R2 的备份汇总路由</td>
+</tr>
+<tr>
+<td>路由显示 Inactive</td>
+<td>下一跳不可达、接口 down</td>
+<td><code>display ip routing-table protocol static</code> 查看 Inactive</td>
+</tr>
+<tr>
+<td>ping 192.168.3.1 不通</td>
+<td>被 NULL0 丢弃（正常）</td>
+<td>若确实需要该网段，在 R1 配置对应明细或接口地址</td>
+</tr>
+<tr>
+<td>恢复主链路后不回切</td>
+<td>静态路由无抢占，但主路由 Pre 更优应自动生效</td>
+<td>检查主接口是否真正 up、主路由是否存在</td>
+</tr>
+<tr>
+<td>汇总路由导致部分地址不通</td>
+<td>汇总范围过大</td>
+<td>缩小汇总范围或补充明细路由</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="本章小结"><a href="#本章小结" class="headerlink" title="本章小结"></a>本章小结</h2><ol>
+<li><strong>路由 &#x3D; 目的网络 + 下一跳 + 出接口</strong>，路由器查表后逐跳转发。</li>
+<li><strong>路由表字段</strong>：Destination&#x2F;Mask（去哪）、Proto（谁给的）、Pre（可信度）、Cost（代价）、NextHop（交给谁）、Interface（从哪发）、Flags（状态）。</li>
+<li><strong>三种来源</strong>：直连（接口 up+IP，Pre 0）、静态（手工，Pre 60）、动态（协议计算，OSPF 10&#x2F;IS-IS 15&#x2F;RIP 100&#x2F;BGP 255）。</li>
+<li><strong>选路规则</strong>：先比 Pre（越小越优），同 Pre 再比 Cost（越小越优），都相同则形成等价路由负载分担。</li>
+<li><strong>最长匹配</strong>：掩码越长越优先，默认路由 0.0.0.0&#x2F;0 最后兜底。</li>
+<li><strong>静态路由两种写法</strong>：下一跳（以太网推荐）、出接口（点对点推荐）；以太网只写出接口会依赖代理 ARP。</li>
+<li><strong>默认路由</strong>：0.0.0.0&#x2F;0，用于出口&#x2F;末梢，注意环路与黑洞风险。</li>
+<li><strong>浮动静态路由</strong>：备份路由 Pre 更大，主路由失效时自动接管。</li>
+<li><strong>路由递归</strong>：下一跳非直连时逐层查找，递归失败则路由不生效。</li>
+<li><strong>路由汇总</strong>：连续网段合并，减小路由表；配合 NULL0 防环。</li>
+<li><strong>排错五步</strong>：接口 → 直连 → 静态路由 → 下一跳&#x2F;递归 → 回程&#x2F;策略。</li>
+</ol>
+<p><strong>核心命令速查：</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ip route-static 目的 掩码 下一跳</code></td>
+<td>配置静态路由</td>
+</tr>
+<tr>
+<td><code>ip route-static 目的 掩码 出接口 下一跳</code></td>
+<td>指定出接口和下一跳</td>
+</tr>
+<tr>
+<td><code>ip route-static 0.0.0.0 0 下一跳</code></td>
+<td>配置默认路由</td>
+</tr>
+<tr>
+<td><code>ip route-static ... preference 80</code></td>
+<td>配置浮动静态路由</td>
+</tr>
+<tr>
+<td><code>ip route-static 汇总 掩码 NULL0</code></td>
+<td>配置黑洞路由防环</td>
+</tr>
+<tr>
+<td><code>display ip routing-table</code></td>
+<td>查看路由表</td>
+</tr>
+<tr>
+<td><code>display ip routing-table protocol static</code></td>
+<td>查看静态路由（含 Active&#x2F;Inactive）</td>
+</tr>
+<tr>
+<td><code>display ip routing-table 目的IP</code></td>
+<td>验证最长匹配结果</td>
+</tr>
+<tr>
+<td><code>display ip routing-table verbose</code></td>
+<td>查看递归下一跳等详细信息</td>
+</tr>
+<tr>
+<td><code>display fib</code></td>
+<td>查看转发表</td>
+</tr>
+<tr>
+<td><code>display ip interface brief</code></td>
+<td>查看接口状态</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="考点提示与常见问题"><a href="#考点提示与常见问题" class="headerlink" title="考点提示与常见问题"></a>考点提示与常见问题</h2><h3 id="一、高频考点"><a href="#一、高频考点" class="headerlink" title="一、高频考点"></a>一、高频考点</h3><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>常见问法</th>
+<th>记忆要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路由表字段</td>
+<td>Pre、Cost、NextHop 的含义</td>
+<td>先 Pre 后 Cost</td>
+</tr>
+<tr>
+<td>默认优先级</td>
+<td>直连&#x2F;OSPF&#x2F;IS-IS&#x2F;静态&#x2F;RIP&#x2F;BGP 的 Pre</td>
+<td>0&#x2F;10&#x2F;15&#x2F;60&#x2F;100&#x2F;255</td>
+</tr>
+<tr>
+<td>选路原则</td>
+<td>两条不同协议路由选哪条</td>
+<td>先比 Pre，再比 Cost</td>
+</tr>
+<tr>
+<td>最长匹配</td>
+<td>给定路由表和目的 IP 判断走向</td>
+<td>掩码最长优先</td>
+</tr>
+<tr>
+<td>静态路由写法</td>
+<td>下一跳 vs 出接口</td>
+<td>以太网推荐下一跳</td>
+</tr>
+<tr>
+<td>默认路由</td>
+<td>0.0.0.0&#x2F;0 的作用</td>
+<td>最后兜底</td>
+</tr>
+<tr>
+<td>浮动静态</td>
+<td>如何做备份</td>
+<td>修改 preference 变大</td>
+</tr>
+<tr>
+<td>路由递归</td>
+<td>下一跳非直连如何解析</td>
+<td>递归查找，失败则不生效</td>
+</tr>
+<tr>
+<td>路由汇总</td>
+<td>多条路由汇总成一条</td>
+<td>找共同前缀</td>
+</tr>
+<tr>
+<td>排错</td>
+<td>配了静态路由不通</td>
+<td>查接口、下一跳、回程</td>
+</tr>
+</tbody></table>
+<h3 id="二、常见问题-FAQ"><a href="#二、常见问题-FAQ" class="headerlink" title="二、常见问题 FAQ"></a>二、常见问题 FAQ</h3><p><strong>Q1：直连路由的优先级是 0，能不能手工把静态路由优先级改成 0？</strong></p>
+<p>A：不能。0 保留给直连路由，静态路由的 preference 取值范围是 1～255，配置 0 会被设备拒绝。</p>
+<p><strong>Q2：为什么我配了静态路由，路由表里却看不到？</strong></p>
+<p>A：常见原因有：命令敲错（目的&#x2F;掩码&#x2F;下一跳）、下一跳不可达导致路由 Inactive、出接口 down、被同目的的更优路由压制。用 <code>display ip routing-table protocol static</code> 查看 Inactive 部分。</p>
+<p><strong>Q3：静态路由的 Cost 为什么总是 0？</strong></p>
+<p>A：静态路由不做度量计算，Cost 固定为 0。它的”优劣”完全由 Pre 决定；同一目的有多条静态路由时，Pre 相同则可能形成等价路由。</p>
+<p><strong>Q4：两条静态路由目的相同、Pre 相同、下一跳不同，会怎样？</strong></p>
+<p>A：形成等价路由（ECMP），两条都会下发 FIB，流量负载分担。</p>
+<p><strong>Q5：什么是最长匹配？和优先级冲突吗？</strong></p>
+<p>A：最长匹配是”同一目的地址有多条不同掩码的路由时，选掩码最长的”。它发生在路由表查找阶段，优先于默认路由；优先级用于”同一目的网络、不同来源”的优选。两者作用层面不同，不冲突。</p>
+<p><strong>Q6：默认路由和静态明细路由哪个优先？</strong></p>
+<p>A：明细路由优先。默认路由前缀长度为 0，按最长匹配原则最后才被选中。</p>
+<p><strong>Q7：浮动静态路由能自动回切吗？</strong></p>
+<p>A：静态路由本身没有”抢占”机制，但主路由恢复后，由于 Pre 更优，会重新进入 FIB，效果上等同回切。切换依赖主路由失效&#x2F;恢复的检测。</p>
+<p><strong>Q8：路由递归失败会有什么现象？</strong></p>
+<p>A：静态路由配置存在，但不会下发 FIB，路由可能显示 Inactive，业务不通。用 <code>display ip routing-table x.x.x.x verbose</code> 查看 RelayNextHop 和 Flags。</p>
+<p><strong>Q9：为什么 R1 能 ping 通 R2，R2 却 ping 不通 R1 的业务网段？</strong></p>
+<p>A：典型”有去无回”。R2 有去程路由，但 R1 没有回程路由（或 R1 的业务网段未宣告）。静态路由必须两端成对配置。</p>
+<p><strong>Q10：汇总路由为什么会导致部分地址不通？</strong></p>
+<p>A：汇总范围覆盖了实际不存在的网段，流量被发往汇总路由器后无法继续转发，形成黑洞或环路。解决：精确汇总、配置 NULL0、或补充明细路由。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/">https://github.com/Wrysmile2/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/">IP路由基础</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">HCIA第六章-OSPF基础</div></div><div class="info-2"><div class="info-item-1">第6章 OSPF基础本章学习目标 理解 OSPF 为什么被称为”链路状态路由协议”，说清它与距离矢量协议的本质区别。 掌握 OSPF 的 Router ID 选取规则，能正确规划并配置 Router ID。 理解骨干区域 Area 0、ABR、ASBR 的作用，知道为什么要划分区域。 记住 OSPF 五种报文（Hello、DD、LSR、LSU、LSAck）的类型号与作用。 掌握 Hello 报文中的关键参数，理解邻居建立失败的常见原因。 能完整描述邻居状态机七个状态，并判断”卡在某个状态”对应的故障类型。 掌握 DR&#x2F;BDR 的选举规则、组播地址，以及 DRother 之间为什么停留在 2-Way。 认识 Type1&#x2F;2&#x2F;3&#x2F;5 等常见 LSA，理解 LSDB 与路由表的关系。 掌握 OSPF Cost 的计算与修改方法，能完成单区域 OSPF 的配置、认证、被动接口设置。 熟练使用 display ospf peer brief、display ospf lsdb、display ospf routing 验证与排错。   6.1 OSP...</div></div></div></a><a class="pagination-related" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第四章-网络层协议及IP编址</div></div><div class="info-2"><div class="info-item-1">第4章 网络层协议及IP编址本章学习目标 理解网络层在 TCP&#x2F;IP 模型中的位置，说清”为什么需要网络层”以及它解决的核心问题。 能够逐字段讲解 IPv4 报文头部，理解首部长度、总长度、TTL、协议号、校验和等字段的作用。 掌握 IP 地址”网络位 + 主机位”的组成，熟练进行十进制与二进制的相互转换。 记住 A&#x2F;B&#x2F;C&#x2F;D&#x2F;E 五类地址的范围、默认掩码，以及私有地址、回环地址、APIPA 等特殊地址。 能独立完成”已知 IP + 掩码，求网络地址、广播地址、可用主机范围”的计算。 掌握等长子网划分与 VLSM 变长子网掩码的规划方法，能根据主机数量反推掩码。 理解 CIDR 与路由汇总的原理，能把多条连续网段汇总成一条路由。 掌握 ARP、ICMP 的工作原理，能使用 display arp、ping、tracert 进行验证与排错。 能够完成一个中小型企业网的 IP 地址规划，并在 eNSP 中完整配置、验证。   4.1 网络层：让数据跨越不同的网络4.1.1 为什么需要网络层先看一个最朴素的问题：两台电脑之间传数据，为...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC5%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80"><span class="toc-number">1.</span> <span class="toc-text">第5章 IP路由基础</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-1-%E8%B7%AF%E7%94%B1%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="toc-number">1.2.</span> <span class="toc-text">5.1 路由的概念</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%B7%AF%E7%94%B1"><span class="toc-number">1.2.1.</span> <span class="toc-text">5.1.1 什么是路由</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-2-%E8%B7%AF%E7%94%B1%E7%9A%84%E4%B8%89%E4%B8%AA%E6%A0%B8%E5%BF%83%E8%A6%81%E7%B4%A0"><span class="toc-number">1.2.2.</span> <span class="toc-text">5.1.2 路由的三个核心要素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-3-%E6%8E%A7%E5%88%B6%E5%B9%B3%E9%9D%A2%E4%B8%8E%E8%BD%AC%E5%8F%91%E5%B9%B3%E9%9D%A2"><span class="toc-number">1.2.3.</span> <span class="toc-text">5.1.3 控制平面与转发平面</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-2-%E8%B7%AF%E7%94%B1%E8%A1%A8%E7%9A%84%E5%85%B3%E9%94%AE%E5%AD%97%E6%AE%B5"><span class="toc-number">1.3.</span> <span class="toc-text">5.2 路由表的关键字段</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-1-Destination-Mask%EF%BC%88%E7%9B%AE%E7%9A%84%E7%BD%91%E7%BB%9C-%E6%8E%A9%E7%A0%81%EF%BC%89"><span class="toc-number">1.3.1.</span> <span class="toc-text">5.2.1 Destination&#x2F;Mask（目的网络&#x2F;掩码）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-2-Proto%EF%BC%88%E5%8D%8F%E8%AE%AE-%E8%B7%AF%E7%94%B1%E6%9D%A5%E6%BA%90%EF%BC%89"><span class="toc-number">1.3.2.</span> <span class="toc-text">5.2.2 Proto（协议&#x2F;路由来源）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-3-Pre%EF%BC%88Preference%EF%BC%8C%E4%BC%98%E5%85%88%E7%BA%A7-%E7%AE%A1%E7%90%86%E8%B7%9D%E7%A6%BB%EF%BC%89"><span class="toc-number">1.3.3.</span> <span class="toc-text">5.2.3 Pre（Preference，优先级&#x2F;管理距离）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-4-Cost%EF%BC%88%E5%BA%A6%E9%87%8F%E5%80%BC-%E5%BC%80%E9%94%80%EF%BC%89"><span class="toc-number">1.3.4.</span> <span class="toc-text">5.2.4 Cost（度量值&#x2F;开销）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-5-NextHop%EF%BC%88%E4%B8%8B%E4%B8%80%E8%B7%B3%EF%BC%89"><span class="toc-number">1.3.5.</span> <span class="toc-text">5.2.5 NextHop（下一跳）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-6-Interface%EF%BC%88%E5%87%BA%E6%8E%A5%E5%8F%A3%EF%BC%89"><span class="toc-number">1.3.6.</span> <span class="toc-text">5.2.6 Interface（出接口）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-7-Flags%EF%BC%88%E8%B7%AF%E7%94%B1%E6%A0%87%E5%BF%97%EF%BC%89"><span class="toc-number">1.3.7.</span> <span class="toc-text">5.2.7 Flags（路由标志）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-3-%E8%B7%AF%E7%94%B1%E7%9A%84%E6%9D%A5%E6%BA%90"><span class="toc-number">1.4.</span> <span class="toc-text">5.3 路由的来源</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-1-%E4%B8%89%E7%A7%8D%E6%9D%A5%E6%BA%90%E5%AF%B9%E6%AF%94"><span class="toc-number">1.4.1.</span> <span class="toc-text">5.3.1 三种来源对比</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-2-%E7%9B%B4%E8%BF%9E%E8%B7%AF%E7%94%B1%E7%9A%84%E5%BD%A2%E6%88%90%E6%9D%A1%E4%BB%B6"><span class="toc-number">1.4.2.</span> <span class="toc-text">5.3.2 直连路由的形成条件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-3-%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E7%9A%84%E7%89%B9%E7%82%B9"><span class="toc-number">1.4.3.</span> <span class="toc-text">5.3.3 静态路由的特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-4-%E5%8A%A8%E6%80%81%E8%B7%AF%E7%94%B1%E7%9A%84%E7%89%B9%E7%82%B9"><span class="toc-number">1.4.4.</span> <span class="toc-text">5.3.4 动态路由的特点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-4-%E8%B7%AF%E7%94%B1%E4%BC%98%E5%85%88%E7%BA%A7%EF%BC%88%E7%AE%A1%E7%90%86%E8%B7%9D%E7%A6%BB%EF%BC%89"><span class="toc-number">1.5.</span> <span class="toc-text">5.4 路由优先级（管理距离）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E4%BC%98%E5%85%88%E7%BA%A7"><span class="toc-number">1.5.1.</span> <span class="toc-text">5.4.1 为什么需要优先级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-2-%E9%BB%98%E8%AE%A4%E4%BC%98%E5%85%88%E7%BA%A7%E8%A1%A8%EF%BC%88%E5%BF%85%E9%A1%BB%E8%83%8C%EF%BC%89"><span class="toc-number">1.5.2.</span> <span class="toc-text">5.4.2 默认优先级表（必须背）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-3-%E4%BC%98%E5%85%88%E7%BA%A7%E6%AF%94%E8%BE%83%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.5.3.</span> <span class="toc-text">5.4.3 优先级比较示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-4-%E4%BF%AE%E6%94%B9%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E7%9A%84%E4%BC%98%E5%85%88%E7%BA%A7"><span class="toc-number">1.5.4.</span> <span class="toc-text">5.4.4 修改静态路由的优先级</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-5-%E5%BA%A6%E9%87%8F%E5%80%BC-Cost"><span class="toc-number">1.6.</span> <span class="toc-text">5.5 度量值 Cost</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E4%BA%86%E4%BC%98%E5%85%88%E7%BA%A7%E8%BF%98%E8%A6%81%E5%BA%A6%E9%87%8F%E5%80%BC"><span class="toc-number">1.6.1.</span> <span class="toc-text">5.5.1 为什么有了优先级还要度量值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-2-%E4%B8%8D%E5%90%8C%E5%8D%8F%E8%AE%AE%E7%9A%84%E5%BA%A6%E9%87%8F%E5%80%BC"><span class="toc-number">1.6.2.</span> <span class="toc-text">5.5.2 不同协议的度量值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-3-Cost-%E6%AF%94%E8%BE%83%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%89%8D%E6%8F%90"><span class="toc-number">1.6.3.</span> <span class="toc-text">5.5.3 Cost 比较的两个前提</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-4-%E7%AD%89%E4%BB%B7%E8%B7%AF%E7%94%B1%EF%BC%88ECMP%EF%BC%89"><span class="toc-number">1.6.4.</span> <span class="toc-text">5.5.4 等价路由（ECMP）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-6-%E6%9C%80%E9%95%BF%E5%8C%B9%E9%85%8D%E5%8E%9F%E5%88%99"><span class="toc-number">1.7.</span> <span class="toc-text">5.6 最长匹配原则</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-1-%E4%BB%80%E4%B9%88%E6%98%AF%E2%80%9D%E6%9C%80%E9%95%BF%E5%8C%B9%E9%85%8D%E2%80%9D"><span class="toc-number">1.7.1.</span> <span class="toc-text">5.6.1 什么是”最长匹配”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-2-%E6%9C%80%E9%95%BF%E5%8C%B9%E9%85%8D%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.7.2.</span> <span class="toc-text">5.6.2 最长匹配示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-3-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BF%85%E9%A1%BB%E6%9C%80%E9%95%BF%E5%8C%B9%E9%85%8D"><span class="toc-number">1.7.3.</span> <span class="toc-text">5.6.3 为什么必须最长匹配</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-4-%E8%B7%AF%E7%94%B1%E6%9F%A5%E6%89%BE%E8%BF%87%E7%A8%8B"><span class="toc-number">1.7.4.</span> <span class="toc-text">5.6.4 路由查找过程</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-7-%E8%B7%AF%E7%94%B1%E8%BD%AC%E5%8F%91%E8%BF%87%E7%A8%8B%EF%BC%88%E9%80%90%E8%B7%B3%EF%BC%89"><span class="toc-number">1.8.</span> <span class="toc-text">5.7 路由转发过程（逐跳）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-7-1-%E9%80%90%E8%B7%B3%E8%BD%AC%E5%8F%91%EF%BC%88Hop-by-Hop%EF%BC%89"><span class="toc-number">1.8.1.</span> <span class="toc-text">5.7.1 逐跳转发（Hop-by-Hop）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-7-2-%E6%AF%8F%E4%B8%80%E8%B7%B3%E5%85%B7%E4%BD%93%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">1.8.2.</span> <span class="toc-text">5.7.2 每一跳具体做了什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-7-3-%E4%B8%80%E4%B8%AA%E5%8C%85%E5%9C%A8%E7%BD%91%E7%BB%9C%E4%B8%AD%E7%9A%84%E2%80%9D%E5%8F%98%E5%8C%96%E6%B8%85%E5%8D%95%E2%80%9D"><span class="toc-number">1.8.3.</span> <span class="toc-text">5.7.3 一个包在网络中的”变化清单”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-7-4-%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E6%9C%89%E5%8E%BB%E6%97%A0%E5%9B%9E%E2%80%9D%E5%B0%B1-ping-%E4%B8%8D%E9%80%9A"><span class="toc-number">1.8.4.</span> <span class="toc-text">5.7.4 为什么”有去无回”就 ping 不通</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-8-%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E9%85%8D%E7%BD%AE"><span class="toc-number">1.9.</span> <span class="toc-text">5.8 静态路由配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-8-1-%E5%91%BD%E4%BB%A4%E6%A0%BC%E5%BC%8F"><span class="toc-number">1.9.1.</span> <span class="toc-text">5.8.1 命令格式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-8-2-%E5%8F%82%E6%95%B0%E9%80%90%E4%B8%AA%E8%A7%A3%E9%87%8A"><span class="toc-number">1.9.2.</span> <span class="toc-text">5.8.2 参数逐个解释</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-8-3-%E4%B8%8B%E4%B8%80%E8%B7%B3-vs-%E5%87%BA%E6%8E%A5%E5%8F%A3%EF%BC%9A%E5%BF%85%E9%A1%BB%E8%AE%B2%E6%B8%85%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-number">1.9.3.</span> <span class="toc-text">5.8.3 下一跳 vs 出接口：必须讲清的区别</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-8-4-%E5%9F%BA%E7%A1%80%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.9.4.</span> <span class="toc-text">5.8.4 基础配置示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-8-5-%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E4%BC%98%E7%BC%BA%E7%82%B9"><span class="toc-number">1.9.5.</span> <span class="toc-text">5.8.5 静态路由优缺点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-8-6-%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E7%9A%84%E5%B8%B8%E8%A7%81%E9%85%8D%E5%A5%97"><span class="toc-number">1.9.6.</span> <span class="toc-text">5.8.6 静态路由的常见配套</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-9-%E9%BB%98%E8%AE%A4%E8%B7%AF%E7%94%B1"><span class="toc-number">1.10.</span> <span class="toc-text">5.9 默认路由</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-9-1-%E6%A6%82%E5%BF%B5"><span class="toc-number">1.10.1.</span> <span class="toc-text">5.9.1 概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-9-2-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-number">1.10.2.</span> <span class="toc-text">5.9.2 使用场景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-9-3-%E9%BB%98%E8%AE%A4%E8%B7%AF%E7%94%B1%E4%B8%8E%E6%98%8E%E7%BB%86%E8%B7%AF%E7%94%B1%E5%85%B1%E5%AD%98"><span class="toc-number">1.10.3.</span> <span class="toc-text">5.9.3 默认路由与明细路由共存</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-9-4-%E9%BB%98%E8%AE%A4%E8%B7%AF%E7%94%B1%E7%9A%84%E9%A3%8E%E9%99%A9"><span class="toc-number">1.10.4.</span> <span class="toc-text">5.9.4 默认路由的风险</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-10-%E6%B5%AE%E5%8A%A8%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1"><span class="toc-number">1.11.</span> <span class="toc-text">5.10 浮动静态路由</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-10-1-%E5%8E%9F%E7%90%86"><span class="toc-number">1.11.1.</span> <span class="toc-text">5.10.1 原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-10-2-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.11.2.</span> <span class="toc-text">5.10.2 配置示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-10-3-%E9%AA%8C%E8%AF%81%E4%B8%BB%E5%A4%87%E5%88%87%E6%8D%A2"><span class="toc-number">1.11.3.</span> <span class="toc-text">5.10.3 验证主备切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-10-4-%E6%B5%AE%E5%8A%A8%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E7%9A%84%E8%A6%81%E7%82%B9"><span class="toc-number">1.11.4.</span> <span class="toc-text">5.10.4 浮动静态路由的要点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-11-%E8%B7%AF%E7%94%B1%E9%80%92%E5%BD%92"><span class="toc-number">1.12.</span> <span class="toc-text">5.11 路由递归</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-11-1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%B7%AF%E7%94%B1%E9%80%92%E5%BD%92"><span class="toc-number">1.12.1.</span> <span class="toc-text">5.11.1 什么是路由递归</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-11-2-%E9%80%92%E5%BD%92%E7%9A%84%E5%B1%82%E6%95%B0%E4%B8%8E%E9%99%90%E5%88%B6"><span class="toc-number">1.12.2.</span> <span class="toc-text">5.11.2 递归的层数与限制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-11-3-%E9%80%92%E5%BD%92%E5%A4%B1%E8%B4%A5%E7%9A%84%E5%90%8E%E6%9E%9C"><span class="toc-number">1.12.3.</span> <span class="toc-text">5.11.3 递归失败的后果</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-11-4-%E8%B7%AF%E7%94%B1%E9%80%92%E5%BD%92%E4%B8%8E%E9%BB%98%E8%AE%A4%E8%B7%AF%E7%94%B1"><span class="toc-number">1.12.4.</span> <span class="toc-text">5.11.4 路由递归与默认路由</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-12-%E8%B7%AF%E7%94%B1%E6%B1%87%E6%80%BB%EF%BC%88%E9%9D%99%E6%80%81%EF%BC%89"><span class="toc-number">1.13.</span> <span class="toc-text">5.12 路由汇总（静态）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-12-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E8%B7%AF%E7%94%B1%E6%B1%87%E6%80%BB"><span class="toc-number">1.13.1.</span> <span class="toc-text">5.12.1 为什么需要路由汇总</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-12-2-%E6%B1%87%E6%80%BB%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95"><span class="toc-number">1.13.2.</span> <span class="toc-text">5.12.2 汇总计算方法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-12-3-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.13.3.</span> <span class="toc-text">5.12.3 配置示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-12-4-NULL0-%E9%98%B2%E7%8E%AF"><span class="toc-number">1.13.4.</span> <span class="toc-text">5.12.4 NULL0 防环</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-12-5-%E6%B1%87%E6%80%BB%E4%B8%8E%E6%9C%80%E9%95%BF%E5%8C%B9%E9%85%8D%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">1.13.5.</span> <span class="toc-text">5.12.5 汇总与最长匹配的关系</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-13-%E8%B7%AF%E7%94%B1%E8%A1%A8%E6%9F%A5%E7%9C%8B%E4%B8%8E%E7%BB%B4%E6%8A%A4%E5%91%BD%E4%BB%A4"><span class="toc-number">1.14.</span> <span class="toc-text">5.13 路由表查看与维护命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-13-1-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB"><span class="toc-number">1.14.1.</span> <span class="toc-text">5.13.1 常用命令汇总</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-13-2-display-ip-routing-table-%E8%BE%93%E5%87%BA%E8%A7%A3%E8%AF%BB"><span class="toc-number">1.14.2.</span> <span class="toc-text">5.13.2 display ip routing-table 输出解读</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-13-3-%E6%9F%A5%E7%9C%8B%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1"><span class="toc-number">1.14.3.</span> <span class="toc-text">5.13.3 查看静态路由</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-13-4-%E6%9F%A5%E7%9C%8B%E5%8E%BB%E5%BE%80%E6%9F%90%E4%B8%AA%E7%9B%AE%E7%9A%84%E5%9C%B0%E5%9D%80%E7%9A%84%E8%B7%AF%E7%94%B1"><span class="toc-number">1.14.4.</span> <span class="toc-text">5.13.4 查看去往某个目的地址的路由</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-13-5-%E6%9F%A5%E7%9C%8B%E8%B7%AF%E7%94%B1%E8%AF%A6%E7%BB%86%E4%BF%A1%E6%81%AF"><span class="toc-number">1.14.5.</span> <span class="toc-text">5.13.5 查看路由详细信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-13-6-%E6%9F%A5%E7%9C%8B-FIB"><span class="toc-number">1.14.6.</span> <span class="toc-text">5.13.6 查看 FIB</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-13-7-%E6%9F%A5%E7%9C%8B%E8%B7%AF%E7%94%B1%E7%BB%9F%E8%AE%A1"><span class="toc-number">1.14.7.</span> <span class="toc-text">5.13.7 查看路由统计</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-14-%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E6%8E%92%E9%94%99"><span class="toc-number">1.15.</span> <span class="toc-text">5.14 静态路由排错</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-14-1-%E6%8E%92%E9%94%99%E4%BA%94%E6%AD%A5%E6%B3%95"><span class="toc-number">1.15.1.</span> <span class="toc-text">5.14.1 排错五步法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-14-2-%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E4%B8%8E%E5%8E%9F%E5%9B%A0"><span class="toc-number">1.15.2.</span> <span class="toc-text">5.14.2 常见故障与原因</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-14-3-%E6%8E%92%E9%94%99%E6%A1%88%E4%BE%8B"><span class="toc-number">1.15.3.</span> <span class="toc-text">5.14.3 排错案例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-14-4-%E6%8E%92%E9%94%99%E5%8F%A3%E8%AF%80"><span class="toc-number">1.15.4.</span> <span class="toc-text">5.14.4 排错口诀</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-15-%E5%AE%9E%E9%AA%8C%E4%B8%80%EF%BC%9A%E9%9D%99%E6%80%81%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80"><span class="toc-number">1.16.</span> <span class="toc-text">5.15 实验一：静态路由基础</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-15-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.16.1.</span> <span class="toc-text">5.15.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-15-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.16.2.</span> <span class="toc-text">5.15.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-15-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.16.3.</span> <span class="toc-text">5.15.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-15-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.16.4.</span> <span class="toc-text">5.15.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-15-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.16.5.</span> <span class="toc-text">5.15.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-16-%E5%AE%9E%E9%AA%8C%E4%BA%8C%EF%BC%9A%E9%BB%98%E8%AE%A4%E8%B7%AF%E7%94%B1-%E6%B5%AE%E5%8A%A8%E9%9D%99%E6%80%81-%E8%B7%AF%E7%94%B1%E6%B1%87%E6%80%BB%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C"><span class="toc-number">1.17.</span> <span class="toc-text">5.16 实验二：默认路由 + 浮动静态 + 路由汇总综合实验</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-16-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.17.1.</span> <span class="toc-text">5.16.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-16-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.17.2.</span> <span class="toc-text">5.16.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-16-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.17.3.</span> <span class="toc-text">5.16.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-16-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.17.4.</span> <span class="toc-text">5.16.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-16-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.17.5.</span> <span class="toc-text">5.16.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.18.</span> <span class="toc-text">本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.19.</span> <span class="toc-text">考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9"><span class="toc-number">1.19.1.</span> <span class="toc-text">一、高频考点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-FAQ"><span class="toc-number">1.19.2.</span> <span class="toc-text">二、常见问题 FAQ</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第六章-OSPF基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础">HCIA第六章-OSPF基础</a><time datetime="2026-12-25T15:03:34.000Z" title="发表于 2026-12-25 23:03:34">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/" title="HCIA第五章-IP路由基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第五章-IP路由基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/" title="HCIA第五章-IP路由基础">HCIA第五章-IP路由基础</a><time datetime="2026-12-25T14:52:37.000Z" title="发表于 2026-12-25 22:52:37">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第四章-网络层协议及IP编址"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址">HCIA第四章-网络层协议及IP编址</a><time datetime="2026-12-24T14:12:53.000Z" title="发表于 2026-12-24 22:12:53">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第三章-华为VRP系统"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统">HCIA第三章-华为VRP系统</a><time datetime="2026-12-24T14:09:43.000Z" title="发表于 2026-12-24 22:09:43">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第二章-网络参考模型"/></a><div class="content"><a class="title" href="/2026/12/22/HCIA%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%8F%82%E8%80%83%E6%A8%A1%E5%9E%8B/" title="HCIA第二章-网络参考模型">HCIA第二章-网络参考模型</a><time datetime="2026-12-22T14:32:49.000Z" title="发表于 2026-12-22 22:32:49">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>
