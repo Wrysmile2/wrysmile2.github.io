@@ -1,0 +1,1596 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第七章-以太网交换基础 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="HCIA-以太网交换基础">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第七章-以太网交换基础">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="HCIA-以太网交换基础">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-27T10:57:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T10:58:23.686Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="以太网交换基础">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第七章-以太网交换基础",
+  "url": "https://github.com/Wrysmile2/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-27T10:57:00.000Z",
+  "dateModified": "2026-12-27T10:58:23.686Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第七章-以太网交换基础',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">16</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">16</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第七章-以太网交换基础</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第七章-以太网交换基础</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-27T10:57:00.000Z" title="发表于 2026-12-27 18:57:00">2026-12-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-27T10:58:23.686Z" title="更新于 2026-12-27 18:58:23">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第7章-以太网交换基础"><a href="#第7章-以太网交换基础" class="headerlink" title="第7章 以太网交换基础"></a>第7章 以太网交换基础</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><ul>
+<li>了解以太网的发展历程与常见技术标准（10M&#x2F;100M&#x2F;1000M&#x2F;万兆），能说出常见介质与标准代号的含义。</li>
+<li>掌握以太网数据帧的完整格式，能逐字段解释前导码、目的 MAC、源 MAC、类型&#x2F;长度、数据和 FCS 的作用。</li>
+<li>理解 MAC 地址的结构，能区分单播、组播、广播地址，并识别特殊 MAC 地址。</li>
+<li>掌握交换机”学习—转发—泛洪—老化”四大核心工作机制，理解 MAC 地址表的形成过程。</li>
+<li>深刻理解冲突域与广播域的区别，能说明”交换机为什么能隔离冲突域、却不能隔离广播域”。</li>
+<li>理解 CSMA&#x2F;CD 的工作原理以及半双工、全双工模式的区别，能判断双工不匹配的危害。</li>
+<li>了解交换机存储转发与直通两种转发方式的差异及适用场景。</li>
+<li>熟练使用 <code>display mac-address</code>、<code>display interface brief</code>、<code>display version</code> 等常用查看命令完成设备状态检查。</li>
+<li>能够独立完成基于 eNSP 的交换机 MAC 地址学习与转发实验，并具备基本排错能力。</li>
+</ul>
+<hr>
+<h2 id="7-1-以太网的发展与常见标准"><a href="#7-1-以太网的发展与常见标准" class="headerlink" title="7.1 以太网的发展与常见标准"></a>7.1 以太网的发展与常见标准</h2><h3 id="7-1-1-以太网从哪里来"><a href="#7-1-1-以太网从哪里来" class="headerlink" title="7.1.1 以太网从哪里来"></a>7.1.1 以太网从哪里来</h3><p>以太网（Ethernet）是目前局域网（LAN）中应用最广泛的一种链路层技术。它最早由施乐公司（Xerox）的 Bob Metcalfe 在 1973 年提出，后来由 DEC、Intel、Xerox 三家联合制定了 DIX 以太网标准，并最终被 IEEE 802 委员会标准化为 <strong>IEEE 802.3</strong> 系列标准。</p>
+<p>以太网之所以能”一统江湖”，核心原因有三点：</p>
+<ol>
+<li><strong>开放标准</strong>：IEEE 802.3 是公开标准，任何厂商都可以实现，设备互通性好、价格低。</li>
+<li><strong>简单可靠</strong>：采用”尽力而为”的发送方式，协议实现简单，芯片成本低。</li>
+<li><strong>持续演进</strong>：从 10Mbit&#x2F;s 一路发展到 10G、40G、100G 甚至 400G，带宽不断提升，同时向下兼容。</li>
+</ol>
+<blockquote>
+<p>理解要点：我们常说的”以太网”更多指的是 <strong>IEEE 802.3 定义的链路层与物理层规范</strong>，而”交换机”就是用来组建以太网的核心设备。</p>
+</blockquote>
+<h3 id="7-1-2-以太网速率的演进"><a href="#7-1-2-以太网速率的演进" class="headerlink" title="7.1.2 以太网速率的演进"></a>7.1.2 以太网速率的演进</h3><p>以太网的发展本质上是一部”带宽不断提升”的历史。下表把常见速率与对应的典型标准列出来，便于记忆：</p>
+<table>
+<thead>
+<tr>
+<th>速率等级</th>
+<th>速率</th>
+<th>典型标准</th>
+<th>常见介质</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标准以太网</td>
+<td>10 Mbit&#x2F;s</td>
+<td>10BASE-T</td>
+<td>双绞线（Cat3&#x2F;5）</td>
+<td>早期局域网主力</td>
+</tr>
+<tr>
+<td>快速以太网</td>
+<td>100 Mbit&#x2F;s</td>
+<td>100BASE-TX &#x2F; 100BASE-FX</td>
+<td>双绞线 &#x2F; 多模光纤</td>
+<td>百兆到桌面</td>
+</tr>
+<tr>
+<td>千兆以太网</td>
+<td>1000 Mbit&#x2F;s</td>
+<td>1000BASE-T &#x2F; 1000BASE-SX&#x2F;LX</td>
+<td>双绞线 &#x2F; 光纤</td>
+<td>目前接入层主流</td>
+</tr>
+<tr>
+<td>万兆以太网</td>
+<td>10 Gbit&#x2F;s</td>
+<td>10GBASE-T &#x2F; 10GBASE-SR&#x2F;LR</td>
+<td>双绞线 &#x2F; 光纤</td>
+<td>汇聚、核心层主流</td>
+</tr>
+<tr>
+<td>四万兆</td>
+<td>40 Gbit&#x2F;s</td>
+<td>40GBASE-SR4&#x2F;LR4</td>
+<td>光纤</td>
+<td>数据中心</td>
+</tr>
+<tr>
+<td>十万兆</td>
+<td>100 Gbit&#x2F;s</td>
+<td>100GBASE-SR10&#x2F;LR4</td>
+<td>光纤</td>
+<td>数据中心核心</td>
+</tr>
+</tbody></table>
+<h3 id="7-1-3-标准代号的命名规则"><a href="#7-1-3-标准代号的命名规则" class="headerlink" title="7.1.3 标准代号的命名规则"></a>7.1.3 标准代号的命名规则</h3><p>以太网标准代号看起来杂乱，其实有规律可循，例如 <code>1000BASE-T</code>、<code>10GBASE-SR</code>：</p>
+<ul>
+<li><strong>前面的数字</strong>：表示速率。<code>10</code> &#x3D; 10Mbit&#x2F;s，<code>100</code> &#x3D; 100Mbit&#x2F;s，<code>1000</code> &#x3D; 1000Mbit&#x2F;s，<code>10G</code> &#x3D; 10Gbit&#x2F;s。</li>
+<li><strong>BASE</strong>：表示采用<strong>基带传输</strong>（Baseband），即整条链路只传输一路数字信号，这是以太网的标准方式。</li>
+<li><strong>后面的字母</strong>：<ul>
+<li><code>T</code>：Twisted Pair，双绞线。</li>
+<li><code>FX</code>&#x2F;<code>SX</code>&#x2F;<code>LX</code>&#x2F;<code>SR</code>&#x2F;<code>LR</code>：表示光纤，<code>S</code> 多为短波（Short wavelength），<code>L</code> 为长波（Long wavelength），<code>X</code> 表示 8B&#x2F;10B 编码。</li>
+<li><code>CX</code>：专用屏蔽铜缆。</li>
+</ul>
+</li>
+</ul>
+<p>例如 <code>1000BASE-T</code> 读作”千兆、基带、双绞线”，就是我们现在最常见的千兆电口；<code>1000BASE-SX</code> 则是千兆多模光纤。</p>
+<h3 id="7-1-4-双绞线、光纤与接口"><a href="#7-1-4-双绞线、光纤与接口" class="headerlink" title="7.1.4 双绞线、光纤与接口"></a>7.1.4 双绞线、光纤与接口</h3><p>在 HCIA 阶段，我们要能区分几种常见物理介质和接口：</p>
+<table>
+<thead>
+<tr>
+<th>介质&#x2F;接口</th>
+<th>典型速率</th>
+<th>最大传输距离</th>
+<th>应用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>超五类&#x2F;六类双绞线（RJ-45）</td>
+<td>100M&#x2F;1000M</td>
+<td>100 m</td>
+<td>桌面接入、设备互联</td>
+</tr>
+<tr>
+<td>多模光纤（MMF）</td>
+<td>1G&#x2F;10G</td>
+<td>数百米</td>
+<td>楼栋内、机房内</td>
+</tr>
+<tr>
+<td>单模光纤（SMF）</td>
+<td>1G&#x2F;10G&#x2F;100G</td>
+<td>数公里~数十公里</td>
+<td>楼栋间、园区骨干</td>
+</tr>
+<tr>
+<td>电口（GE&#x2F;10GE）</td>
+<td>1G&#x2F;10G</td>
+<td>100 m</td>
+<td>交换机接入</td>
+</tr>
+<tr>
+<td>光口（SFP&#x2F;SFP+）</td>
+<td>1G&#x2F;10G</td>
+<td>依模块而定</td>
+<td>交换机上联</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>记忆口诀：<strong>电口百兆，光口远传；T 是双绞线，S 短 L 长。</strong></p>
+</blockquote>
+<hr>
+<h2 id="7-2-以太网帧格式"><a href="#7-2-以太网帧格式" class="headerlink" title="7.2 以太网帧格式"></a>7.2 以太网帧格式</h2><h3 id="7-2-1-为什么需要”帧”"><a href="#7-2-1-为什么需要”帧”" class="headerlink" title="7.2.1 为什么需要”帧”"></a>7.2.1 为什么需要”帧”</h3><p>以太网工作在第 2 层（数据链路层）。上层（网络层，如 IP）交下来的数据是一段”裸”的报文，链路层必须给它加上”信封”，才能在物理链路上传输。这个”信封”就是<strong>帧（Frame）</strong>。</p>
+<p>以太网帧的作用包括：</p>
+<ul>
+<li>标明<strong>谁发的</strong>（源 MAC）和<strong>发给谁</strong>（目的 MAC）；</li>
+<li>标明<strong>上层是什么协议</strong>（类型字段）；</li>
+<li>提供<strong>差错检测</strong>（FCS）；</li>
+<li>用前导码帮助接收方<strong>同步时钟</strong>。</li>
+</ul>
+<h3 id="7-2-2-Ethernet-II-帧的完整结构"><a href="#7-2-2-Ethernet-II-帧的完整结构" class="headerlink" title="7.2.2 Ethernet II 帧的完整结构"></a>7.2.2 Ethernet II 帧的完整结构</h3><p>目前最常用的是 <strong>Ethernet II</strong>（也叫 DIX Ethernet）帧格式，结构如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">+---------+----------+----------+----------+---------------+----------+</span><br><span class="line">| 前导码  | 目的MAC  | 源MAC    | 类型/长度 |    数据       |   FCS    |</span><br><span class="line">| 8 Byte  | 6 Byte   | 6 Byte   | 2 Byte   | 46~1500 Byte  | 4 Byte   |</span><br><span class="line">+---------+----------+----------+----------+---------------+----------+</span><br></pre></td></tr></table></figure>
+
+<p>各字段长度与作用见下表：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>长度</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前导码（Preamble + SFD）</td>
+<td>8 字节</td>
+<td>7 字节 <code>10101010</code> 用于时钟同步，最后 1 字节 <code>10101011</code>（SFD）标志帧开始</td>
+</tr>
+<tr>
+<td>目的 MAC 地址</td>
+<td>6 字节</td>
+<td>接收方链路层地址，决定这帧交给谁</td>
+</tr>
+<tr>
+<td>源 MAC 地址</td>
+<td>6 字节</td>
+<td>发送方链路层地址</td>
+</tr>
+<tr>
+<td>类型&#x2F;长度（Type&#x2F;Length）</td>
+<td>2 字节</td>
+<td>Ethernet II 中表示上层协议类型；802.3 中表示数据长度</td>
+</tr>
+<tr>
+<td>数据（Data&#x2F;Payload）</td>
+<td>46~1500 字节</td>
+<td>上层交下来的数据；不足 46 字节要填充（Pad）</td>
+</tr>
+<tr>
+<td>FCS（帧校验序列）</td>
+<td>4 字节</td>
+<td>使用 CRC-32 校验，接收方据此判断帧是否出错</td>
+</tr>
+</tbody></table>
+<h3 id="7-2-3-逐字段深入理解"><a href="#7-2-3-逐字段深入理解" class="headerlink" title="7.2.3 逐字段深入理解"></a>7.2.3 逐字段深入理解</h3><h4 id="（1）前导码：让接收方”对上节拍”"><a href="#（1）前导码：让接收方”对上节拍”" class="headerlink" title="（1）前导码：让接收方”对上节拍”"></a>（1）前导码：让接收方”对上节拍”</h4><p>前导码由 7 个字节的 <code>10101010</code> 和 1 个字节的 SFD（Start Frame Delimiter，<code>10101011</code>）组成。</p>
+<ul>
+<li><strong>为什么需要它</strong>：接收方需要从连续的比特流中找到”帧从哪里开始”。交替的 <code>1010</code> 序列可以让接收端的时钟与发送端同步（称为<strong>位同步</strong>）。</li>
+<li><strong>SFD 的作用</strong>：最后的 <code>10101011</code> 中出现了连续两个 <code>1</code>，打破了 <code>1010</code> 的规律，接收方据此判断”帧正式开始”。</li>
+<li>注意：前导码<strong>不计入帧的最小&#x2F;最大长度</strong>（即不计入 64~1518 字节的统计）。</li>
+</ul>
+<h4 id="（2）目的-MAC-与源-MAC：帧的”收件人”和”发件人”"><a href="#（2）目的-MAC-与源-MAC：帧的”收件人”和”发件人”" class="headerlink" title="（2）目的 MAC 与源 MAC：帧的”收件人”和”发件人”"></a>（2）目的 MAC 与源 MAC：帧的”收件人”和”发件人”</h4><ul>
+<li><strong>目的 MAC 地址</strong>：交换机正是根据它来查 MAC 地址表并决定从哪个端口转发。</li>
+<li><strong>源 MAC 地址</strong>：交换机正是根据它来”学习”——记录”这个 MAC 从哪个端口进来的”。</li>
+</ul>
+<blockquote>
+<p>关键理解：<strong>交换机靠”源 MAC”学习，靠”目的 MAC”转发。</strong> 这一句是整个二层交换的核心。</p>
+</blockquote>
+<h4 id="（3）类型-长度字段：告诉上层”里面装的是什么”"><a href="#（3）类型-长度字段：告诉上层”里面装的是什么”" class="headerlink" title="（3）类型&#x2F;长度字段：告诉上层”里面装的是什么”"></a>（3）类型&#x2F;长度字段：告诉上层”里面装的是什么”</h4><p>这 2 个字节有两种解释方式，取决于数值大小：</p>
+<table>
+<thead>
+<tr>
+<th>数值范围</th>
+<th>含义</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0x0600</code>（1536）及以上</td>
+<td><strong>类型（Type）</strong></td>
+<td>Ethernet II 帧，表示上层协议</td>
+</tr>
+<tr>
+<td><code>0x0000</code><del><code>0x05DC</code>（0</del>1500）</td>
+<td><strong>长度（Length）</strong></td>
+<td>IEEE 802.3 帧，表示数据字段长度</td>
+</tr>
+</tbody></table>
+<p>常见类型值：</p>
+<table>
+<thead>
+<tr>
+<th>类型值</th>
+<th>上层协议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0x0800</code></td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td><code>0x0806</code></td>
+<td>ARP</td>
+</tr>
+<tr>
+<td><code>0x86DD</code></td>
+<td>IPv6</td>
+</tr>
+<tr>
+<td><code>0x8100</code></td>
+<td>802.1Q（VLAN 标签，后面章节会讲）</td>
+</tr>
+<tr>
+<td><code>0x8847</code></td>
+<td>MPLS</td>
+</tr>
+</tbody></table>
+<h4 id="（4）数据字段与填充"><a href="#（4）数据字段与填充" class="headerlink" title="（4）数据字段与填充"></a>（4）数据字段与填充</h4><ul>
+<li>数据字段最少 46 字节、最多 1500 字节。</li>
+<li><strong>为什么最少 46 字节</strong>：因为整个帧最小要 64 字节（不含前导码）：<code>6 + 6 + 2 + 46 + 4 = 64</code>。而最小帧长又是为了配合 CSMA&#x2F;CD 的冲突检测（见 7.6 节）。</li>
+<li>如果上层数据不足 46 字节，链路层会用无意义的字节**填充（Pad）**到 46 字节，接收方再根据上层协议头中的长度字段把填充去掉。</li>
+</ul>
+<h4 id="（5）FCS：帧的”体检报告”"><a href="#（5）FCS：帧的”体检报告”" class="headerlink" title="（5）FCS：帧的”体检报告”"></a>（5）FCS：帧的”体检报告”</h4><ul>
+<li>FCS 由发送方对”目的 MAC + 源 MAC + 类型&#x2F;长度 + 数据”计算 CRC-32 得到，附在帧尾。</li>
+<li>接收方重新计算 CRC，若与 FCS 不一致，说明传输过程中发生了比特错误，<strong>直接丢弃该帧</strong>。</li>
+<li>注意：FCS <strong>只能检错，不能纠错</strong>。纠错要靠上层协议（如 TCP 重传）完成。</li>
+</ul>
+<h3 id="7-2-4-帧长限制"><a href="#7-2-4-帧长限制" class="headerlink" title="7.2.4 帧长限制"></a>7.2.4 帧长限制</h3><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最小帧长</td>
+<td>64 字节</td>
+<td>不含前导码；保证冲突检测</td>
+</tr>
+<tr>
+<td>最大帧长</td>
+<td>1518 字节</td>
+<td>不含前导码；标准以太网</td>
+</tr>
+<tr>
+<td>巨型帧（Jumbo Frame）</td>
+<td>通常 9000 字节左右</td>
+<td>需设备双方支持，数据中心常见</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>记忆方法：<strong>64 到 1518，前导码不算数。</strong> 小于 64 字节的帧叫” runt（残帧）”，大于 1518 的叫” giant（巨帧）”，正常交换机都会丢弃。</p>
+</blockquote>
+<hr>
+<h2 id="7-3-MAC-地址结构与分类"><a href="#7-3-MAC-地址结构与分类" class="headerlink" title="7.3 MAC 地址结构与分类"></a>7.3 MAC 地址结构与分类</h2><h3 id="7-3-1-MAC-地址的组成"><a href="#7-3-1-MAC-地址的组成" class="headerlink" title="7.3.1 MAC 地址的组成"></a>7.3.1 MAC 地址的组成</h3><p>MAC 地址（Media Access Control Address）也叫<strong>物理地址</strong>、<strong>硬件地址</strong>，工作在数据链路层，长度固定为 <strong>48 比特（6 字节）</strong>，通常写成 12 位十六进制，如 <code>00-E0-FC-12-34-56</code>。</p>
+<p>MAC 地址由两部分组成：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">+-------------------+-------------------+</span><br><span class="line">|   前 24 位 OUI     |   后 24 位 厂商分配 |</span><br><span class="line">|  (组织唯一标识符)   |   (接口序列号)      |</span><br><span class="line">+-------------------+-------------------+</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>OUI（Organizationally Unique Identifier）</strong>：前 24 位，由 IEEE 统一分配给厂商，可用来识别厂商（如 <code>00-E0-FC</code> 是华为的 OUI 之一）。</li>
+<li><strong>后 24 位</strong>：由厂商自行分配给每一块网卡，理论上全球唯一。</li>
+</ul>
+<blockquote>
+<p>所以 MAC 地址在设计上是<strong>全球唯一</strong>的。但现实中可以通过软件修改（MAC 欺骗），所以”唯一”只是逻辑约定，不是物理保证。</p>
+</blockquote>
+<h3 id="7-3-2-MAC-地址中的两个特殊比特"><a href="#7-3-2-MAC-地址中的两个特殊比特" class="headerlink" title="7.3.2 MAC 地址中的两个特殊比特"></a>7.3.2 MAC 地址中的两个特殊比特</h3><p>MAC 地址的第一个字节（即最左边两位十六进制）里，有两个比特非常关键：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">第一个字节的 8 个比特：</span><br><span class="line">  bit7  bit6  bit5  bit4  bit3  bit2  bit1  bit0</span><br><span class="line">   |     |     |     |     |     |     |     |</span><br><span class="line">   |     +-----+-----+-----+-----+-----+-----+--- OUI 的一部分</span><br><span class="line">   |</span><br><span class="line">   +-- I/G 位（bit0）：0=单播，1=组播/广播</span><br><span class="line">       U/L 位（bit1）：0=全球唯一（出厂烧录），1=本地管理（软件设置）</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>I&#x2F;G 位（Individual&#x2F;Group，最低位 bit0）</strong>：<ul>
+<li><code>0</code> 表示<strong>单播</strong>地址（Unicast），标识一块具体的网卡。</li>
+<li><code>1</code> 表示<strong>组播或广播</strong>地址（Multicast&#x2F;Broadcast），标识一组网卡。</li>
+</ul>
+</li>
+<li><strong>U&#x2F;L 位（Universal&#x2F;Local，次低位 bit1）</strong>：<ul>
+<li><code>0</code> 表示全球管理地址（出厂烧录的 MAC）。</li>
+<li><code>1</code> 表示本地管理地址（管理员手工配置的 MAC）。</li>
+</ul>
+</li>
+</ul>
+<p>举例：<code>01-00-5E-00-00-01</code> 的第一个字节是 <code>01</code>（二进制 <code>0000 0001</code>），最低位为 1，所以是<strong>组播</strong>地址。</p>
+<h3 id="7-3-3-单播、组播、广播地址"><a href="#7-3-3-单播、组播、广播地址" class="headerlink" title="7.3.3 单播、组播、广播地址"></a>7.3.3 单播、组播、广播地址</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>I&#x2F;G 位</th>
+<th>特点</th>
+<th>典型例子</th>
+<th>交换机如何处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单播（Unicast）</td>
+<td>0</td>
+<td>一对一，标识唯一网卡</td>
+<td><code>00-E0-FC-12-34-56</code></td>
+<td>查表转发；未知则泛洪</td>
+</tr>
+<tr>
+<td>组播（Multicast）</td>
+<td>1</td>
+<td>一对多，标识一组网卡</td>
+<td><code>01-00-5E-xx-xx-xx</code>（IPv4 组播）</td>
+<td>默认泛洪（除非配置了组播优化）</td>
+</tr>
+<tr>
+<td>广播（Broadcast）</td>
+<td>1</td>
+<td>一对全体的特殊组播</td>
+<td><code>FF-FF-FF-FF-FF-FF</code></td>
+<td>一定泛洪到本广播域所有端口</td>
+</tr>
+</tbody></table>
+<p>补充：</p>
+<ul>
+<li><strong>广播地址</strong>是一个特殊的组播地址，全 1，即 <code>FF-FF-FF-FF-FF-FF</code>。</li>
+<li>IPv4 组播 MAC 地址以 <code>01-00-5E</code> 开头（映射自 IPv4 组播地址 <code>224.0.0.0/4</code>）。</li>
+<li>IPv6 组播 MAC 地址以 <code>33-33</code> 开头。</li>
+<li>交换机在处理<strong>目的 MAC 为组播&#x2F;广播</strong>的帧时，默认不做精确查表，而是向广播域内其他所有端口泛洪（收到该帧的入端口除外）。</li>
+</ul>
+<h3 id="7-3-4-常见特殊-MAC-地址"><a href="#7-3-4-常见特殊-MAC-地址" class="headerlink" title="7.3.4 常见特殊 MAC 地址"></a>7.3.4 常见特殊 MAC 地址</h3><table>
+<thead>
+<tr>
+<th>MAC 地址</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FF-FF-FF-FF-FF-FF</code></td>
+<td>广播地址</td>
+</tr>
+<tr>
+<td><code>01-80-C2-00-00-00</code></td>
+<td>STP BPDU 的目的 MAC（本章后续章节会用到）</td>
+</tr>
+<tr>
+<td><code>01-00-5E-xx-xx-xx</code></td>
+<td>IPv4 组播</td>
+</tr>
+<tr>
+<td><code>33-33-xx-xx-xx-xx</code></td>
+<td>IPv6 组播</td>
+</tr>
+<tr>
+<td><code>00-00-00-00-00-00</code></td>
+<td>未指定&#x2F;无效地址，某些场景表示”未知”</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>考试提示：判断一个 MAC 是单播还是组播，<strong>只看第一个字节的最低比特</strong>。例如 <code>01-...</code> 最低位是 1，是组播；<code>00-...</code> 最低位是 0，是单播。</p>
+</blockquote>
+<hr>
+<h2 id="7-4-交换机的工作原理"><a href="#7-4-交换机的工作原理" class="headerlink" title="7.4 交换机的工作原理"></a>7.4 交换机的工作原理</h2><h3 id="7-4-1-交换机与集线器的本质区别"><a href="#7-4-1-交换机与集线器的本质区别" class="headerlink" title="7.4.1 交换机与集线器的本质区别"></a>7.4.1 交换机与集线器的本质区别</h3><p>在讲交换机原理之前，先对比一下它的”前辈”——集线器（Hub）：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>集线器（Hub）</th>
+<th>交换机（Switch）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工作层次</td>
+<td>物理层（第 1 层）</td>
+<td>数据链路层（第 2 层）</td>
+</tr>
+<tr>
+<td>转发方式</td>
+<td>收到信号后向所有其他端口<strong>复制放大</strong></td>
+<td>根据 <strong>MAC 地址表</strong>选择性转发</td>
+</tr>
+<tr>
+<td>冲突域</td>
+<td>所有端口属于<strong>同一个冲突域</strong></td>
+<td><strong>每个端口一个冲突域</strong></td>
+</tr>
+<tr>
+<td>双工方式</td>
+<td>只能半双工</td>
+<td>支持全双工</td>
+</tr>
+<tr>
+<td>带宽</td>
+<td>所有端口共享总带宽</td>
+<td>每个端口独享带宽</td>
+</tr>
+<tr>
+<td>智能性</td>
+<td>无</td>
+<td>能学习 MAC 地址</td>
+</tr>
+</tbody></table>
+<p>可以这样理解：集线器像一个”大喇叭”，一个人说话所有人都听得到，而且同时只能一个人说话（否则冲突）；交换机像一个”智能总机”，能记住每个人坐在哪个座位，把电话精确转接过去。</p>
+<h3 id="7-4-2-MAC-地址表：交换机的”通讯录”"><a href="#7-4-2-MAC-地址表：交换机的”通讯录”" class="headerlink" title="7.4.2 MAC 地址表：交换机的”通讯录”"></a>7.4.2 MAC 地址表：交换机的”通讯录”</h3><p>交换机内部维护一张 <strong>MAC 地址表（MAC Address Table）</strong>，也叫 <strong>CAM 表</strong>。每一条表项通常包含：</p>
+<table>
+<thead>
+<tr>
+<th>表项内容</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MAC Address</td>
+<td>学习到的 MAC 地址</td>
+</tr>
+<tr>
+<td>VLAN</td>
+<td>该 MAC 所属的 VLAN（VLAN 的引入见第 8 章）</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>表项类型（动态 dynamic &#x2F; 静态 static）</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>该 MAC 对应的出接口</td>
+</tr>
+<tr>
+<td>Aging</td>
+<td>老化时间（默认 300 秒）</td>
+</tr>
+</tbody></table>
+<p>交换机的四大核心动作是：<strong>学习（Learning）→ 转发（Forwarding）→ 泛洪（Flooding）→ 老化（Aging）</strong>。</p>
+<h3 id="7-4-3-学习：靠”源-MAC”建立表项"><a href="#7-4-3-学习：靠”源-MAC”建立表项" class="headerlink" title="7.4.3 学习：靠”源 MAC”建立表项"></a>7.4.3 学习：靠”源 MAC”建立表项</h3><p>当交换机从某个端口收到一个帧时，它会做第一件事：</p>
+<ol>
+<li>读取帧的<strong>源 MAC 地址</strong>；</li>
+<li>检查 MAC 地址表中是否已有该 MAC；</li>
+<li>如果没有，就在表中新增一条：<code>MAC = 源MAC，端口 = 收到该帧的入端口</code>；</li>
+<li>如果已有但端口不同，则<strong>更新</strong>该表项的端口（说明该 MAC 换了位置）。</li>
+</ol>
+<blockquote>
+<p>关键点：<strong>交换机只根据”源 MAC + 入端口”学习，与目的 MAC 无关。</strong> 因此只有当设备真正发出流量时，交换机才能学到它。</p>
+</blockquote>
+<h3 id="7-4-4-转发：靠”目的-MAC”查表"><a href="#7-4-4-转发：靠”目的-MAC”查表" class="headerlink" title="7.4.4 转发：靠”目的 MAC”查表"></a>7.4.4 转发：靠”目的 MAC”查表</h3><p>学习完成后，交换机读取帧的<strong>目的 MAC 地址</strong>，在 MAC 地址表中查找：</p>
+<ul>
+<li><strong>查到了，且出端口 ≠ 入端口</strong>：说明是”已知单播”，从对应端口<strong>精确转发</strong>出去（不发给其他端口）。</li>
+<li><strong>查到了，且出端口 &#x3D; 入端口</strong>：说明目的设备就在收到该帧的同一端口上（例如经过集线器），交换机会<strong>丢弃</strong>该帧，不再转发（避免回环）。</li>
+<li><strong>没查到</strong>：说明是”未知单播”，进行<strong>泛洪</strong>。</li>
+</ul>
+<h3 id="7-4-5-泛洪：向”除入端口外的所有端口”复制"><a href="#7-4-5-泛洪：向”除入端口外的所有端口”复制" class="headerlink" title="7.4.5 泛洪：向”除入端口外的所有端口”复制"></a>7.4.5 泛洪：向”除入端口外的所有端口”复制</h3><p>以下三种情况会触发泛洪：</p>
+<ol>
+<li><strong>未知单播</strong>：目的 MAC 不在表中；</li>
+<li><strong>广播帧</strong>：目的 MAC 为 <code>FF-FF-FF-FF-FF-FF</code>；</li>
+<li><strong>组播帧</strong>：目的 MAC 为组播地址（默认行为，未做组播优化时）。</li>
+</ol>
+<p>泛洪的规则是：<strong>向该 VLAN 内、除收到该帧的入端口以外的所有其他端口复制发送一份</strong>。</p>
+<blockquote>
+<p>注意：泛洪是”复制”，不是”转发”——同一份帧会被复制成多份，从多个端口同时发出。</p>
+</blockquote>
+<h3 id="7-4-6-老化：让表项”自动过期”"><a href="#7-4-6-老化：让表项”自动过期”" class="headerlink" title="7.4.6 老化：让表项”自动过期”"></a>7.4.6 老化：让表项”自动过期”</h3><p>如果 MAC 地址表只增不减，表项会越来越多，甚至把”已经搬走的设备”的旧表项一直保留，导致转发错误。因此交换机引入<strong>老化机制</strong>：</p>
+<ul>
+<li>每条动态表项都有一个<strong>老化定时器</strong>，华为设备默认 <strong>300 秒</strong>（5 分钟）。</li>
+<li>如果在这段时间内<strong>又收到了以该 MAC 为源地址的帧</strong>，定时器<strong>刷新</strong>，重新计时。</li>
+<li>如果超时仍未收到，则<strong>删除</strong>该表项。</li>
+</ul>
+<p>这样，MAC 地址表就能自动适应网络中设备的位置变化。</p>
+<h3 id="7-4-7-完整转发流程示例"><a href="#7-4-7-完整转发流程示例" class="headerlink" title="7.4.7 完整转发流程示例"></a>7.4.7 完整转发流程示例</h3><p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch07_switch_forward.png" alt="交换机根据MAC地址表进行学习与转发的完整流程"></p>
+<p>假设拓扑为：PC1（MAC&#x3D;A）接 SW1 的 GE0&#x2F;0&#x2F;1，PC2（MAC&#x3D;B）接 SW1 的 GE0&#x2F;0&#x2F;2，PC3（MAC&#x3D;C）接 SW1 的 GE0&#x2F;0&#x2F;3。初始时 MAC 表为空。</p>
+<p><strong>第一步：PC1 向 PC2 发帧（源 A，目的 B）</strong></p>
+<ol>
+<li>交换机从 GE0&#x2F;0&#x2F;1 收到帧，学习：<code>A → GE0/0/1</code>；</li>
+<li>查目的 MAC&#x3D;B，表中没有 → <strong>未知单播泛洪</strong>；</li>
+<li>从 GE0&#x2F;0&#x2F;2、GE0&#x2F;0&#x2F;3 各发出一份（GE0&#x2F;0&#x2F;1 不发）。</li>
+</ol>
+<p><strong>第二步：PC2 收到后回帧（源 B，目的 A）</strong></p>
+<ol>
+<li>交换机从 GE0&#x2F;0&#x2F;2 收到帧，学习：<code>B → GE0/0/2</code>；</li>
+<li>查目的 MAC&#x3D;A，表中已有 <code>A → GE0/0/1</code> → <strong>已知单播，精确转发</strong>，只从 GE0&#x2F;0&#x2F;1 发出。</li>
+</ol>
+<p><strong>第三步：PC3 未参与通信</strong></p>
+<ul>
+<li>由于 PC3 从未发出过帧，交换机一直学不到 C，表中没有 C 的表项。这解释了”为什么 ping 不通时，可能先要等 ARP 触发流量”。</li>
+</ul>
+<p><strong>完整流程汇总表：</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>入端口</th>
+<th>源 MAC</th>
+<th>目的 MAC</th>
+<th>学习动作</th>
+<th>转发动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>A</td>
+<td>B</td>
+<td>记录 A→GE0&#x2F;0&#x2F;1</td>
+<td>未知单播，泛洪到 GE0&#x2F;0&#x2F;2、GE0&#x2F;0&#x2F;3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>B</td>
+<td>A</td>
+<td>记录 B→GE0&#x2F;0&#x2F;2</td>
+<td>已知单播，转发到 GE0&#x2F;0&#x2F;1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>A</td>
+<td>B</td>
+<td>刷新 A→GE0&#x2F;0&#x2F;1</td>
+<td>已知单播，转发到 GE0&#x2F;0&#x2F;2</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>一句话总结交换机工作过程：<strong>进来先学源，出去再查目的；查不到就泛洪，时间久了就老化。</strong></p>
+</blockquote>
+<hr>
+<h2 id="7-5-冲突域与广播域"><a href="#7-5-冲突域与广播域" class="headerlink" title="7.5 冲突域与广播域"></a>7.5 冲突域与广播域</h2><h3 id="7-5-1-冲突域（Collision-Domain）"><a href="#7-5-1-冲突域（Collision-Domain）" class="headerlink" title="7.5.1 冲突域（Collision Domain）"></a>7.5.1 冲突域（Collision Domain）</h3><p><strong>冲突域</strong>是指：在这个范围内，如果两台设备同时发送数据，就会发生<strong>信号碰撞（冲突）</strong>，导致数据损坏。</p>
+<ul>
+<li>冲突是<strong>共享介质</strong>的必然产物。早期以太网用同轴电缆、集线器，所有设备共享一条”信道”，同一时刻只能有一个设备发送。</li>
+<li><strong>集线器的所有端口属于同一个冲突域</strong>（因为集线器是物理层设备，只做信号复制放大）。</li>
+<li><strong>交换机的每个端口是一个独立的冲突域</strong>（因为交换机有缓存，能对每个端口分别调度）。</li>
+</ul>
+<p>打个比方：冲突域就像”一间只有一支话筒的会议室”，谁先抢到话筒谁说话，两个人同时说就”冲突”了。交换机相当于给每个人配了一支独立话筒，互不干扰。</p>
+<h3 id="7-5-2-广播域（Broadcast-Domain）"><a href="#7-5-2-广播域（Broadcast-Domain）" class="headerlink" title="7.5.2 广播域（Broadcast Domain）"></a>7.5.2 广播域（Broadcast Domain）</h3><p><strong>广播域</strong>是指：一个广播帧（目的 MAC 为 <code>FF-FF-FF-FF-FF-FF</code>）能够到达的范围。</p>
+<ul>
+<li>交换机会把广播帧<strong>泛洪到本 VLAN 内的所有其他端口</strong>，因此<strong>交换机所有端口默认处于同一个广播域</strong>。</li>
+<li><strong>路由器（或三层接口、VLAN）可以隔离广播域</strong>，因为路由器不会转发广播帧。</li>
+<li>划分 VLAN 的本质，就是把一个物理交换机<strong>逻辑上切成多个广播域</strong>（第 8 章详述）。</li>
+</ul>
+<p>打个比方：广播域就像”一个小区的大喇叭”，一喊全小区都听得到。想缩小范围，就得”砌墙”（路由器 &#x2F; VLAN）。</p>
+<h3 id="7-5-3-交换机为什么隔离冲突域却不隔离广播域"><a href="#7-5-3-交换机为什么隔离冲突域却不隔离广播域" class="headerlink" title="7.5.3 交换机为什么隔离冲突域却不隔离广播域"></a>7.5.3 交换机为什么隔离冲突域却不隔离广播域</h3><p>这是 HCIA 考试的高频考点，必须理解透彻：</p>
+<p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch07_collision_broadcast.png" alt="冲突域与广播域的划分对比"></p>
+<p><strong>（1）为什么能隔离冲突域？</strong></p>
+<p>交换机是数据链路层设备，每个端口都有独立的<strong>缓存（Buffer）<strong>和</strong>收发电路</strong>，可以先把帧存下来，再按需转发。因此：</p>
+<ul>
+<li>每个端口可以独立地发送和接收，不需要与其他端口”抢信道”；</li>
+<li>端口之间不会因为同时发送而产生电信号叠加（冲突）；</li>
+<li>配合<strong>全双工</strong>，收发各用一对线，彻底消除了冲突。</li>
+</ul>
+<p>所以，<strong>交换机的每一个端口都是一个独立的冲突域</strong>，冲突域被”隔离”在端口以内。</p>
+<p><strong>（2）为什么不能隔离广播域？</strong></p>
+<p>交换机的核心功能之一就是<strong>泛洪</strong>。当收到广播帧时，交换机的设计目标恰恰是”让同一广播域内所有人都收到”，因此它会主动把广播帧复制到本 VLAN 内的所有其他端口。</p>
+<ul>
+<li>交换机<strong>没有”不转发广播”的逻辑</strong>——相反，转发广播是它的职责；</li>
+<li>只有<strong>路由器</strong>或<strong>三层设备</strong>才具备”广播不跨网段转发”的能力；</li>
+<li>所以，只有通过 <strong>VLAN 划分</strong>（逻辑上把端口分到不同广播域）或<strong>路由器</strong>，才能真正隔离广播域。</li>
+</ul>
+<p><strong>（3）一句话对比记忆</strong></p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>隔离冲突域？</th>
+<th>隔离广播域？</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>集线器</td>
+<td>否</td>
+<td>否</td>
+<td>物理层设备，所有端口同一冲突域、同一广播域</td>
+</tr>
+<tr>
+<td>交换机</td>
+<td><strong>是</strong></td>
+<td><strong>否</strong></td>
+<td>每端口独立缓存&#x2F;全双工，但会泛洪广播</td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>是</td>
+<td><strong>是</strong></td>
+<td>每接口独立，且不转发广播</td>
+</tr>
+<tr>
+<td>VLAN（交换机上）</td>
+<td>是</td>
+<td><strong>是</strong></td>
+<td>逻辑上把端口分到不同广播域</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>高频结论：<strong>交换机隔离冲突域，路由器隔离广播域；VLAN 在交换机内部实现广播域隔离。</strong></p>
+</blockquote>
+<h3 id="7-5-4-冲突域-广播域数量计算"><a href="#7-5-4-冲突域-广播域数量计算" class="headerlink" title="7.5.4 冲突域&#x2F;广播域数量计算"></a>7.5.4 冲突域&#x2F;广播域数量计算</h3><p>考试常给一个拓扑让我们数冲突域和广播域：</p>
+<ul>
+<li><strong>冲突域数量</strong> &#x3D; 所有”共享介质”的段数。简单记法：<strong>每个交换机端口算一个冲突域，集线器整体算一个</strong>。</li>
+<li><strong>广播域数量</strong> &#x3D; 路由器接口数量 + 每个 VLAN 算一个（未划 VLAN 时，一个交换机网络算一个广播域）。</li>
+</ul>
+<p>例如：1 台交换机，下接 2 台 PC 和 1 个集线器（集线器下再接 2 台 PC），上联 1 台路由器：</p>
+<ul>
+<li>冲突域：PC1 一个、PC2 一个、集线器整体一个、上联路由器一个 &#x3D; <strong>4 个</strong>；</li>
+<li>广播域：路由器两侧各一个 &#x3D; <strong>2 个</strong>（若中间交换机未划 VLAN）。</li>
+</ul>
+<hr>
+<h2 id="7-6-CSMA-CD-与双工模式"><a href="#7-6-CSMA-CD-与双工模式" class="headerlink" title="7.6 CSMA&#x2F;CD 与双工模式"></a>7.6 CSMA&#x2F;CD 与双工模式</h2><h3 id="7-6-1-CSMA-CD-是什么"><a href="#7-6-1-CSMA-CD-是什么" class="headerlink" title="7.6.1 CSMA&#x2F;CD 是什么"></a>7.6.1 CSMA&#x2F;CD 是什么</h3><p><strong>CSMA&#x2F;CD（Carrier Sense Multiple Access with Collision Detection，载波监听多路访问&#x2F;冲突检测）</strong> 是早期共享式以太网用来解决”多台设备争抢同一信道”的协议。它包含三个动作：</p>
+<ol>
+<li><strong>载波监听（Carrier Sense）</strong>：发送前先”听”信道是否空闲。空闲才发送；忙则等待。</li>
+<li><strong>多路访问（Multiple Access）</strong>：所有设备共享同一信道，谁都可以尝试发送。</li>
+<li><strong>冲突检测（Collision Detection）</strong>：发送过程中<strong>边发边听</strong>，一旦发现信号异常（冲突），立即停止发送，并发送一个**干扰信号（Jamming）**通知大家。</li>
+</ol>
+<p>发生冲突后的处理：</p>
+<ul>
+<li>双方都停止发送，各自等待一个<strong>随机退避时间</strong>（二进制指数退避算法），然后再尝试；</li>
+<li>随机退避是为了避免”同时停下又同时重发”再次冲突。</li>
+</ul>
+<h3 id="7-6-2-为什么最小帧长是-64-字节"><a href="#7-6-2-为什么最小帧长是-64-字节" class="headerlink" title="7.6.2 为什么最小帧长是 64 字节"></a>7.6.2 为什么最小帧长是 64 字节</h3><p>这是 CSMA&#x2F;CD 的一个经典推论，值得理解：</p>
+<ul>
+<li>发送方必须”边发边听”才能检测冲突。如果帧太短，可能在发送方发完之后冲突才传回来，发送方就”以为发送成功”了。</li>
+<li>要保证”冲突信号能在发送方发完之前传回”，帧的发送时间必须 ≥ 信号往返传播时间（2 倍单程传播时延）。</li>
+<li>在 10Mbit&#x2F;s 以太网中，规定最大网络直径为 2500 米，往返时延对应 512 比特时间，即 <strong>512 bit &#x3D; 64 字节</strong>。</li>
+<li>所以规定：<strong>最小帧长为 64 字节</strong>。小于 64 字节的帧（runt）会被丢弃。</li>
+</ul>
+<blockquote>
+<p>记忆：<strong>64 字节 &#x3D; 冲突检测窗口</strong>。这也是为什么数据字段最少 46 字节（64 - 6 - 6 - 2 - 4 &#x3D; 46）。</p>
+</blockquote>
+<h3 id="7-6-3-半双工与全双工"><a href="#7-6-3-半双工与全双工" class="headerlink" title="7.6.3 半双工与全双工"></a>7.6.3 半双工与全双工</h3><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>半双工（Half-Duplex）</th>
+<th>全双工（Full-Duplex）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>收发方式</td>
+<td>同一时刻只能收<strong>或</strong>发</td>
+<td>可以同时收发</td>
+</tr>
+<tr>
+<td>使用线对</td>
+<td>共享（10&#x2F;100M 用 1 对收发）</td>
+<td>收发各用独立线对</td>
+</tr>
+<tr>
+<td>冲突</td>
+<td>可能发生冲突，需 CSMA&#x2F;CD</td>
+<td>不会冲突，<strong>不需要 CSMA&#x2F;CD</strong></td>
+</tr>
+<tr>
+<td>带宽</td>
+<td>标称带宽被收发共享</td>
+<td>标称带宽为单向独享</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>集线器连接、强制半双工</td>
+<td>交换机与终端、交换机互联</td>
+</tr>
+<tr>
+<td>最大利用率</td>
+<td>较低</td>
+<td>高</td>
+</tr>
+</tbody></table>
+<p><strong>关键理解：</strong></p>
+<ul>
+<li><strong>全双工链路不会产生冲突</strong>，因为发送和接收走的是不同的物理通道（线对或光纤纤芯）。因此 CSMA&#x2F;CD 在全双工下被”关闭”。</li>
+<li><strong>现代交换机端口默认是全双工</strong>，只有连接到集线器、或对端被强制半双工时才工作在半双工。</li>
+</ul>
+<h3 id="7-6-4-速率-双工自协商"><a href="#7-6-4-速率-双工自协商" class="headerlink" title="7.6.4 速率&#x2F;双工自协商"></a>7.6.4 速率&#x2F;双工自协商</h3><p>以太网电口支持<strong>自协商（Auto-Negotiation）</strong>：两端通过快速链路脉冲（FLP）交换各自支持的速率和双工能力，然后协商出一个双方都支持的最高能力。</p>
+<p>协商原则：</p>
+<ol>
+<li>双方都支持自协商：取双方都支持的<strong>最高速率和全双工</strong>。</li>
+<li>一端自协商、另一端<strong>强制</strong>：自协商端会”降级”去匹配强制端的速率，但<strong>双工可能协商错误</strong>（常见：一端强制全双工，另一端自协商成半双工）。</li>
+<li>两端都强制：若速率&#x2F;双工不一致，则链路可能不通或出现严重错误。</li>
+</ol>
+<h3 id="7-6-5-双工不匹配的危害（实战重点）"><a href="#7-6-5-双工不匹配的危害（实战重点）" class="headerlink" title="7.6.5 双工不匹配的危害（实战重点）"></a>7.6.5 双工不匹配的危害（实战重点）</h3><p><strong>双工不匹配</strong>（一端全双工、一端半双工）是现网非常隐蔽的故障：</p>
+<ul>
+<li>全双工端不会检测冲突，会持续发送；</li>
+<li>半双工端会检测到冲突并重传，还会因为收到”不该收的帧”而丢弃；</li>
+<li>结果是：<strong>链路能 up，ping 小包可能通，但大流量时大量丢包、时延剧增、速率极低</strong>。</li>
+</ul>
+<p>排查方法：<code>display interface GigabitEthernet0/0/1</code> 查看 <code>Duplex</code> 字段，两端必须一致。</p>
+<blockquote>
+<p>实战建议：<strong>要么两端都自协商，要么两端都强制为相同速率和全双工，绝不能一端强制、一端自协商。</strong></p>
+</blockquote>
+<hr>
+<h2 id="7-7-交换机转发方式"><a href="#7-7-交换机转发方式" class="headerlink" title="7.7 交换机转发方式"></a>7.7 交换机转发方式</h2><p>交换机在”决定从哪个端口发出”之后，还需要决定”什么时候开始发”。常见有两种转发方式。</p>
+<h3 id="7-7-1-存储转发（Store-and-Forward）"><a href="#7-7-1-存储转发（Store-and-Forward）" class="headerlink" title="7.7.1 存储转发（Store-and-Forward）"></a>7.7.1 存储转发（Store-and-Forward）</h3><p><strong>工作方式</strong>：交换机先把整个帧<strong>完整接收并缓存</strong>，检查 FCS 是否正确，确认无误后再查表转发。</p>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>能<strong>丢弃错误帧</strong>（FCS 校验失败的帧不转发），保证网络质量；</li>
+<li>支持<strong>不同速率端口之间转发</strong>（如千兆口进、百兆口出，靠缓存做速率适配）；</li>
+<li>支持复杂的 QoS、ACL 处理。</li>
+</ul>
+<p><strong>缺点</strong>：</p>
+<ul>
+<li><strong>时延较大</strong>，与帧长成正比（要等整个帧收完）。</li>
+</ul>
+<h3 id="7-7-2-直通转发（Cut-Through）"><a href="#7-7-2-直通转发（Cut-Through）" class="headerlink" title="7.7.2 直通转发（Cut-Through）"></a>7.7.2 直通转发（Cut-Through）</h3><p><strong>工作方式</strong>：交换机只读取帧的前 <strong>6 字节（目的 MAC）</strong>，立即查表并开始转发，不等整个帧接收完。</p>
+<p><strong>优点</strong>：</p>
+<ul>
+<li><strong>时延极小</strong>，与帧长无关，适合对时延敏感的场景（如高性能计算、金融交易）。</li>
+</ul>
+<p><strong>缺点</strong>：</p>
+<ul>
+<li><strong>不检查 FCS</strong>，错误帧也会被转发出去；</li>
+<li>不支持不同速率端口间转发；</li>
+<li>无法做复杂的 QoS&#x2F;ACL。</li>
+</ul>
+<h3 id="7-7-3-无碎片转发（Fragment-Free）"><a href="#7-7-3-无碎片转发（Fragment-Free）" class="headerlink" title="7.7.3 无碎片转发（Fragment-Free）"></a>7.7.3 无碎片转发（Fragment-Free）</h3><p>一种折中方案：读取帧的前 <strong>64 字节</strong>再转发。因为以太网冲突通常发生在前 64 字节内，这样可以过滤掉大部分”残帧（runt）”，又比存储转发时延小。华为设备主要采用<strong>存储转发</strong>。</p>
+<h3 id="7-7-4-两种方式对比"><a href="#7-7-4-两种方式对比" class="headerlink" title="7.7.4 两种方式对比"></a>7.7.4 两种方式对比</h3><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>存储转发</th>
+<th>直通转发</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>转发时机</td>
+<td>收完整帧并校验后</td>
+<td>收到目的 MAC 后立即</td>
+</tr>
+<tr>
+<td>时延</td>
+<td>较大（与帧长相关）</td>
+<td>极小（与帧长无关）</td>
+</tr>
+<tr>
+<td>错误帧处理</td>
+<td>丢弃</td>
+<td>照转</td>
+</tr>
+<tr>
+<td>速率适配</td>
+<td>支持</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>典型应用</td>
+<td>通用交换机（华为默认）</td>
+<td>低时延专用场景</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>结论：<strong>华为交换机默认使用存储转发</strong>。这也是为什么华为设备能很好地保证转发质量。</p>
+</blockquote>
+<hr>
+<h2 id="7-8-常见查看命令"><a href="#7-8-常见查看命令" class="headerlink" title="7.8 常见查看命令"></a>7.8 常见查看命令</h2><h3 id="7-8-1-display-version-——-查看设备版本信息"><a href="#7-8-1-display-version-——-查看设备版本信息" class="headerlink" title="7.8.1 display version —— 查看设备版本信息"></a>7.8.1 display version —— 查看设备版本信息</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; display version</span><br></pre></td></tr></table></figure>
+
+<p>典型输出（节选）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Huawei Versatile Routing Platform Software</span><br><span class="line">VRP (R) software, Version 5.170 (S5700 V200R019C10SPC500)</span><br><span class="line">Copyright (C) 2012-2020 Huawei Technologies Co., Ltd.</span><br><span class="line">HUAWEI S5700-28C-EI Routing Switch uptime is 0 day, 3 hours, 20 minutes</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
+
+<p>要点解读：</p>
+<ul>
+<li><code>VRP (R) software, Version 5.170</code>：VRP 操作系统版本；</li>
+<li><code>S5700 V200R019...</code>：产品型号与软件版本；</li>
+<li><code>uptime</code>：设备已运行时间（判断是否刚重启过）；</li>
+<li>该命令还常被用来查看设备的 <strong>ESN（设备序列号）</strong> 和内存信息。</li>
+</ul>
+<h3 id="7-8-2-display-interface-brief-——-查看接口概要"><a href="#7-8-2-display-interface-brief-——-查看接口概要" class="headerlink" title="7.8.2 display interface brief —— 查看接口概要"></a>7.8.2 display interface brief —— 查看接口概要</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; display interface brief</span><br></pre></td></tr></table></figure>
+
+<p>典型输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">PHY: Physical</span><br><span class="line">*down: administratively down</span><br><span class="line">^down: standby</span><br><span class="line">(l): loopback</span><br><span class="line">(s): spoofing</span><br><span class="line">(b): BFD down</span><br><span class="line">(e): ETHOAM down</span><br><span class="line">(d): Dampening Suppressed</span><br><span class="line">InUti/OutUti: input utility/output utility</span><br><span class="line">Interface                   PHY   Protocol InUti OutUti   inErrors  outErrors</span><br><span class="line">GigabitEthernet0/0/1        up    up          1%     1%          0          0</span><br><span class="line">GigabitEthernet0/0/2        down  down        0%     0%          0          0</span><br><span class="line">Vlanif1                     up    up          --     --          0          0</span><br></pre></td></tr></table></figure>
+
+<p>字段解读：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PHY</td>
+<td>物理层状态（up&#x2F;down），表示网线&#x2F;光模块是否正常</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>协议层状态（up&#x2F;down），表示链路协议是否正常</td>
+</tr>
+<tr>
+<td>InUti &#x2F; OutUti</td>
+<td>入&#x2F;出方向带宽利用率</td>
+</tr>
+<tr>
+<td>inErrors &#x2F; outErrors</td>
+<td>入&#x2F;出方向错误包数量</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>排错提示：<strong>PHY up 但 Protocol down</strong> 通常是协议&#x2F;配置问题；<strong>PHY down</strong> 通常是物理层问题（网线、光模块、对端关机）。</p>
+</blockquote>
+<h3 id="7-8-3-display-mac-address-——-查看-MAC-地址表"><a href="#7-8-3-display-mac-address-——-查看-MAC-地址表" class="headerlink" title="7.8.3 display mac-address —— 查看 MAC 地址表"></a>7.8.3 display mac-address —— 查看 MAC 地址表</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; display mac-address</span><br><span class="line">&lt;Huawei&gt; display mac-address vlan 10</span><br><span class="line">&lt;Huawei&gt; display mac-address GigabitEthernet0/0/1</span><br><span class="line">&lt;Huawei&gt; display mac-address aging-time</span><br></pre></td></tr></table></figure>
+
+<p>典型输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">MAC address table of slot 0:</span><br><span class="line">-------------------------------------------------------------------------------</span><br><span class="line">MAC Address    VLAN/       PEVLAN CEVLAN Port            Type      LSP/LSR-ID</span><br><span class="line">               VSI/SI                                              MAC-Tunnel</span><br><span class="line">-------------------------------------------------------------------------------</span><br><span class="line">00e0-fc12-3456 1           -      -      GE0/0/1         dynamic   0/-</span><br><span class="line">00e0-fc78-9abc 1           -      -      GE0/0/2         dynamic   0/-</span><br><span class="line">-------------------------------------------------------------------------------</span><br><span class="line">Total matching items on slot 0 displayed = 2</span><br></pre></td></tr></table></figure>
+
+<p>字段解读：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MAC Address</td>
+<td>学习到的 MAC 地址（华为通常显示为 <code>xxxx-xxxx-xxxx</code> 格式）</td>
+</tr>
+<tr>
+<td>VLAN</td>
+<td>所属 VLAN</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>出接口（MAC 从哪个口学到的）</td>
+</tr>
+<tr>
+<td>Type</td>
+<td><code>dynamic</code>（动态学习）&#x2F; <code>static</code>（静态配置）&#x2F; <code>security</code>（安全动态）</td>
+</tr>
+<tr>
+<td>Total matching items</td>
+<td>匹配表项总数</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注意：华为 MAC 地址有两种写法：<code>00e0-fc12-3456</code>（显示格式）和 <code>00-E0-FC-12-34-56</code>（标准写法），二者等价。</p>
+</blockquote>
+<h3 id="7-8-4-其他常用命令"><a href="#7-8-4-其他常用命令" class="headerlink" title="7.8.4 其他常用命令"></a>7.8.4 其他常用命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; display mac-address aging-time          <span class="comment"># 查看老化时间，默认300秒</span></span><br><span class="line">&lt;Huawei&gt; display interface GigabitEthernet0/0/1  <span class="comment"># 查看单个接口详细状态（重点看速率/双工）</span></span><br><span class="line">&lt;Huawei&gt; display port vlan                       <span class="comment"># 查看端口 VLAN 与 PVID</span></span><br><span class="line">&lt;Huawei&gt; reset mac-address all                   <span class="comment"># 清空动态 MAC 表（用户视图）</span></span><br><span class="line">&lt;Huawei&gt; system-view                             <span class="comment"># 进入系统视图</span></span><br><span class="line">[Huawei] sysname SW1                             <span class="comment"># 修改设备名称</span></span><br></pre></td></tr></table></figure>
+
+<p><code>display interface GigabitEthernet0/0/1</code> 重点字段：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">GigabitEthernet0/0/1 current state : UP</span><br><span class="line">Line protocol current state : UP</span><br><span class="line">...</span><br><span class="line">Port Mode: COMMON COPPER</span><br><span class="line">Speed : 1000,  Loopback: NONE</span><br><span class="line">Duplex: FULL,  Negotiation: AUTO</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>current state</code>：物理状态；</li>
+<li><code>Line protocol current state</code>：协议状态；</li>
+<li><code>Speed</code> &#x2F; <code>Duplex</code> &#x2F; <code>Negotiation</code>：速率、双工、协商方式，是排查二层链路问题的关键。</li>
+</ul>
+<hr>
+<h2 id="7-9-实验案例"><a href="#7-9-实验案例" class="headerlink" title="7.9 实验案例"></a>7.9 实验案例</h2><h3 id="综合实验案例一：单交换机-MAC-地址学习与转发行为验证"><a href="#综合实验案例一：单交换机-MAC-地址学习与转发行为验证" class="headerlink" title="综合实验案例一：单交换机 MAC 地址学习与转发行为验证"></a>综合实验案例一：单交换机 MAC 地址学习与转发行为验证</h3><h4 id="①-拓扑说明"><a href="#①-拓扑说明" class="headerlink" title="① 拓扑说明"></a>① 拓扑说明</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">  +----------------------+</span><br><span class="line">  |        SW1           |</span><br><span class="line">  |   (S5700 交换机)      |</span><br><span class="line">  +----------------------+</span><br><span class="line">   |        |         |</span><br><span class="line">GE0/0/1  GE0/0/2  GE0/0/3</span><br><span class="line">   |        |         |</span><br><span class="line"> +----+   +----+    +----+</span><br><span class="line"> |PC1 |   |PC2 |    |PC3 |</span><br><span class="line"> +----+   +----+    +----+</span><br></pre></td></tr></table></figure>
+
+<p>接口与 IP 规划：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>MAC 地址（示例）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC1</td>
+<td>Ethernet0&#x2F;0&#x2F;1</td>
+<td>192.168.1.1&#x2F;24</td>
+<td>54-89-98-00-00-01</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>Ethernet0&#x2F;0&#x2F;1</td>
+<td>192.168.1.2&#x2F;24</td>
+<td>54-89-98-00-00-02</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>Ethernet0&#x2F;0&#x2F;1</td>
+<td>192.168.1.3&#x2F;24</td>
+<td>54-89-98-00-00-03</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>接 PC1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>接 PC2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>接 PC3</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>说明：本实验不配置 VLAN，所有端口默认属于 VLAN 1。</p>
+<h4 id="②-配置思路"><a href="#②-配置思路" class="headerlink" title="② 配置思路"></a>② 配置思路</h4><ol>
+<li>先在 PC 上配置 IP 地址；</li>
+<li>交换机上无需特殊配置，仅修改设备名并查看初始 MAC 表（应为空）；</li>
+<li>从 PC1 ping PC2，观察 ARP 触发流量后 MAC 表的学习结果；</li>
+<li>从 PC1 ping PC3，观察 MAC 表的增量；</li>
+<li>分析”为什么 PC3 在没有通信前不在表中”。</li>
+</ol>
+<h4 id="③-逐台设备完整配置"><a href="#③-逐台设备完整配置" class="headerlink" title="③ 逐台设备完整配置"></a>③ 逐台设备完整配置</h4><p><strong>SW1 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line">[SW1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看初始 MAC 地址表（此时应为空）</span></span><br><span class="line">&lt;SW1&gt; display mac-address</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 &#x2F; PC2 &#x2F; PC3 配置（在 eNSP 中通过图形界面或命令行设置）：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">PC1：IP 192.168.1.1  掩码 255.255.255.0</span><br><span class="line">PC2：IP 192.168.1.2  掩码 255.255.255.0</span><br><span class="line">PC3：IP 192.168.1.3  掩码 255.255.255.0</span><br></pre></td></tr></table></figure>
+
+<h4 id="④-验证命令及预期输出"><a href="#④-验证命令及预期输出" class="headerlink" title="④ 验证命令及预期输出"></a>④ 验证命令及预期输出</h4><p><strong>（1）PC1 ping PC2：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">PC1&gt; ping 192.168.1.2</span><br><span class="line">Ping 192.168.1.2: 32 data bytes, Press Ctrl_C to break</span><br><span class="line">From 192.168.1.2: bytes=32 seq=1 ttl=128 time=xxx ms</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
+
+<p><strong>（2）查看 MAC 地址表：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display mac-address</span><br></pre></td></tr></table></figure>
+
+<p>预期输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">MAC address table of slot 0:</span><br><span class="line">-------------------------------------------------------------------------------</span><br><span class="line">MAC Address    VLAN/       PEVLAN CEVLAN Port            Type      LSP/LSR-ID</span><br><span class="line">               VSI/SI                                              MAC-Tunnel</span><br><span class="line">-------------------------------------------------------------------------------</span><br><span class="line">5489-9800-0001 1           -      -      GE0/0/1         dynamic   0/-</span><br><span class="line">5489-9800-0002 1           -      -      GE0/0/2         dynamic   0/-</span><br><span class="line">-------------------------------------------------------------------------------</span><br><span class="line">Total matching items on slot 0 displayed = 2</span><br></pre></td></tr></table></figure>
+
+<p><strong>（3）PC1 ping PC3 后再次查看：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display mac-address</span><br></pre></td></tr></table></figure>
+
+<p>预期新增：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">5489-9800-0003 1           -      -      GE0/0/3         dynamic   0/-</span><br></pre></td></tr></table></figure>
+
+<p><strong>（4）查看老化时间：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display mac-address aging-time</span><br></pre></td></tr></table></figure>
+
+<p>预期输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Aging time: 300 seconds</span><br></pre></td></tr></table></figure>
+
+<h4 id="⑤-排错思路"><a href="#⑤-排错思路" class="headerlink" title="⑤ 排错思路"></a>⑤ 排错思路</h4><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MAC 表一直为空</td>
+<td>PC 未发流量 &#x2F; 接口 down</td>
+<td><code>display interface brief</code> 查看接口状态；在 PC 上 ping 一次</td>
+</tr>
+<tr>
+<td>只学到一边的 MAC</td>
+<td>单向流量（如只有请求没有响应）</td>
+<td>检查 PC 防火墙、ARP 是否正常</td>
+</tr>
+<tr>
+<td>MAC 表项端口不对</td>
+<td>MAC 表老化&#x2F;设备移动</td>
+<td><code>reset mac-address all</code> 后重新触发流量</td>
+</tr>
+<tr>
+<td>表项很快消失</td>
+<td>老化时间被改小</td>
+<td><code>display mac-address aging-time</code> 检查</td>
+</tr>
+<tr>
+<td>ping 不通</td>
+<td>IP 不在同网段 &#x2F; PC 配置错误</td>
+<td>检查 PC 的 IP、掩码；同网段无需网关</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>实验结论：交换机<strong>只有收到以某 MAC 为源的帧才会学习</strong>；目的 MAC 未知时泛洪，已知时精确转发。</p>
+</blockquote>
+<hr>
+<h3 id="综合实验案例二：双交换机-集线器场景下的冲突域与广播域分析"><a href="#综合实验案例二：双交换机-集线器场景下的冲突域与广播域分析" class="headerlink" title="综合实验案例二：双交换机 + 集线器场景下的冲突域与广播域分析"></a>综合实验案例二：双交换机 + 集线器场景下的冲突域与广播域分析</h3><h4 id="①-拓扑说明-1"><a href="#①-拓扑说明-1" class="headerlink" title="① 拓扑说明"></a>① 拓扑说明</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">    +--------+                          +--------+</span><br><span class="line">    |  SW1   |------- GE0/0/1 --- GE0/0/2 ----|  SW2   |</span><br><span class="line">    +--------+                          +--------+</span><br><span class="line">     |      |                                 |</span><br><span class="line">  GE0/0/2  GE0/0/3                         GE0/0/3</span><br><span class="line">     |      |                                 |</span><br><span class="line">  +-----+  +-----+                         +-----+</span><br><span class="line">  | Hub |  | PC2 |                         | PC3 |</span><br><span class="line">  +-----+  +-----+                         +-----+</span><br><span class="line">   |   |</span><br><span class="line">+----+ +----+</span><br><span class="line">|PC1 | |PC4 |</span><br><span class="line">+----+ +----+</span><br></pre></td></tr></table></figure>
+
+<p>接口与 IP 规划：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>连接对象</th>
+<th>IP 地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>SW2 GE0&#x2F;0&#x2F;2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>Hub</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>SW1 GE0&#x2F;0&#x2F;1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>任意端口</td>
+<td>PC1、PC4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>—</td>
+<td>Hub</td>
+<td>192.168.1.1&#x2F;24</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>—</td>
+<td>Hub</td>
+<td>192.168.1.4&#x2F;24</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>—</td>
+<td>SW1</td>
+<td>192.168.1.2&#x2F;24</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>—</td>
+<td>SW2</td>
+<td>192.168.1.3&#x2F;24</td>
+</tr>
+</tbody></table>
+<h4 id="②-配置思路-1"><a href="#②-配置思路-1" class="headerlink" title="② 配置思路"></a>② 配置思路</h4><ol>
+<li>两台交换机只做基础配置（sysname、描述），不划 VLAN，让所有端口处于 VLAN 1；</li>
+<li>全网络属于<strong>同一个广播域</strong>（因为都是二层设备，且未划 VLAN）；</li>
+<li>冲突域数量：SW1 的 3 个端口各一个（其中接 Hub 的口与 Hub 下所有 PC 共享一个冲突域）、SW2 的 2 个端口各一个；</li>
+<li>通过 ping 广播地址或大量流量，观察泛洪行为；</li>
+<li>分析集线器端口下 PC1、PC4 处于同一冲突域。</li>
+</ol>
+<h4 id="③-逐台设备完整配置-1"><a href="#③-逐台设备完整配置-1" class="headerlink" title="③ 逐台设备完整配置"></a>③ 逐台设备完整配置</h4><p><strong>SW1 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line">[SW1] interface GigabitEthernet0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] description To_SW2</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW1] interface GigabitEthernet0/0/2</span><br><span class="line">[SW1-GigabitEthernet0/0/2] description To_Hub</span><br><span class="line">[SW1-GigabitEthernet0/0/2] quit</span><br><span class="line">[SW1] interface GigabitEthernet0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] description To_PC2</span><br><span class="line">[SW1-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>SW2 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW2</span><br><span class="line">[SW2] interface GigabitEthernet0/0/2</span><br><span class="line">[SW2-GigabitEthernet0/0/2] description To_SW1</span><br><span class="line">[SW2-GigabitEthernet0/0/2] quit</span><br><span class="line">[SW2] interface GigabitEthernet0/0/3</span><br><span class="line">[SW2-GigabitEthernet0/0/3] description To_PC3</span><br><span class="line">[SW2-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 配置：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">PC1：192.168.1.1/24</span><br><span class="line">PC2：192.168.1.2/24</span><br><span class="line">PC3：192.168.1.3/24</span><br><span class="line">PC4：192.168.1.4/24</span><br></pre></td></tr></table></figure>
+
+<h4 id="④-验证命令及预期输出-1"><a href="#④-验证命令及预期输出-1" class="headerlink" title="④ 验证命令及预期输出"></a>④ 验证命令及预期输出</h4><p><strong>（1）PC1 ping PC3（跨交换机）：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PC1&gt; ping 192.168.1.3</span><br></pre></td></tr></table></figure>
+
+<p>能通，说明两台交换机二层直通、同广播域。</p>
+<p><strong>（2）在 SW1 上查看 MAC 表：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display mac-address</span><br></pre></td></tr></table></figure>
+
+<p>预期：能学到 PC1、PC4（都从 GE0&#x2F;0&#x2F;2 学入，因为经过 Hub）、PC2（GE0&#x2F;0&#x2F;3）、PC3（GE0&#x2F;0&#x2F;1）。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">MAC Address    VLAN  Port       Type</span><br><span class="line">5489-9800-0001 1     GE0/0/2    dynamic</span><br><span class="line">5489-9800-0004 1     GE0/0/2    dynamic</span><br><span class="line">5489-9800-0002 1     GE0/0/3    dynamic</span><br><span class="line">5489-9800-0003 1     GE0/0/1    dynamic</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>观察：PC1 和 PC4 的 MAC 都从 <strong>GE0&#x2F;0&#x2F;2</strong> 学到，因为 Hub 是物理层设备，交换机看到的”入口”就是接 Hub 的那个口。</p>
+</blockquote>
+<p><strong>（3）验证广播域：</strong> 在 PC1 上发送广播 ping：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PC1&gt; ping -b 192.168.1.255</span><br></pre></td></tr></table></figure>
+
+<p>预期：PC2、PC3、PC4 都能收到广播（同一广播域）。</p>
+<p><strong>（4）查看接口状态：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display interface brief</span><br><span class="line">&lt;SW2&gt; display interface brief</span><br></pre></td></tr></table></figure>
+
+<h4 id="⑤-排错思路-1"><a href="#⑤-排错思路-1" class="headerlink" title="⑤ 排错思路"></a>⑤ 排错思路</h4><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>跨交换机 ping 不通</td>
+<td>互联口 down &#x2F; 网线问题</td>
+<td><code>display interface brief</code> 查看 PHY</td>
+</tr>
+<tr>
+<td>PC1、PC4 无法同时通信</td>
+<td>Hub 半双工冲突</td>
+<td>集线器本身共享冲突域，属正常现象</td>
+</tr>
+<tr>
+<td>MAC 表出现大量表项漂移</td>
+<td>可能存在环路</td>
+<td>检查是否有冗余链路，是否会引发广播风暴</td>
+</tr>
+<tr>
+<td>广播发送后网络变慢</td>
+<td>广播域过大</td>
+<td>后续用 VLAN 隔离（第 8 章）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>实验结论：<strong>交换机每个端口隔离冲突域；但两台交换机 + Hub 组成的网络仍是一个广播域</strong>。要隔离广播域，必须使用 VLAN 或路由器。</p>
+</blockquote>
+<hr>
+<h2 id="7-10-本章小结"><a href="#7-10-本章小结" class="headerlink" title="7.10 本章小结"></a>7.10 本章小结</h2><p>本章围绕”以太网如何在局域网中传递数据”展开，核心内容可归纳为以下几句话：</p>
+<ol>
+<li><strong>以太网标准</strong>：IEEE 802.3 系列，速率从 10M 发展到 10G&#x2F;100G；代号中 <code>T</code> 表示双绞线，<code>S/L</code> 表示短&#x2F;长波光纤。</li>
+<li><strong>帧格式</strong>：前导码（同步）+ 目的 MAC + 源 MAC + 类型&#x2F;长度 + 数据（46<del>1500）+ FCS（校验）；帧长 64</del>1518 字节（不含前导码）。</li>
+<li><strong>MAC 地址</strong>：48 位，前 24 位 OUI；最低位 I&#x2F;G 判断单播（0）&#x2F;组播广播（1）；广播地址全 F。</li>
+<li><strong>交换机原理</strong>：<strong>学源 MAC、查目的 MAC、查不到就泛洪、超时则老化</strong>（默认 300 秒）；三种泛洪场景：未知单播、广播、组播。</li>
+<li><strong>冲突域 vs 广播域</strong>：交换机每端口隔离冲突域（独立缓存 + 全双工），但泛洪广播帧，因此<strong>不隔离广播域</strong>；路由器&#x2F;VLAN 才隔离广播域。</li>
+<li><strong>CSMA&#x2F;CD</strong>：共享介质下的冲突解决机制；最小帧长 64 字节源于冲突检测窗口；全双工下不需要 CSMA&#x2F;CD。</li>
+<li><strong>双工</strong>：半双工共享收发、可能冲突；全双工同时收发、无冲突；双工不匹配会导致”能通但大量丢包”。</li>
+<li><strong>转发方式</strong>：存储转发（校验后转发、可速率适配、华为默认）与直通转发（低时延、不检错）。</li>
+</ol>
+<hr>
+<h2 id="7-11-考点提示与常见问题"><a href="#7-11-考点提示与常见问题" class="headerlink" title="7.11 考点提示与常见问题"></a>7.11 考点提示与常见问题</h2><h3 id="7-11-1-高频考点清单"><a href="#7-11-1-高频考点清单" class="headerlink" title="7.11.1 高频考点清单"></a>7.11.1 高频考点清单</h3><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>关键结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>以太网帧格式</td>
+<td>前导码 8B、目的&#x2F;源 MAC 各 6B、类型 2B、数据 46~1500B、FCS 4B</td>
+</tr>
+<tr>
+<td>最小&#x2F;最大帧长</td>
+<td>64 &#x2F; 1518 字节（不含前导码）</td>
+</tr>
+<tr>
+<td>MAC 地址长度</td>
+<td>48 bit，前 24 位 OUI</td>
+</tr>
+<tr>
+<td>单播&#x2F;组播判断</td>
+<td>第一字节最低位：0 单播，1 组播&#x2F;广播</td>
+</tr>
+<tr>
+<td>广播地址</td>
+<td>FF-FF-FF-FF-FF-FF</td>
+</tr>
+<tr>
+<td>交换机学习依据</td>
+<td><strong>源 MAC + 入端口</strong></td>
+</tr>
+<tr>
+<td>交换机转发依据</td>
+<td><strong>目的 MAC</strong></td>
+</tr>
+<tr>
+<td>泛洪条件</td>
+<td>未知单播、广播、组播</td>
+</tr>
+<tr>
+<td>MAC 老化默认时间</td>
+<td><strong>300 秒</strong></td>
+</tr>
+<tr>
+<td>冲突域隔离</td>
+<td>交换机可以（每端口一个）</td>
+</tr>
+<tr>
+<td>广播域隔离</td>
+<td>交换机<strong>不可以</strong>；路由器&#x2F;VLAN 可以</td>
+</tr>
+<tr>
+<td>CSMA&#x2F;CD</td>
+<td>仅半双工&#x2F;共享介质需要</td>
+</tr>
+<tr>
+<td>最小帧长原因</td>
+<td>保证冲突检测（512 bit 时间）</td>
+</tr>
+<tr>
+<td>存储转发</td>
+<td>校验 FCS、支持速率适配、时延大</td>
+</tr>
+<tr>
+<td>直通转发</td>
+<td>读目的 MAC 即转发、不检错、时延小</td>
+</tr>
+</tbody></table>
+<h3 id="7-11-2-常见问题解答"><a href="#7-11-2-常见问题解答" class="headerlink" title="7.11.2 常见问题解答"></a>7.11.2 常见问题解答</h3><p><strong>Q1：交换机收到一个帧，先学习还是先转发？</strong></p>
+<p>A：先<strong>学习源 MAC</strong>（记录入端口），再查<strong>目的 MAC</strong> 决定转发&#x2F;泛洪。顺序不能反，否则同一帧内可能因表项未建立而误泛洪。</p>
+<p><strong>Q2：为什么 ping 不通时，交换机 MAC 表可能是空的？</strong></p>
+<p>A：MAC 表靠”收到帧的源 MAC”学习。如果 PC 从未发过任何帧（如未配置 IP、未触发 ARP），交换机自然学不到。只要 PC 发出 ARP 请求或 ping，交换机就会学习。</p>
+<p><strong>Q3：交换机端口学到了 MAC，但过一会儿又没了，为什么？</strong></p>
+<p>A：动态 MAC 表项有老化时间（默认 300 秒）。若该 MAC 在老化时间内没有再作为源 MAC 发送帧，表项会被删除。属正常机制。</p>
+<p><strong>Q4：同一个 MAC 出现在两个不同端口，可能吗？</strong></p>
+<p>A：可能，通常意味着存在<strong>二层环路</strong>或<strong>MAC 地址冲突&#x2F;欺骗</strong>。环路会导致 MAC 表频繁震荡（flapping），是严重故障，需要 STP（第 9 章）解决。</p>
+<p><strong>Q5：集线器和交换机都能连接多台 PC，为什么现在都用交换机？</strong></p>
+<p>A：集线器所有端口共享一个冲突域、共享带宽、只能半双工；交换机每端口独立冲突域、独享带宽、支持全双工，还能基于 MAC 表智能转发，性能和安全性都更好。</p>
+<p><strong>Q6：为什么说”交换机不隔离广播域”？</strong></p>
+<p>A：因为交换机的职责之一就是把广播帧泛洪到本 VLAN 内所有其他端口。它没有”阻止广播”的机制。要隔离广播域，必须借助 VLAN（逻辑隔离）或路由器（三层隔离）。</p>
+<p><strong>Q7：全双工下还需要 CSMA&#x2F;CD 吗？</strong></p>
+<p>A：不需要。全双工收发使用独立通道，物理上不可能发生冲突，因此 CSMA&#x2F;CD 被禁用。只有在半双工共享介质场景才需要 CSMA&#x2F;CD。</p>
+<p><strong>Q8：<code>display interface brief</code> 中 PHY up、Protocol down 说明什么？</strong></p>
+<p>A：物理链路已连通（网线&#x2F;光模块正常），但链路层协议未 up。常见于协议协商问题、PPP 认证失败、或对端配置不匹配。二层以太网口一般 PHY 和 Protocol 会同时 up。</p>
+<p><strong>Q9：MAC 地址表项类型 <code>dynamic</code> 和 <code>static</code> 有什么区别？</strong></p>
+<p>A：<code>dynamic</code> 是交换机自动学习、会老化的表项；<code>static</code> 是管理员手工绑定、不会老化的表项，常用于安全场景（防止 MAC 漂移）。</p>
+<p><strong>Q10：为什么交换机每个端口能独享带宽？</strong></p>
+<p>A：因为交换机采用<strong>存储转发 + 独立缓存 + 全双工</strong>，每个端口有独立的收发通道和缓冲区，可以并行处理多个端口的流量，不像集线器那样所有端口共享一条总线。</p>
+<hr>
+<blockquote>
+<p>下一章预告：本章我们知道了”交换机不隔离广播域”，那么如何在交换机上把一个广播域切成多个？答案就是 <strong>VLAN</strong>。第 8 章将详细讲解 VLAN 的原理、802.1Q 标签、Access&#x2F;Trunk&#x2F;Hybrid 端口以及完整配置。</p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/">https://github.com/Wrysmile2/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/">以太网交换基础</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第六章-OSPF基础</div></div><div class="info-2"><div class="info-item-1">第6章 OSPF基础本章学习目标 理解 OSPF 为什么被称为”链路状态路由协议”，说清它与距离矢量协议的本质区别。 掌握 OSPF 的 Router ID 选取规则，能正确规划并配置 Router ID。 理解骨干区域 Area 0、ABR、ASBR 的作用，知道为什么要划分区域。 记住 OSPF 五种报文（Hello、DD、LSR、LSU、LSAck）的类型号与作用。 掌握 Hello 报文中的关键参数，理解邻居建立失败的常见原因。 能完整描述邻居状态机七个状态，并判断”卡在某个状态”对应的故障类型。 掌握 DR&#x2F;BDR 的选举规则、组播地址，以及 DRother 之间为什么停留在 2-Way。 认识 Type1&#x2F;2&#x2F;3&#x2F;5 等常见 LSA，理解 LSDB 与路由表的关系。 掌握 OSPF Cost 的计算与修改方法，能完成单区域 OSPF 的配置、认证、被动接口设置。 熟练使用 display ospf peer brief、display ospf lsdb、display ospf routing 验证与排错。   6.1 OSP...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">16</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">16</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC7%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80"><span class="toc-number">1.</span> <span class="toc-text">第7章 以太网交换基础</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-1-%E4%BB%A5%E5%A4%AA%E7%BD%91%E7%9A%84%E5%8F%91%E5%B1%95%E4%B8%8E%E5%B8%B8%E8%A7%81%E6%A0%87%E5%87%86"><span class="toc-number">1.2.</span> <span class="toc-text">7.1 以太网的发展与常见标准</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-1-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5"><span class="toc-number">1.2.1.</span> <span class="toc-text">7.1.1 以太网从哪里来</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-2-%E4%BB%A5%E5%A4%AA%E7%BD%91%E9%80%9F%E7%8E%87%E7%9A%84%E6%BC%94%E8%BF%9B"><span class="toc-number">1.2.2.</span> <span class="toc-text">7.1.2 以太网速率的演进</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-3-%E6%A0%87%E5%87%86%E4%BB%A3%E5%8F%B7%E7%9A%84%E5%91%BD%E5%90%8D%E8%A7%84%E5%88%99"><span class="toc-number">1.2.3.</span> <span class="toc-text">7.1.3 标准代号的命名规则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-4-%E5%8F%8C%E7%BB%9E%E7%BA%BF%E3%80%81%E5%85%89%E7%BA%A4%E4%B8%8E%E6%8E%A5%E5%8F%A3"><span class="toc-number">1.2.4.</span> <span class="toc-text">7.1.4 双绞线、光纤与接口</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-2-%E4%BB%A5%E5%A4%AA%E7%BD%91%E5%B8%A7%E6%A0%BC%E5%BC%8F"><span class="toc-number">1.3.</span> <span class="toc-text">7.2 以太网帧格式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E2%80%9D%E5%B8%A7%E2%80%9D"><span class="toc-number">1.3.1.</span> <span class="toc-text">7.2.1 为什么需要”帧”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-2-Ethernet-II-%E5%B8%A7%E7%9A%84%E5%AE%8C%E6%95%B4%E7%BB%93%E6%9E%84"><span class="toc-number">1.3.2.</span> <span class="toc-text">7.2.2 Ethernet II 帧的完整结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-3-%E9%80%90%E5%AD%97%E6%AE%B5%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3"><span class="toc-number">1.3.3.</span> <span class="toc-text">7.2.3 逐字段深入理解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%881%EF%BC%89%E5%89%8D%E5%AF%BC%E7%A0%81%EF%BC%9A%E8%AE%A9%E6%8E%A5%E6%94%B6%E6%96%B9%E2%80%9D%E5%AF%B9%E4%B8%8A%E8%8A%82%E6%8B%8D%E2%80%9D"><span class="toc-number">1.3.3.1.</span> <span class="toc-text">（1）前导码：让接收方”对上节拍”</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%882%EF%BC%89%E7%9B%AE%E7%9A%84-MAC-%E4%B8%8E%E6%BA%90-MAC%EF%BC%9A%E5%B8%A7%E7%9A%84%E2%80%9D%E6%94%B6%E4%BB%B6%E4%BA%BA%E2%80%9D%E5%92%8C%E2%80%9D%E5%8F%91%E4%BB%B6%E4%BA%BA%E2%80%9D"><span class="toc-number">1.3.3.2.</span> <span class="toc-text">（2）目的 MAC 与源 MAC：帧的”收件人”和”发件人”</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%883%EF%BC%89%E7%B1%BB%E5%9E%8B-%E9%95%BF%E5%BA%A6%E5%AD%97%E6%AE%B5%EF%BC%9A%E5%91%8A%E8%AF%89%E4%B8%8A%E5%B1%82%E2%80%9D%E9%87%8C%E9%9D%A2%E8%A3%85%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%E2%80%9D"><span class="toc-number">1.3.3.3.</span> <span class="toc-text">（3）类型&#x2F;长度字段：告诉上层”里面装的是什么”</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%884%EF%BC%89%E6%95%B0%E6%8D%AE%E5%AD%97%E6%AE%B5%E4%B8%8E%E5%A1%AB%E5%85%85"><span class="toc-number">1.3.3.4.</span> <span class="toc-text">（4）数据字段与填充</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%885%EF%BC%89FCS%EF%BC%9A%E5%B8%A7%E7%9A%84%E2%80%9D%E4%BD%93%E6%A3%80%E6%8A%A5%E5%91%8A%E2%80%9D"><span class="toc-number">1.3.3.5.</span> <span class="toc-text">（5）FCS：帧的”体检报告”</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-4-%E5%B8%A7%E9%95%BF%E9%99%90%E5%88%B6"><span class="toc-number">1.3.4.</span> <span class="toc-text">7.2.4 帧长限制</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-3-MAC-%E5%9C%B0%E5%9D%80%E7%BB%93%E6%9E%84%E4%B8%8E%E5%88%86%E7%B1%BB"><span class="toc-number">1.4.</span> <span class="toc-text">7.3 MAC 地址结构与分类</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-1-MAC-%E5%9C%B0%E5%9D%80%E7%9A%84%E7%BB%84%E6%88%90"><span class="toc-number">1.4.1.</span> <span class="toc-text">7.3.1 MAC 地址的组成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-2-MAC-%E5%9C%B0%E5%9D%80%E4%B8%AD%E7%9A%84%E4%B8%A4%E4%B8%AA%E7%89%B9%E6%AE%8A%E6%AF%94%E7%89%B9"><span class="toc-number">1.4.2.</span> <span class="toc-text">7.3.2 MAC 地址中的两个特殊比特</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-3-%E5%8D%95%E6%92%AD%E3%80%81%E7%BB%84%E6%92%AD%E3%80%81%E5%B9%BF%E6%92%AD%E5%9C%B0%E5%9D%80"><span class="toc-number">1.4.3.</span> <span class="toc-text">7.3.3 单播、组播、广播地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-4-%E5%B8%B8%E8%A7%81%E7%89%B9%E6%AE%8A-MAC-%E5%9C%B0%E5%9D%80"><span class="toc-number">1.4.4.</span> <span class="toc-text">7.3.4 常见特殊 MAC 地址</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-4-%E4%BA%A4%E6%8D%A2%E6%9C%BA%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="toc-number">1.5.</span> <span class="toc-text">7.4 交换机的工作原理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-1-%E4%BA%A4%E6%8D%A2%E6%9C%BA%E4%B8%8E%E9%9B%86%E7%BA%BF%E5%99%A8%E7%9A%84%E6%9C%AC%E8%B4%A8%E5%8C%BA%E5%88%AB"><span class="toc-number">1.5.1.</span> <span class="toc-text">7.4.1 交换机与集线器的本质区别</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-2-MAC-%E5%9C%B0%E5%9D%80%E8%A1%A8%EF%BC%9A%E4%BA%A4%E6%8D%A2%E6%9C%BA%E7%9A%84%E2%80%9D%E9%80%9A%E8%AE%AF%E5%BD%95%E2%80%9D"><span class="toc-number">1.5.2.</span> <span class="toc-text">7.4.2 MAC 地址表：交换机的”通讯录”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-3-%E5%AD%A6%E4%B9%A0%EF%BC%9A%E9%9D%A0%E2%80%9D%E6%BA%90-MAC%E2%80%9D%E5%BB%BA%E7%AB%8B%E8%A1%A8%E9%A1%B9"><span class="toc-number">1.5.3.</span> <span class="toc-text">7.4.3 学习：靠”源 MAC”建立表项</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-4-%E8%BD%AC%E5%8F%91%EF%BC%9A%E9%9D%A0%E2%80%9D%E7%9B%AE%E7%9A%84-MAC%E2%80%9D%E6%9F%A5%E8%A1%A8"><span class="toc-number">1.5.4.</span> <span class="toc-text">7.4.4 转发：靠”目的 MAC”查表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-5-%E6%B3%9B%E6%B4%AA%EF%BC%9A%E5%90%91%E2%80%9D%E9%99%A4%E5%85%A5%E7%AB%AF%E5%8F%A3%E5%A4%96%E7%9A%84%E6%89%80%E6%9C%89%E7%AB%AF%E5%8F%A3%E2%80%9D%E5%A4%8D%E5%88%B6"><span class="toc-number">1.5.5.</span> <span class="toc-text">7.4.5 泛洪：向”除入端口外的所有端口”复制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-6-%E8%80%81%E5%8C%96%EF%BC%9A%E8%AE%A9%E8%A1%A8%E9%A1%B9%E2%80%9D%E8%87%AA%E5%8A%A8%E8%BF%87%E6%9C%9F%E2%80%9D"><span class="toc-number">1.5.6.</span> <span class="toc-text">7.4.6 老化：让表项”自动过期”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-7-%E5%AE%8C%E6%95%B4%E8%BD%AC%E5%8F%91%E6%B5%81%E7%A8%8B%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.5.7.</span> <span class="toc-text">7.4.7 完整转发流程示例</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-5-%E5%86%B2%E7%AA%81%E5%9F%9F%E4%B8%8E%E5%B9%BF%E6%92%AD%E5%9F%9F"><span class="toc-number">1.6.</span> <span class="toc-text">7.5 冲突域与广播域</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-5-1-%E5%86%B2%E7%AA%81%E5%9F%9F%EF%BC%88Collision-Domain%EF%BC%89"><span class="toc-number">1.6.1.</span> <span class="toc-text">7.5.1 冲突域（Collision Domain）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-5-2-%E5%B9%BF%E6%92%AD%E5%9F%9F%EF%BC%88Broadcast-Domain%EF%BC%89"><span class="toc-number">1.6.2.</span> <span class="toc-text">7.5.2 广播域（Broadcast Domain）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-5-3-%E4%BA%A4%E6%8D%A2%E6%9C%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9A%94%E7%A6%BB%E5%86%B2%E7%AA%81%E5%9F%9F%E5%8D%B4%E4%B8%8D%E9%9A%94%E7%A6%BB%E5%B9%BF%E6%92%AD%E5%9F%9F"><span class="toc-number">1.6.3.</span> <span class="toc-text">7.5.3 交换机为什么隔离冲突域却不隔离广播域</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-5-4-%E5%86%B2%E7%AA%81%E5%9F%9F-%E5%B9%BF%E6%92%AD%E5%9F%9F%E6%95%B0%E9%87%8F%E8%AE%A1%E7%AE%97"><span class="toc-number">1.6.4.</span> <span class="toc-text">7.5.4 冲突域&#x2F;广播域数量计算</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-6-CSMA-CD-%E4%B8%8E%E5%8F%8C%E5%B7%A5%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.7.</span> <span class="toc-text">7.6 CSMA&#x2F;CD 与双工模式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-6-1-CSMA-CD-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.7.1.</span> <span class="toc-text">7.6.1 CSMA&#x2F;CD 是什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-6-2-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%80%E5%B0%8F%E5%B8%A7%E9%95%BF%E6%98%AF-64-%E5%AD%97%E8%8A%82"><span class="toc-number">1.7.2.</span> <span class="toc-text">7.6.2 为什么最小帧长是 64 字节</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-6-3-%E5%8D%8A%E5%8F%8C%E5%B7%A5%E4%B8%8E%E5%85%A8%E5%8F%8C%E5%B7%A5"><span class="toc-number">1.7.3.</span> <span class="toc-text">7.6.3 半双工与全双工</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-6-4-%E9%80%9F%E7%8E%87-%E5%8F%8C%E5%B7%A5%E8%87%AA%E5%8D%8F%E5%95%86"><span class="toc-number">1.7.4.</span> <span class="toc-text">7.6.4 速率&#x2F;双工自协商</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-6-5-%E5%8F%8C%E5%B7%A5%E4%B8%8D%E5%8C%B9%E9%85%8D%E7%9A%84%E5%8D%B1%E5%AE%B3%EF%BC%88%E5%AE%9E%E6%88%98%E9%87%8D%E7%82%B9%EF%BC%89"><span class="toc-number">1.7.5.</span> <span class="toc-text">7.6.5 双工不匹配的危害（实战重点）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-7-%E4%BA%A4%E6%8D%A2%E6%9C%BA%E8%BD%AC%E5%8F%91%E6%96%B9%E5%BC%8F"><span class="toc-number">1.8.</span> <span class="toc-text">7.7 交换机转发方式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-7-1-%E5%AD%98%E5%82%A8%E8%BD%AC%E5%8F%91%EF%BC%88Store-and-Forward%EF%BC%89"><span class="toc-number">1.8.1.</span> <span class="toc-text">7.7.1 存储转发（Store-and-Forward）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-7-2-%E7%9B%B4%E9%80%9A%E8%BD%AC%E5%8F%91%EF%BC%88Cut-Through%EF%BC%89"><span class="toc-number">1.8.2.</span> <span class="toc-text">7.7.2 直通转发（Cut-Through）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-7-3-%E6%97%A0%E7%A2%8E%E7%89%87%E8%BD%AC%E5%8F%91%EF%BC%88Fragment-Free%EF%BC%89"><span class="toc-number">1.8.3.</span> <span class="toc-text">7.7.3 无碎片转发（Fragment-Free）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-7-4-%E4%B8%A4%E7%A7%8D%E6%96%B9%E5%BC%8F%E5%AF%B9%E6%AF%94"><span class="toc-number">1.8.4.</span> <span class="toc-text">7.7.4 两种方式对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-8-%E5%B8%B8%E8%A7%81%E6%9F%A5%E7%9C%8B%E5%91%BD%E4%BB%A4"><span class="toc-number">1.9.</span> <span class="toc-text">7.8 常见查看命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-8-1-display-version-%E2%80%94%E2%80%94-%E6%9F%A5%E7%9C%8B%E8%AE%BE%E5%A4%87%E7%89%88%E6%9C%AC%E4%BF%A1%E6%81%AF"><span class="toc-number">1.9.1.</span> <span class="toc-text">7.8.1 display version —— 查看设备版本信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-8-2-display-interface-brief-%E2%80%94%E2%80%94-%E6%9F%A5%E7%9C%8B%E6%8E%A5%E5%8F%A3%E6%A6%82%E8%A6%81"><span class="toc-number">1.9.2.</span> <span class="toc-text">7.8.2 display interface brief —— 查看接口概要</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-8-3-display-mac-address-%E2%80%94%E2%80%94-%E6%9F%A5%E7%9C%8B-MAC-%E5%9C%B0%E5%9D%80%E8%A1%A8"><span class="toc-number">1.9.3.</span> <span class="toc-text">7.8.3 display mac-address —— 查看 MAC 地址表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-8-4-%E5%85%B6%E4%BB%96%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="toc-number">1.9.4.</span> <span class="toc-text">7.8.4 其他常用命令</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-9-%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B"><span class="toc-number">1.10.</span> <span class="toc-text">7.9 实验案例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%B8%80%EF%BC%9A%E5%8D%95%E4%BA%A4%E6%8D%A2%E6%9C%BA-MAC-%E5%9C%B0%E5%9D%80%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BD%AC%E5%8F%91%E8%A1%8C%E4%B8%BA%E9%AA%8C%E8%AF%81"><span class="toc-number">1.10.1.</span> <span class="toc-text">综合实验案例一：单交换机 MAC 地址学习与转发行为验证</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A0-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.10.1.1.</span> <span class="toc-text">① 拓扑说明</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A1-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.10.1.2.</span> <span class="toc-text">② 配置思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A2-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.10.1.3.</span> <span class="toc-text">③ 逐台设备完整配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A3-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.10.1.4.</span> <span class="toc-text">④ 验证命令及预期输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A4-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.10.1.5.</span> <span class="toc-text">⑤ 排错思路</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%BA%8C%EF%BC%9A%E5%8F%8C%E4%BA%A4%E6%8D%A2%E6%9C%BA-%E9%9B%86%E7%BA%BF%E5%99%A8%E5%9C%BA%E6%99%AF%E4%B8%8B%E7%9A%84%E5%86%B2%E7%AA%81%E5%9F%9F%E4%B8%8E%E5%B9%BF%E6%92%AD%E5%9F%9F%E5%88%86%E6%9E%90"><span class="toc-number">1.10.2.</span> <span class="toc-text">综合实验案例二：双交换机 + 集线器场景下的冲突域与广播域分析</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A0-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E-1"><span class="toc-number">1.10.2.1.</span> <span class="toc-text">① 拓扑说明</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A1-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF-1"><span class="toc-number">1.10.2.2.</span> <span class="toc-text">② 配置思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A2-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE-1"><span class="toc-number">1.10.2.3.</span> <span class="toc-text">③ 逐台设备完整配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A3-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA-1"><span class="toc-number">1.10.2.4.</span> <span class="toc-text">④ 验证命令及预期输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A4-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF-1"><span class="toc-number">1.10.2.5.</span> <span class="toc-text">⑤ 排错思路</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-10-%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.11.</span> <span class="toc-text">7.10 本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-11-%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.12.</span> <span class="toc-text">7.11 考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-11-1-%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9%E6%B8%85%E5%8D%95"><span class="toc-number">1.12.1.</span> <span class="toc-text">7.11.1 高频考点清单</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-11-2-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94"><span class="toc-number">1.12.2.</span> <span class="toc-text">7.11.2 常见问题解答</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/" title="HCIA第七章-以太网交换基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第七章-以太网交换基础"/></a><div class="content"><a class="title" href="/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/" title="HCIA第七章-以太网交换基础">HCIA第七章-以太网交换基础</a><time datetime="2026-12-27T10:57:00.000Z" title="发表于 2026-12-27 18:57:00">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第六章-OSPF基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础">HCIA第六章-OSPF基础</a><time datetime="2026-12-25T15:03:34.000Z" title="发表于 2026-12-25 23:03:34">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/" title="HCIA第五章-IP路由基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第五章-IP路由基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E4%BA%94%E7%AB%A0-IP%E8%B7%AF%E7%94%B1%E5%9F%BA%E7%A1%80/" title="HCIA第五章-IP路由基础">HCIA第五章-IP路由基础</a><time datetime="2026-12-25T14:52:37.000Z" title="发表于 2026-12-25 22:52:37">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第四章-网络层协议及IP编址"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82%E5%8D%8F%E8%AE%AE%E5%8F%8AIP%E7%BC%96%E5%9D%80/" title="HCIA第四章-网络层协议及IP编址">HCIA第四章-网络层协议及IP编址</a><time datetime="2026-12-24T14:12:53.000Z" title="发表于 2026-12-24 22:12:53">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第三章-华为VRP系统"/></a><div class="content"><a class="title" href="/2026/12/24/HCIA%E7%AC%AC%E4%B8%89%E7%AB%A0-%E5%8D%8E%E4%B8%BAVRP%E7%B3%BB%E7%BB%9F/" title="HCIA第三章-华为VRP系统">HCIA第三章-华为VRP系统</a><time datetime="2026-12-24T14:09:43.000Z" title="发表于 2026-12-24 22:09:43">2026-12-24</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>
