@@ -1,0 +1,1873 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第九章-生成树协议 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="HCIA-生成树协议">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第九章-生成树协议">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="HCIA-生成树协议">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-28T10:45:37.000Z">
+<meta property="article:modified_time" content="2026-12-28T10:48:13.928Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="生成树协议">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第九章-生成树协议",
+  "url": "https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-28T10:45:37.000Z",
+  "dateModified": "2026-12-28T10:48:13.928Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第九章-生成树协议',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">19</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第九章-生成树协议</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第九章-生成树协议</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-28T10:45:37.000Z" title="发表于 2026-12-28 18:45:37">2026-12-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-28T10:48:13.928Z" title="更新于 2026-12-28 18:48:13">2026-12-28</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第9章-生成树协议"><a href="#第9章-生成树协议" class="headerlink" title="第9章 生成树协议"></a>第9章 生成树协议</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><ul>
+<li>理解二层环路产生的原因，能说清楚环路导致的三大危害：广播风暴、MAC 地址表震荡、重复帧。</li>
+<li>掌握 STP（生成树协议）的核心思想：通过阻塞冗余端口，把有环的物理拓扑变成无环的逻辑树。</li>
+<li>掌握 BPDU 报文的类型与字段，能区分配置 BPDU 与 TCN BPDU。</li>
+<li>熟练掌握根桥选举规则（优先级 + MAC），理解优先级默认 32768、步长 4096。</li>
+<li>掌握根端口、指定端口、阻塞端口（Alternate）的选举规则，能根据拓扑判断各端口角色。</li>
+<li>掌握 STP 五种端口状态及收敛过程，理解 Hello 2s、Forward Delay 15s、Max Age 20s 三个定时器。</li>
+<li>理解路径开销的计算方式与常见取值的两套标准。</li>
+<li>了解 RSTP 的改进（快速收敛、端口角色增加 Alternate&#x2F;Backup、边缘端口）与 MSTP 的基本概念。</li>
+<li>熟练配置 STP&#x2F;RSTP&#x2F;MSTP，包括根桥、优先级、边缘端口、BPDU 保护。</li>
+<li>能使用 <code>display stp</code>、<code>display stp brief</code>、<code>display stp root</code> 验证生成树状态并完成排错。</li>
+</ul>
+<hr>
+<h2 id="9-1-二层环路带来的问题"><a href="#9-1-二层环路带来的问题" class="headerlink" title="9.1 二层环路带来的问题"></a>9.1 二层环路带来的问题</h2><h3 id="9-1-1-为什么会有环路"><a href="#9-1-1-为什么会有环路" class="headerlink" title="9.1.1 为什么会有环路"></a>9.1.1 为什么会有环路</h3><p>在实际网络中，为了提高可靠性，我们通常会在交换机之间部署<strong>冗余链路</strong>：</p>
+<ul>
+<li>核心交换机与汇聚交换机之间拉两根线，一根断了还有另一根；</li>
+<li>三台交换机两两互联，形成三角形。</li>
+</ul>
+<p>从”可靠性”角度看，冗余是好事；但从”二层转发”角度看，<strong>冗余链路会形成环路（Loop）</strong>，而以太网帧没有 TTL 字段，无法像 IP 那样”跳数耗尽自动丢弃”，于是环路会带来灾难性后果。</p>
+<h3 id="9-1-2-危害一：广播风暴（Broadcast-Storm）"><a href="#9-1-2-危害一：广播风暴（Broadcast-Storm）" class="headerlink" title="9.1.2 危害一：广播风暴（Broadcast Storm）"></a>9.1.2 危害一：广播风暴（Broadcast Storm）</h3><p>以最简单的环路为例：SW1 与 SW2 之间有两条链路。</p>
+<ol>
+<li>PC1 发出一个广播帧（如 ARP 请求）；</li>
+<li>SW1 收到后，泛洪到所有其他端口，包括两条去 SW2 的链路；</li>
+<li>SW2 从两条链路各收到一份广播帧，又泛洪回 SW1；</li>
+<li>SW1 再次泛洪……如此循环。</li>
+</ol>
+<p>由于交换机对广播帧<strong>永远泛洪</strong>，且帧没有 TTL，广播帧会在环路中<strong>无限循环、不断复制</strong>。短时间内（几秒）就能占满所有链路带宽和交换机 CPU，导致网络完全瘫痪。这就是<strong>广播风暴</strong>。</p>
+<h3 id="9-1-3-危害二：MAC-地址表震荡（MAC-Flapping）"><a href="#9-1-3-危害二：MAC-地址表震荡（MAC-Flapping）" class="headerlink" title="9.1.3 危害二：MAC 地址表震荡（MAC Flapping）"></a>9.1.3 危害二：MAC 地址表震荡（MAC Flapping）</h3><p>还记得交换机的学习规则吗？<strong>根据”源 MAC + 入端口”学习</strong>。</p>
+<p>在环路中，同一个源 MAC 的帧会从不同端口反复到达同一台交换机：</p>
+<ul>
+<li>第一次从 GE0&#x2F;0&#x2F;1 学到 <code>MAC A → GE0/0/1</code>；</li>
+<li>第二次从 GE0&#x2F;0&#x2F;2 学到 <code>MAC A → GE0/0/2</code>；</li>
+<li>第三次又从 GE0&#x2F;0&#x2F;1 学到……</li>
+</ul>
+<p>MAC 表项在两个端口之间<strong>反复切换</strong>，称为 <strong>MAC 地址表震荡（flapping）</strong>。后果是：交换机无法确定目的设备到底在哪个端口，转发混乱，甚至把帧发回环路，加剧广播风暴。</p>
+<h3 id="9-1-4-危害三：重复帧（Duplicate-Frame）"><a href="#9-1-4-危害三：重复帧（Duplicate-Frame）" class="headerlink" title="9.1.4 危害三：重复帧（Duplicate Frame）"></a>9.1.4 危害三：重复帧（Duplicate Frame）</h3><p>即使不是广播，单播帧在环路中也可能被复制：</p>
+<ul>
+<li>一个单播帧沿环路的两条路径同时传播；</li>
+<li>目的主机可能收到<strong>多份相同的帧</strong>；</li>
+<li>上层协议（如 TCP）会认为是重复数据，虽然能靠序列号去重，但浪费带宽、增加处理负担；</li>
+<li>对某些不严谨的上层应用，重复帧可能导致数据错误。</li>
+</ul>
+<h3 id="9-1-5-环路危害对比"><a href="#9-1-5-环路危害对比" class="headerlink" title="9.1.5 环路危害对比"></a>9.1.5 环路危害对比</h3><table>
+<thead>
+<tr>
+<th>危害</th>
+<th>产生原因</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>广播风暴</td>
+<td>广播帧在环路中无限泛洪复制</td>
+<td>带宽耗尽、CPU 过载、网络瘫痪</td>
+</tr>
+<tr>
+<td>MAC 表震荡</td>
+<td>同一源 MAC 从不同端口反复学习</td>
+<td>转发表混乱、转发错误</td>
+</tr>
+<tr>
+<td>重复帧</td>
+<td>单播帧沿多条路径复制</td>
+<td>浪费带宽、上层重复处理</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>一句话：<strong>二层环路 &#x3D; 网络灾难</strong>。必须在保留冗余链路的同时消除环路 —— 这就是 STP 的使命。</p>
+</blockquote>
+<hr>
+<h2 id="9-2-STP-的作用与核心思想"><a href="#9-2-STP-的作用与核心思想" class="headerlink" title="9.2 STP 的作用与核心思想"></a>9.2 STP 的作用与核心思想</h2><h3 id="9-2-1-STP-是什么"><a href="#9-2-1-STP-是什么" class="headerlink" title="9.2.1 STP 是什么"></a>9.2.1 STP 是什么</h3><p><strong>STP（Spanning Tree Protocol，生成树协议）</strong> 是 IEEE 802.1D 定义的一种二层协议，用于在<strong>有环的物理拓扑</strong>上，计算出一棵<strong>无环的逻辑树</strong>。</p>
+<ul>
+<li><strong>物理上</strong>：保留所有冗余链路（保证可靠性）；</li>
+<li><strong>逻辑上</strong>：通过**阻塞（Blocking）**部分端口，切断环路；</li>
+<li><strong>故障时</strong>：被阻塞的端口可以自动”接替”故障链路，恢复连通性。</li>
+</ul>
+<h3 id="9-2-2-STP-的核心思想"><a href="#9-2-2-STP-的核心思想" class="headerlink" title="9.2.2 STP 的核心思想"></a>9.2.2 STP 的核心思想</h3><p>STP 的工作可以概括为三步：</p>
+<ol>
+<li><strong>选举一个根桥（Root Bridge）</strong>：整个网络只有一台根桥，作为生成树的”树根”。</li>
+<li><strong>计算到根桥的最短路径</strong>：每台非根交换机选出一个”根端口”，每个网段选出一个”指定端口”。</li>
+<li><strong>阻塞剩余端口</strong>：既不是根端口也不是指定端口的端口被阻塞，从而消除环路。</li>
+</ol>
+<h3 id="9-2-3-STP-拓扑示意"><a href="#9-2-3-STP-拓扑示意" class="headerlink" title="9.2.3 STP 拓扑示意"></a>9.2.3 STP 拓扑示意</h3><p><img src="/../img/HCIA/images/ch09_stp_topology.png" alt="STP通过阻塞冗余端口将环形拓扑变为无环树形结构"></p>
+<p>如上图所示，三台交换机两两互联形成物理环路。STP 运行后：</p>
+<ul>
+<li>选出一台根桥（如 SW1）；</li>
+<li>SW2、SW3 各选出一个根端口（Root Port）；</li>
+<li>每条链路上选出一个指定端口（Designated Port）；</li>
+<li>剩下的那个端口被阻塞（Alternate），不再转发业务流量；</li>
+<li>逻辑上形成一棵无环的树：SW2 — SW1 — SW3。</li>
+</ul>
+<blockquote>
+<p>关键理解：<strong>STP 不是”删除”物理链路，而是”逻辑阻塞”端口。链路还在，一旦主链路故障，阻塞端口可以被重新启用。</strong></p>
+</blockquote>
+<h3 id="9-2-4-STP-的版本演进"><a href="#9-2-4-STP-的版本演进" class="headerlink" title="9.2.4 STP 的版本演进"></a>9.2.4 STP 的版本演进</h3><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>标准</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>STP</td>
+<td>IEEE 802.1D</td>
+<td>最原始，收敛慢（30~50 秒）</td>
+</tr>
+<tr>
+<td>RSTP</td>
+<td>IEEE 802.1w</td>
+<td>快速生成树，收敛快（秒级），增加端口角色</td>
+</tr>
+<tr>
+<td>MSTP</td>
+<td>IEEE 802.1s</td>
+<td>多实例生成树，支持 VLAN 负载分担</td>
+</tr>
+<tr>
+<td>RSTP+ &#x2F; MSTP</td>
+<td>厂商增强</td>
+<td>华为设备默认运行 MSTP</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>华为交换机默认的生成树模式是 <strong>MSTP</strong>，但 MSTP 兼容 STP&#x2F;RSTP。配置 STP 实验时通常用 <code>stp mode stp</code> 显式切换。</p>
+</blockquote>
+<hr>
+<h2 id="9-3-BPDU-报文"><a href="#9-3-BPDU-报文" class="headerlink" title="9.3 BPDU 报文"></a>9.3 BPDU 报文</h2><h3 id="9-3-1-BPDU-是什么"><a href="#9-3-1-BPDU-是什么" class="headerlink" title="9.3.1 BPDU 是什么"></a>9.3.1 BPDU 是什么</h3><p><strong>BPDU（Bridge Protocol Data Unit，网桥协议数据单元）</strong> 是交换机之间交换生成树信息的报文。可以把它理解为交换机之间”商量谁当根、谁阻塞”的”协商信件”。</p>
+<ul>
+<li>BPDU 是二层报文，目的 MAC 固定为 <strong><code>01-80-C2-00-00-00</code></strong>（STP 组播地址）；</li>
+<li>默认每 <strong>2 秒</strong>（Hello Time）发送一次；</li>
+<li>所有参与 STP 的端口都会收发 BPDU。</li>
+</ul>
+<h3 id="9-3-2-BPDU-的两种类型"><a href="#9-3-2-BPDU-的两种类型" class="headerlink" title="9.3.2 BPDU 的两种类型"></a>9.3.2 BPDU 的两种类型</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>BPDU Type</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>配置 BPDU（Configuration BPDU）</strong></td>
+<td><code>0x00</code></td>
+<td>用于选举根桥、计算拓扑，携带完整的生成树参数</td>
+</tr>
+<tr>
+<td><strong>TCN BPDU（Topology Change Notification BPDU）</strong></td>
+<td><code>0x80</code></td>
+<td>用于通知根桥”拓扑发生了变化”，只包含协议头，不含完整参数</td>
+</tr>
+</tbody></table>
+<p><strong>TCN BPDU 的工作过程：</strong></p>
+<ol>
+<li>某台交换机发现拓扑变化（如端口 up&#x2F;down）；</li>
+<li>它从<strong>根端口</strong>向根桥方向发送 <strong>TCN BPDU</strong>；</li>
+<li>上游交换机收到后，继续向根桥转发 TCN，并<strong>回送 TCA（Topology Change Acknowledgment）</strong> 确认；</li>
+<li>根桥收到 TCN 后，在后续配置 BPDU 中设置 <strong>TC 标志位</strong>，通知全网；</li>
+<li>所有交换机收到 TC 标志后，把 MAC 地址表的老化时间从 300 秒<strong>临时缩短为 Forward Delay（15 秒）</strong>，加速旧表项清除。</li>
+</ol>
+<h3 id="9-3-3-配置-BPDU-的字段结构"><a href="#9-3-3-配置-BPDU-的字段结构" class="headerlink" title="9.3.3 配置 BPDU 的字段结构"></a>9.3.3 配置 BPDU 的字段结构</h3><p>配置 BPDU 总长 <strong>35 字节</strong>，结构如下：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>长度</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Protocol Identifier</td>
+<td>2 字节</td>
+<td>协议标识，固定 <code>0x0000</code></td>
+</tr>
+<tr>
+<td>Protocol Version</td>
+<td>1 字节</td>
+<td>版本：<code>0x00</code>&#x3D;STP，<code>0x02</code>&#x3D;RSTP，<code>0x03</code>&#x3D;MSTP</td>
+</tr>
+<tr>
+<td>BPDU Type</td>
+<td>1 字节</td>
+<td><code>0x00</code>&#x3D;配置 BPDU，<code>0x80</code>&#x3D;TCN BPDU</td>
+</tr>
+<tr>
+<td>Flags</td>
+<td>1 字节</td>
+<td>标志位（TC 位、TCA 位等）</td>
+</tr>
+<tr>
+<td><strong>Root Identifier</strong></td>
+<td>8 字节</td>
+<td><strong>根桥 ID</strong>（根桥优先级 2 字节 + 根桥 MAC 6 字节）</td>
+</tr>
+<tr>
+<td><strong>Root Path Cost</strong></td>
+<td>4 字节</td>
+<td><strong>到根桥的路径开销</strong></td>
+</tr>
+<tr>
+<td><strong>Bridge Identifier</strong></td>
+<td>8 字节</td>
+<td><strong>发送该 BPDU 的桥 ID</strong>（本桥优先级 + 本桥 MAC）</td>
+</tr>
+<tr>
+<td><strong>Port Identifier</strong></td>
+<td>2 字节</td>
+<td><strong>发送端口 ID</strong>（端口优先级 4 bit + 端口号 12 bit）</td>
+</tr>
+<tr>
+<td>Message Age</td>
+<td>2 字节</td>
+<td>该 BPDU 已存活的时间（从根桥发出算起）</td>
+</tr>
+<tr>
+<td>Max Age</td>
+<td>2 字节</td>
+<td>最大老化时间，默认 20 秒</td>
+</tr>
+<tr>
+<td>Hello Time</td>
+<td>2 字节</td>
+<td>Hello 定时器，默认 2 秒</td>
+</tr>
+<tr>
+<td>Forward Delay</td>
+<td>2 字节</td>
+<td>转发延迟，默认 15 秒</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>考试常考：<strong>BPDU 中最关键的四个比较字段是 Root ID、Root Path Cost、Bridge ID、Port ID</strong>，它们正是后面选举规则的基础。</p>
+</blockquote>
+<h3 id="9-3-4-BPDU-的发送方向"><a href="#9-3-4-BPDU-的发送方向" class="headerlink" title="9.3.4 BPDU 的发送方向"></a>9.3.4 BPDU 的发送方向</h3><ul>
+<li><strong>根桥</strong>：周期性从所有指定端口发送配置 BPDU（源为根桥 ID，Root Path Cost &#x3D; 0）。</li>
+<li><strong>非根桥</strong>：从根端口接收 BPDU，加上自己的路径开销后，从指定端口向下游转发。</li>
+<li><strong>阻塞端口</strong>：只<strong>接收</strong> BPDU，不发送（STP 中），用于监听拓扑变化。</li>
+</ul>
+<hr>
+<h2 id="9-4-根桥选举"><a href="#9-4-根桥选举" class="headerlink" title="9.4 根桥选举"></a>9.4 根桥选举</h2><h3 id="9-4-1-桥-ID（Bridge-ID）"><a href="#9-4-1-桥-ID（Bridge-ID）" class="headerlink" title="9.4.1 桥 ID（Bridge ID）"></a>9.4.1 桥 ID（Bridge ID）</h3><p>每台交换机都有一个<strong>桥 ID（BID）</strong>，由两部分组成：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">+------------------+------------------------+</span><br><span class="line">| 桥优先级 (2 字节) |     桥 MAC 地址 (6 字节) |</span><br><span class="line">+------------------+------------------------+</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>桥优先级</strong>：2 字节，取值范围 0~65535，<strong>默认 32768</strong>，<strong>步长 4096</strong>（即只能取 0、4096、8192、…、61440）。</li>
+<li><strong>桥 MAC</strong>：交换机的一个 MAC 地址（通常是系统 MAC）。</li>
+</ul>
+<h3 id="9-4-2-根桥选举规则"><a href="#9-4-2-根桥选举规则" class="headerlink" title="9.4.2 根桥选举规则"></a>9.4.2 根桥选举规则</h3><p><strong>规则：桥 ID 最小者成为根桥。</strong></p>
+<p>比较顺序：</p>
+<ol>
+<li>先比<strong>桥优先级</strong>，数值越小越优；</li>
+<li>优先级相同时，比<strong>桥 MAC 地址</strong>，数值越小越优。</li>
+</ol>
+<p>选举过程：</p>
+<ol>
+<li>初始时，每台交换机都认为自己是根桥，向所有端口发送”我是根桥”的配置 BPDU（Root ID &#x3D; 自己的 BID）；</li>
+<li>收到别人的 BPDU 后，比较 Root ID；</li>
+<li>如果对方的 Root ID 更小，就承认对方为根桥，并更新自己的 BPDU（把 Root ID 改为对方）；</li>
+<li>最终所有交换机都认可同一台桥 ID 最小的交换机为根桥。</li>
+</ol>
+<h3 id="9-4-3-优先级步长与配置技巧"><a href="#9-4-3-优先级步长与配置技巧" class="headerlink" title="9.4.3 优先级步长与配置技巧"></a>9.4.3 优先级步长与配置技巧</h3><ul>
+<li>默认优先级 32768；</li>
+<li>步长 4096，意味着可选值只有：0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440；</li>
+<li>优先级<strong>越小越优先</strong>，所以想让某台交换机当根桥，把它的优先级调小即可。</li>
+</ul>
+<p>华为提供了更简便的根桥配置命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 指定为根桥（优先级自动设为 0）</span></span><br><span class="line">[SW1] stp root primary</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定为备份根桥（优先级自动设为 4096）</span></span><br><span class="line">[SW1] stp root secondary</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：<code>stp root primary</code> 等价于把优先级设为 <strong>0</strong>；<code>stp root secondary</code> 等价于把优先级设为 <strong>4096</strong>。同一网络中一般只配置一台 primary 和一台 secondary。</p>
+</blockquote>
+<h3 id="9-4-4-根桥选举示例"><a href="#9-4-4-根桥选举示例" class="headerlink" title="9.4.4 根桥选举示例"></a>9.4.4 根桥选举示例</h3><p>假设三台交换机：</p>
+<table>
+<thead>
+<tr>
+<th>交换机</th>
+<th>优先级</th>
+<th>MAC 地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>32768</td>
+<td>00-00-00-00-00-01</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>32768</td>
+<td>00-00-00-00-00-02</td>
+</tr>
+<tr>
+<td>SW3</td>
+<td>4096</td>
+<td>00-00-00-00-00-03</td>
+</tr>
+</tbody></table>
+<p>比较：</p>
+<ul>
+<li>SW3 优先级 4096 最小 → <strong>SW3 为根桥</strong>，即使它的 MAC 不是最小。</li>
+<li>若 SW1 与 SW2 比较：优先级相同（32768），则 MAC 小的 SW1 更优。</li>
+</ul>
+<hr>
+<h2 id="9-5-端口角色与选举规则"><a href="#9-5-端口角色与选举规则" class="headerlink" title="9.5 端口角色与选举规则"></a>9.5 端口角色与选举规则</h2><h3 id="9-5-1-三种端口角色"><a href="#9-5-1-三种端口角色" class="headerlink" title="9.5.1 三种端口角色"></a>9.5.1 三种端口角色</h3><p>STP 中，端口有三种角色：</p>
+<table>
+<thead>
+<tr>
+<th>端口角色</th>
+<th>英文</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>根端口（RP）</strong></td>
+<td>Root Port</td>
+<td>非根桥上<strong>离根桥最近</strong>的端口，负责向根桥方向转发，<strong>每台非根桥只有一个</strong></td>
+</tr>
+<tr>
+<td><strong>指定端口（DP）</strong></td>
+<td>Designated Port</td>
+<td>每个网段上<strong>离根桥最近</strong>的端口，负责向该网段转发，<strong>每个网段一个</strong></td>
+</tr>
+<tr>
+<td><strong>阻塞端口</strong></td>
+<td>Blocking &#x2F; Alternate</td>
+<td>既不是根端口也不是指定端口的端口，被<strong>阻塞</strong>，不转发业务流量</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>根桥上<strong>没有根端口</strong>（因为根桥自己就是根），根桥的所有端口都是指定端口。</p>
+</blockquote>
+<h3 id="9-5-2-根端口选举规则"><a href="#9-5-2-根端口选举规则" class="headerlink" title="9.5.2 根端口选举规则"></a>9.5.2 根端口选举规则</h3><p>在<strong>每台非根交换机</strong>上，选出一个根端口。比较顺序（依次比较，一旦分出胜负即停止）：</p>
+<ol>
+<li><strong>到根桥的路径开销（Root Path Cost）最小</strong>；</li>
+<li>若开销相同，比较<strong>对端（上游）交换机的桥 ID</strong>，小者优；</li>
+<li>若桥 ID 相同，比较<strong>对端端口 ID（发送方端口 ID）</strong>，小者优；</li>
+<li>若仍相同，比较<strong>本端端口 ID</strong>，小者优。</li>
+</ol>
+<p>记忆口诀：<strong>先比开销，再比上桥，再比上口，最后比本口。</strong></p>
+<h3 id="9-5-3-指定端口选举规则"><a href="#9-5-3-指定端口选举规则" class="headerlink" title="9.5.3 指定端口选举规则"></a>9.5.3 指定端口选举规则</h3><p>在**每个网段（每条链路）**上，选出一个指定端口。比较顺序：</p>
+<ol>
+<li><strong>到根桥的路径开销最小</strong>（该网段上各端口所在交换机的根路径开销）；</li>
+<li>若相同，比较<strong>桥 ID</strong>，小者优；</li>
+<li>若桥 ID 相同，比较<strong>端口 ID</strong>，小者优。</li>
+</ol>
+<p>选出指定端口后，该网段上<strong>另一端的端口</strong>如果既不是根端口也不是指定端口，就进入<strong>阻塞状态</strong>。</p>
+<h3 id="9-5-4-端口-ID（Port-ID）"><a href="#9-5-4-端口-ID（Port-ID）" class="headerlink" title="9.5.4 端口 ID（Port ID）"></a>9.5.4 端口 ID（Port ID）</h3><p>端口 ID 由两部分组成：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">+-------------------+------------------+</span><br><span class="line">| 端口优先级 (4 bit) |   端口号 (12 bit) |</span><br><span class="line">+-------------------+------------------+</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>端口优先级默认 <strong>128</strong>，步长 <strong>16</strong>，范围 0~240；</li>
+<li>端口号是物理端口编号；</li>
+<li>端口 ID 越小越优。</li>
+</ul>
+<blockquote>
+<p>华为配置命令：<code>stp port priority 128</code>（默认值，改小可以让该端口更”优先”）。</p>
+</blockquote>
+<h3 id="9-5-5-选举过程完整示例"><a href="#9-5-5-选举过程完整示例" class="headerlink" title="9.5.5 选举过程完整示例"></a>9.5.5 选举过程完整示例</h3><p>以三台交换机三角形拓扑为例（SW1 为根桥）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">     SW1 (根桥)</span><br><span class="line">    /        \</span><br><span class="line">link1        link2</span><br><span class="line">  /            \</span><br><span class="line">SW2 ---------- SW3</span><br><span class="line">     link3</span><br></pre></td></tr></table></figure>
+
+<p><strong>第一步：选根桥</strong></p>
+<ul>
+<li>假设 SW1 优先级&#x2F;MAC 最优 → SW1 为根桥，所有端口为指定端口。</li>
+</ul>
+<p><strong>第二步：选根端口</strong></p>
+<ul>
+<li>SW2：到根桥有两条路径——经 link1（直连，开销小）或经 link3→SW3→link2（开销大），选直连的 link1 端口为<strong>根端口</strong>；</li>
+<li>SW3：同理，选直连 link2 的端口为<strong>根端口</strong>。</li>
+</ul>
+<p><strong>第三步：选指定端口</strong></p>
+<ul>
+<li>link1：SW1 端为指定端口，SW2 端为根端口；</li>
+<li>link2：SW1 端为指定端口，SW3 端为根端口；</li>
+<li>link3（SW2—SW3 之间）：比较两端到根桥的开销，SW2 端和 SW3 端根路径开销可能相同，则比较桥 ID，桥 ID 小的一端为<strong>指定端口</strong>，另一端为<strong>阻塞端口（Alternate）</strong>。</li>
+</ul>
+<p><strong>最终结果：</strong></p>
+<table>
+<thead>
+<tr>
+<th>链路</th>
+<th>SW1 端</th>
+<th>SW2 端</th>
+<th>SW3 端</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>link1 (SW1-SW2)</td>
+<td>指定端口（转发）</td>
+<td>根端口（转发）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>link2 (SW1-SW3)</td>
+<td>指定端口（转发）</td>
+<td>—</td>
+<td>根端口（转发）</td>
+</tr>
+<tr>
+<td>link3 (SW2-SW3)</td>
+<td>—</td>
+<td>指定端口（转发）</td>
+<td>阻塞端口（不转发）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>具体哪一端阻塞取决于桥 ID&#x2F;端口 ID，实际以 <code>display stp brief</code> 输出为准。</p>
+</blockquote>
+<hr>
+<h2 id="9-6-端口状态与收敛过程"><a href="#9-6-端口状态与收敛过程" class="headerlink" title="9.6 端口状态与收敛过程"></a>9.6 端口状态与收敛过程</h2><h3 id="9-6-1-STP-的五种端口状态"><a href="#9-6-1-STP-的五种端口状态" class="headerlink" title="9.6.1 STP 的五种端口状态"></a>9.6.1 STP 的五种端口状态</h3><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>收发 BPDU</th>
+<th>学习 MAC</th>
+<th>转发数据</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Disabled（禁用）</strong></td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+<td>端口被关闭或未启用 STP</td>
+</tr>
+<tr>
+<td><strong>Blocking（阻塞）</strong></td>
+<td>只收不发</td>
+<td>否</td>
+<td>否</td>
+<td>非指定&#x2F;非根端口，监听 BPDU</td>
+</tr>
+<tr>
+<td><strong>Listening（侦听）</strong></td>
+<td>收发</td>
+<td>否</td>
+<td>否</td>
+<td>选举端口角色，不学习 MAC</td>
+</tr>
+<tr>
+<td><strong>Learning（学习）</strong></td>
+<td>收发</td>
+<td><strong>是</strong></td>
+<td>否</td>
+<td>学习 MAC 地址，建立转发表</td>
+</tr>
+<tr>
+<td><strong>Forwarding（转发）</strong></td>
+<td>收发</td>
+<td>是</td>
+<td><strong>是</strong></td>
+<td>正常转发业务流量</td>
+</tr>
+</tbody></table>
+<h3 id="9-6-2-状态迁移过程"><a href="#9-6-2-状态迁移过程" class="headerlink" title="9.6.2 状态迁移过程"></a>9.6.2 状态迁移过程</h3><p>端口从”不转发”到”转发”，需要经历：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Disabled</span><br><span class="line">   |</span><br><span class="line">   v</span><br><span class="line">Blocking --(20s Max Age)--&gt; Listening --(15s Forward Delay)--&gt; Learning --(15s Forward Delay)--&gt; Forwarding</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Blocking → Listening</strong>：等待 <strong>Max Age（20 秒）</strong>，确认没有更优 BPDU；</li>
+<li><strong>Listening → Learning</strong>：等待 <strong>Forward Delay（15 秒）</strong>，完成角色选举；</li>
+<li><strong>Learning → Forwarding</strong>：再等待 <strong>Forward Delay（15 秒）</strong>，学习 MAC 表。</li>
+</ul>
+<p>因此，STP 的收敛时间约为 <strong>30~50 秒</strong>：</p>
+<ul>
+<li>链路故障后重新收敛：约 <strong>30 秒</strong>（Listening 15s + Learning 15s）；</li>
+<li>初始启动收敛：约 <strong>50 秒</strong>（Max Age 20s + 15s + 15s）。</li>
+</ul>
+<blockquote>
+<p>这就是 STP “收敛慢”的根源，也是 RSTP 要改进的地方。</p>
+</blockquote>
+<h3 id="9-6-3-三个定时器"><a href="#9-6-3-三个定时器" class="headerlink" title="9.6.3 三个定时器"></a>9.6.3 三个定时器</h3><table>
+<thead>
+<tr>
+<th>定时器</th>
+<th>默认值</th>
+<th>作用</th>
+<th>华为配置命令（单位：厘秒）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hello Time</strong></td>
+<td>2 秒</td>
+<td>根桥发送配置 BPDU 的间隔</td>
+<td><code>stp timer hello 200</code></td>
+</tr>
+<tr>
+<td><strong>Forward Delay</strong></td>
+<td>15 秒</td>
+<td>Listening&#x2F;Learning 状态停留时间</td>
+<td><code>stp timer forward-delay 1500</code></td>
+</tr>
+<tr>
+<td><strong>Max Age</strong></td>
+<td>20 秒</td>
+<td>BPDU 的最大存活时间，超时认为链路故障</td>
+<td><code>stp timer max-age 2000</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注意华为命令的时间单位是<strong>厘秒（1&#x2F;100 秒）</strong>：<code>200</code> &#x3D; 2 秒，<code>1500</code> &#x3D; 15 秒，<code>2000</code> &#x3D; 20 秒。这是考试和实验的易错点。</p>
+</blockquote>
+<h3 id="9-6-4-定时器的约束关系"><a href="#9-6-4-定时器的约束关系" class="headerlink" title="9.6.4 定时器的约束关系"></a>9.6.4 定时器的约束关系</h3><p>STP 定时器不是随便设的，必须满足：</p>
+<ul>
+<li><strong>2 × (Forward Delay - 1) ≥ Max Age</strong></li>
+<li><strong>Max Age ≥ 2 × (Hello Time + 1)</strong></li>
+</ul>
+<p>默认值 2s &#x2F; 15s &#x2F; 20s 满足这些约束。一般<strong>不建议修改</strong>定时器，除非有特殊需求，且要保证全网一致（定时器由根桥下发）。</p>
+<hr>
+<h2 id="9-7-路径开销计算"><a href="#9-7-路径开销计算" class="headerlink" title="9.7 路径开销计算"></a>9.7 路径开销计算</h2><h3 id="9-7-1-什么是路径开销"><a href="#9-7-1-什么是路径开销" class="headerlink" title="9.7.1 什么是路径开销"></a>9.7.1 什么是路径开销</h3><p><strong>路径开销（Path Cost）</strong> 表示从某端口到根桥的”代价”，与链路带宽相关：<strong>带宽越高，开销越小</strong>。STP 通过累加路径开销来选择最优路径。</p>
+<ul>
+<li>根桥的路径开销为 <strong>0</strong>；</li>
+<li>非根桥上某端口的根路径开销 &#x3D; 该端口所在链路的开销 + 对端交换机的根路径开销；</li>
+<li>一个端口只累加”入方向”链路开销。</li>
+</ul>
+<h3 id="9-7-2-两套常见的开销标准"><a href="#9-7-2-两套常见的开销标准" class="headerlink" title="9.7.2 两套常见的开销标准"></a>9.7.2 两套常见的开销标准</h3><p><strong>（1）IEEE 802.1D-1998 标准（旧标准）</strong></p>
+<table>
+<thead>
+<tr>
+<th>链路带宽</th>
+<th>开销值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 Mbit&#x2F;s</td>
+<td>100</td>
+</tr>
+<tr>
+<td>100 Mbit&#x2F;s</td>
+<td>19</td>
+</tr>
+<tr>
+<td>1000 Mbit&#x2F;s</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10 Gbit&#x2F;s</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p><strong>（2）IEEE 802.1t 标准（新标准，华为默认）</strong></p>
+<table>
+<thead>
+<tr>
+<th>链路带宽</th>
+<th>开销值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 Mbit&#x2F;s</td>
+<td>2,000,000</td>
+</tr>
+<tr>
+<td>100 Mbit&#x2F;s</td>
+<td>200,000</td>
+</tr>
+<tr>
+<td>1000 Mbit&#x2F;s</td>
+<td>20,000</td>
+</tr>
+<tr>
+<td>10 Gbit&#x2F;s</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>40 Gbit&#x2F;s</td>
+<td>500</td>
+</tr>
+<tr>
+<td>100 Gbit&#x2F;s</td>
+<td>200</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>华为设备默认使用 <strong>802.1t</strong> 标准（<code>stp pathcost-standard dot1t</code>）。这也是为什么在华为设备上看到的开销值可能是 <code>20000</code> 这样的大数字，而不是 <code>4</code>。</p>
+</blockquote>
+<h3 id="9-7-3-切换开销标准与手工修改"><a href="#9-7-3-切换开销标准与手工修改" class="headerlink" title="9.7.3 切换开销标准与手工修改"></a>9.7.3 切换开销标准与手工修改</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 全局切换为 802.1D-1998 标准</span></span><br><span class="line">[SW1] stp pathcost-standard dot1d-1998</span><br><span class="line"></span><br><span class="line"><span class="comment"># 全局切换为 802.1t 标准（默认）</span></span><br><span class="line">[SW1] stp pathcost-standard dot1t</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手工修改某个端口的开销</span></span><br><span class="line">[SW1] interface GigabitEthernet0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] stp cost 20000</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-7-4-路径开销计算示例"><a href="#9-7-4-路径开销计算示例" class="headerlink" title="9.7.4 路径开销计算示例"></a>9.7.4 路径开销计算示例</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">SW1 (根)</span><br><span class="line"> |  1000M (cost 20000)</span><br><span class="line">SW2</span><br><span class="line"> |  100M  (cost 200000)</span><br><span class="line">SW3</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>SW1 根路径开销 &#x3D; 0；</li>
+<li>SW2 根路径开销 &#x3D; 20000；</li>
+<li>SW3 根路径开销 &#x3D; 20000 + 200000 &#x3D; 220000。</li>
+</ul>
+<p>若存在另一条路径（如 SW3 直连 SW1，100M），则 SW3 会选开销更小的路径（100M 直连 &#x3D; 200000 &lt; 220000），相应端口成为根端口。</p>
+<blockquote>
+<p>关键：<strong>STP 选路看的是”累计开销”，不是”链路数量”。</strong> 一条高速链路可能比多条低速链路更优。</p>
+</blockquote>
+<hr>
+<h2 id="9-8-RSTP-的改进"><a href="#9-8-RSTP-的改进" class="headerlink" title="9.8 RSTP 的改进"></a>9.8 RSTP 的改进</h2><h3 id="9-8-1-为什么需要-RSTP"><a href="#9-8-1-为什么需要-RSTP" class="headerlink" title="9.8.1 为什么需要 RSTP"></a>9.8.1 为什么需要 RSTP</h3><p>STP 收敛需要 30~50 秒，对于现代网络（语音、视频、实时业务）来说太慢了。<strong>RSTP（Rapid Spanning Tree Protocol，IEEE 802.1w）</strong> 在兼容 STP 的基础上，大幅提升了收敛速度（通常 1 秒以内）。</p>
+<h3 id="9-8-2-RSTP-的主要改进"><a href="#9-8-2-RSTP-的主要改进" class="headerlink" title="9.8.2 RSTP 的主要改进"></a>9.8.2 RSTP 的主要改进</h3><table>
+<thead>
+<tr>
+<th>改进点</th>
+<th>STP</th>
+<th>RSTP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>端口状态</td>
+<td>5 种（Disabled&#x2F;Blocking&#x2F;Listening&#x2F;Learning&#x2F;Forwarding）</td>
+<td><strong>3 种（Discarding&#x2F;Learning&#x2F;Forwarding）</strong></td>
+</tr>
+<tr>
+<td>端口角色</td>
+<td>根端口、指定端口、阻塞端口</td>
+<td><strong>根端口、指定端口、Alternate、Backup</strong>（4 种）</td>
+</tr>
+<tr>
+<td>收敛速度</td>
+<td>30~50 秒</td>
+<td>秒级（P&#x2F;A 机制、边缘端口）</td>
+</tr>
+<tr>
+<td>BPDU 发送</td>
+<td>只有根桥周期性发送，其他转发</td>
+<td><strong>每台交换机都主动周期性发送</strong></td>
+</tr>
+<tr>
+<td>拓扑变化处理</td>
+<td>TCN 逐级上报</td>
+<td>通过 TC 标志快速泛洪</td>
+</tr>
+<tr>
+<td>边缘端口</td>
+<td>无</td>
+<td><strong>有（Edge Port）</strong>，接入终端立即转发</td>
+</tr>
+</tbody></table>
+<h3 id="9-8-3-RSTP-的四种端口角色"><a href="#9-8-3-RSTP-的四种端口角色" class="headerlink" title="9.8.3 RSTP 的四种端口角色"></a>9.8.3 RSTP 的四种端口角色</h3><p><img src="/../img/HCIA/images/ch09_rstp_roles.png" alt="RSTP 的四种端口角色：根端口、指定端口、Alternate、Backup"></p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>根端口（Root）</strong></td>
+<td>到根桥最优的端口，转发</td>
+</tr>
+<tr>
+<td><strong>指定端口（Designated）</strong></td>
+<td>网段上到根桥最优的端口，转发</td>
+</tr>
+<tr>
+<td><strong>Alternate（替代端口）</strong></td>
+<td>由于收到<strong>其他交换机</strong>的更优 BPDU 而被阻塞，可作为根端口的备份</td>
+</tr>
+<tr>
+<td><strong>Backup（备份端口）</strong></td>
+<td>由于收到<strong>本交换机其他端口</strong>的 BPDU 而被阻塞，可作为指定端口的备份（同一交换机两个端口接同一网段时出现）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>对比 STP：STP 只有”阻塞端口”一个概念；RSTP 把阻塞端口细分为 <strong>Alternate</strong>（备份根端口）和 <strong>Backup</strong>（备份指定端口），便于快速切换。</p>
+</blockquote>
+<h3 id="9-8-4-RSTP-的三种端口状态"><a href="#9-8-4-RSTP-的三种端口状态" class="headerlink" title="9.8.4 RSTP 的三种端口状态"></a>9.8.4 RSTP 的三种端口状态</h3><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>转发数据</th>
+<th>学习 MAC</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Discarding</strong></td>
+<td>否</td>
+<td>否</td>
+<td>合并了 STP 的 Disabled&#x2F;Blocking&#x2F;Listening</td>
+</tr>
+<tr>
+<td><strong>Learning</strong></td>
+<td>否</td>
+<td>是</td>
+<td>学习 MAC</td>
+</tr>
+<tr>
+<td><strong>Forwarding</strong></td>
+<td>是</td>
+<td>是</td>
+<td>正常转发</td>
+</tr>
+</tbody></table>
+<h3 id="9-8-5-快速收敛机制"><a href="#9-8-5-快速收敛机制" class="headerlink" title="9.8.5 快速收敛机制"></a>9.8.5 快速收敛机制</h3><p>RSTP 实现快速收敛的关键机制有三个：</p>
+<p><strong>（1）P&#x2F;A 机制（Proposal&#x2F;Agreement，提议&#x2F;同意）</strong></p>
+<ul>
+<li>上游交换机从指定端口发送 <strong>Proposal（提议）</strong> 置位的 BPDU；</li>
+<li>下游交换机收到后，立即把相关端口（除根端口外）置为 Discarding，并回复 <strong>Agreement（同意）</strong>；</li>
+<li>上游端口随即进入 Forwarding，<strong>无需等待 30 秒定时器</strong>。</li>
+</ul>
+<p><strong>（2）边缘端口（Edge Port）</strong></p>
+<ul>
+<li>连接终端（PC、服务器）的端口可配置为<strong>边缘端口</strong>；</li>
+<li>边缘端口<strong>不参与生成树计算</strong>，链路 up 后<strong>立即进入 Forwarding</strong>；</li>
+<li>边缘端口<strong>不接收也不发送 BPDU</strong>（若收到 BPDU，会失去边缘端口属性，防止误接交换机形成环路）。</li>
+</ul>
+<p><strong>（3）拓扑变化快速处理</strong></p>
+<ul>
+<li>RSTP 中每台交换机都能检测拓扑变化，并通过 TC 标志<strong>快速泛洪</strong>通知全网，不再逐级上报 TCN；</li>
+<li>收到 TC 的交换机立即清除相关 MAC 表项，加速收敛。</li>
+</ul>
+<h3 id="9-8-6-边缘端口的配置"><a href="#9-8-6-边缘端口的配置" class="headerlink" title="9.8.6 边缘端口的配置"></a>9.8.6 边缘端口的配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[SW1] interface GigabitEthernet0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] stp edged-port <span class="built_in">enable</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：边缘端口只能连接<strong>终端</strong>，绝不能连接交换机。若误接交换机，可能形成环路；配合 <strong>BPDU 保护</strong>可防止此类问题（见 9.11 节）。</p>
+</blockquote>
+<hr>
+<h2 id="9-9-MSTP-简介"><a href="#9-9-MSTP-简介" class="headerlink" title="9.9 MSTP 简介"></a>9.9 MSTP 简介</h2><h3 id="9-9-1-为什么需要-MSTP"><a href="#9-9-1-为什么需要-MSTP" class="headerlink" title="9.9.1 为什么需要 MSTP"></a>9.9.1 为什么需要 MSTP</h3><ul>
+<li>STP&#x2F;RSTP 中，<strong>所有 VLAN 共用一棵生成树</strong>：被阻塞的链路对所有 VLAN 都不转发，造成带宽浪费；</li>
+<li>我们希望：<strong>VLAN 10 的流量走链路 A，VLAN 20 的流量走链路 B</strong>，实现<strong>负载分担</strong>；</li>
+<li><strong>MSTP（Multiple Spanning Tree Protocol，IEEE 802.1s）</strong> 正是为此而生：它可以把多个 VLAN 映射到不同的<strong>实例（Instance）</strong>，每个实例独立计算一棵生成树。</li>
+</ul>
+<h3 id="9-9-2-MSTP-的核心概念"><a href="#9-9-2-MSTP-的核心概念" class="headerlink" title="9.9.2 MSTP 的核心概念"></a>9.9.2 MSTP 的核心概念</h3><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MST 域（Region）</strong></td>
+<td>由相同的域名、修订级别、VLAN 映射关系的一组交换机组成</td>
+</tr>
+<tr>
+<td><strong>MSTI（多生成树实例）</strong></td>
+<td>每个实例独立计算一棵生成树，可映射一个或多个 VLAN</td>
+</tr>
+<tr>
+<td><strong>CST（公共生成树）</strong></td>
+<td>把每个 MST 域看作一台交换机，域间形成的生成树</td>
+</tr>
+<tr>
+<td><strong>IST（内部生成树）</strong></td>
+<td>MST 域内部的生成树，对应实例 0</td>
+</tr>
+<tr>
+<td><strong>CIST（公共内部生成树）</strong></td>
+<td>CST + IST 的总和，即整个网络的生成树</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>简单理解：<strong>MSTP &#x3D; 把一个物理网络划分成多个”逻辑生成树实例”，不同 VLAN 可以走不同的树，实现负载分担。</strong></p>
+</blockquote>
+<h3 id="9-9-3-MSTP-的配置要点"><a href="#9-9-3-MSTP-的配置要点" class="headerlink" title="9.9.3 MSTP 的配置要点"></a>9.9.3 MSTP 的配置要点</h3><p>MSTP 配置分为两部分：</p>
+<ol>
+<li><strong>域配置</strong>（必须三要素一致）：<ul>
+<li><code>region-name</code>：域名；</li>
+<li><code>revision-level</code>：修订级别；</li>
+<li><code>instance X vlan ...</code>：VLAN 与实例的映射。</li>
+</ul>
+</li>
+<li><strong>实例的根桥配置</strong>：<ul>
+<li><code>stp instance X root primary</code> &#x2F; <code>secondary</code>；</li>
+<li>或 <code>stp instance X priority</code>。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p>重要：<strong>同一 MST 域内所有交换机的域名、修订级别、VLAN 映射必须完全一致</strong>，否则会属于不同域，无法正常计算。</p>
+</blockquote>
+<hr>
+<h2 id="9-10-生成树配置命令"><a href="#9-10-生成树配置命令" class="headerlink" title="9.10 生成树配置命令"></a>9.10 生成树配置命令</h2><h3 id="9-10-1-全局模式与使能"><a href="#9-10-1-全局模式与使能" class="headerlink" title="9.10.1 全局模式与使能"></a>9.10.1 全局模式与使能</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 设置生成树模式（默认 MSTP）</span></span><br><span class="line">[SW1] stp mode stp        <span class="comment"># 普通生成树</span></span><br><span class="line">[SW1] stp mode rstp       <span class="comment"># 快速生成树</span></span><br><span class="line">[SW1] stp mode mstp       <span class="comment"># 多实例生成树（默认）</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 全局使能/去使能 STP（默认使能）</span></span><br><span class="line">[SW1] stp <span class="built_in">enable</span></span><br><span class="line">[SW1] undo stp <span class="built_in">enable</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="9-10-2-根桥与优先级"><a href="#9-10-2-根桥与优先级" class="headerlink" title="9.10.2 根桥与优先级"></a>9.10.2 根桥与优先级</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 指定为根桥（优先级自动设为 0）</span></span><br><span class="line">[SW1] stp root primary</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指定为备份根桥（优先级自动设为 4096）</span></span><br><span class="line">[SW1] stp root secondary</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手工设置优先级（必须是 4096 的倍数）</span></span><br><span class="line">[SW1] stp priority 4096</span><br><span class="line"></span><br><span class="line"><span class="comment"># 恢复默认优先级 32768</span></span><br><span class="line">[SW1] undo stp priority</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-10-3-路径开销与端口优先级"><a href="#9-10-3-路径开销与端口优先级" class="headerlink" title="9.10.3 路径开销与端口优先级"></a>9.10.3 路径开销与端口优先级</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 设置路径开销标准</span></span><br><span class="line">[SW1] stp pathcost-standard dot1d-1998</span><br><span class="line">[SW1] stp pathcost-standard dot1t</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修改端口开销</span></span><br><span class="line">[SW1] interface GigabitEthernet0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] stp cost 20000</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修改端口优先级（默认 128，步长 16，范围 0~240）</span></span><br><span class="line">[SW1-GigabitEthernet0/0/1] stp port priority 16</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-10-4-边缘端口"><a href="#9-10-4-边缘端口" class="headerlink" title="9.10.4 边缘端口"></a>9.10.4 边缘端口</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[SW1] interface GigabitEthernet0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] stp edged-port <span class="built_in">enable</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="9-10-5-定时器"><a href="#9-10-5-定时器" class="headerlink" title="9.10.5 定时器"></a>9.10.5 定时器</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 单位：厘秒（1/100 秒）</span></span><br><span class="line">[SW1] stp timer hello 200            <span class="comment"># Hello 2 秒</span></span><br><span class="line">[SW1] stp timer forward-delay 1500   <span class="comment"># Forward Delay 15 秒</span></span><br><span class="line">[SW1] stp timer max-age 2000         <span class="comment"># Max Age 20 秒</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>定时器一般只应在根桥上配置，且全网保持一致（通过 BPDU 下发）。</p>
+</blockquote>
+<h3 id="9-10-6-BPDU-保护"><a href="#9-10-6-BPDU-保护" class="headerlink" title="9.10.6 BPDU 保护"></a>9.10.6 BPDU 保护</h3><p><strong>问题背景</strong>：边缘端口本不应收到 BPDU。如果误接了一台交换机（或有人恶意接入），边缘端口收到 BPDU 后可能参与生成树计算，导致网络震荡甚至环路。</p>
+<p><strong>BPDU 保护</strong>：当边缘端口收到 BPDU 时，立即将端口<strong>关闭（Error-Down）</strong>，防止环路。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 全局使能 BPDU 保护</span></span><br><span class="line">[SW1] stp bpdu-protection</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置 Error-Down 自动恢复（可选，300 秒后自动恢复）</span></span><br><span class="line">[SW1] error-down auto-recovery cause bpdu-protection interval 300</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>BPDU 保护必须配合<strong>边缘端口</strong>使用，否则没有意义。</p>
+</blockquote>
+<h3 id="9-10-7-MSTP-域配置"><a href="#9-10-7-MSTP-域配置" class="headerlink" title="9.10.7 MSTP 域配置"></a>9.10.7 MSTP 域配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">[SW1] stp mode mstp</span><br><span class="line">[SW1] stp region-configuration</span><br><span class="line">[SW1-mst-region] region-name HCIA</span><br><span class="line">[SW1-mst-region] revision-level 1</span><br><span class="line">[SW1-mst-region] instance 1 vlan 10</span><br><span class="line">[SW1-mst-region] instance 2 vlan 20</span><br><span class="line">[SW1-mst-region] active region-configuration</span><br><span class="line">[SW1-mst-region] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置实例根桥</span></span><br><span class="line">[SW1] stp instance 1 root primary</span><br><span class="line">[SW1] stp instance 2 root secondary</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="9-11-验证命令"><a href="#9-11-验证命令" class="headerlink" title="9.11 验证命令"></a>9.11 验证命令</h2><h3 id="9-11-1-display-stp-——-查看生成树详细信息"><a href="#9-11-1-display-stp-——-查看生成树详细信息" class="headerlink" title="9.11.1 display stp —— 查看生成树详细信息"></a>9.11.1 display stp —— 查看生成树详细信息</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp</span><br></pre></td></tr></table></figure>
+
+<p>典型输出（节选）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">-------[CIST Global Info][Mode STP]-------</span><br><span class="line">CIST Bridge         :32768.4c1f-cc00-0001</span><br><span class="line">Config Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20</span><br><span class="line">Active Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20</span><br><span class="line">CIST Root/ERPC      :32768.4c1f-cc00-0001 / 0</span><br><span class="line">CIST RegRoot/IRPC   :32768.4c1f-cc00-0001 / 0</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
+
+<p>关键字段解读：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CIST Bridge</code></td>
+<td>本桥 ID（优先级.MAC）</td>
+</tr>
+<tr>
+<td><code>CIST Root/ERPC</code></td>
+<td>根桥 ID &#x2F; 到根桥的路径开销</td>
+</tr>
+<tr>
+<td><code>Config Times</code></td>
+<td>配置的定时器</td>
+</tr>
+<tr>
+<td><code>Active Times</code></td>
+<td>当前生效的定时器</td>
+</tr>
+<tr>
+<td><code>Mode</code></td>
+<td>当前生成树模式（STP&#x2F;RSTP&#x2F;MSTP）</td>
+</tr>
+</tbody></table>
+<h3 id="9-11-2-display-stp-brief-——-查看端口角色与状态"><a href="#9-11-2-display-stp-brief-——-查看端口角色与状态" class="headerlink" title="9.11.2 display stp brief —— 查看端口角色与状态"></a>9.11.2 display stp brief —— 查看端口角色与状态</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>典型输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">MSTID  Port                        Role  STP State     Protection</span><br><span class="line">0      GigabitEthernet0/0/1        DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/2        DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/3        ROOT  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/4        ALTE  DISCARDING    NONE</span><br></pre></td></tr></table></figure>
+
+<p>字段解读：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MSTID</td>
+<td>实例 ID（STP&#x2F;RSTP 下为 0）</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>端口名</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>端口角色：<code>ROOT</code>（根端口）、<code>DESI</code>（指定端口）、<code>ALTE</code>（Alternate&#x2F;阻塞）、<code>BACK</code>（Backup）</td>
+</tr>
+<tr>
+<td>STP State</td>
+<td>端口状态：<code>FORWARDING</code>、<code>LEARNING</code>、<code>DISCARDING</code></td>
+</tr>
+<tr>
+<td>Protection</td>
+<td>保护类型（如 BPDU Protection）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>这是<strong>判断生成树拓扑最直观</strong>的命令：看到 <code>ALTE</code> 就说明该端口被阻塞。</p>
+</blockquote>
+<h3 id="9-11-3-display-stp-root-——-查看根桥信息"><a href="#9-11-3-display-stp-root-——-查看根桥信息" class="headerlink" title="9.11.3 display stp root —— 查看根桥信息"></a>9.11.3 display stp root —— 查看根桥信息</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp root</span><br></pre></td></tr></table></figure>
+
+<p>典型输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">MSTID   Root Bridge              Root Path Cost    Bridge ID           Port</span><br><span class="line">0       32768.4c1f-cc00-0001      0                 32768.4c1f-cc00-0001  -</span><br></pre></td></tr></table></figure>
+
+<p>字段解读：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Root Bridge</td>
+<td>根桥 ID</td>
+</tr>
+<tr>
+<td>Root Path Cost</td>
+<td>本机到根桥的路径开销</td>
+</tr>
+<tr>
+<td>Bridge ID</td>
+<td>本机桥 ID</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>根端口（根桥显示 <code>-</code>）</td>
+</tr>
+</tbody></table>
+<h3 id="9-11-4-其他常用命令"><a href="#9-11-4-其他常用命令" class="headerlink" title="9.11.4 其他常用命令"></a>9.11.4 其他常用命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp interface GigabitEthernet0/0/1   <span class="comment"># 查看指定端口的 STP 信息</span></span><br><span class="line">&lt;SW1&gt; display stp region-configuration             <span class="comment"># 查看 MSTP 域配置</span></span><br><span class="line">&lt;SW1&gt; display stp instance 1                       <span class="comment"># 查看指定实例的 STP 信息</span></span><br><span class="line">&lt;SW1&gt; display stp tc                               <span class="comment"># 查看 TC 统计</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="9-12-实验案例"><a href="#9-12-实验案例" class="headerlink" title="9.12 实验案例"></a>9.12 实验案例</h2><h3 id="综合实验案例一：STP-三角形环路根桥选举与端口角色分析"><a href="#综合实验案例一：STP-三角形环路根桥选举与端口角色分析" class="headerlink" title="综合实验案例一：STP 三角形环路根桥选举与端口角色分析"></a>综合实验案例一：STP 三角形环路根桥选举与端口角色分析</h3><h4 id="①-拓扑说明"><a href="#①-拓扑说明" class="headerlink" title="① 拓扑说明"></a>① 拓扑说明</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">         +--------+</span><br><span class="line">         |  SW1   |  (根桥)</span><br><span class="line">         +--------+</span><br><span class="line">        /          \</span><br><span class="line">   GE0/0/1        GE0/0/2</span><br><span class="line">      /              \</span><br><span class="line">+--------+        +--------+</span><br><span class="line">|  SW2   |        |  SW3   |</span><br><span class="line">+--------+        +--------+</span><br><span class="line">   GE0/0/2 --------- GE0/0/1</span><br><span class="line">          三角环路</span><br></pre></td></tr></table></figure>
+
+<p>三台交换机两两互联形成环路，各接一台 PC：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>连接对象</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>SW2 GE0&#x2F;0&#x2F;1</td>
+<td>链路1</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>SW3 GE0&#x2F;0&#x2F;2</td>
+<td>链路2</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>SW3 GE0&#x2F;0&#x2F;1</td>
+<td>链路3</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC1</td>
+<td>接入</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC2</td>
+<td>接入</td>
+</tr>
+<tr>
+<td>SW3</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC3</td>
+<td>接入</td>
+</tr>
+</tbody></table>
+<p>IP 规划：PC1&#x2F;PC2&#x2F;PC3 均属 VLAN 1，网段 <code>192.168.1.0/24</code>：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>IP 地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC1</td>
+<td>192.168.1.1&#x2F;24</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>192.168.1.2&#x2F;24</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>192.168.1.3&#x2F;24</td>
+</tr>
+</tbody></table>
+<h4 id="②-配置思路"><a href="#②-配置思路" class="headerlink" title="② 配置思路"></a>② 配置思路</h4><ol>
+<li>三台交换机全局配置 <code>stp mode stp</code>，运行标准 STP，便于观察 5 种状态与慢收敛；</li>
+<li>指定 SW1 为根桥（<code>stp root primary</code>），SW2 为备份根桥（<code>stp root secondary</code>）；</li>
+<li>其余端口保持默认，由 STP 自动选举角色；</li>
+<li>使用 <code>display stp root</code>、<code>display stp brief</code> 验证根桥和端口角色；</li>
+<li>断开一条链路，观察阻塞端口如何接替（收敛过程）。</li>
+</ol>
+<h4 id="③-逐台设备完整配置"><a href="#③-逐台设备完整配置" class="headerlink" title="③ 逐台设备完整配置"></a>③ 逐台设备完整配置</h4><p><strong>SW1 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line">[SW1] stp mode stp</span><br><span class="line">[SW1] stp root primary</span><br><span class="line"></span><br><span class="line">[SW1] interface GigabitEthernet0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] description To_SW2</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW1] interface GigabitEthernet0/0/2</span><br><span class="line">[SW1-GigabitEthernet0/0/2] description To_SW3</span><br><span class="line">[SW1-GigabitEthernet0/0/2] quit</span><br><span class="line">[SW1] interface GigabitEthernet0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] description To_PC1</span><br><span class="line">[SW1-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>SW2 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW2</span><br><span class="line">[SW2] stp mode stp</span><br><span class="line">[SW2] stp root secondary</span><br><span class="line"></span><br><span class="line">[SW2] interface GigabitEthernet0/0/1</span><br><span class="line">[SW2-GigabitEthernet0/0/1] description To_SW1</span><br><span class="line">[SW2-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW2] interface GigabitEthernet0/0/2</span><br><span class="line">[SW2-GigabitEthernet0/0/2] description To_SW3</span><br><span class="line">[SW2-GigabitEthernet0/0/2] quit</span><br><span class="line">[SW2] interface GigabitEthernet0/0/3</span><br><span class="line">[SW2-GigabitEthernet0/0/3] description To_PC2</span><br><span class="line">[SW2-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>SW3 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW3</span><br><span class="line">[SW3] stp mode stp</span><br><span class="line"></span><br><span class="line">[SW3] interface GigabitEthernet0/0/1</span><br><span class="line">[SW3-GigabitEthernet0/0/1] description To_SW2</span><br><span class="line">[SW3-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW3] interface GigabitEthernet0/0/2</span><br><span class="line">[SW3-GigabitEthernet0/0/2] description To_SW1</span><br><span class="line">[SW3-GigabitEthernet0/0/2] quit</span><br><span class="line">[SW3] interface GigabitEthernet0/0/3</span><br><span class="line">[SW3-GigabitEthernet0/0/3] description To_PC3</span><br><span class="line">[SW3-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 配置：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">PC1：192.168.1.1/24</span><br><span class="line">PC2：192.168.1.2/24</span><br><span class="line">PC3：192.168.1.3/24</span><br></pre></td></tr></table></figure>
+
+<h4 id="④-验证命令及预期输出"><a href="#④-验证命令及预期输出" class="headerlink" title="④ 验证命令及预期输出"></a>④ 验证命令及预期输出</h4><p><strong>（1）查看根桥：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp root</span><br></pre></td></tr></table></figure>
+
+<p>预期输出（SW1 为根桥）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">MSTID   Root Bridge              Root Path Cost    Bridge ID           Port</span><br><span class="line">0       0.4c1f-cc00-0001         0                 0.4c1f-cc00-0001    -</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><code>stp root primary</code> 把优先级设为 0，所以 Root Bridge 显示 <code>0.xxxx</code>。若在 SW2 上查看，Root Path Cost 应大于 0。</p>
+</blockquote>
+<p><strong>（2）查看端口角色：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>预期（SW1 为根桥，所有端口为指定端口）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">MSTID  Port                  Role  STP State     Protection</span><br><span class="line">0      GigabitEthernet0/0/1  DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/2  DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/3  DESI  FORWARDING    NONE</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW2&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>预期（一个根端口、两个指定端口；因为 SW2 是备份根桥，优先级 4096 小于 SW3 的 32768，所以 SW2—SW3 链路上 SW2 一端为指定端口）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">MSTID  Port                  Role  STP State     Protection</span><br><span class="line">0      GigabitEthernet0/0/1  ROOT  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/3  DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/2  DESI  FORWARDING    NONE</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW3&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>预期（一个根端口、一个指定&#x2F;阻塞端口）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">MSTID  Port                  Role  STP State     Protection</span><br><span class="line">0      GigabitEthernet0/0/2  ROOT  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/3  DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/1  ALTE  DISCARDING    NONE</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>具体哪端是 ALTE 取决于桥 ID&#x2F;端口 ID，以实际输出为准。<strong>关键是整个网络只有一条链路被阻塞，从而消除环路。</strong></p>
+</blockquote>
+<p><strong>（3）验证连通性：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">PC1&gt; ping 192.168.1.2</span><br><span class="line">PC1&gt; ping 192.168.1.3</span><br><span class="line">PC2&gt; ping 192.168.1.3</span><br></pre></td></tr></table></figure>
+
+<p>预期：全部能通（虽然 SW2—SW3 之间某端口被阻塞，但通过 SW1 仍可绕行）。</p>
+<p><strong>（4）验证收敛（断开 SW1—SW2 链路）：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW2&gt; interface GigabitEthernet0/0/1</span><br><span class="line">[SW2-GigabitEthernet0/0/1] shutdown</span><br></pre></td></tr></table></figure>
+
+<p>等待约 30 秒后：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW2&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>预期：<code>GE0/0/2</code> 由 <code>ALTE/DISCARDING</code> 变为 <code>ROOT/FORWARDING</code>（或 <code>DESI/FORWARDING</code>），网络自动恢复连通。</p>
+<h4 id="⑤-排错思路"><a href="#⑤-排错思路" class="headerlink" title="⑤ 排错思路"></a>⑤ 排错思路</h4><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所有端口都 FORWARDING</td>
+<td>模式不是 STP &#x2F; 拓扑无环</td>
+<td><code>display stp</code> 查看 Mode；确认拓扑</td>
+</tr>
+<tr>
+<td>两个端口都阻塞，网络中断</td>
+<td>链路或配置异常</td>
+<td>检查接口状态、BPDU 收发</td>
+</tr>
+<tr>
+<td>根桥不是 SW1</td>
+<td>优先级&#x2F;MAC 比较结果不同</td>
+<td><code>display stp root</code> 查看实际根桥；确认 <code>stp root primary</code> 生效</td>
+</tr>
+<tr>
+<td>收敛超过 50 秒</td>
+<td>STP 本身较慢</td>
+<td>属正常；可改用 RSTP</td>
+</tr>
+<tr>
+<td>端口反复 up&#x2F;down</td>
+<td>物理链路不稳定 &#x2F; 环路</td>
+<td>检查网线、光模块；确认无额外环路</td>
+</tr>
+<tr>
+<td><code>display stp brief</code> 无输出</td>
+<td>STP 被关闭</td>
+<td><code>display stp</code> 确认 <code>stp enable</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>实验结论：<strong>STP 通过阻塞冗余端口消除环路；根桥由桥 ID 最小者担任；网络故障时阻塞端口可自动接替。</strong></p>
+</blockquote>
+<hr>
+<h3 id="综合实验案例二：RSTP-边缘端口与-BPDU-保护"><a href="#综合实验案例二：RSTP-边缘端口与-BPDU-保护" class="headerlink" title="综合实验案例二：RSTP 边缘端口与 BPDU 保护"></a>综合实验案例二：RSTP 边缘端口与 BPDU 保护</h3><h4 id="①-拓扑说明-1"><a href="#①-拓扑说明-1" class="headerlink" title="① 拓扑说明"></a>① 拓扑说明</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">+--------+                    +--------+</span><br><span class="line">|  SW1   |---GE0/0/1---GE0/0/1---|  SW2   |</span><br><span class="line">| (根桥) |---GE0/0/2---GE0/0/2---|        |</span><br><span class="line">+--------+     冗余双链路       +--------+</span><br><span class="line">   |</span><br><span class="line">GE0/0/3</span><br><span class="line">   |</span><br><span class="line"> +----+</span><br><span class="line"> |PC1 |  (边缘端口)</span><br><span class="line"> +----+</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>连接对象</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>SW2 GE0&#x2F;0&#x2F;1</td>
+<td>主链路</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>SW2 GE0&#x2F;0&#x2F;2</td>
+<td>备份链路</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC1</td>
+<td>边缘端口</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>SW1 GE0&#x2F;0&#x2F;1</td>
+<td>主链路</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>SW1 GE0&#x2F;0&#x2F;2</td>
+<td>备份链路</td>
+</tr>
+</tbody></table>
+<p>IP 规划：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>IP 地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC1</td>
+<td>192.168.1.10&#x2F;24</td>
+</tr>
+</tbody></table>
+<h4 id="②-配置思路-1"><a href="#②-配置思路-1" class="headerlink" title="② 配置思路"></a>② 配置思路</h4><ol>
+<li>全局配置 <code>stp mode rstp</code>，启用快速生成树；</li>
+<li>SW1 配置 <code>stp root primary</code>，SW2 配置 <code>stp root secondary</code>；</li>
+<li>将 SW1 连接 PC1 的 GE0&#x2F;0&#x2F;3 配置为<strong>边缘端口</strong>（<code>stp edged-port enable</code>），实现链路 up 后立即转发；</li>
+<li>全局开启 <strong>BPDU 保护</strong>（<code>stp bpdu-protection</code>），防止边缘端口误接交换机；</li>
+<li>验证：边缘端口立即 FORWARDING；向边缘端口发送 BPDU 后，端口被 Error-Down。</li>
+</ol>
+<h4 id="③-逐台设备完整配置-1"><a href="#③-逐台设备完整配置-1" class="headerlink" title="③ 逐台设备完整配置"></a>③ 逐台设备完整配置</h4><p><strong>SW1 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line">[SW1] stp mode rstp</span><br><span class="line">[SW1] stp root primary</span><br><span class="line">[SW1] stp bpdu-protection</span><br><span class="line">[SW1] error-down auto-recovery cause bpdu-protection interval 300</span><br><span class="line"></span><br><span class="line"><span class="comment"># 边缘端口（接PC）</span></span><br><span class="line">[SW1] interface GigabitEthernet0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] description To_PC1_Edge</span><br><span class="line">[SW1-GigabitEthernet0/0/3] stp edged-port <span class="built_in">enable</span></span><br><span class="line">[SW1-GigabitEthernet0/0/3] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 互联端口</span></span><br><span class="line">[SW1] interface GigabitEthernet0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] description To_SW2</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW1] interface GigabitEthernet0/0/2</span><br><span class="line">[SW1-GigabitEthernet0/0/2] description To_SW2_Backup</span><br><span class="line">[SW1-GigabitEthernet0/0/2] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>SW2 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW2</span><br><span class="line">[SW2] stp mode rstp</span><br><span class="line">[SW2] stp root secondary</span><br><span class="line"></span><br><span class="line">[SW2] interface GigabitEthernet0/0/1</span><br><span class="line">[SW2-GigabitEthernet0/0/1] description To_SW1</span><br><span class="line">[SW2-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW2] interface GigabitEthernet0/0/2</span><br><span class="line">[SW2-GigabitEthernet0/0/2] description To_SW1_Backup</span><br><span class="line">[SW2-GigabitEthernet0/0/2] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 配置：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PC1：192.168.1.10/24</span><br></pre></td></tr></table></figure>
+
+<h4 id="④-验证命令及预期输出-1"><a href="#④-验证命令及预期输出-1" class="headerlink" title="④ 验证命令及预期输出"></a>④ 验证命令及预期输出</h4><p><strong>（1）查看 RSTP 模式与根桥：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp</span><br></pre></td></tr></table></figure>
+
+<p>预期输出包含：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">-------[CIST Global Info][Mode RSTP]-------</span><br><span class="line">CIST Bridge         :0.4c1f-cc00-0001</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
+
+<p><strong>（2）查看端口角色：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">MSTID  Port                  Role  STP State     Protection</span><br><span class="line">0      GigabitEthernet0/0/1  DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/2  DESI  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/3  DESI  FORWARDING    NONE</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW2&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>预期：一条链路为 ROOT&#x2F;FORWARDING，另一条为 ALTE&#x2F;DISCARDING。</p>
+<p><strong>（3）验证边缘端口快速转发：</strong></p>
+<ul>
+<li>将 PC1 网线拔下再插上；</li>
+<li>立即执行 <code>display stp brief</code>，<code>GE0/0/3</code> 应<strong>直接 FORWARDING</strong>，不会经历 30 秒的 Listening&#x2F;Learning。</li>
+</ul>
+<p><strong>（4）验证 BPDU 保护：</strong></p>
+<ul>
+<li>将另一台交换机（或模拟发送 BPDU 的设备）接入 SW1 的 GE0&#x2F;0&#x2F;3（原边缘端口）；</li>
+<li>边缘端口收到 BPDU 后会被<strong>关闭（Error-Down）</strong>；</li>
+<li>查看端口状态：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display interface GigabitEthernet0/0/3</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GigabitEthernet0/0/3 current state : ERROR DOWN(bpdu-protection)</span><br></pre></td></tr></table></figure>
+
+<p>也可以查看日志：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display logbuffer | include BPDU</span><br></pre></td></tr></table></figure>
+
+<p>预期：出现 <code>BPDU-protection</code> 相关告警，端口被 Error-Down。</p>
+<p><strong>（5）验证自动恢复：</strong></p>
+<ul>
+<li>等待 300 秒（或断开误接设备后），端口会根据 <code>error-down auto-recovery</code> 自动恢复。</li>
+</ul>
+<h4 id="⑤-排错思路-1"><a href="#⑤-排错思路-1" class="headerlink" title="⑤ 排错思路"></a>⑤ 排错思路</h4><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>边缘端口仍慢收敛</td>
+<td><code>stp edged-port</code> 未生效 &#x2F; 模式不是 RSTP</td>
+<td><code>display stp brief</code> 看模式；确认接口配置</td>
+</tr>
+<tr>
+<td>边缘端口被关闭</td>
+<td>收到了 BPDU（误接交换机）</td>
+<td>检查接入设备；<code>display interface</code> 看 ERROR DOWN 原因</td>
+</tr>
+<tr>
+<td>端口无法自动恢复</td>
+<td>未配置 auto-recovery</td>
+<td>手工 <code>shutdown</code>&#x2F;<code>undo shutdown</code>，或配置自动恢复</td>
+</tr>
+<tr>
+<td>BPDU 保护未触发</td>
+<td>未全局使能</td>
+<td>&#96;display current-configuration</td>
+</tr>
+<tr>
+<td>RSTP 未快速收敛</td>
+<td>对端仍是 STP 模式</td>
+<td>两端都配置 <code>stp mode rstp</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>实验结论：<strong>RSTP 通过边缘端口和 P&#x2F;A 机制实现秒级收敛；BPDU 保护能防止边缘端口误接交换机导致环路。</strong></p>
+</blockquote>
+<hr>
+<h3 id="综合实验案例三：MSTP-多实例实现-VLAN-负载分担"><a href="#综合实验案例三：MSTP-多实例实现-VLAN-负载分担" class="headerlink" title="综合实验案例三：MSTP 多实例实现 VLAN 负载分担"></a>综合实验案例三：MSTP 多实例实现 VLAN 负载分担</h3><h4 id="①-拓扑说明-2"><a href="#①-拓扑说明-2" class="headerlink" title="① 拓扑说明"></a>① 拓扑说明</h4><p>沿用三台交换机三角形拓扑：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">         +--------+</span><br><span class="line">         |  SW1   |</span><br><span class="line">         +--------+</span><br><span class="line">        /          \</span><br><span class="line">   GE0/0/1        GE0/0/2</span><br><span class="line">      /              \</span><br><span class="line">+--------+        +--------+</span><br><span class="line">|  SW2   |        |  SW3   |</span><br><span class="line">+--------+        +--------+</span><br><span class="line">   GE0/0/2 --------- GE0/0/1</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>连接对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>SW2 GE0&#x2F;0&#x2F;1</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>SW3 GE0&#x2F;0&#x2F;2</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>SW3 GE0&#x2F;0&#x2F;1</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC1（VLAN 10）</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC2（VLAN 20）</td>
+</tr>
+<tr>
+<td>SW3</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>PC3（VLAN 10&#x2F;20）</td>
+</tr>
+</tbody></table>
+<p>设计目标：</p>
+<ul>
+<li><strong>VLAN 10 映射到实例 1，SW1 为实例 1 的根桥</strong>；</li>
+<li><strong>VLAN 20 映射到实例 2，SW2 为实例 2 的根桥</strong>；</li>
+<li>实现 VLAN 10 与 VLAN 20 走不同的生成树，达到<strong>负载分担</strong>。</li>
+</ul>
+<h4 id="②-配置思路-2"><a href="#②-配置思路-2" class="headerlink" title="② 配置思路"></a>② 配置思路</h4><ol>
+<li>三台交换机都配置相同的 MSTP 域（域名 <code>HCIA</code>、修订级别 <code>1</code>、VLAN 映射）；</li>
+<li>三台交换机都使用 <code>stp mode mstp</code>；</li>
+<li>SW1 配置 <code>stp instance 1 root primary</code>、<code>stp instance 2 root secondary</code>；</li>
+<li>SW2 配置 <code>stp instance 1 root secondary</code>、<code>stp instance 2 root primary</code>；</li>
+<li>SW3 作为普通节点；</li>
+<li>用 <code>display stp brief</code> 查看不同实例下端口角色的差异。</li>
+</ol>
+<h4 id="③-逐台设备完整配置-2"><a href="#③-逐台设备完整配置-2" class="headerlink" title="③ 逐台设备完整配置"></a>③ 逐台设备完整配置</h4><p><strong>SW1 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line">[SW1] stp mode mstp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建 VLAN</span></span><br><span class="line">[SW1] vlan batch 10 20</span><br><span class="line"></span><br><span class="line"><span class="comment"># MSTP 域配置</span></span><br><span class="line">[SW1] stp region-configuration</span><br><span class="line">[SW1-mst-region] region-name HCIA</span><br><span class="line">[SW1-mst-region] revision-level 1</span><br><span class="line">[SW1-mst-region] instance 1 vlan 10</span><br><span class="line">[SW1-mst-region] instance 2 vlan 20</span><br><span class="line">[SW1-mst-region] active region-configuration</span><br><span class="line">[SW1-mst-region] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 实例根桥</span></span><br><span class="line">[SW1] stp instance 1 root primary</span><br><span class="line">[SW1] stp instance 2 root secondary</span><br><span class="line"></span><br><span class="line"><span class="comment"># 互联端口放行 VLAN 10、20</span></span><br><span class="line">[SW1] interface GigabitEthernet0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port link-type trunk</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW1] interface GigabitEthernet0/0/2</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port link-type trunk</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW1-GigabitEthernet0/0/2] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 接入端口</span></span><br><span class="line">[SW1] interface GigabitEthernet0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] port link-type access</span><br><span class="line">[SW1-GigabitEthernet0/0/3] port default vlan 10</span><br><span class="line">[SW1-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>SW2 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW2</span><br><span class="line">[SW2] stp mode mstp</span><br><span class="line"></span><br><span class="line">[SW2] vlan batch 10 20</span><br><span class="line"></span><br><span class="line">[SW2] stp region-configuration</span><br><span class="line">[SW2-mst-region] region-name HCIA</span><br><span class="line">[SW2-mst-region] revision-level 1</span><br><span class="line">[SW2-mst-region] instance 1 vlan 10</span><br><span class="line">[SW2-mst-region] instance 2 vlan 20</span><br><span class="line">[SW2-mst-region] active region-configuration</span><br><span class="line">[SW2-mst-region] quit</span><br><span class="line"></span><br><span class="line">[SW2] stp instance 1 root secondary</span><br><span class="line">[SW2] stp instance 2 root primary</span><br><span class="line"></span><br><span class="line"><span class="comment"># 互联端口放行 VLAN 10、20</span></span><br><span class="line">[SW2] interface GigabitEthernet0/0/1</span><br><span class="line">[SW2-GigabitEthernet0/0/1] port link-type trunk</span><br><span class="line">[SW2-GigabitEthernet0/0/1] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW2-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW2] interface GigabitEthernet0/0/2</span><br><span class="line">[SW2-GigabitEthernet0/0/2] port link-type trunk</span><br><span class="line">[SW2-GigabitEthernet0/0/2] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW2-GigabitEthernet0/0/2] quit</span><br><span class="line"></span><br><span class="line">[SW2] interface GigabitEthernet0/0/3</span><br><span class="line">[SW2-GigabitEthernet0/0/3] port link-type access</span><br><span class="line">[SW2-GigabitEthernet0/0/3] port default vlan 20</span><br><span class="line">[SW2-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>SW3 配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW3</span><br><span class="line">[SW3] stp mode mstp</span><br><span class="line"></span><br><span class="line">[SW3] vlan batch 10 20</span><br><span class="line"></span><br><span class="line">[SW3] stp region-configuration</span><br><span class="line">[SW3-mst-region] region-name HCIA</span><br><span class="line">[SW3-mst-region] revision-level 1</span><br><span class="line">[SW3-mst-region] instance 1 vlan 10</span><br><span class="line">[SW3-mst-region] instance 2 vlan 20</span><br><span class="line">[SW3-mst-region] active region-configuration</span><br><span class="line">[SW3-mst-region] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 互联端口放行 VLAN 10、20</span></span><br><span class="line">[SW3] interface GigabitEthernet0/0/1</span><br><span class="line">[SW3-GigabitEthernet0/0/1] port link-type trunk</span><br><span class="line">[SW3-GigabitEthernet0/0/1] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW3-GigabitEthernet0/0/1] quit</span><br><span class="line">[SW3] interface GigabitEthernet0/0/2</span><br><span class="line">[SW3-GigabitEthernet0/0/2] port link-type trunk</span><br><span class="line">[SW3-GigabitEthernet0/0/2] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW3-GigabitEthernet0/0/2] quit</span><br><span class="line"></span><br><span class="line">[SW3] interface GigabitEthernet0/0/3</span><br><span class="line">[SW3-GigabitEthernet0/0/3] port link-type trunk</span><br><span class="line">[SW3-GigabitEthernet0/0/3] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW3-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>说明：三台交换机两两互联的端口均已配置为 Trunk 并放行 VLAN 10、20，保证 VLAN 10&#x2F;20 可以跨交换机通信；SW3 的 GE0&#x2F;0&#x2F;3 配置为 Trunk，用于模拟下挂一台同时承载 VLAN 10&#x2F;20 的设备。</p>
+</blockquote>
+<h4 id="④-验证命令及预期输出-2"><a href="#④-验证命令及预期输出-2" class="headerlink" title="④ 验证命令及预期输出"></a>④ 验证命令及预期输出</h4><p><strong>（1）查看 MSTP 域配置：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp region-configuration</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Oper format: IEEE 802.1s MSTP</span><br><span class="line">  Region name: HCIA</span><br><span class="line">  Revision level: 1</span><br><span class="line">  Instance VLAN mapping:</span><br><span class="line">    Instance 1: 10</span><br><span class="line">    Instance 2: 20</span><br></pre></td></tr></table></figure>
+
+<p><strong>（2）查看实例 1 的根桥：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW1&gt; display stp instance 1 root</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">MSTID   Root Bridge              Root Path Cost    Bridge ID           Port</span><br><span class="line">1       0.4c1f-cc00-0001         0                 0.4c1f-cc00-0001    -</span><br></pre></td></tr></table></figure>
+
+<p><strong>（3）查看实例 2 的根桥：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW2&gt; display stp instance 2 root</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">MSTID   Root Bridge              Root Path Cost    Bridge ID           Port</span><br><span class="line">2       0.4c1f-cc00-0002         0                 0.4c1f-cc00-0002    -</span><br></pre></td></tr></table></figure>
+
+<p><strong>（4）对比不同实例下的端口角色：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;SW3&gt; display stp brief</span><br></pre></td></tr></table></figure>
+
+<p>预期（示例）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">MSTID  Port                  Role  STP State     Protection</span><br><span class="line">0      GigabitEthernet0/0/1  ROOT  FORWARDING    NONE</span><br><span class="line">0      GigabitEthernet0/0/2  ALTE  DISCARDING    NONE</span><br><span class="line">1      GigabitEthernet0/0/1  ROOT  FORWARDING    NONE</span><br><span class="line">1      GigabitEthernet0/0/2  DESI  FORWARDING    NONE</span><br><span class="line">2      GigabitEthernet0/0/1  DESI  FORWARDING    NONE</span><br><span class="line">2      GigabitEthernet0/0/2  ROOT  FORWARDING    NONE</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>观察：<strong>实例 1 与实例 2 下，SW3 的阻塞端口不同</strong>，说明两个 VLAN 的流量走了不同的路径，实现了负载分担。</p>
+</blockquote>
+<h4 id="⑤-排错思路-2"><a href="#⑤-排错思路-2" class="headerlink" title="⑤ 排错思路"></a>⑤ 排错思路</h4><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>各交换机不属于同一域</td>
+<td>域名&#x2F;修订级别&#x2F;VLAN 映射不一致</td>
+<td><code>display stp region-configuration</code> 三台对比</td>
+</tr>
+<tr>
+<td>实例根桥不对</td>
+<td>未配置&#x2F;优先级冲突</td>
+<td><code>display stp instance X root</code> 检查</td>
+</tr>
+<tr>
+<td>负载分担未生效</td>
+<td>VLAN 未映射到不同实例</td>
+<td>检查 <code>instance X vlan</code> 配置</td>
+</tr>
+<tr>
+<td>所有实例端口角色相同</td>
+<td>未 <code>active region-configuration</code></td>
+<td>确认域配置已激活</td>
+</tr>
+<tr>
+<td>VLAN 不通</td>
+<td>互联端口未放行 VLAN</td>
+<td><code>display port vlan</code> 检查</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>实验结论：<strong>MSTP 通过”VLAN→实例”映射，让不同 VLAN 使用不同的生成树，实现链路负载分担，同时保留冗余能力。</strong></p>
+</blockquote>
+<hr>
+<h2 id="9-13-本章小结"><a href="#9-13-本章小结" class="headerlink" title="9.13 本章小结"></a>9.13 本章小结</h2><p>本章围绕”如何在保留冗余链路的同时消除二层环路”展开，核心内容总结如下：</p>
+<ol>
+<li><strong>环路危害</strong>：广播风暴、MAC 地址表震荡、重复帧；二层帧无 TTL，环路会无限循环。</li>
+<li><strong>STP 思想</strong>：选举根桥 + 计算最短路径 + 阻塞冗余端口，把物理环路变成逻辑无环树。</li>
+<li><strong>BPDU</strong>：交换机之间交换生成树信息的报文，目的 MAC <code>01-80-C2-00-00-00</code>；分为配置 BPDU（<code>0x00</code>）和 TCN BPDU（<code>0x80</code>）。</li>
+<li><strong>根桥选举</strong>：桥 ID 最小者（先比优先级，默认 32768、步长 4096，再比 MAC）；<code>stp root primary</code> &#x3D; 优先级 0，<code>stp root secondary</code> &#x3D; 优先级 4096。</li>
+<li><strong>端口角色</strong>：根端口（每台非根桥一个）、指定端口（每网段一个）、阻塞端口；选举顺序：开销 → 上桥 ID → 上端口 ID → 本端口 ID。</li>
+<li><strong>端口状态</strong>：Disabled、Blocking、Listening、Learning、Forwarding；收敛约 30~50 秒。</li>
+<li><strong>定时器</strong>：Hello 2s、Forward Delay 15s、Max Age 20s；华为命令单位为厘秒。</li>
+<li><strong>路径开销</strong>：带宽越高开销越小；华为默认 802.1t 标准。</li>
+<li><strong>RSTP</strong>：3 种状态、4 种角色（增加 Alternate&#x2F;Backup）、P&#x2F;A 机制、边缘端口，收敛达秒级。</li>
+<li><strong>MSTP</strong>：多实例、域（域名+修订级别+VLAN 映射），可实现 VLAN 负载分担。</li>
+<li><strong>BPDU 保护</strong>：边缘端口收到 BPDU 即 Error-Down，防止误接交换机导致环路。</li>
+</ol>
+<hr>
+<h2 id="9-14-考点提示与常见问题"><a href="#9-14-考点提示与常见问题" class="headerlink" title="9.14 考点提示与常见问题"></a>9.14 考点提示与常见问题</h2><h3 id="9-14-1-高频考点清单"><a href="#9-14-1-高频考点清单" class="headerlink" title="9.14.1 高频考点清单"></a>9.14.1 高频考点清单</h3><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>关键结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>环路三大危害</td>
+<td>广播风暴、MAC 表震荡、重复帧</td>
+</tr>
+<tr>
+<td>STP 标准</td>
+<td>IEEE 802.1D</td>
+</tr>
+<tr>
+<td>BPDU 目的 MAC</td>
+<td><code>01-80-C2-00-00-00</code></td>
+</tr>
+<tr>
+<td>配置 BPDU 类型</td>
+<td><code>0x00</code></td>
+</tr>
+<tr>
+<td>TCN BPDU 类型</td>
+<td><code>0x80</code></td>
+</tr>
+<tr>
+<td>配置 BPDU 长度</td>
+<td>35 字节</td>
+</tr>
+<tr>
+<td>根桥选举</td>
+<td>桥 ID 最小（优先级 + MAC）</td>
+</tr>
+<tr>
+<td>默认桥优先级</td>
+<td>32768</td>
+</tr>
+<tr>
+<td>优先级步长</td>
+<td>4096</td>
+</tr>
+<tr>
+<td><code>stp root primary</code></td>
+<td>优先级 0</td>
+</tr>
+<tr>
+<td><code>stp root secondary</code></td>
+<td>优先级 4096</td>
+</tr>
+<tr>
+<td>根端口数量</td>
+<td>每台非根桥 1 个</td>
+</tr>
+<tr>
+<td>指定端口数量</td>
+<td>每个网段 1 个</td>
+</tr>
+<tr>
+<td>端口 ID 组成</td>
+<td>端口优先级 4bit + 端口号 12bit</td>
+</tr>
+<tr>
+<td>默认端口优先级</td>
+<td>128，步长 16</td>
+</tr>
+<tr>
+<td>STP 端口状态</td>
+<td>5 种</td>
+</tr>
+<tr>
+<td>RSTP 端口状态</td>
+<td>3 种</td>
+</tr>
+<tr>
+<td>RSTP 端口角色</td>
+<td>4 种（增加 Alternate&#x2F;Backup）</td>
+</tr>
+<tr>
+<td>Hello Time</td>
+<td>2 秒</td>
+</tr>
+<tr>
+<td>Forward Delay</td>
+<td>15 秒</td>
+</tr>
+<tr>
+<td>Max Age</td>
+<td>20 秒</td>
+</tr>
+<tr>
+<td>华为定时器单位</td>
+<td>厘秒</td>
+</tr>
+<tr>
+<td>STP 收敛时间</td>
+<td>30~50 秒</td>
+</tr>
+<tr>
+<td>边缘端口</td>
+<td>立即转发，收 BPDU 失去边缘属性</td>
+</tr>
+<tr>
+<td>BPDU 保护</td>
+<td>边缘端口收 BPDU → Error-Down</td>
+</tr>
+<tr>
+<td>华为默认模式</td>
+<td>MSTP</td>
+</tr>
+<tr>
+<td>MSTP 域三要素</td>
+<td>域名、修订级别、VLAN 映射</td>
+</tr>
+</tbody></table>
+<h3 id="9-14-2-常见问题解答"><a href="#9-14-2-常见问题解答" class="headerlink" title="9.14.2 常见问题解答"></a>9.14.2 常见问题解答</h3><p><strong>Q1：STP 会删除物理链路吗？</strong></p>
+<p>A：不会。STP 只是<strong>逻辑上阻塞</strong>端口，物理链路依然存在。一旦主链路故障，被阻塞的端口可以被重新启用，从而恢复连通性。这正是”保留冗余”的意义。</p>
+<p><strong>Q2：根桥的优先级是 32768，我想让它成为根桥，应该调大还是调小？</strong></p>
+<p>A：<strong>调小</strong>。桥 ID 越小越优，优先级数值越小越优先。最简便的方法是 <code>stp root primary</code>（自动设为 0）。</p>
+<p><strong>Q3：为什么优先级只能取 4096 的倍数？</strong></p>
+<p>A：桥优先级字段高 4 位有效、低 12 位用于扩展（如 VLAN ID），实际可配值以 4096 为步长。因此 32768、28672、24576 等是合法的，32769 是非法的。</p>
+<p><strong>Q4：一台非根交换机可以有几个根端口？</strong></p>
+<p>A：<strong>有且只有一个</strong>。根端口是”到根桥最优”的端口，每台非根桥只选一个。根桥本身没有根端口。</p>
+<p><strong>Q5：STP 中端口从阻塞到转发要多久？</strong></p>
+<p>A：约 <strong>30 秒</strong>（Listening 15s + Learning 15s）。初始收敛还要加上 Max Age 20s，约 50 秒。</p>
+<p><strong>Q6：为什么 RSTP 能快速收敛？</strong></p>
+<p>A：主要靠三点：① <strong>P&#x2F;A 机制</strong>（Proposal&#x2F;Agreement）让上游端口立即转发；② <strong>边缘端口</strong>接入终端立即转发；③ 拓扑变化通过 TC 标志快速泛洪，不再逐级上报。因此 RSTP 可在秒级完成收敛。</p>
+<p><strong>Q7：边缘端口收到 BPDU 会怎样？</strong></p>
+<p>A：边缘端口本不应收到 BPDU。一旦收到，说明接入了交换机等设备，端口会<strong>失去边缘端口属性</strong>，重新参与生成树计算；若配置了 <strong>BPDU 保护</strong>，端口会直接进入 <strong>Error-Down</strong>，防止环路。</p>
+<p><strong>Q8：Alternate 和 Backup 端口有什么区别？</strong></p>
+<p>A：两者都是阻塞端口，区别在于 BPDU 来源：</p>
+<ul>
+<li><strong>Alternate</strong>：收到<strong>其他交换机</strong>发来的更优 BPDU，是<strong>根端口的备份</strong>；</li>
+<li><strong>Backup</strong>：收到<strong>本交换机其他端口</strong>发来的 BPDU，是<strong>指定端口的备份</strong>（同一交换机两个端口接同一网段时出现）。</li>
+</ul>
+<p><strong>Q9：STP 的路径开销越大越好还是越小越好？</strong></p>
+<p>A：<strong>越小越好</strong>。开销代表到达根桥的”代价”，STP 选择累计开销最小的路径作为最优路径。带宽越高，开销越小。</p>
+<p><strong>Q10：为什么华为设备上看到的开销是 20000 而不是 4？</strong></p>
+<p>A：因为华为默认使用 <strong>802.1t</strong> 标准（千兆链路开销 20000），而不是旧的 802.1D-1998 标准（千兆链路开销 4）。可用 <code>stp pathcost-standard dot1d-1998</code> 切换为旧标准。</p>
+<p><strong>Q11：MSTP 中”域”的三要素是什么？</strong></p>
+<p>A：<strong>域名（region-name）、修订级别（revision-level）、VLAN 与实例的映射关系</strong>。三者完全一致的交换机才属于同一个 MST 域，才能协同计算生成树。</p>
+<p><strong>Q12：修改 STP 定时器要注意什么？</strong></p>
+<p>A：① 华为命令单位是<strong>厘秒</strong>（如 200 &#x3D; 2 秒）；② 定时器由<strong>根桥</strong>下发，应主要在根桥上配置；③ 必须满足 <code>2×(Forward Delay-1) ≥ Max Age</code> 且 <code>Max Age ≥ 2×(Hello Time+1)</code>；④ 一般不建议随意修改。</p>
+<p><strong>Q13：<code>display stp brief</code> 中 Role 为 <code>ALTE</code> 说明什么？</strong></p>
+<p>A：说明该端口是 <strong>Alternate（替代）端口</strong>，处于阻塞&#x2F;丢弃状态，不转发业务流量。它是根端口的备份，当根端口故障时可快速接替。</p>
+<p><strong>Q14：STP 和 VLAN 是什么关系？</strong></p>
+<p>A：STP 运行在二层，用于消除物理环路；VLAN 用于隔离广播域。在 STP&#x2F;RSTP 中所有 VLAN 共用一棵生成树，可能造成部分链路闲置；MSTP 可以把不同 VLAN 映射到不同实例，实现按 VLAN 的负载分担。</p>
+<hr>
+<blockquote>
+<p>本章与前后章节的关系：第 7 章讲交换机如何转发（MAC 表 + 泛洪），第 8 章讲如何用 VLAN 隔离广播域，本章讲如何用 STP 消除冗余链路带来的环路。三者共同构成”二层交换”的完整知识体系。下一章将进入三层通信，讲解 <strong>VLAN 间路由</strong>（单臂路由与三层交换）。</p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/">https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/">生成树协议</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/" title="HCIA第十章-实现VLAN间通信"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">HCIA第十章-实现VLAN间通信</div></div><div class="info-2"><div class="info-item-1">第10章 实现VLAN间通信本章学习目标 理解为什么”不同 VLAN 的终端默认无法互相访问”，从二层转发、广播域、PVID 标签三个角度讲清底层原因。 掌握实现 VLAN 间通信的两种主流方案：单臂路由（Router-on-a-Stick） 与 三层交换机（VLANIF&#x2F;SVI）。 理解路由器子接口的物理本质，掌握 dot1q termination vid（802.1Q 终结）与 arp broadcast enable 两条关键命令的作用与必要性。 理解三层交换机 VLANIF（SVI） 的生成机制，理解”接口加入 VLAN 后，其对应 VLANIF 即为该 VLAN 的网关”。 能够独立完成”PC—接入交换机—路由器”与”PC—接入交换机—三层交换机”两套拓扑的完整配置与验证。 能够使用 display ip routing-table、display vlan、display interface brief 等命令定位 VLAN 间通信故障。 能够从性能、端口消耗、成本、适用场景四个维度对比两种方案，并在实际组网中做出正确选型。   10.1 为什么不同 VL...</div></div></div></a><a class="pagination-related" href="/2026/12/27/HCIA%E7%AC%AC%E5%85%AB%E7%AB%A0-VLAN%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第八章-VLAN原理与配置"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第八章-VLAN原理与配置</div></div><div class="info-2"><div class="info-item-1">第8章 VLAN原理与配置本章学习目标 理解 VLAN 产生的背景，能说清楚”为什么需要 VLAN”以及 VLAN 带来的三大好处。 掌握 IEEE 802.1Q 标签的帧格式，能逐字段解释 TPID、PRI、CFI、VID 的含义与取值范围。 了解 VLAN 的四种常见划分方式（基于端口、MAC、协议、子网），知道各自的优缺点与适用场景。 深入理解 Access、Trunk、Hybrid 三种端口类型在”收帧”和”发帧”时的标签处理规则，理解 PVID 的作用。 熟练配置 VLAN 创建、Access 端口、Trunk 端口、Hybrid 端口，实现跨交换机的同 VLAN 通信与不同 VLAN 隔离。 掌握 GVRP 的基本概念与配置方法。 熟练使用 display vlan、display port vlan、display interface brief 等命令验证 VLAN 配置。 能独立完成 VLAN 隔离、跨交换机 Trunk、Hybrid 端口三个层次的实验，并具备排错能力。   8.1 为什么需要 VLAN8.1.1 从一个真实的网络问题说起第 7 章我们得出一个...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">19</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC9%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE"><span class="toc-number">1.</span> <span class="toc-text">第9章 生成树协议</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-1-%E4%BA%8C%E5%B1%82%E7%8E%AF%E8%B7%AF%E5%B8%A6%E6%9D%A5%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">1.2.</span> <span class="toc-text">9.1 二层环路带来的问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%9C%89%E7%8E%AF%E8%B7%AF"><span class="toc-number">1.2.1.</span> <span class="toc-text">9.1.1 为什么会有环路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-2-%E5%8D%B1%E5%AE%B3%E4%B8%80%EF%BC%9A%E5%B9%BF%E6%92%AD%E9%A3%8E%E6%9A%B4%EF%BC%88Broadcast-Storm%EF%BC%89"><span class="toc-number">1.2.2.</span> <span class="toc-text">9.1.2 危害一：广播风暴（Broadcast Storm）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-3-%E5%8D%B1%E5%AE%B3%E4%BA%8C%EF%BC%9AMAC-%E5%9C%B0%E5%9D%80%E8%A1%A8%E9%9C%87%E8%8D%A1%EF%BC%88MAC-Flapping%EF%BC%89"><span class="toc-number">1.2.3.</span> <span class="toc-text">9.1.3 危害二：MAC 地址表震荡（MAC Flapping）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-4-%E5%8D%B1%E5%AE%B3%E4%B8%89%EF%BC%9A%E9%87%8D%E5%A4%8D%E5%B8%A7%EF%BC%88Duplicate-Frame%EF%BC%89"><span class="toc-number">1.2.4.</span> <span class="toc-text">9.1.4 危害三：重复帧（Duplicate Frame）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-5-%E7%8E%AF%E8%B7%AF%E5%8D%B1%E5%AE%B3%E5%AF%B9%E6%AF%94"><span class="toc-number">1.2.5.</span> <span class="toc-text">9.1.5 环路危害对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-2-STP-%E7%9A%84%E4%BD%9C%E7%94%A8%E4%B8%8E%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3"><span class="toc-number">1.3.</span> <span class="toc-text">9.2 STP 的作用与核心思想</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-1-STP-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.3.1.</span> <span class="toc-text">9.2.1 STP 是什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-2-STP-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3"><span class="toc-number">1.3.2.</span> <span class="toc-text">9.2.2 STP 的核心思想</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-3-STP-%E6%8B%93%E6%89%91%E7%A4%BA%E6%84%8F"><span class="toc-number">1.3.3.</span> <span class="toc-text">9.2.3 STP 拓扑示意</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-4-STP-%E7%9A%84%E7%89%88%E6%9C%AC%E6%BC%94%E8%BF%9B"><span class="toc-number">1.3.4.</span> <span class="toc-text">9.2.4 STP 的版本演进</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-3-BPDU-%E6%8A%A5%E6%96%87"><span class="toc-number">1.4.</span> <span class="toc-text">9.3 BPDU 报文</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-1-BPDU-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.4.1.</span> <span class="toc-text">9.3.1 BPDU 是什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-2-BPDU-%E7%9A%84%E4%B8%A4%E7%A7%8D%E7%B1%BB%E5%9E%8B"><span class="toc-number">1.4.2.</span> <span class="toc-text">9.3.2 BPDU 的两种类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-3-%E9%85%8D%E7%BD%AE-BPDU-%E7%9A%84%E5%AD%97%E6%AE%B5%E7%BB%93%E6%9E%84"><span class="toc-number">1.4.3.</span> <span class="toc-text">9.3.3 配置 BPDU 的字段结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-4-BPDU-%E7%9A%84%E5%8F%91%E9%80%81%E6%96%B9%E5%90%91"><span class="toc-number">1.4.4.</span> <span class="toc-text">9.3.4 BPDU 的发送方向</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-4-%E6%A0%B9%E6%A1%A5%E9%80%89%E4%B8%BE"><span class="toc-number">1.5.</span> <span class="toc-text">9.4 根桥选举</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-4-1-%E6%A1%A5-ID%EF%BC%88Bridge-ID%EF%BC%89"><span class="toc-number">1.5.1.</span> <span class="toc-text">9.4.1 桥 ID（Bridge ID）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-4-2-%E6%A0%B9%E6%A1%A5%E9%80%89%E4%B8%BE%E8%A7%84%E5%88%99"><span class="toc-number">1.5.2.</span> <span class="toc-text">9.4.2 根桥选举规则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-4-3-%E4%BC%98%E5%85%88%E7%BA%A7%E6%AD%A5%E9%95%BF%E4%B8%8E%E9%85%8D%E7%BD%AE%E6%8A%80%E5%B7%A7"><span class="toc-number">1.5.3.</span> <span class="toc-text">9.4.3 优先级步长与配置技巧</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-4-4-%E6%A0%B9%E6%A1%A5%E9%80%89%E4%B8%BE%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.5.4.</span> <span class="toc-text">9.4.4 根桥选举示例</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-5-%E7%AB%AF%E5%8F%A3%E8%A7%92%E8%89%B2%E4%B8%8E%E9%80%89%E4%B8%BE%E8%A7%84%E5%88%99"><span class="toc-number">1.6.</span> <span class="toc-text">9.5 端口角色与选举规则</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-5-1-%E4%B8%89%E7%A7%8D%E7%AB%AF%E5%8F%A3%E8%A7%92%E8%89%B2"><span class="toc-number">1.6.1.</span> <span class="toc-text">9.5.1 三种端口角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-5-2-%E6%A0%B9%E7%AB%AF%E5%8F%A3%E9%80%89%E4%B8%BE%E8%A7%84%E5%88%99"><span class="toc-number">1.6.2.</span> <span class="toc-text">9.5.2 根端口选举规则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-5-3-%E6%8C%87%E5%AE%9A%E7%AB%AF%E5%8F%A3%E9%80%89%E4%B8%BE%E8%A7%84%E5%88%99"><span class="toc-number">1.6.3.</span> <span class="toc-text">9.5.3 指定端口选举规则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-5-4-%E7%AB%AF%E5%8F%A3-ID%EF%BC%88Port-ID%EF%BC%89"><span class="toc-number">1.6.4.</span> <span class="toc-text">9.5.4 端口 ID（Port ID）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-5-5-%E9%80%89%E4%B8%BE%E8%BF%87%E7%A8%8B%E5%AE%8C%E6%95%B4%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.6.5.</span> <span class="toc-text">9.5.5 选举过程完整示例</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-6-%E7%AB%AF%E5%8F%A3%E7%8A%B6%E6%80%81%E4%B8%8E%E6%94%B6%E6%95%9B%E8%BF%87%E7%A8%8B"><span class="toc-number">1.7.</span> <span class="toc-text">9.6 端口状态与收敛过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-6-1-STP-%E7%9A%84%E4%BA%94%E7%A7%8D%E7%AB%AF%E5%8F%A3%E7%8A%B6%E6%80%81"><span class="toc-number">1.7.1.</span> <span class="toc-text">9.6.1 STP 的五种端口状态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-6-2-%E7%8A%B6%E6%80%81%E8%BF%81%E7%A7%BB%E8%BF%87%E7%A8%8B"><span class="toc-number">1.7.2.</span> <span class="toc-text">9.6.2 状态迁移过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-6-3-%E4%B8%89%E4%B8%AA%E5%AE%9A%E6%97%B6%E5%99%A8"><span class="toc-number">1.7.3.</span> <span class="toc-text">9.6.3 三个定时器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-6-4-%E5%AE%9A%E6%97%B6%E5%99%A8%E7%9A%84%E7%BA%A6%E6%9D%9F%E5%85%B3%E7%B3%BB"><span class="toc-number">1.7.4.</span> <span class="toc-text">9.6.4 定时器的约束关系</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-7-%E8%B7%AF%E5%BE%84%E5%BC%80%E9%94%80%E8%AE%A1%E7%AE%97"><span class="toc-number">1.8.</span> <span class="toc-text">9.7 路径开销计算</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-7-1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%B7%AF%E5%BE%84%E5%BC%80%E9%94%80"><span class="toc-number">1.8.1.</span> <span class="toc-text">9.7.1 什么是路径开销</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-7-2-%E4%B8%A4%E5%A5%97%E5%B8%B8%E8%A7%81%E7%9A%84%E5%BC%80%E9%94%80%E6%A0%87%E5%87%86"><span class="toc-number">1.8.2.</span> <span class="toc-text">9.7.2 两套常见的开销标准</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-7-3-%E5%88%87%E6%8D%A2%E5%BC%80%E9%94%80%E6%A0%87%E5%87%86%E4%B8%8E%E6%89%8B%E5%B7%A5%E4%BF%AE%E6%94%B9"><span class="toc-number">1.8.3.</span> <span class="toc-text">9.7.3 切换开销标准与手工修改</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-7-4-%E8%B7%AF%E5%BE%84%E5%BC%80%E9%94%80%E8%AE%A1%E7%AE%97%E7%A4%BA%E4%BE%8B"><span class="toc-number">1.8.4.</span> <span class="toc-text">9.7.4 路径开销计算示例</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-8-RSTP-%E7%9A%84%E6%94%B9%E8%BF%9B"><span class="toc-number">1.9.</span> <span class="toc-text">9.8 RSTP 的改进</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-8-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-RSTP"><span class="toc-number">1.9.1.</span> <span class="toc-text">9.8.1 为什么需要 RSTP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-8-2-RSTP-%E7%9A%84%E4%B8%BB%E8%A6%81%E6%94%B9%E8%BF%9B"><span class="toc-number">1.9.2.</span> <span class="toc-text">9.8.2 RSTP 的主要改进</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-8-3-RSTP-%E7%9A%84%E5%9B%9B%E7%A7%8D%E7%AB%AF%E5%8F%A3%E8%A7%92%E8%89%B2"><span class="toc-number">1.9.3.</span> <span class="toc-text">9.8.3 RSTP 的四种端口角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-8-4-RSTP-%E7%9A%84%E4%B8%89%E7%A7%8D%E7%AB%AF%E5%8F%A3%E7%8A%B6%E6%80%81"><span class="toc-number">1.9.4.</span> <span class="toc-text">9.8.4 RSTP 的三种端口状态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-8-5-%E5%BF%AB%E9%80%9F%E6%94%B6%E6%95%9B%E6%9C%BA%E5%88%B6"><span class="toc-number">1.9.5.</span> <span class="toc-text">9.8.5 快速收敛机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-8-6-%E8%BE%B9%E7%BC%98%E7%AB%AF%E5%8F%A3%E7%9A%84%E9%85%8D%E7%BD%AE"><span class="toc-number">1.9.6.</span> <span class="toc-text">9.8.6 边缘端口的配置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-9-MSTP-%E7%AE%80%E4%BB%8B"><span class="toc-number">1.10.</span> <span class="toc-text">9.9 MSTP 简介</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-9-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-MSTP"><span class="toc-number">1.10.1.</span> <span class="toc-text">9.9.1 为什么需要 MSTP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-9-2-MSTP-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5"><span class="toc-number">1.10.2.</span> <span class="toc-text">9.9.2 MSTP 的核心概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-9-3-MSTP-%E7%9A%84%E9%85%8D%E7%BD%AE%E8%A6%81%E7%82%B9"><span class="toc-number">1.10.3.</span> <span class="toc-text">9.9.3 MSTP 的配置要点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-10-%E7%94%9F%E6%88%90%E6%A0%91%E9%85%8D%E7%BD%AE%E5%91%BD%E4%BB%A4"><span class="toc-number">1.11.</span> <span class="toc-text">9.10 生成树配置命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-10-1-%E5%85%A8%E5%B1%80%E6%A8%A1%E5%BC%8F%E4%B8%8E%E4%BD%BF%E8%83%BD"><span class="toc-number">1.11.1.</span> <span class="toc-text">9.10.1 全局模式与使能</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-10-2-%E6%A0%B9%E6%A1%A5%E4%B8%8E%E4%BC%98%E5%85%88%E7%BA%A7"><span class="toc-number">1.11.2.</span> <span class="toc-text">9.10.2 根桥与优先级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-10-3-%E8%B7%AF%E5%BE%84%E5%BC%80%E9%94%80%E4%B8%8E%E7%AB%AF%E5%8F%A3%E4%BC%98%E5%85%88%E7%BA%A7"><span class="toc-number">1.11.3.</span> <span class="toc-text">9.10.3 路径开销与端口优先级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-10-4-%E8%BE%B9%E7%BC%98%E7%AB%AF%E5%8F%A3"><span class="toc-number">1.11.4.</span> <span class="toc-text">9.10.4 边缘端口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-10-5-%E5%AE%9A%E6%97%B6%E5%99%A8"><span class="toc-number">1.11.5.</span> <span class="toc-text">9.10.5 定时器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-10-6-BPDU-%E4%BF%9D%E6%8A%A4"><span class="toc-number">1.11.6.</span> <span class="toc-text">9.10.6 BPDU 保护</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-10-7-MSTP-%E5%9F%9F%E9%85%8D%E7%BD%AE"><span class="toc-number">1.11.7.</span> <span class="toc-text">9.10.7 MSTP 域配置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-11-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4"><span class="toc-number">1.12.</span> <span class="toc-text">9.11 验证命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-11-1-display-stp-%E2%80%94%E2%80%94-%E6%9F%A5%E7%9C%8B%E7%94%9F%E6%88%90%E6%A0%91%E8%AF%A6%E7%BB%86%E4%BF%A1%E6%81%AF"><span class="toc-number">1.12.1.</span> <span class="toc-text">9.11.1 display stp —— 查看生成树详细信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-11-2-display-stp-brief-%E2%80%94%E2%80%94-%E6%9F%A5%E7%9C%8B%E7%AB%AF%E5%8F%A3%E8%A7%92%E8%89%B2%E4%B8%8E%E7%8A%B6%E6%80%81"><span class="toc-number">1.12.2.</span> <span class="toc-text">9.11.2 display stp brief —— 查看端口角色与状态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-11-3-display-stp-root-%E2%80%94%E2%80%94-%E6%9F%A5%E7%9C%8B%E6%A0%B9%E6%A1%A5%E4%BF%A1%E6%81%AF"><span class="toc-number">1.12.3.</span> <span class="toc-text">9.11.3 display stp root —— 查看根桥信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-11-4-%E5%85%B6%E4%BB%96%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="toc-number">1.12.4.</span> <span class="toc-text">9.11.4 其他常用命令</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-12-%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B"><span class="toc-number">1.13.</span> <span class="toc-text">9.12 实验案例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%B8%80%EF%BC%9ASTP-%E4%B8%89%E8%A7%92%E5%BD%A2%E7%8E%AF%E8%B7%AF%E6%A0%B9%E6%A1%A5%E9%80%89%E4%B8%BE%E4%B8%8E%E7%AB%AF%E5%8F%A3%E8%A7%92%E8%89%B2%E5%88%86%E6%9E%90"><span class="toc-number">1.13.1.</span> <span class="toc-text">综合实验案例一：STP 三角形环路根桥选举与端口角色分析</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A0-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.13.1.1.</span> <span class="toc-text">① 拓扑说明</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A1-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.13.1.2.</span> <span class="toc-text">② 配置思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A2-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.13.1.3.</span> <span class="toc-text">③ 逐台设备完整配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A3-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.13.1.4.</span> <span class="toc-text">④ 验证命令及预期输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A4-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.13.1.5.</span> <span class="toc-text">⑤ 排错思路</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%BA%8C%EF%BC%9ARSTP-%E8%BE%B9%E7%BC%98%E7%AB%AF%E5%8F%A3%E4%B8%8E-BPDU-%E4%BF%9D%E6%8A%A4"><span class="toc-number">1.13.2.</span> <span class="toc-text">综合实验案例二：RSTP 边缘端口与 BPDU 保护</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A0-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E-1"><span class="toc-number">1.13.2.1.</span> <span class="toc-text">① 拓扑说明</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A1-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF-1"><span class="toc-number">1.13.2.2.</span> <span class="toc-text">② 配置思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A2-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE-1"><span class="toc-number">1.13.2.3.</span> <span class="toc-text">③ 逐台设备完整配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A3-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA-1"><span class="toc-number">1.13.2.4.</span> <span class="toc-text">④ 验证命令及预期输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A4-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF-1"><span class="toc-number">1.13.2.5.</span> <span class="toc-text">⑤ 排错思路</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%B8%89%EF%BC%9AMSTP-%E5%A4%9A%E5%AE%9E%E4%BE%8B%E5%AE%9E%E7%8E%B0-VLAN-%E8%B4%9F%E8%BD%BD%E5%88%86%E6%8B%85"><span class="toc-number">1.13.3.</span> <span class="toc-text">综合实验案例三：MSTP 多实例实现 VLAN 负载分担</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A0-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E-2"><span class="toc-number">1.13.3.1.</span> <span class="toc-text">① 拓扑说明</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A1-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF-2"><span class="toc-number">1.13.3.2.</span> <span class="toc-text">② 配置思路</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A2-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE-2"><span class="toc-number">1.13.3.3.</span> <span class="toc-text">③ 逐台设备完整配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A3-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA-2"><span class="toc-number">1.13.3.4.</span> <span class="toc-text">④ 验证命令及预期输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E2%91%A4-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF-2"><span class="toc-number">1.13.3.5.</span> <span class="toc-text">⑤ 排错思路</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-13-%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.14.</span> <span class="toc-text">9.13 本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-14-%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.15.</span> <span class="toc-text">9.14 考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-14-1-%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9%E6%B8%85%E5%8D%95"><span class="toc-number">1.15.1.</span> <span class="toc-text">9.14.1 高频考点清单</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-14-2-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94"><span class="toc-number">1.15.2.</span> <span class="toc-text">9.14.2 常见问题解答</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/" title="HCIA第十章-实现VLAN间通信"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第十章-实现VLAN间通信"/></a><div class="content"><a class="title" href="/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/" title="HCIA第十章-实现VLAN间通信">HCIA第十章-实现VLAN间通信</a><time datetime="2026-12-28T10:51:26.000Z" title="发表于 2026-12-28 18:51:26">2026-12-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/" title="HCIA第九章-生成树协议"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第九章-生成树协议"/></a><div class="content"><a class="title" href="/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/" title="HCIA第九章-生成树协议">HCIA第九章-生成树协议</a><time datetime="2026-12-28T10:45:37.000Z" title="发表于 2026-12-28 18:45:37">2026-12-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/27/HCIA%E7%AC%AC%E5%85%AB%E7%AB%A0-VLAN%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第八章-VLAN原理与配置"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第八章-VLAN原理与配置"/></a><div class="content"><a class="title" href="/2026/12/27/HCIA%E7%AC%AC%E5%85%AB%E7%AB%A0-VLAN%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第八章-VLAN原理与配置">HCIA第八章-VLAN原理与配置</a><time datetime="2026-12-27T11:57:14.000Z" title="发表于 2026-12-27 19:57:14">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/" title="HCIA第七章-以太网交换基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第七章-以太网交换基础"/></a><div class="content"><a class="title" href="/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/" title="HCIA第七章-以太网交换基础">HCIA第七章-以太网交换基础</a><time datetime="2026-12-27T10:57:00.000Z" title="发表于 2026-12-27 18:57:00">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第六章-OSPF基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础">HCIA第六章-OSPF基础</a><time datetime="2026-12-25T15:03:34.000Z" title="发表于 2026-12-25 23:03:34">2026-12-25</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>

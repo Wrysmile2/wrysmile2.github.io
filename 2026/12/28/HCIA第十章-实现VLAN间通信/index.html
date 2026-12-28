@@ -1,0 +1,942 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第十章-实现VLAN间通信 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="实现VLAN间通信">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第十章-实现VLAN间通信">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="实现VLAN间通信">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-28T10:51:26.000Z">
+<meta property="article:modified_time" content="2026-12-28T10:52:52.928Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="实现VLAN间通信">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第十章-实现VLAN间通信",
+  "url": "https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-28T10:51:26.000Z",
+  "dateModified": "2026-12-28T10:52:52.928Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第十章-实现VLAN间通信',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">19</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第十章-实现VLAN间通信</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第十章-实现VLAN间通信</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-28T10:51:26.000Z" title="发表于 2026-12-28 18:51:26">2026-12-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-28T10:52:52.928Z" title="更新于 2026-12-28 18:52:52">2026-12-28</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第10章-实现VLAN间通信"><a href="#第10章-实现VLAN间通信" class="headerlink" title="第10章 实现VLAN间通信"></a>第10章 实现VLAN间通信</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><ul>
+<li>理解为什么”不同 VLAN 的终端默认无法互相访问”，从二层转发、广播域、PVID 标签三个角度讲清底层原因。</li>
+<li>掌握实现 VLAN 间通信的两种主流方案：<strong>单臂路由（Router-on-a-Stick）</strong> 与 <strong>三层交换机（VLANIF&#x2F;SVI）</strong>。</li>
+<li>理解路由器<strong>子接口</strong>的物理本质，掌握 <code>dot1q termination vid</code>（802.1Q 终结）与 <code>arp broadcast enable</code> 两条关键命令的作用与必要性。</li>
+<li>理解三层交换机 <strong>VLANIF（SVI）</strong> 的生成机制，理解”接口加入 VLAN 后，其对应 VLANIF 即为该 VLAN 的网关”。</li>
+<li>能够独立完成”PC—接入交换机—路由器”与”PC—接入交换机—三层交换机”两套拓扑的完整配置与验证。</li>
+<li>能够使用 <code>display ip routing-table</code>、<code>display vlan</code>、<code>display interface brief</code> 等命令定位 VLAN 间通信故障。</li>
+<li>能够从<strong>性能、端口消耗、成本、适用场景</strong>四个维度对比两种方案，并在实际组网中做出正确选型。</li>
+</ul>
+<hr>
+<h2 id="10-1-为什么不同-VLAN-默认不能互通"><a href="#10-1-为什么不同-VLAN-默认不能互通" class="headerlink" title="10.1 为什么不同 VLAN 默认不能互通"></a>10.1 为什么不同 VLAN 默认不能互通</h2><h3 id="10-1-1-先回顾-VLAN-到底做了什么"><a href="#10-1-1-先回顾-VLAN-到底做了什么" class="headerlink" title="10.1.1 先回顾 VLAN 到底做了什么"></a>10.1.1 先回顾 VLAN 到底做了什么</h3><p>VLAN（Virtual Local Area Network，虚拟局域网）的核心作用，是在<strong>一台物理交换机内部，逻辑上划分出多个互相独立的二层广播域</strong>。</p>
+<ul>
+<li>同一 VLAN 内的主机：处于同一个广播域，可以直接进行二层帧交换。</li>
+<li>不同 VLAN 的主机：被视为处于<strong>两个完全独立的二层网络</strong>，彼此的二层广播帧、单播帧都不会互相穿越。</li>
+</ul>
+<p>一句话总结：<strong>VLAN 在二层把一个大广播域切成了多个小广播域，切割的目的就是”隔离”。</strong></p>
+<h3 id="10-1-2-从”二层转发”角度看为什么不通"><a href="#10-1-2-从”二层转发”角度看为什么不通" class="headerlink" title="10.1.2 从”二层转发”角度看为什么不通"></a>10.1.2 从”二层转发”角度看为什么不通</h3><p>假设下图中 PC-A 属于 VLAN 10（IP 192.168.10.10&#x2F;24），PC-B 属于 VLAN 20（IP 192.168.20.10&#x2F;24），二者接在同一台交换机上。</p>
+<ol>
+<li>PC-A 要与 PC-B 通信。由于 192.168.10.10&#x2F;24 与 192.168.20.10&#x2F;24 <strong>不在同一网段</strong>，PC-A 会判断”目的地址不在本地子网”，于是<strong>不会发送 ARP 请求去直接找 PC-B</strong>，而是要把包发给自己的<strong>网关</strong>。</li>
+<li>如果 PC-A 没有配置网关，或者网关不存在，PC-A 会直接丢弃该报文，通信失败。</li>
+<li>即便 PC-A 硬要发二层帧，交换机的 <strong>MAC 地址表</strong>记录的是”MAC ↔ 端口 + VLAN”。交换机在转发时，只会在<strong>同一 VLAN 内</strong>查找目的 MAC 对应的出端口。目标 MAC 属于另一个 VLAN 时，交换机<strong>不会把帧从一个 VLAN 泛洪到另一个 VLAN</strong>。</li>
+</ol>
+<p>所以：<strong>VLAN 隔离是交换机在二层转发层面强制执行的，任何”跨 VLAN 的直接二层通信”都被禁止。</strong></p>
+<h3 id="10-1-3-从”广播域”角度看为什么不通"><a href="#10-1-3-从”广播域”角度看为什么不通" class="headerlink" title="10.1.3 从”广播域”角度看为什么不通"></a>10.1.3 从”广播域”角度看为什么不通</h3><ul>
+<li>ARP 请求是以<strong>广播</strong>（目的 MAC 全 F）方式发送的。</li>
+<li>交换机会把广播帧泛洪到<strong>同一 VLAN 的所有端口</strong>，但<strong>不会跨越 VLAN 边界</strong>。</li>
+<li>因此 PC-A 的 ARP 广播到不了 VLAN 20，PC-B 也永远收不到，更谈不上回 ARP 应答。</li>
+</ul>
+<h3 id="10-1-4-从”标签（Tag）”角度看为什么不通"><a href="#10-1-4-从”标签（Tag）”角度看为什么不通" class="headerlink" title="10.1.4 从”标签（Tag）”角度看为什么不通"></a>10.1.4 从”标签（Tag）”角度看为什么不通</h3><p>在 Trunk 链路上，VLAN 信息通过 802.1Q 标签承载：</p>
+<ul>
+<li>每个 VLAN 有一个 <strong>VLAN ID（VID）</strong>，如 10、20。</li>
+<li>交换机收到带标签的帧时，只允许该帧继续在<strong>标签所标识的那个 VLAN</strong> 内转发。</li>
+<li>若一个帧携带 VID&#x3D;10 的标签，它只能进入 VLAN 10 的转发表，永远进不了 VLAN 20。</li>
+</ul>
+<p><strong>正因为 VLAN 在二层是”隔离”的，要实现 VLAN 间通信，就必须引入一个”三层设备”来做路由转发。</strong> 这就是本章的核心主题。</p>
+<h3 id="10-1-5-一句话记住"><a href="#10-1-5-一句话记住" class="headerlink" title="10.1.5 一句话记住"></a>10.1.5 一句话记住</h3><blockquote>
+<p>同一 VLAN &#x3D; 同一广播域 &#x3D; 二层直接通；不同 VLAN &#x3D; 不同广播域 &#x3D; 必须经过三层路由才能通。</p>
+</blockquote>
+<hr>
+<h2 id="10-2-VLAN-间通信的两种主流方案"><a href="#10-2-VLAN-间通信的两种主流方案" class="headerlink" title="10.2 VLAN 间通信的两种主流方案"></a>10.2 VLAN 间通信的两种主流方案</h2><p>要让 VLAN 10 与 VLAN 20 互通，必须有一个设备”同时拥有这两个网段的网关地址”，并在这两个网段之间做路由。根据承担路由功能的设备不同，分为两种方案：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>方案一：单臂路由</th>
+<th>方案二：三层交换机（VLANIF&#x2F;SVI）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路由设备</td>
+<td>路由器（Router）</td>
+<td>三层交换机（L3 Switch）</td>
+</tr>
+<tr>
+<td>关键接口</td>
+<td>路由器物理口的<strong>子接口</strong></td>
+<td>交换机的 <strong>VLANIF（SVI）</strong> 接口</td>
+</tr>
+<tr>
+<td>关键命令</td>
+<td><code>dot1q termination vid</code>、<code>arp broadcast enable</code></td>
+<td><code>interface Vlanif</code>、<code>ip address</code></td>
+</tr>
+<tr>
+<td>数据转发</td>
+<td>先上路由器，再回到交换机（”单臂”进出同一物理口）</td>
+<td>交换机内部 ASIC 硬件线速转发</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>受路由器转发能力限制，链路成为瓶颈</td>
+<td>硬件转发，性能高</td>
+</tr>
+<tr>
+<td>端口消耗</td>
+<td>每个 VLAN 占用一个逻辑子接口，物理口易成瓶颈</td>
+<td>不额外消耗物理端口</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>需要专门路由器</td>
+<td>需要三层交换机（通常更贵，但省去路由器）</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>小型网络、VLAN 数量少、临时过渡</td>
+<td>中大型园区网、VLAN 数量多、要求高性能</td>
+</tr>
+</tbody></table>
+<p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch10_single_arm.png" alt="单臂路由示意图"></p>
+<p><img src="/../../../../../BaiduNetdiskDownload/HCIA/HCIA-md%E6%95%99%E6%9D%90/images/ch10_svi.png" alt="三层交换机 VLANIF 示意图"></p>
+<hr>
+<h2 id="10-3-方案一：单臂路由（Router-on-a-Stick）"><a href="#10-3-方案一：单臂路由（Router-on-a-Stick）" class="headerlink" title="10.3 方案一：单臂路由（Router-on-a-Stick）"></a>10.3 方案一：单臂路由（Router-on-a-Stick）</h2><h3 id="10-3-1-什么是单臂路由"><a href="#10-3-1-什么是单臂路由" class="headerlink" title="10.3.1 什么是单臂路由"></a>10.3.1 什么是单臂路由</h3><p>单臂路由，顾名思义，就是<strong>路由器只用一个物理接口（”一条手臂”）</strong>，同时承担多个 VLAN 的网关。</p>
+<ul>
+<li>交换机与路由器之间用一条 <strong>Trunk 链路</strong>相连，链路上同时承载 VLAN 10、VLAN 20 等多个 VLAN 的带标签帧。</li>
+<li>路由器在<strong>同一个物理接口</strong>上创建<strong>多个子接口（Sub-Interface）</strong>，每个子接口对应一个 VLAN，并配置该 VLAN 的网关 IP。</li>
+<li>数据流：PC-A → 交换机（VLAN 10）→ Trunk → 路由器子接口 .10 → 路由查表 → 路由器子接口 .20 → Trunk → 交换机（VLAN 20）→ PC-B。</li>
+</ul>
+<p>因为进和出都走路由器<strong>同一个物理接口</strong>，形象地称为”单臂”。</p>
+<h3 id="10-3-2-子接口的物理本质"><a href="#10-3-2-子接口的物理本质" class="headerlink" title="10.3.2 子接口的物理本质"></a>10.3.2 子接口的物理本质</h3><p>子接口<strong>不是真实的物理接口</strong>，而是”一个物理接口上划分出来的逻辑接口”。</p>
+<ul>
+<li>一个物理接口可以有多个子接口，命名形如 <code>GigabitEthernet0/0/0.10</code>（”.10” 是子接口编号，习惯上与 VLAN ID 保持一致，便于记忆，但<strong>编号本身不代表 VLAN</strong>）。</li>
+<li>子接口共享物理接口的带宽。所有 VLAN 的流量都挤在这一个物理口的带宽里，这就是单臂路由的天然瓶颈。</li>
+</ul>
+<h3 id="10-3-3-关键命令一：dot1q-termination-vid"><a href="#10-3-3-关键命令一：dot1q-termination-vid" class="headerlink" title="10.3.3 关键命令一：dot1q termination vid"></a>10.3.3 关键命令一：<code>dot1q termination vid</code></h3><p>交换机发往路由器的帧是<strong>带 802.1Q 标签</strong>的（因为走 Trunk）。路由器子接口必须能够：</p>
+<ol>
+<li><strong>识别并剥离</strong>进入方向的 802.1Q 标签，取出里面的原始以太网帧；</li>
+<li><strong>在发送方向重新打上</strong>对应 VLAN 的 802.1Q 标签。</li>
+</ol>
+<p><code>dot1q termination vid &lt;vlan-id&gt;</code> 就是告诉路由器：”这个子接口负责终结（剥离&#x2F;添加）VLAN ID 为 X 的 802.1Q 标签。”</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[R1] interface GigabitEthernet 0/0/0.10</span><br><span class="line">[R1-GigabitEthernet0/0/0.10] dot1q termination vid 10</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>dot1q</code>：指 IEEE 802.1Q 标准（VLAN 标签协议）。</li>
+<li><code>termination</code>：终结，即剥离标签。</li>
+<li><code>vid 10</code>：指定处理的 VLAN ID 为 10。</li>
+</ul>
+<blockquote>
+<p>提示：思科设备对应命令为 <code>encapsulation dot1q 10</code>，华为 VRP 使用 <code>dot1q termination vid 10</code>，含义相同，考试时注意区分厂商。</p>
+</blockquote>
+<h3 id="10-3-4-关键命令二：arp-broadcast-enable"><a href="#10-3-4-关键命令二：arp-broadcast-enable" class="headerlink" title="10.3.4 关键命令二：arp broadcast enable"></a>10.3.4 关键命令二：<code>arp broadcast enable</code></h3><p>这是华为设备上<strong>极易遗漏、且一旦遗漏必然不通</strong>的一条命令。</p>
+<p><strong>为什么必须开启？</strong></p>
+<ul>
+<li>路由器子接口默认<strong>不转发 ARP 广播报文</strong>（出于安全与性能考虑，避免子接口成为广播放大点）。</li>
+<li>但是 PC 要访问网关，第一步是<strong>用 ARP 请求解析网关的 MAC 地址</strong>（ARP 请求是广播）。</li>
+<li>如果不开启 <code>arp broadcast enable</code>，子接口收到 ARP 广播后<strong>直接丢弃</strong>，PC 永远学不到网关 MAC，表现为”ping 网关不通 &#x2F; 请求超时”。</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1-GigabitEthernet0/0/0.10] arp broadcast enable</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>arp broadcast</code>：ARP 广播报文。</li>
+<li><code>enable</code>：允许该子接口转发 ARP 广播。</li>
+</ul>
+<blockquote>
+<p>记忆口诀：<strong>单臂路由三件套——<code>dot1q termination vid</code>、<code>ip address</code>、<code>arp broadcast enable</code>，缺一不可。</strong></p>
+</blockquote>
+<h3 id="10-3-5-单臂路由完整配置步骤（以-R1-SW1-为例）"><a href="#10-3-5-单臂路由完整配置步骤（以-R1-SW1-为例）" class="headerlink" title="10.3.5 单臂路由完整配置步骤（以 R1 + SW1 为例）"></a>10.3.5 单臂路由完整配置步骤（以 R1 + SW1 为例）</h3><p>假设拓扑：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>连接对象</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>PC-A</td>
+<td>Access，VLAN 10</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>PC-B</td>
+<td>Access，VLAN 20</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>R1 GE0&#x2F;0&#x2F;0</td>
+<td>Trunk，放通 VLAN 10、20</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>GE0&#x2F;0&#x2F;0</td>
+<td>SW1 GE0&#x2F;0&#x2F;3</td>
+<td>物理口，其上建 .10、.20 子接口</td>
+</tr>
+</tbody></table>
+<p><strong>第一步：交换机创建 VLAN 并配置接口</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ===== SW1 配置 =====</span></span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建 VLAN 10 和 VLAN 20</span></span><br><span class="line">[SW1] vlan batch 10 20</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置连接 PC-A 的接口为 Access，加入 VLAN 10</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port link-type access</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port default vlan 10</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置连接 PC-B 的接口为 Access，加入 VLAN 20</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/2</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port link-type access</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port default vlan 20</span><br><span class="line">[SW1-GigabitEthernet0/0/2] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配置连接路由器的接口为 Trunk，放通 VLAN 10、20</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] port link-type trunk</span><br><span class="line">[SW1-GigabitEthernet0/0/3] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW1-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>第二步：路由器创建子接口并配置网关</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ===== R1 配置 =====</span></span><br><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 物理接口保持默认（无需配 IP），仅确保是 up 状态</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建 VLAN 10 的子接口，作为 192.168.10.0/24 的网关</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0.10</span><br><span class="line">[R1-GigabitEthernet0/0/0.10] dot1q termination vid 10</span><br><span class="line">[R1-GigabitEthernet0/0/0.10] ip address 192.168.10.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0.10] arp broadcast <span class="built_in">enable</span></span><br><span class="line">[R1-GigabitEthernet0/0/0.10] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建 VLAN 20 的子接口，作为 192.168.20.0/24 的网关</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0.20</span><br><span class="line">[R1-GigabitEthernet0/0/0.20] dot1q termination vid 20</span><br><span class="line">[R1-GigabitEthernet0/0/0.20] ip address 192.168.20.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0.20] arp broadcast <span class="built_in">enable</span></span><br><span class="line">[R1-GigabitEthernet0/0/0.20] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>第三步：PC 端设置网关</strong></p>
+<ul>
+<li>PC-A：IP 192.168.10.10，掩码 255.255.255.0，网关 192.168.10.254</li>
+<li>PC-B：IP 192.168.20.10，掩码 255.255.255.0，网关 192.168.20.254</li>
+</ul>
+<p><strong>第四步：验证</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看路由表，应能看到两个直连网段</span></span><br><span class="line">[R1] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>预期输出关键片段：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line"></span><br><span class="line">192.168.10.0/24     Direct  0    0           D   192.168.10.254  GigabitEthernet0/0/0.10</span><br><span class="line">192.168.10.254/32   Direct  0    0           D   127.0.0.1       GigabitEthernet0/0/0.10</span><br><span class="line">192.168.20.0/24     Direct  0    0           D   192.168.20.254  GigabitEthernet0/0/0.20</span><br><span class="line">192.168.20.254/32   Direct  0    0           D   127.0.0.1       GigabitEthernet0/0/0.20</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>Proto</code> 为 <code>Direct</code> 表示直连路由，说明两个网段都被正确识别。</li>
+<li>在 PC-A 上 <code>ping 192.168.20.10</code> 应能通，<code>ping 192.168.10.254</code>（网关）也应能通。</li>
+</ul>
+<hr>
+<h2 id="10-4-方案二：三层交换机（VLANIF-SVI）"><a href="#10-4-方案二：三层交换机（VLANIF-SVI）" class="headerlink" title="10.4 方案二：三层交换机（VLANIF &#x2F; SVI）"></a>10.4 方案二：三层交换机（VLANIF &#x2F; SVI）</h2><h3 id="10-4-1-什么是三层交换机与-VLANIF"><a href="#10-4-1-什么是三层交换机与-VLANIF" class="headerlink" title="10.4.1 什么是三层交换机与 VLANIF"></a>10.4.1 什么是三层交换机与 VLANIF</h3><p>三层交换机 &#x3D; “二层交换功能 + 三层路由功能”的结合体。它内部既有交换芯片快速转发，又有路由引擎做三层转发。</p>
+<p><strong>VLANIF 接口（也叫 SVI，Switch Virtual Interface，交换机虚拟接口）</strong> 是三层交换机上为<strong>每个 VLAN 提供的一个三层逻辑接口</strong>：</p>
+<ul>
+<li>一个 VLAN 对应一个 VLANIF 接口，命名形如 <code>Vlanif10</code>。</li>
+<li>给 <code>Vlanif10</code> 配 IP，这个 IP 就天然成为 <strong>VLAN 10 内所有主机的默认网关</strong>。</li>
+<li>VLANIF 接口的状态（up&#x2F;down）取决于该 VLAN 内<strong>是否存在处于 up 状态的成员接口</strong>。如果没有成员接口 up，对应 VLANIF 就是 down 的，网关不可用。</li>
+</ul>
+<h3 id="10-4-2-“接口加入-VLAN-后，其-VLANIF-作为网关”的含义"><a href="#10-4-2-“接口加入-VLAN-后，其-VLANIF-作为网关”的含义" class="headerlink" title="10.4.2 “接口加入 VLAN 后，其 VLANIF 作为网关”的含义"></a>10.4.2 “接口加入 VLAN 后，其 VLANIF 作为网关”的含义</h3><ul>
+<li>当 SW1 的 GE0&#x2F;0&#x2F;1 被配置为 Access、加入 VLAN 10 后，该接口上来的主机就属于 VLAN 10。</li>
+<li>同时在 SW1 上创建 <code>Vlanif10</code> 并配置 IP 192.168.10.254，那么 VLAN 10 的主机访问其他网段时，就会以 192.168.10.254 为网关，交给它做三层转发。</li>
+<li><strong>虚拟接口与物理接口解耦</strong>：无论 VLAN 10 有多少个物理接入口，都共用同一个 <code>Vlanif10</code> 网关。这正是三层交换机省端口、易扩展的原因。</li>
+</ul>
+<h3 id="10-4-3-全局路由功能：ip-routing"><a href="#10-4-3-全局路由功能：ip-routing" class="headerlink" title="10.4.3 全局路由功能：ip routing"></a>10.4.3 全局路由功能：<code>ip routing</code></h3><ul>
+<li>华为三层交换机（如 S5700&#x2F;S6700 系列）<strong>默认已开启三层路由功能</strong>，直连网段会自动进路由表。</li>
+<li>如果设备上手动关闭过（<code>undo ip routing</code>），需要使用 <code>ip routing</code> 重新开启：</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[SW2] ip routing</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>说明：<code>ip routing</code> 是系统视图下的全局命令，用于开启&#x2F;关闭三层路由转发能力。部分低端盒式交换机可能不支持该命令，此时三层功能是常开的。</p>
+</blockquote>
+<h3 id="10-4-4-三层交换机部署-VLAN-间通信的两种接法"><a href="#10-4-4-三层交换机部署-VLAN-间通信的两种接法" class="headerlink" title="10.4.4 三层交换机部署 VLAN 间通信的两种接法"></a>10.4.4 三层交换机部署 VLAN 间通信的两种接法</h3><p><strong>接法一（单台三层交换机同时做接入 + 网关）</strong>：PC 直接接在三层交换机的 Access 口上，交换机上建 VLANIF 即可。适合小型网络。</p>
+<p><strong>接法二（接入交换机 + 核心三层交换机）</strong>：接入交换机只做二层（配 Access&#x2F;Trunk），核心三层交换机负责所有 VLANIF 网关。这是园区网最典型的层次化组网，本章实验即采用此接法。</p>
+<hr>
+<h2 id="10-5-两种方案深入对比与选型"><a href="#10-5-两种方案深入对比与选型" class="headerlink" title="10.5 两种方案深入对比与选型"></a>10.5 两种方案深入对比与选型</h2><h3 id="10-5-1-性能差异的本质"><a href="#10-5-1-性能差异的本质" class="headerlink" title="10.5.1 性能差异的本质"></a>10.5.1 性能差异的本质</h3><ul>
+<li><strong>单臂路由</strong>：所有跨 VLAN 流量都必须”上路由器、再下交换机”，路由器采用<strong>软件&#x2F;CPU 转发</strong>（部分型号有硬件加速，但整体转发能力远低于交换机 ASIC）。同时所有 VLAN 流量挤在<strong>一条物理链路</strong>上，链路带宽成为硬瓶颈。</li>
+<li><strong>三层交换机</strong>：VLANIF 之间的路由由<strong>交换芯片 ASIC 硬件转发</strong>完成，转发能力可达线速（如几十 Gbps 到 Tbps 级），且内部交换背板带宽高，不存在单链路瓶颈。</li>
+</ul>
+<h3 id="10-5-2-端口与扩展性差异"><a href="#10-5-2-端口与扩展性差异" class="headerlink" title="10.5.2 端口与扩展性差异"></a>10.5.2 端口与扩展性差异</h3><ul>
+<li>单臂路由：物理口数量固定，每增加一个 VLAN 就增加一个子接口，但物理带宽不增加；VLAN 越多，单臂压力越大。</li>
+<li>三层交换机：每增加一个 VLAN 只需新建一个 VLANIF，<strong>不占用任何额外物理端口</strong>，扩展性极强。</li>
+</ul>
+<h3 id="10-5-3-典型选型建议"><a href="#10-5-3-典型选型建议" class="headerlink" title="10.5.3 典型选型建议"></a>10.5.3 典型选型建议</h3><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐方案</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>家庭&#x2F;小型办公室，只有 2~3 个 VLAN</td>
+<td>单臂路由</td>
+<td>一台路由器即可，成本低，配置简单</td>
+</tr>
+<tr>
+<td>中小型企业网，VLAN 数 5~10，流量不大</td>
+<td>单臂路由或低端三层交换机</td>
+<td>视预算与流量而定</td>
+</tr>
+<tr>
+<td>中大型园区网，VLAN 数十个，流量大</td>
+<td>三层交换机</td>
+<td>高性能、可扩展、省端口</td>
+</tr>
+<tr>
+<td>需要同时承接 WAN 出口与内网路由</td>
+<td>单臂路由 + 核心三层交换机混合</td>
+<td>路由器负责出口，核心负责内网 VLANIF</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="10-6-综合实验案例一：单臂路由实现-VLAN-间通信"><a href="#10-6-综合实验案例一：单臂路由实现-VLAN-间通信" class="headerlink" title="10.6 综合实验案例一：单臂路由实现 VLAN 间通信"></a>10.6 综合实验案例一：单臂路由实现 VLAN 间通信</h2><h3 id="10-6-1-拓扑说明"><a href="#10-6-1-拓扑说明" class="headerlink" title="10.6.1 拓扑说明"></a>10.6.1 拓扑说明</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">+-------------------+          +-------------------+</span><br><span class="line">|       PC-A        |          |       PC-B        |</span><br><span class="line">| 192.168.10.10/24  |          | 192.168.20.10/24  |</span><br><span class="line">| GW 192.168.10.254 |          | GW 192.168.20.254 |</span><br><span class="line">+---------+---------+          +---------+---------+</span><br><span class="line">          | GE0/0/1                    | GE0/0/2</span><br><span class="line">          | (Access VLAN10)            | (Access VLAN20)</span><br><span class="line">+---------+----------------------------+---------+</span><br><span class="line">|                     SW1                        |</span><br><span class="line">|                  (S5700 二层)                   |</span><br><span class="line">+-----------------------+------------------------+</span><br><span class="line">                        | GE0/0/3</span><br><span class="line">                        | (Trunk 放通 VLAN10 20)</span><br><span class="line">                        |</span><br><span class="line">                +-------+--------+</span><br><span class="line">                | GE0/0/0        |</span><br><span class="line">                |      R1        |</span><br><span class="line">                |   (AR2220)     |</span><br><span class="line">                | .10:192.168.10.254 |</span><br><span class="line">                | .20:192.168.20.254 |</span><br><span class="line">                +----------------+</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>类型</th>
+<th>VLAN &#x2F; IP</th>
+<th>连接对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>Access</td>
+<td>VLAN 10</td>
+<td>PC-A</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>Access</td>
+<td>VLAN 20</td>
+<td>PC-B</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;3</td>
+<td>Trunk</td>
+<td>放通 VLAN 10、20</td>
+<td>R1 GE0&#x2F;0&#x2F;0</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>GE0&#x2F;0&#x2F;0</td>
+<td>物理口</td>
+<td>无 IP</td>
+<td>SW1 GE0&#x2F;0&#x2F;3</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>GE0&#x2F;0&#x2F;0.10</td>
+<td>子接口</td>
+<td>192.168.10.254&#x2F;24</td>
+<td>——</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>GE0&#x2F;0&#x2F;0.20</td>
+<td>子接口</td>
+<td>192.168.20.254&#x2F;24</td>
+<td>——</td>
+</tr>
+</tbody></table>
+<h3 id="10-6-2-配置思路"><a href="#10-6-2-配置思路" class="headerlink" title="10.6.2 配置思路"></a>10.6.2 配置思路</h3><ol>
+<li>SW1 创建 VLAN 10、20。</li>
+<li>SW1 连接 PC 的两个接口配置为 Access，分别划入对应 VLAN。</li>
+<li>SW1 连接路由器的接口配置为 Trunk，放通 VLAN 10、20。</li>
+<li>R1 物理口建两个子接口，分别 <code>dot1q termination vid 10/20</code>。</li>
+<li>子接口配置网关 IP，并开启 <code>arp broadcast enable</code>。</li>
+<li>PC 设置 IP、掩码、网关。</li>
+<li>验证：PC 之间互 ping、查看路由表。</li>
+</ol>
+<h3 id="10-6-3-逐台设备完整配置"><a href="#10-6-3-逐台设备完整配置" class="headerlink" title="10.6.3 逐台设备完整配置"></a>10.6.3 逐台设备完整配置</h3><p><strong>SW1（接入交换机）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 批量创建 VLAN</span></span><br><span class="line">[SW1] vlan batch 10 20</span><br><span class="line"></span><br><span class="line"><span class="comment"># PC-A 接入</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port link-type access</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port default vlan 10</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># PC-B 接入</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/2</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port link-type access</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port default vlan 20</span><br><span class="line">[SW1-GigabitEthernet0/0/2] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 上联路由器 Trunk</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/3</span><br><span class="line">[SW1-GigabitEthernet0/0/3] port link-type trunk</span><br><span class="line">[SW1-GigabitEthernet0/0/3] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW1-GigabitEthernet0/0/3] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>R1（单臂路由器）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname R1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 物理接口确保 up</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0</span><br><span class="line">[R1-GigabitEthernet0/0/0] undo shutdown</span><br><span class="line">[R1-GigabitEthernet0/0/0] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># VLAN10 子接口</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0.10</span><br><span class="line">[R1-GigabitEthernet0/0/0.10] dot1q termination vid 10</span><br><span class="line">[R1-GigabitEthernet0/0/0.10] ip address 192.168.10.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0.10] arp broadcast <span class="built_in">enable</span></span><br><span class="line">[R1-GigabitEthernet0/0/0.10] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># VLAN20 子接口</span></span><br><span class="line">[R1] interface GigabitEthernet 0/0/0.20</span><br><span class="line">[R1-GigabitEthernet0/0/0.20] dot1q termination vid 20</span><br><span class="line">[R1-GigabitEthernet0/0/0.20] ip address 192.168.20.254 24</span><br><span class="line">[R1-GigabitEthernet0/0/0.20] arp broadcast <span class="built_in">enable</span></span><br><span class="line">[R1-GigabitEthernet0/0/0.20] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 端设置</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">PC-A: IP 192.168.10.10 / 255.255.255.0 / 网关 192.168.10.254</span><br><span class="line">PC-B: IP 192.168.20.10 / 255.255.255.0 / 网关 192.168.20.254</span><br></pre></td></tr></table></figure>
+
+<h3 id="10-6-4-验证命令及预期输出"><a href="#10-6-4-验证命令及预期输出" class="headerlink" title="10.6.4 验证命令及预期输出"></a>10.6.4 验证命令及预期输出</h3><p><strong>1）检查 SW1 的 VLAN 与接口状态</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[SW1] display vlan</span><br></pre></td></tr></table></figure>
+
+<p>预期关键输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">VID  Status  Property  MAC-LRN Stat    BC  MC  UC  Description</span><br><span class="line">10   enable  default   enable  forward M   F   U   VLAN 0010</span><br><span class="line">20   enable  default   enable  forward M   F   U   VLAN 0020</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[SW1] display port vlan active</span><br></pre></td></tr></table></figure>
+
+<p>预期能看到 GE0&#x2F;0&#x2F;1 属于 VLAN 10、GE0&#x2F;0&#x2F;2 属于 VLAN 20、GE0&#x2F;0&#x2F;3 为 Trunk 且放通 10、20。</p>
+<p><strong>2）检查 R1 的路由表</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line">192.168.10.0/24     Direct  0    0           D   192.168.10.254  GigabitEthernet0/0/0.10</span><br><span class="line">192.168.20.0/24     Direct  0    0           D   192.168.20.254  GigabitEthernet0/0/0.20</span><br></pre></td></tr></table></figure>
+
+<p><strong>3）在 PC-A 上测试</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ping 192.168.10.254    # 网关，应通</span><br><span class="line">ping 192.168.20.10     # PC-B，应通</span><br></pre></td></tr></table></figure>
+
+<p>预期结果：<code>Reply from 192.168.20.10: bytes=32 time=... TTL=127</code>，说明 VLAN 间通信成功。</p>
+<p><strong>4）查看 ARP 表验证网关学习情况</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[R1] display arp</span><br></pre></td></tr></table></figure>
+
+<p>预期能看到 192.168.10.10 与 192.168.20.10 的 ARP 表项（说明 <code>arp broadcast enable</code> 生效）。</p>
+<h3 id="10-6-5-排错思路（按层次逐项排查）"><a href="#10-6-5-排错思路（按层次逐项排查）" class="headerlink" title="10.6.5 排错思路（按层次逐项排查）"></a>10.6.5 排错思路（按层次逐项排查）</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查命令 &#x2F; 解决</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC ping 网关不通</td>
+<td>子接口未配 <code>arp broadcast enable</code></td>
+<td>进入子接口补 <code>arp broadcast enable</code></td>
+</tr>
+<tr>
+<td>PC ping 网关不通</td>
+<td>子接口 <code>dot1q termination vid</code> 与 VLAN 不匹配</td>
+<td><code>display current-configuration interface</code> 核对</td>
+</tr>
+<tr>
+<td>PC ping 网关不通</td>
+<td>交换机上联口不是 Trunk 且未放通该 VLAN</td>
+<td><code>display port vlan active</code></td>
+</tr>
+<tr>
+<td>能 ping 通网关但 ping 不通对端</td>
+<td>PC 未配网关，或网关配错</td>
+<td>检查 PC 的默认网关</td>
+</tr>
+<tr>
+<td>同一 VLAN 内都不通</td>
+<td>Access 口 VLAN 划错</td>
+<td><code>display vlan</code> 核对端口归属</td>
+</tr>
+<tr>
+<td>时通时不通</td>
+<td>单臂链路拥塞、物理口协商问题</td>
+<td><code>display interface brief</code> 看错包&#x2F;带宽</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>排错顺序建议：<strong>先物理（接口 up 没）→ 再二层（VLAN&#x2F;Trunk）→ 再三层（子接口 IP&#x2F;路由）→ 最后主机（IP&#x2F;网关）</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="10-7-综合实验案例二：三层交换机-VLANIF-实现-VLAN-间通信"><a href="#10-7-综合实验案例二：三层交换机-VLANIF-实现-VLAN-间通信" class="headerlink" title="10.7 综合实验案例二：三层交换机 VLANIF 实现 VLAN 间通信"></a>10.7 综合实验案例二：三层交换机 VLANIF 实现 VLAN 间通信</h2><h3 id="10-7-1-拓扑说明"><a href="#10-7-1-拓扑说明" class="headerlink" title="10.7.1 拓扑说明"></a>10.7.1 拓扑说明</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">+-------------------+              +-------------------+</span><br><span class="line">|       PC-A        |              |       PC-B        |</span><br><span class="line">| 192.168.10.10/24  |              | 192.168.20.10/24  |</span><br><span class="line">| GW 192.168.10.254 |              | GW 192.168.20.254 |</span><br><span class="line">+---------+---------+              +---------+---------+</span><br><span class="line">          | GE0/0/1                          | GE0/0/2</span><br><span class="line">          | (Access VLAN10)                  | (Access VLAN20)</span><br><span class="line">+---------+----------------------------------+---------+</span><br><span class="line">|                        SW1                         |</span><br><span class="line">|                    (S5700 二层接入)                 |</span><br><span class="line">+--------------------------+-------------------------+</span><br><span class="line">                           | GE0/0/24</span><br><span class="line">                           | (Trunk 放通 VLAN10 20)</span><br><span class="line">                           |</span><br><span class="line">              +------------+-------------+</span><br><span class="line">              | GE0/0/24                 |</span><br><span class="line">              |           SW2            |</span><br><span class="line">              |      (S5700 三层核心)     |</span><br><span class="line">              |  Vlanif10 192.168.10.254 |</span><br><span class="line">              |  Vlanif20 192.168.20.254 |</span><br><span class="line">              +--------------------------+</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>类型</th>
+<th>VLAN &#x2F; IP</th>
+<th>连接对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>Access</td>
+<td>VLAN 10</td>
+<td>PC-A</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;2</td>
+<td>Access</td>
+<td>VLAN 20</td>
+<td>PC-B</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>GE0&#x2F;0&#x2F;24</td>
+<td>Trunk</td>
+<td>放通 VLAN 10、20</td>
+<td>SW2 GE0&#x2F;0&#x2F;24</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>GE0&#x2F;0&#x2F;24</td>
+<td>Trunk</td>
+<td>放通 VLAN 10、20</td>
+<td>SW1 GE0&#x2F;0&#x2F;24</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>Vlanif10</td>
+<td>三层虚接口</td>
+<td>192.168.10.254&#x2F;24</td>
+<td>——</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>Vlanif20</td>
+<td>三层虚接口</td>
+<td>192.168.20.254&#x2F;24</td>
+<td>——</td>
+</tr>
+</tbody></table>
+<h3 id="10-7-2-配置思路"><a href="#10-7-2-配置思路" class="headerlink" title="10.7.2 配置思路"></a>10.7.2 配置思路</h3><ol>
+<li>SW1 建 VLAN 10、20，接入接口划分 Access，上联口配 Trunk。</li>
+<li>SW2 建 VLAN 10、20，上联口配 Trunk（与 SW1 对称）。</li>
+<li>SW2 创建 <code>Vlanif10</code>、<code>Vlanif20</code> 并配置网关 IP。</li>
+<li>确认 SW2 三层路由已开启（<code>ip routing</code>）。</li>
+<li>PC 设置 IP、掩码、网关。</li>
+<li>验证：互 ping、查看 SW2 路由表与 VLANIF 状态。</li>
+</ol>
+<p><strong>关键点：SW2 上必须先有 VLAN 10、20，并且 Trunk 上有成员接口处于 up，<code>Vlanif10/20</code> 才会变 up。</strong> 这是初学者最容易卡住的地方。</p>
+<h3 id="10-7-3-逐台设备完整配置"><a href="#10-7-3-逐台设备完整配置" class="headerlink" title="10.7.3 逐台设备完整配置"></a>10.7.3 逐台设备完整配置</h3><p><strong>SW1（二层接入）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW1</span><br><span class="line"></span><br><span class="line">[SW1] vlan batch 10 20</span><br><span class="line"></span><br><span class="line"><span class="comment"># PC-A 接入</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/1</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port link-type access</span><br><span class="line">[SW1-GigabitEthernet0/0/1] port default vlan 10</span><br><span class="line">[SW1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># PC-B 接入</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/2</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port link-type access</span><br><span class="line">[SW1-GigabitEthernet0/0/2] port default vlan 20</span><br><span class="line">[SW1-GigabitEthernet0/0/2] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 上联核心交换机 Trunk</span></span><br><span class="line">[SW1] interface GigabitEthernet 0/0/24</span><br><span class="line">[SW1-GigabitEthernet0/0/24] port link-type trunk</span><br><span class="line">[SW1-GigabitEthernet0/0/24] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW1-GigabitEthernet0/0/24] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>SW2（三层核心）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname SW2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建 VLAN</span></span><br><span class="line">[SW2] vlan batch 10 20</span><br><span class="line"></span><br><span class="line"><span class="comment"># 下联接入交换机 Trunk</span></span><br><span class="line">[SW2] interface GigabitEthernet 0/0/24</span><br><span class="line">[SW2-GigabitEthernet0/0/24] port link-type trunk</span><br><span class="line">[SW2-GigabitEthernet0/0/24] port trunk allow-pass vlan 10 20</span><br><span class="line">[SW2-GigabitEthernet0/0/24] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 开启三层路由（默认已开启，显式确认一次）</span></span><br><span class="line">[SW2] ip routing</span><br><span class="line"></span><br><span class="line"><span class="comment"># VLAN10 网关</span></span><br><span class="line">[SW2] interface Vlanif 10</span><br><span class="line">[SW2-Vlanif10] ip address 192.168.10.254 24</span><br><span class="line">[SW2-Vlanif10] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># VLAN20 网关</span></span><br><span class="line">[SW2] interface Vlanif 20</span><br><span class="line">[SW2-Vlanif20] ip address 192.168.20.254 24</span><br><span class="line">[SW2-Vlanif20] quit</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC 端设置</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">PC-A: IP 192.168.10.10 / 255.255.255.0 / 网关 192.168.10.254</span><br><span class="line">PC-B: IP 192.168.20.10 / 255.255.255.0 / 网关 192.168.20.254</span><br></pre></td></tr></table></figure>
+
+<h3 id="10-7-4-验证命令及预期输出"><a href="#10-7-4-验证命令及预期输出" class="headerlink" title="10.7.4 验证命令及预期输出"></a>10.7.4 验证命令及预期输出</h3><p><strong>1）检查 VLANIF 是否 up</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[SW2] display interface Vlanif 10</span><br><span class="line">[SW2] display interface Vlanif 20</span><br></pre></td></tr></table></figure>
+
+<p>预期关键输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Vlanif10 current state : UP</span><br><span class="line">Line protocol current state : UP</span><br><span class="line">Internet Address is 192.168.10.254/24</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>若显示 <code>DOWN</code>，绝大多数原因是：该 VLAN 不存在、或该 VLAN 没有任何 up 的成员接口、或 Trunk 未放通该 VLAN。</p>
+</blockquote>
+<p><strong>2）检查路由表</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[SW2] display ip routing-table</span><br></pre></td></tr></table></figure>
+
+<p>预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface</span><br><span class="line">192.168.10.0/24     Direct  0    0           D   192.168.10.254  Vlanif10</span><br><span class="line">192.168.20.0/24     Direct  0    0           D   192.168.20.254  Vlanif20</span><br></pre></td></tr></table></figure>
+
+<p><strong>3）PC 互 ping</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PC-A&gt; ping 192.168.20.10</span><br></pre></td></tr></table></figure>
+
+<p>预期：能收到 Reply，说明 VLAN 间通信成功。</p>
+<p><strong>4）查看 VLANIF 与 VLAN 关联</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[SW2] display vlan</span><br></pre></td></tr></table></figure>
+
+<p>预期 VLAN 10、20 均为 enable&#x2F;forward，且端口列表包含 GE0&#x2F;0&#x2F;24。</p>
+<h3 id="10-7-5-排错思路"><a href="#10-7-5-排错思路" class="headerlink" title="10.7.5 排错思路"></a>10.7.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查命令 &#x2F; 解决</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VLANIF 状态 down</td>
+<td>该 VLAN 没有 up 的成员接口</td>
+<td>检查 Trunk&#x2F;Access 口是否 up 且划入该 VLAN</td>
+</tr>
+<tr>
+<td>VLANIF down</td>
+<td>Trunk 未放通该 VLAN</td>
+<td><code>display port vlan active</code> 核对放通列表</td>
+</tr>
+<tr>
+<td>路由表无直连网段</td>
+<td>VLANIF 未配 IP 或接口 down</td>
+<td><code>display interface Vlanif 10</code></td>
+</tr>
+<tr>
+<td>能通核心但 PC 不通</td>
+<td>接入交换机 VLAN&#x2F;Trunk 配错</td>
+<td>在 SW1 上 <code>display vlan</code></td>
+</tr>
+<tr>
+<td>PC 无法上网关</td>
+<td>PC 网关地址填错 &#x2F; 子网掩码错</td>
+<td>核对 PC 的 IP、掩码、网关</td>
+</tr>
+<tr>
+<td>有路由但不通</td>
+<td>三层功能被关闭</td>
+<td><code>display current-configuration | include ip routing</code>，必要时 <code>ip routing</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="10-8-综合实验案例三：两种方案混合组网（对比验证）"><a href="#10-8-综合实验案例三：两种方案混合组网（对比验证）" class="headerlink" title="10.8 综合实验案例三：两种方案混合组网（对比验证）"></a>10.8 综合实验案例三：两种方案混合组网（对比验证）</h2><h3 id="10-8-1-场景与拓扑"><a href="#10-8-1-场景与拓扑" class="headerlink" title="10.8.1 场景与拓扑"></a>10.8.1 场景与拓扑</h3><p>在真实园区网中，常见做法是：<strong>核心三层交换机负责内网 VLAN 间路由，路由器负责连接外网</strong>。本实验把两种方案串联，理解各自的分工。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">PC-A(VLAN10) ---\</span><br><span class="line">                 SW1(二层) ---Trunk--- SW2(三层核心) ---Vlanif100--- R1(出口路由器) --- Internet(8.8.8.8)</span><br><span class="line">PC-B(VLAN20) ---/                         |</span><br><span class="line">                                    Vlanif10 192.168.10.254</span><br><span class="line">                                    Vlanif20 192.168.20.254</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>SW2 上用 <strong>VLANIF</strong> 实现 VLAN 10&#x2F;20 的三层互通（方案二）。</li>
+<li>SW2 与 R1 之间用一个独立 VLAN 100 互连，SW2 上配 <code>Vlanif100</code>，R1 上用<strong>子接口&#x2F;物理口 + 静态路由</strong>（方案一思想）对接，形成”交换核心 + 路由出口”的分层结构。</li>
+</ul>
+<h3 id="10-8-2-配置思路"><a href="#10-8-2-配置思路" class="headerlink" title="10.8.2 配置思路"></a>10.8.2 配置思路</h3><ol>
+<li>内网 VLAN 10&#x2F;20 与 VLANIF 网关沿用案例二。</li>
+<li>新建 VLAN 100 作为核心与路由器的互联 VLAN。</li>
+<li>SW2 上配置 <code>Vlanif100</code>（如 10.0.0.2&#x2F;24），并配置指向外网的默认路由。</li>
+<li>R1 上配置对应接口地址（10.0.0.1&#x2F;24）、回程静态路由（指向 192.168.10.0&#x2F;24、192.168.20.0&#x2F;24，下一跳 10.0.0.2）。</li>
+</ol>
+<h3 id="10-8-3-关键配置片段"><a href="#10-8-3-关键配置片段" class="headerlink" title="10.8.3 关键配置片段"></a>10.8.3 关键配置片段</h3><p><strong>SW2（新增部分）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">[SW2] vlan batch 100</span><br><span class="line"></span><br><span class="line">[SW2] interface GigabitEthernet 0/0/1</span><br><span class="line">[SW2-GigabitEthernet0/0/1] port link-type access</span><br><span class="line">[SW2-GigabitEthernet0/0/1] port default vlan 100</span><br><span class="line">[SW2-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line">[SW2] interface Vlanif 100</span><br><span class="line">[SW2-Vlanif100] ip address 10.0.0.2 24</span><br><span class="line">[SW2-Vlanif100] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 指向出口路由器的默认路由</span></span><br><span class="line">[SW2] ip route-static 0.0.0.0 0.0.0.0 10.0.0.1</span><br></pre></td></tr></table></figure>
+
+<p><strong>R1（出口路由器，物理口对接）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">[R1] interface GigabitEthernet 0/0/1</span><br><span class="line">[R1-GigabitEthernet0/0/1] ip address 10.0.0.1 24</span><br><span class="line">[R1-GigabitEthernet0/0/1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 回程路由：告诉路由器内网两个网段怎么走</span></span><br><span class="line">[R1] ip route-static 192.168.10.0 24 10.0.0.2</span><br><span class="line">[R1] ip route-static 192.168.20.0 24 10.0.0.2</span><br></pre></td></tr></table></figure>
+
+<h3 id="10-8-4-验证与结论"><a href="#10-8-4-验证与结论" class="headerlink" title="10.8.4 验证与结论"></a>10.8.4 验证与结论</h3><ul>
+<li>PC-A <code>ping 8.8.8.8</code>，需保证 R1 有到外网的路由，且 SW2 有默认路由。</li>
+<li><code>display ip routing-table</code> 在 SW2 上能看到默认路由 <code>0.0.0.0/0</code> 指向 10.0.0.1。</li>
+<li><strong>结论</strong>：内网 VLAN 间通信由三层交换机高效完成（方案二），出口路由由路由器承担；两种方案并非互斥，而是各司其职、层层配合。</li>
+</ul>
+<hr>
+<h2 id="本章小结"><a href="#本章小结" class="headerlink" title="本章小结"></a>本章小结</h2><ol>
+<li><strong>VLAN 的本质是二层的广播域隔离</strong>，不同 VLAN 之间不能直接二层通信，必须借助三层设备做路由。</li>
+<li><strong>单臂路由</strong>：在路由器一个物理口上划多个子接口，用 <code>dot1q termination vid</code> 终结对应 VLAN 标签，用 <code>arp broadcast enable</code> 允许 ARP 广播，配置简单但性能受单链路与路由器转发能力限制。</li>
+<li><strong>三层交换机 VLANIF（SVI）</strong>：每个 VLAN 对应一个 <code>Vlanif</code> 三层接口，配 IP 即成为该 VLAN 网关；接口加入 VLAN 后，其 VLANIF 就是该 VLAN 的网关；ASIC 硬件转发，性能高、省端口、扩展性强。</li>
+<li><strong>选型原则</strong>：小型&#x2F;少量 VLAN 用单臂路由；中大型园区网用三层交换机；实际组网常将两者分层组合——核心交换负责内网 VLAN 间路由，路由器负责出口。</li>
+<li>排错遵循”物理 → 二层 → 三层 → 主机”的层次化思路，重点检查 <code>dot1q termination vid</code>、<code>arp broadcast enable</code>、Trunk 放通列表、VLANIF 是否 up、PC 网关设置。</li>
+</ol>
+<hr>
+<h2 id="考点提示与常见问题"><a href="#考点提示与常见问题" class="headerlink" title="考点提示与常见问题"></a>考点提示与常见问题</h2><h3 id="考点提示"><a href="#考点提示" class="headerlink" title="考点提示"></a>考点提示</h3><ul>
+<li><strong>常考命令辨析</strong>：华为 <code>dot1q termination vid X</code> 对应思科 <code>encapsulation dot1q X</code>，考试如出现厂商差异要能识别。</li>
+<li><strong><code>arp broadcast enable</code> 必考</strong>：单臂路由配置题几乎必考这条命令，遗漏即判错。</li>
+<li><strong>VLANIF up 的条件</strong>：该 VLAN 至少有一个 up 的成员接口；这是选择题、排错题高频点。</li>
+<li><strong><code>display ip routing-table</code> 中 <code>Direct</code> 路由</strong>：直连网段会自动生成，用于验证网关是否生效。</li>
+<li><strong>方案对比</strong>：性能、端口消耗、适用场景三要素要能脱口而出。</li>
+</ul>
+<h3 id="常见问题-FAQ"><a href="#常见问题-FAQ" class="headerlink" title="常见问题 FAQ"></a>常见问题 FAQ</h3><p><strong>Q1：单臂路由子接口编号必须和 VLAN ID 一样吗？</strong><br>不必须。子接口编号（如 <code>.100</code>）只是逻辑编号，真正决定处理哪个 VLAN 的是 <code>dot1q termination vid</code> 后面的 VID。习惯上写成一致只是便于维护。</p>
+<p><strong>Q2：为什么开了 <code>dot1q termination vid</code> 还要 <code>arp broadcast enable</code>？</strong><br>前者解决”标签剥离&#x2F;添加”，后者解决”ARP 广播是否放行”。二者作用不同，缺一不可。</p>
+<p><strong>Q3：三层交换机上 VLANIF 配了 IP，为什么还是 down？</strong><br>最常见原因是该 VLAN 没有任何 up 的成员接口（例如 Trunk 没放通、或 Access 口没接设备）。VLANIF 是”依赖物理成员存在”的逻辑接口。</p>
+<p><strong>Q4：单臂路由和三层交换机可以一起用吗？</strong><br>可以。典型架构是核心三层交换机做内网 VLANIF 路由，路由器做出口 NAT&#x2F;上网，两者通过一个互联 VLAN&#x2F;网段对接并配置静态路由。</p>
+<p><strong>Q5：PC 能 ping 通网关，却 ping 不通另一个 VLAN 的主机，是什么原因？</strong><br>通常是<strong>对端 PC 没配网关</strong>或<strong>对端 VLAN 的子接口&#x2F;VLANIF 没配好</strong>。跨网段通信是双向的，两端都必须有正确的网关指向。</p>
+<p><strong>Q6：Trunk 口 <code>port trunk allow-pass vlan all</code> 和只放通指定 VLAN 有何区别？</strong><br><code>all</code> 放通所有 VLAN，配置省事但会带来不必要的广播扩散与安全风险；生产环境建议<strong>按需精确放通</strong>（如 <code>vlan 10 20</code>）。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/">https://github.com/Wrysmile2/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/">实现VLAN间通信</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/" title="HCIA第九章-生成树协议"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第九章-生成树协议</div></div><div class="info-2"><div class="info-item-1">第9章 生成树协议本章学习目标 理解二层环路产生的原因，能说清楚环路导致的三大危害：广播风暴、MAC 地址表震荡、重复帧。 掌握 STP（生成树协议）的核心思想：通过阻塞冗余端口，把有环的物理拓扑变成无环的逻辑树。 掌握 BPDU 报文的类型与字段，能区分配置 BPDU 与 TCN BPDU。 熟练掌握根桥选举规则（优先级 + MAC），理解优先级默认 32768、步长 4096。 掌握根端口、指定端口、阻塞端口（Alternate）的选举规则，能根据拓扑判断各端口角色。 掌握 STP 五种端口状态及收敛过程，理解 Hello 2s、Forward Delay 15s、Max Age 20s 三个定时器。 理解路径开销的计算方式与常见取值的两套标准。 了解 RSTP 的改进（快速收敛、端口角色增加 Alternate&#x2F;Backup、边缘端口）与 MSTP 的基本概念。 熟练配置 STP&#x2F;RSTP&#x2F;MSTP，包括根桥、优先级、边缘端口、BPDU 保护。 能使用 display stp、display stp brief、display stp root...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">19</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC10%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1"><span class="toc-number">1.</span> <span class="toc-text">第10章 实现VLAN间通信</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E5%90%8C-VLAN-%E9%BB%98%E8%AE%A4%E4%B8%8D%E8%83%BD%E4%BA%92%E9%80%9A"><span class="toc-number">1.2.</span> <span class="toc-text">10.1 为什么不同 VLAN 默认不能互通</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-1-%E5%85%88%E5%9B%9E%E9%A1%BE-VLAN-%E5%88%B0%E5%BA%95%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">1.2.1.</span> <span class="toc-text">10.1.1 先回顾 VLAN 到底做了什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-2-%E4%BB%8E%E2%80%9D%E4%BA%8C%E5%B1%82%E8%BD%AC%E5%8F%91%E2%80%9D%E8%A7%92%E5%BA%A6%E7%9C%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E9%80%9A"><span class="toc-number">1.2.2.</span> <span class="toc-text">10.1.2 从”二层转发”角度看为什么不通</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-3-%E4%BB%8E%E2%80%9D%E5%B9%BF%E6%92%AD%E5%9F%9F%E2%80%9D%E8%A7%92%E5%BA%A6%E7%9C%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E9%80%9A"><span class="toc-number">1.2.3.</span> <span class="toc-text">10.1.3 从”广播域”角度看为什么不通</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-4-%E4%BB%8E%E2%80%9D%E6%A0%87%E7%AD%BE%EF%BC%88Tag%EF%BC%89%E2%80%9D%E8%A7%92%E5%BA%A6%E7%9C%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E9%80%9A"><span class="toc-number">1.2.4.</span> <span class="toc-text">10.1.4 从”标签（Tag）”角度看为什么不通</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-5-%E4%B8%80%E5%8F%A5%E8%AF%9D%E8%AE%B0%E4%BD%8F"><span class="toc-number">1.2.5.</span> <span class="toc-text">10.1.5 一句话记住</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-2-VLAN-%E9%97%B4%E9%80%9A%E4%BF%A1%E7%9A%84%E4%B8%A4%E7%A7%8D%E4%B8%BB%E6%B5%81%E6%96%B9%E6%A1%88"><span class="toc-number">1.3.</span> <span class="toc-text">10.2 VLAN 间通信的两种主流方案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-3-%E6%96%B9%E6%A1%88%E4%B8%80%EF%BC%9A%E5%8D%95%E8%87%82%E8%B7%AF%E7%94%B1%EF%BC%88Router-on-a-Stick%EF%BC%89"><span class="toc-number">1.4.</span> <span class="toc-text">10.3 方案一：单臂路由（Router-on-a-Stick）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-1-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8D%95%E8%87%82%E8%B7%AF%E7%94%B1"><span class="toc-number">1.4.1.</span> <span class="toc-text">10.3.1 什么是单臂路由</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-2-%E5%AD%90%E6%8E%A5%E5%8F%A3%E7%9A%84%E7%89%A9%E7%90%86%E6%9C%AC%E8%B4%A8"><span class="toc-number">1.4.2.</span> <span class="toc-text">10.3.2 子接口的物理本质</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-3-%E5%85%B3%E9%94%AE%E5%91%BD%E4%BB%A4%E4%B8%80%EF%BC%9Adot1q-termination-vid"><span class="toc-number">1.4.3.</span> <span class="toc-text">10.3.3 关键命令一：dot1q termination vid</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-4-%E5%85%B3%E9%94%AE%E5%91%BD%E4%BB%A4%E4%BA%8C%EF%BC%9Aarp-broadcast-enable"><span class="toc-number">1.4.4.</span> <span class="toc-text">10.3.4 关键命令二：arp broadcast enable</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-5-%E5%8D%95%E8%87%82%E8%B7%AF%E7%94%B1%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE%E6%AD%A5%E9%AA%A4%EF%BC%88%E4%BB%A5-R1-SW1-%E4%B8%BA%E4%BE%8B%EF%BC%89"><span class="toc-number">1.4.5.</span> <span class="toc-text">10.3.5 单臂路由完整配置步骤（以 R1 + SW1 为例）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-4-%E6%96%B9%E6%A1%88%E4%BA%8C%EF%BC%9A%E4%B8%89%E5%B1%82%E4%BA%A4%E6%8D%A2%E6%9C%BA%EF%BC%88VLANIF-SVI%EF%BC%89"><span class="toc-number">1.5.</span> <span class="toc-text">10.4 方案二：三层交换机（VLANIF &#x2F; SVI）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-1-%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E5%B1%82%E4%BA%A4%E6%8D%A2%E6%9C%BA%E4%B8%8E-VLANIF"><span class="toc-number">1.5.1.</span> <span class="toc-text">10.4.1 什么是三层交换机与 VLANIF</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-2-%E2%80%9C%E6%8E%A5%E5%8F%A3%E5%8A%A0%E5%85%A5-VLAN-%E5%90%8E%EF%BC%8C%E5%85%B6-VLANIF-%E4%BD%9C%E4%B8%BA%E7%BD%91%E5%85%B3%E2%80%9D%E7%9A%84%E5%90%AB%E4%B9%89"><span class="toc-number">1.5.2.</span> <span class="toc-text">10.4.2 “接口加入 VLAN 后，其 VLANIF 作为网关”的含义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-3-%E5%85%A8%E5%B1%80%E8%B7%AF%E7%94%B1%E5%8A%9F%E8%83%BD%EF%BC%9Aip-routing"><span class="toc-number">1.5.3.</span> <span class="toc-text">10.4.3 全局路由功能：ip routing</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-4-%E4%B8%89%E5%B1%82%E4%BA%A4%E6%8D%A2%E6%9C%BA%E9%83%A8%E7%BD%B2-VLAN-%E9%97%B4%E9%80%9A%E4%BF%A1%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%8E%A5%E6%B3%95"><span class="toc-number">1.5.4.</span> <span class="toc-text">10.4.4 三层交换机部署 VLAN 间通信的两种接法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-5-%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%A1%88%E6%B7%B1%E5%85%A5%E5%AF%B9%E6%AF%94%E4%B8%8E%E9%80%89%E5%9E%8B"><span class="toc-number">1.6.</span> <span class="toc-text">10.5 两种方案深入对比与选型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-5-1-%E6%80%A7%E8%83%BD%E5%B7%AE%E5%BC%82%E7%9A%84%E6%9C%AC%E8%B4%A8"><span class="toc-number">1.6.1.</span> <span class="toc-text">10.5.1 性能差异的本质</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-5-2-%E7%AB%AF%E5%8F%A3%E4%B8%8E%E6%89%A9%E5%B1%95%E6%80%A7%E5%B7%AE%E5%BC%82"><span class="toc-number">1.6.2.</span> <span class="toc-text">10.5.2 端口与扩展性差异</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-5-3-%E5%85%B8%E5%9E%8B%E9%80%89%E5%9E%8B%E5%BB%BA%E8%AE%AE"><span class="toc-number">1.6.3.</span> <span class="toc-text">10.5.3 典型选型建议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-6-%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%B8%80%EF%BC%9A%E5%8D%95%E8%87%82%E8%B7%AF%E7%94%B1%E5%AE%9E%E7%8E%B0-VLAN-%E9%97%B4%E9%80%9A%E4%BF%A1"><span class="toc-number">1.7.</span> <span class="toc-text">10.6 综合实验案例一：单臂路由实现 VLAN 间通信</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-6-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.7.1.</span> <span class="toc-text">10.6.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-6-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.7.2.</span> <span class="toc-text">10.6.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-6-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.7.3.</span> <span class="toc-text">10.6.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-6-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.7.4.</span> <span class="toc-text">10.6.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-6-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF%EF%BC%88%E6%8C%89%E5%B1%82%E6%AC%A1%E9%80%90%E9%A1%B9%E6%8E%92%E6%9F%A5%EF%BC%89"><span class="toc-number">1.7.5.</span> <span class="toc-text">10.6.5 排错思路（按层次逐项排查）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-7-%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%BA%8C%EF%BC%9A%E4%B8%89%E5%B1%82%E4%BA%A4%E6%8D%A2%E6%9C%BA-VLANIF-%E5%AE%9E%E7%8E%B0-VLAN-%E9%97%B4%E9%80%9A%E4%BF%A1"><span class="toc-number">1.8.</span> <span class="toc-text">10.7 综合实验案例二：三层交换机 VLANIF 实现 VLAN 间通信</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E"><span class="toc-number">1.8.1.</span> <span class="toc-text">10.7.1 拓扑说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.8.2.</span> <span class="toc-text">10.7.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.8.3.</span> <span class="toc-text">10.7.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E5%8F%8A%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.8.4.</span> <span class="toc-text">10.7.4 验证命令及预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.8.5.</span> <span class="toc-text">10.7.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-8-%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%B8%89%EF%BC%9A%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%A1%88%E6%B7%B7%E5%90%88%E7%BB%84%E7%BD%91%EF%BC%88%E5%AF%B9%E6%AF%94%E9%AA%8C%E8%AF%81%EF%BC%89"><span class="toc-number">1.9.</span> <span class="toc-text">10.8 综合实验案例三：两种方案混合组网（对比验证）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-8-1-%E5%9C%BA%E6%99%AF%E4%B8%8E%E6%8B%93%E6%89%91"><span class="toc-number">1.9.1.</span> <span class="toc-text">10.8.1 场景与拓扑</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-8-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.9.2.</span> <span class="toc-text">10.8.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-8-3-%E5%85%B3%E9%94%AE%E9%85%8D%E7%BD%AE%E7%89%87%E6%AE%B5"><span class="toc-number">1.9.3.</span> <span class="toc-text">10.8.3 关键配置片段</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-8-4-%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%BB%93%E8%AE%BA"><span class="toc-number">1.9.4.</span> <span class="toc-text">10.8.4 验证与结论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.10.</span> <span class="toc-text">本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.11.</span> <span class="toc-text">考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA"><span class="toc-number">1.11.1.</span> <span class="toc-text">考点提示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-FAQ"><span class="toc-number">1.11.2.</span> <span class="toc-text">常见问题 FAQ</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/" title="HCIA第十章-实现VLAN间通信"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第十章-实现VLAN间通信"/></a><div class="content"><a class="title" href="/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/" title="HCIA第十章-实现VLAN间通信">HCIA第十章-实现VLAN间通信</a><time datetime="2026-12-28T10:51:26.000Z" title="发表于 2026-12-28 18:51:26">2026-12-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/" title="HCIA第九章-生成树协议"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第九章-生成树协议"/></a><div class="content"><a class="title" href="/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/" title="HCIA第九章-生成树协议">HCIA第九章-生成树协议</a><time datetime="2026-12-28T10:45:37.000Z" title="发表于 2026-12-28 18:45:37">2026-12-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/27/HCIA%E7%AC%AC%E5%85%AB%E7%AB%A0-VLAN%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第八章-VLAN原理与配置"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第八章-VLAN原理与配置"/></a><div class="content"><a class="title" href="/2026/12/27/HCIA%E7%AC%AC%E5%85%AB%E7%AB%A0-VLAN%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第八章-VLAN原理与配置">HCIA第八章-VLAN原理与配置</a><time datetime="2026-12-27T11:57:14.000Z" title="发表于 2026-12-27 19:57:14">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/" title="HCIA第七章-以太网交换基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第七章-以太网交换基础"/></a><div class="content"><a class="title" href="/2026/12/27/HCIA%E7%AC%AC%E4%B8%83%E7%AB%A0-%E4%BB%A5%E5%A4%AA%E7%BD%91%E4%BA%A4%E6%8D%A2%E5%9F%BA%E7%A1%80/" title="HCIA第七章-以太网交换基础">HCIA第七章-以太网交换基础</a><time datetime="2026-12-27T10:57:00.000Z" title="发表于 2026-12-27 18:57:00">2026-12-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第六章-OSPF基础"/></a><div class="content"><a class="title" href="/2026/12/25/HCIA%E7%AC%AC%E5%85%AD%E7%AB%A0-OSPF%E5%9F%BA%E7%A1%80/" title="HCIA第六章-OSPF基础">HCIA第六章-OSPF基础</a><time datetime="2026-12-25T15:03:34.000Z" title="发表于 2026-12-25 23:03:34">2026-12-25</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>
