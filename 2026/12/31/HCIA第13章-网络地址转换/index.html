@@ -1,0 +1,1296 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HCIA第13章-网络地址转换 | 伟伟超人Blog`</title><meta name="author" content="伟伟超人"><meta name="copyright" content="伟伟超人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="HCIA-网络地址转换">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HCIA第13章-网络地址转换">
+<meta property="og:url" content="https://github.com/Wrysmile2/2026/12/31/HCIA%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/index.html">
+<meta property="og:site_name" content="伟伟超人Blog&#96;">
+<meta property="og:description" content="HCIA-网络地址转换">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://github.com/Wrysmile2/img/HCIA.png">
+<meta property="article:published_time" content="2026-12-31T14:30:37.000Z">
+<meta property="article:modified_time" content="2026-12-31T14:32:08.409Z">
+<meta property="article:author" content="伟伟超人">
+<meta property="article:tag" content="网络地址转换">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/Wrysmile2/img/HCIA.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HCIA第13章-网络地址转换",
+  "url": "https://github.com/Wrysmile2/2026/12/31/HCIA%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/",
+  "image": "https://github.com/Wrysmile2/img/HCIA.png",
+  "datePublished": "2026-12-31T14:30:37.000Z",
+  "dateModified": "2026-12-31T14:32:08.409Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "伟伟超人",
+      "url": "https://github.com/Wrysmile2"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://github.com/Wrysmile2/2026/12/31/HCIA%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HCIA第13章-网络地址转换',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><!-- hexo injector head_end start --><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiperstyle.css" media="print" onload="this.media='all'"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(/img/background.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">22</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">22</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/HCIA.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">伟伟超人Blog`</span></a><a class="nav-page-title" href="/"><span class="site-name">HCIA第13章-网络地址转换</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><span class="site-page group"><span> 友链</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></li><li><a class="site-page child" href="/friends/"><i class="fa-fw fas fa-heart"></i><span> 宝藏博主</span></a></li></ul></div></div><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HCIA第13章-网络地址转换</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-31T14:30:37.000Z" title="发表于 2026-12-31 22:30:37">2026-12-31</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-31T14:32:08.409Z" title="更新于 2026-12-31 22:32:08">2026-12-31</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/HCIA/">HCIA</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="第13章-网络地址转换"><a href="#第13章-网络地址转换" class="headerlink" title="第13章 网络地址转换"></a>第13章 网络地址转换</h1><h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><ul>
+<li>理解 NAT 技术产生的背景，能够说清 IPv4 地址枯竭、私有地址与 NAT 之间的因果关系。</li>
+<li>掌握 NAT 的四个基本术语：内部本地地址、内部全局地址、外部本地地址、外部全局地址，并能在一张拓扑中准确指出它们。</li>
+<li>掌握静态 NAT、动态 NAT、NAPT、Easy IP、NAT Server 五种形态的映射关系、适用场景与相互区别。</li>
+<li>能够独立完成 <code>nat static</code>、<code>nat address-group</code>、<code>nat outbound</code>、<code>nat server</code> 等命令的配置，并解释每个参数的含义。</li>
+<li>能够使用 <code>display nat session all</code>、<code>display nat outbound</code>、<code>display nat server</code>、<code>display nat static</code> 等命令验证 NAT 工作状态。</li>
+<li>能够规划并配置典型企业出口拓扑，实现内网访问 Internet 以及公网主动访问内网服务器。</li>
+<li>能够根据故障现象分析 NAT 常见问题：ACL 不匹配、缺少回程路由、映射写反、会话表未建立等。</li>
+</ul>
+<h2 id="13-1-NAT-产生的背景与作用"><a href="#13-1-NAT-产生的背景与作用" class="headerlink" title="13.1 NAT 产生的背景与作用"></a>13.1 NAT 产生的背景与作用</h2><h3 id="13-1-1-IPv4-地址为什么会不够用"><a href="#13-1-1-IPv4-地址为什么会不够用" class="headerlink" title="13.1.1 IPv4 地址为什么会不够用"></a>13.1.1 IPv4 地址为什么会不够用</h3><p>IPv4 地址长度为 32 bit，理论上最多有 2^32 ≈ 43 亿个地址。这个数字在互联网设计之初看起来”用不完”，但随着 PC、手机、智能终端、物联网设备的爆发式增长，地址空间迅速被消耗。造成地址紧张的原因主要有以下几个：</p>
+<ol>
+<li><strong>地址分配极不均衡</strong>：早期由 IANA 按大块分配给各大洲和大型机构，美国一些大学和企业占用了大量 A 类地址，而亚洲、非洲等地区起步晚，获得的地址相对较少。</li>
+<li><strong>早期地址规划浪费严重</strong>：最初采用”有类编址”（A&#x2F;B&#x2F;C 类），一个单位即使只有几百台主机，也可能申请一个 B 类地址（65534 个可用地址），大量地址被闲置。</li>
+<li><strong>网络规模持续膨胀</strong>：移动互联网、云计算、视频监控、智能家居等场景让联网设备数量呈指数级增长。</li>
+<li><strong>地址结构不适合分层聚合</strong>：扁平分配导致全球路由表急剧膨胀，进一步加剧了地址管理的困难。</li>
+</ol>
+<p>针对地址枯竭，业界先后提出了多种缓解手段：</p>
+<table>
+<thead>
+<tr>
+<th>技术手段</th>
+<th>核心思想</th>
+<th>局限性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CIDR 无类域间路由</td>
+<td>取消 A&#x2F;B&#x2F;C 类边界，按需分配、路由聚合</td>
+<td>只能减缓消耗，不能增加地址总量</td>
+</tr>
+<tr>
+<td>私有地址（RFC 1918）</td>
+<td>内网重复使用同一段地址</td>
+<td>私网地址不能在公网路由，必须配合 NAT</td>
+</tr>
+<tr>
+<td>NAT 网络地址转换</td>
+<td>私网地址在出口转换为公网地址</td>
+<td>破坏端到端通信，增加设备开销</td>
+</tr>
+<tr>
+<td>IPv6</td>
+<td>128 bit 地址空间</td>
+<td>需要全网设备与应用的长期演进</td>
+</tr>
+</tbody></table>
+<h3 id="13-1-2-私有地址与-NAT-的关系"><a href="#13-1-2-私有地址与-NAT-的关系" class="headerlink" title="13.1.2 私有地址与 NAT 的关系"></a>13.1.2 私有地址与 NAT 的关系</h3><p>RFC 1918 规定了三段私有地址，任何组织都可以在自己的内网中自由重复使用：</p>
+<table>
+<thead>
+<tr>
+<th>地址类别</th>
+<th>地址范围</th>
+<th>可用地址数量</th>
+<th>常见用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 类私有地址</td>
+<td>10.0.0.0&#x2F;8</td>
+<td>约 1677 万</td>
+<td>大型企业、数据中心</td>
+</tr>
+<tr>
+<td>B 类私有地址</td>
+<td>172.16.0.0&#x2F;12</td>
+<td>约 104 万</td>
+<td>中型企业、园区网</td>
+</tr>
+<tr>
+<td>C 类私有地址</td>
+<td>192.168.0.0&#x2F;16</td>
+<td>约 6.5 万</td>
+<td>家庭、小型办公网络</td>
+</tr>
+</tbody></table>
+<p>私有地址的一个关键特性是：<strong>只能在内部网络中使用，不允许在 Internet 上被路由</strong>。这就带来一个现实问题——内网主机使用 192.168.1.10 访问百度服务器时，百度服务器无法把回应报文送回 192.168.1.10，因为全世界有无数个 192.168.1.10。</p>
+<p>NAT（Network Address Translation，网络地址转换）正是为了解决这个矛盾：在私网通往公网的出口设备上，把私网地址”翻译”成公网地址，同时维护一张转换会话表；回程报文到达出口设备后，再根据会话表”翻译”回私网地址。这样，内网可以继续使用私有地址，而公网上只看到少量公网地址。</p>
+<blockquote>
+<p>一句话理解 NAT：<strong>出口路由器像一个”翻译官”，把内网地址翻译成公网地址出门，回来时再翻译回内网地址。</strong></p>
+</blockquote>
+<h3 id="13-1-3-NAT-的主要作用"><a href="#13-1-3-NAT-的主要作用" class="headerlink" title="13.1.3 NAT 的主要作用"></a>13.1.3 NAT 的主要作用</h3><ol>
+<li><p><strong>缓解 IPv4 地址枯竭</strong><br>这是 NAT 最原始、最重要的作用。通过 NAPT（地址+端口复用），可以让成百上千台内网主机共用 1 个公网地址上网，地址利用率提高几十倍甚至上千倍。</p>
+</li>
+<li><p><strong>隐藏内网结构，提升安全性</strong><br>公网上只能看到转换后的公网地址，看不到内网主机的真实地址和网段规划，攻击者难以直接定位内网主机。NAT 不是专业安全设备，但客观上起到了一定的”屏蔽”作用。</p>
+</li>
+<li><p><strong>解决地址重叠问题</strong><br>当两个企业合并、或者企业访问合作方网络时，双方可能都使用了 192.168.1.0&#x2F;24。通过 NAT 可以把其中一方的地址转换为另一段地址，从而避免冲突。</p>
+</li>
+<li><p><strong>提高编址灵活性</strong><br>内网地址由企业自行规划，更换运营商或公网地址段时，只需修改出口 NAT 配置，内网终端与服务器无需改动。</p>
+</li>
+</ol>
+<h3 id="13-1-4-NAT-的代价与局限"><a href="#13-1-4-NAT-的代价与局限" class="headerlink" title="13.1.4 NAT 的代价与局限"></a>13.1.4 NAT 的代价与局限</h3><p>NAT 并不是”免费”的，它带来了以下问题，学习时要建立辩证认识：</p>
+<ul>
+<li><strong>破坏端到端透明性</strong>：公网主机无法主动访问内网主机，除非配置 NAT Server 端口映射。</li>
+<li><strong>部分应用需要 ALG</strong>：FTP、SIP、H.323 等协议在报文载荷中携带 IP 地址&#x2F;端口，需要 NAT ALG（应用层网关）协助转换，否则会出现”控制连接通、数据连接不通”的现象。</li>
+<li><strong>增加转发时延与设备负担</strong>：每个连接都要建立会话表项，并做地址&#x2F;端口替换，对出口设备性能有要求。</li>
+<li><strong>日志与溯源复杂</strong>：公网侧看到的都是同一个或少数几个公网地址，安全审计需要 NAT 会话日志配合。</li>
+<li><strong>与 IPsec 等协议存在兼容问题</strong>：需要 NAT 穿越（NAT-T）技术支持。</li>
+</ul>
+<h3 id="13-1-5-NAT-设备的部署位置"><a href="#13-1-5-NAT-设备的部署位置" class="headerlink" title="13.1.5 NAT 设备的部署位置"></a>13.1.5 NAT 设备的部署位置</h3><p>NAT 通常部署在<strong>内网与公网的交界处</strong>，例如企业出口路由器、防火墙、运营商 CPE 等。转换动作发生在报文的出接口上：</p>
+<ul>
+<li>内网 → 公网：在公网出接口上转换<strong>源 IP 地址</strong>（以及源端口）。</li>
+<li>公网 → 内网：在公网入接口上转换<strong>目的 IP 地址</strong>（以及目的端口），即 NAT Server。</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">      私网 192.168.1.0/24                公网</span><br><span class="line">PC1 ----[LAN]---- 出口路由器 ----[WAN]---- Internet</span><br><span class="line">                       |</span><br><span class="line">                  NAT 转换发生在这里</span><br></pre></td></tr></table></figure>
+
+<h2 id="13-2-NAT-术语与转换原理"><a href="#13-2-NAT-术语与转换原理" class="headerlink" title="13.2 NAT 术语与转换原理"></a>13.2 NAT 术语与转换原理</h2><h3 id="13-2-1-四个基本术语"><a href="#13-2-1-四个基本术语" class="headerlink" title="13.2.1 四个基本术语"></a>13.2.1 四个基本术语</h3><p>NAT 标准（RFC 2663）定义了四个地址术语，初学时极易混淆。可以按”内&#x2F;外”和”本地&#x2F;全局”两个维度来记忆：</p>
+<ul>
+<li><strong>内 &#x2F; 外</strong>：站在 NAT 设备所属企业的角度，企业内部是”内部”，企业外部是”外部”。</li>
+<li><strong>本地 &#x2F; 全局</strong>：在内部网络视角看到的地址叫”本地地址”，在外部公网视角看到的地址叫”全局地址”。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>英文</th>
+<th>含义</th>
+<th>典型示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内部本地地址</td>
+<td>Inside Local</td>
+<td>内网主机自己使用的真实私网地址</td>
+<td>PC1 的 192.168.1.10</td>
+</tr>
+<tr>
+<td>内部全局地址</td>
+<td>Inside Global</td>
+<td>内网主机在公网上呈现的地址</td>
+<td>转换后的 200.1.1.10</td>
+</tr>
+<tr>
+<td>外部本地地址</td>
+<td>Outside Local</td>
+<td>外部主机在内部视角下呈现的地址</td>
+<td>通常与外部全局相同，如 8.8.8.8</td>
+</tr>
+<tr>
+<td>外部全局地址</td>
+<td>Outside Global</td>
+<td>外部主机在公网上的真实地址</td>
+<td>服务器 202.1.1.100</td>
+</tr>
+</tbody></table>
+<p><img src="/../img/HCIA/images/ch13_nat_types.png" alt="NAT 四类地址术语与转换关系示意图"></p>
+<p>用一张表把”谁看谁”说清楚：</p>
+<table>
+<thead>
+<tr>
+<th>观察者</th>
+<th>看到 PC1 的地址是</th>
+<th>看到公网服务器的地址是</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内网 PC1 自己</td>
+<td>192.168.1.10（内部本地）</td>
+<td>202.1.1.100（外部本地，通常等于外部全局）</td>
+</tr>
+<tr>
+<td>公网服务器</td>
+<td>200.1.1.10（内部全局）</td>
+<td>202.1.1.100（外部全局）</td>
+</tr>
+<tr>
+<td>出口路由器 NAT 表</td>
+<td>同时记录内部本地 ↔ 内部全局</td>
+<td>记录外部全局</td>
+</tr>
+</tbody></table>
+<p>对于 HCIA 阶段的大多数场景，<strong>外部本地地址 &#x3D; 外部全局地址</strong>，因为企业一般不对”外部地址”再做一次转换。考试中如果只涉及”内网访问公网”，重点掌握内部本地与内部全局即可。</p>
+<h3 id="13-2-2-NAT-的转换方向"><a href="#13-2-2-NAT-的转换方向" class="headerlink" title="13.2.2 NAT 的转换方向"></a>13.2.2 NAT 的转换方向</h3><p>NAT 转换可以分为两个方向：</p>
+<ol>
+<li><strong>出方向（Outbound）</strong>：报文从内网去往公网，转换源地址（Source NAT）。这是最常见的上网场景。</li>
+<li><strong>入方向（Inbound）</strong>：报文从公网进入内网，转换目的地址（Destination NAT）。典型应用是 NAT Server，把公网地址端口映射到内网服务器。</li>
+</ol>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">出方向：PC(192.168.1.10:50000) --&gt; 8.8.8.8:80</span><br><span class="line">        经 NAT 后：200.1.1.10:60000 --&gt; 8.8.8.8:80</span><br><span class="line"></span><br><span class="line">入方向：公网用户(202.1.1.10:51000) --&gt; 200.1.1.100:80</span><br><span class="line">        经 NAT 后：202.1.1.10:51000 --&gt; 192.168.1.100:80</span><br></pre></td></tr></table></figure>
+
+<h3 id="13-2-3-报文处理顺序：先路由还是先-NAT"><a href="#13-2-3-报文处理顺序：先路由还是先-NAT" class="headerlink" title="13.2.3 报文处理顺序：先路由还是先 NAT"></a>13.2.3 报文处理顺序：先路由还是先 NAT</h3><p>这是理解 NAT 故障排查的关键。华为 VRP 的处理原则可以概括为：</p>
+<ul>
+<li><p><strong>内网访问公网（出方向）</strong>：先查路由，再做 NAT。<br>因为路由器要先知道报文从哪个接口出去，才能在该出接口上应用 NAT 策略。若没有去往公网的路由（或默认路由），报文根本到不了 NAT 环节。</p>
+</li>
+<li><p><strong>公网访问内网（入方向）</strong>：先做 NAT，再查路由。<br>因为报文的目的地址是公网地址，路由器本地并没有该地址的路由；必须先通过 NAT Server 把目的地址转换为内网地址，再根据内网地址查路由转发。</p>
+</li>
+</ul>
+<p>这条规则解释了两个常见现象：</p>
+<ul>
+<li>内网 ping 不通公网，先检查默认路由，再检查 NAT。</li>
+<li>NAT Server 配好了但公网访问不通，先检查 NAT 映射，再检查路由器是否有去往内网服务器的路由。</li>
+</ul>
+<h3 id="13-2-4-NAT-会话表"><a href="#13-2-4-NAT-会话表" class="headerlink" title="13.2.4 NAT 会话表"></a>13.2.4 NAT 会话表</h3><p>NAT 设备为每一个经过转换的连接建立一条<strong>会话表项（Session）</strong>，记录五元组转换前后的对应关系，例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">内网源地址:端口      公网转换后地址:端口     目的地址:端口        协议</span><br><span class="line">192.168.1.10:50000 → 200.1.1.10:60000  →  202.1.1.100:80      TCP</span><br></pre></td></tr></table></figure>
+
+<p>会话表的作用：</p>
+<ul>
+<li>回程报文到达时，根据”目的地址:端口”反查会话，改回内网地址。</li>
+<li>同一内网主机访问同一目的地的不同连接，用<strong>源端口</strong>区分。</li>
+<li>会话有老化时间（TCP 较长、UDP&#x2F;ICMP 较短），老化后表项删除，端口可被复用。</li>
+</ul>
+<p>可以用 <code>display nat session all</code> 查看当前会话，用 <code>reset nat session</code> 清除会话（会中断现有连接，慎用）。</p>
+<h2 id="13-3-NAT-的分类"><a href="#13-3-NAT-的分类" class="headerlink" title="13.3 NAT 的分类"></a>13.3 NAT 的分类</h2><p>按照”地址映射关系”和”是否转换端口”，NAT 可以分为五类。先看整体对比，再逐个展开。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>映射关系</th>
+<th>是否转换端口</th>
+<th>公网地址来源</th>
+<th>典型场景</th>
+<th>关键命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>静态 NAT</td>
+<td>1:1 固定</td>
+<td>否</td>
+<td>手工指定</td>
+<td>内网服务器固定对外呈现</td>
+<td><code>nat static global ... inside ...</code></td>
+</tr>
+<tr>
+<td>动态 NAT</td>
+<td>1:1 动态</td>
+<td>否（no-pat）</td>
+<td>地址池</td>
+<td>少量主机固定占用公网地址</td>
+<td><code>nat outbound ... address-group ... no-pat</code></td>
+</tr>
+<tr>
+<td>NAPT</td>
+<td>N:1 多对一</td>
+<td>是</td>
+<td>地址池</td>
+<td>大量员工共享少量公网地址上网</td>
+<td><code>nat outbound ... address-group ...</code></td>
+</tr>
+<tr>
+<td>Easy IP</td>
+<td>N:1 多对一</td>
+<td>是</td>
+<td>出接口地址</td>
+<td>家庭&#x2F;分支拨号上网</td>
+<td><code>nat outbound ...</code></td>
+</tr>
+<tr>
+<td>NAT Server</td>
+<td>1:1 端口映射</td>
+<td>是（可指定端口）</td>
+<td>手工指定&#x2F;接口地址</td>
+<td>公网访问内网 Web&#x2F;FTP 服务器</td>
+<td><code>nat server ...</code></td>
+</tr>
+</tbody></table>
+<h3 id="13-3-1-静态-NAT（Static-NAT）"><a href="#13-3-1-静态-NAT（Static-NAT）" class="headerlink" title="13.3.1 静态 NAT（Static NAT）"></a>13.3.1 静态 NAT（Static NAT）</h3><p><strong>原理</strong>：手工建立一条”内部本地地址 ↔ 内部全局地址”的永久一对一映射。无论是否有流量，映射关系始终存在；两个方向都可以主动发起访问。</p>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>1 个私网地址固定占用 1 个公网地址，不节省地址。</li>
+<li>配置简单、行为可预测，适合需要固定公网地址的服务器。</li>
+<li>支持”地址对地址”和”端口对端口”两种粒度。</li>
+</ul>
+<p><strong>配置位置</strong>：公网出接口（WAN 接口）下。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在公网出接口上配置静态 NAT</span></span><br><span class="line"><span class="comment"># 将内网 192.168.1.10 永久映射为公网 200.1.1.10</span></span><br><span class="line">&lt;AR1&gt; system-view</span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat static global 200.1.1.10 inside 192.168.1.10</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<p>如果只想映射某个端口（例如只把内网 80 端口发布出去），可以使用带协议的静态 NAT：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 只把内网 192.168.1.10 的 TCP 80 端口映射为公网 200.1.1.10:80</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat static protocol tcp global 200.1.1.10 80 inside 192.168.1.10 80</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：静态 NAT 使用的公网地址必须是运营商路由可达的地址（通常是与 WAN 接口同网段、或运营商额外分配的地址段），否则回程报文到不了企业出口。</p>
+</blockquote>
+<p><strong>验证</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;AR1&gt; display nat static</span><br></pre></td></tr></table></figure>
+
+<p>预期可以看到类似输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Static NAT Information:</span><br><span class="line">  Interface: GigabitEthernet0/0/0</span><br><span class="line">  Global IP/Port: 200.1.1.10/---</span><br><span class="line">  Inside IP/Port: 192.168.1.10/---</span><br><span class="line">  Protocol: ----</span><br><span class="line">  VPN instance: --</span><br></pre></td></tr></table></figure>
+
+<h3 id="13-3-2-动态-NAT（Dynamic-NAT）"><a href="#13-3-2-动态-NAT（Dynamic-NAT）" class="headerlink" title="13.3.2 动态 NAT（Dynamic NAT）"></a>13.3.2 动态 NAT（Dynamic NAT）</h3><p><strong>原理</strong>：配置一个公网地址池，用 ACL 定义”哪些内网地址需要转换”。内网主机发起连接时，NAT 设备从地址池中动态分配一个空闲公网地址，形成临时的 1:1 映射；会话结束后地址回收。</p>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>仍然是一对一，不转换端口，因此地址池大小决定了<strong>同时在线</strong>的最大主机数。</li>
+<li>比静态 NAT 灵活，但依然不节省公网地址。</li>
+<li>关键配置是 <code>no-pat</code> 关键字：表示”不做端口转换”，即纯动态 NAT。</li>
+</ul>
+<p><strong>配置</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 用基本 ACL 定义允许转换的内网源网段</span></span><br><span class="line">[AR1] acl number 2000</span><br><span class="line">[AR1-acl-basic-2000] rule 5 permit <span class="built_in">source</span> 192.168.1.0 0.0.0.255</span><br><span class="line">[AR1-acl-basic-2000] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 定义公网地址池（起始地址 结束地址）</span></span><br><span class="line">[AR1] nat address-group 1 200.1.1.100 200.1.1.110</span><br><span class="line">[AR1] quit</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 在公网出接口上应用：no-pat 表示只转换地址、不转换端口</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000 address-group 1 no-pat</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>记忆口诀：<strong>带 no-pat 是动态 NAT（一对一无端口转换），不带 no-pat 是 NAPT（多对一端口复用）。</strong></p>
+</blockquote>
+<h3 id="13-3-3-NAPT（网络地址端口转换）"><a href="#13-3-3-NAPT（网络地址端口转换）" class="headerlink" title="13.3.3 NAPT（网络地址端口转换）"></a>13.3.3 NAPT（网络地址端口转换）</h3><p><strong>原理</strong>：NAPT（Network Address Port Translation）在转换 IP 地址的同时转换<strong>源端口</strong>，用”公网 IP + 不同端口”来区分不同内网主机的连接，从而实现”多对一”。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>内网地址:端口</th>
+<th>公网地址:端口</th>
+<th>目的地址:端口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>192.168.1.10:50000</td>
+<td>200.1.1.100:60001</td>
+<td>8.8.8.8:80</td>
+</tr>
+<tr>
+<td>192.168.1.11:50000</td>
+<td>200.1.1.100:60002</td>
+<td>8.8.8.8:80</td>
+</tr>
+<tr>
+<td>192.168.1.12:50000</td>
+<td>200.1.1.100:60003</td>
+<td>8.8.8.8:80</td>
+</tr>
+</tbody></table>
+<p>三台内网主机即使源端口相同，经过 NAPT 后也会被映射为不同的公网端口，回程报文据此区分归属。</p>
+<p><img src="/../img/HCIA/images/ch13_napt_flow.png" alt="NAPT 多对一地址端口转换流程图"></p>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>最节省公网地址，是企业上网最常用的方式。</li>
+<li>端口号范围 0~65535，理论上一个公网地址可支持数万个并发连接（受设备规格限制）。</li>
+<li>公网无法主动访问内网，需要配合 NAT Server。</li>
+</ul>
+<p><strong>配置</strong>：与动态 NAT 基本相同，只是<strong>去掉 <code>no-pat</code></strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">[AR1] acl number 2000</span><br><span class="line">[AR1-acl-basic-2000] rule 5 permit <span class="built_in">source</span> 192.168.1.0 0.0.0.255</span><br><span class="line">[AR1-acl-basic-2000] quit</span><br><span class="line"></span><br><span class="line">[AR1] nat address-group 1 200.1.1.100 200.1.1.110</span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000 address-group 1</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<h3 id="13-3-4-Easy-IP"><a href="#13-3-4-Easy-IP" class="headerlink" title="13.3.4 Easy IP"></a>13.3.4 Easy IP</h3><p><strong>原理</strong>：Easy IP 是 NAPT 的一种特例——<strong>不单独定义地址池，直接复用公网出接口的 IP 地址</strong>做转换。它同样会转换端口，属于多对一。</p>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>出口使用 PPPoE 拨号、DHCP 动态获取地址，公网地址不固定。</li>
+<li>小型网络只有一个公网地址，不需要地址池。</li>
+</ul>
+<p><strong>配置</strong>：<code>nat outbound</code> 后面只跟 ACL，不跟 <code>address-group</code>。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">[AR1] acl number 2000</span><br><span class="line">[AR1-acl-basic-2000] rule 5 permit <span class="built_in">source</span> 192.168.1.0 0.0.0.255</span><br><span class="line">[AR1-acl-basic-2000] quit</span><br><span class="line"></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>对比记忆：</p>
+<ul>
+<li><code>nat outbound 2000</code> → Easy IP（用接口地址，转换端口）</li>
+<li><code>nat outbound 2000 address-group 1</code> → NAPT（用地址池，转换端口）</li>
+<li><code>nat outbound 2000 address-group 1 no-pat</code> → 动态 NAT（用地址池，不转换端口）</li>
+</ul>
+</blockquote>
+<h3 id="13-3-5-NAT-Server（服务器映射）"><a href="#13-3-5-NAT-Server（服务器映射）" class="headerlink" title="13.3.5 NAT Server（服务器映射）"></a>13.3.5 NAT Server（服务器映射）</h3><p><strong>原理</strong>：NAT Server 在公网接口上建立”公网地址:端口 ↔ 内网地址:端口”的静态映射。公网用户访问公网地址的指定端口时，NAT 设备把<strong>目的地址和目的端口</strong>替换为内网服务器的地址和端口，从而实现”公网主动访问内网服务器”。</p>
+<p><strong>与静态 NAT 的区别</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>静态 NAT</th>
+<th>NAT Server</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>转换对象</td>
+<td>源地址（出方向为主）</td>
+<td>目的地址（入方向为主）</td>
+</tr>
+<tr>
+<td>主要用途</td>
+<td>内网主机固定公网身份</td>
+<td>发布内网服务器</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>可整体映射，也可端口映射</td>
+<td>通常按协议+端口映射</td>
+</tr>
+<tr>
+<td>配置命令</td>
+<td><code>nat static</code></td>
+<td><code>nat server</code></td>
+</tr>
+</tbody></table>
+<p><strong>配置</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 把公网 200.1.1.100 的 TCP 80 端口映射到内网 Web 服务器 192.168.1.100:80</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat server protocol tcp global 200.1.1.100 80 inside 192.168.1.100 80</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br></pre></td></tr></table></figure>
+
+<p>如果公网端口与内网端口不同，可以做端口转换，例如公网 8080 映射到内网 80：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[AR1-GigabitEthernet0/0/0] nat server protocol tcp global 200.1.1.100 8080 inside 192.168.1.100 80</span><br></pre></td></tr></table></figure>
+
+<p>如果希望把该公网地址的<strong>所有协议、所有端口</strong>都映射给内网服务器，可以省略协议和端口：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[AR1-GigabitEthernet0/0/0] nat server global 200.1.1.100 inside 192.168.1.100</span><br></pre></td></tr></table></figure>
+
+<p>当公网地址就是接口地址（例如拨号场景）时，可以用 <code>current-interface</code> 关键字：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[AR1-GigabitEthernet0/0/0] nat server protocol tcp global current-interface 8080 inside 192.168.1.100 80</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：NAT Server 只负责”改目的地址”，报文进入内网后还需要路由器有去往 192.168.1.100 的路由；服务器回包时源地址是 192.168.1.100，经过 NAT 设备会再改回 200.1.1.100，因此服务器默认网关必须指向 NAT 设备。</p>
+</blockquote>
+<h3 id="13-3-6-NAT-ALG-与-Hairpin（了解）"><a href="#13-3-6-NAT-ALG-与-Hairpin（了解）" class="headerlink" title="13.3.6 NAT ALG 与 Hairpin（了解）"></a>13.3.6 NAT ALG 与 Hairpin（了解）</h3><ul>
+<li><strong>NAT ALG</strong>：FTP、SIP 等协议的报文载荷里带有 IP&#x2F;端口信息，普通 NAT 只改 IP 头，载荷不改会导致数据连接失败。ALG 会解析应用层并同步修改。华为设备可用 <code>nat alg ftp enable</code> 等命令按需开启。</li>
+<li><strong>Hairpin NAT（回流）</strong>：内网用户通过”公网映射地址”访问同一内网服务器时，报文从内网进、又从内网出，需要设备支持回流（<code>nat hairpin enable</code>），否则访问失败。企业内建议内网用户直接使用服务器私网地址访问。</li>
+</ul>
+<h2 id="13-4-常用配置命令详解"><a href="#13-4-常用配置命令详解" class="headerlink" title="13.4 常用配置命令详解"></a>13.4 常用配置命令详解</h2><h3 id="13-4-1-地址池命令-nat-address-group"><a href="#13-4-1-地址池命令-nat-address-group" class="headerlink" title="13.4.1 地址池命令 nat address-group"></a>13.4.1 地址池命令 nat address-group</h3><p><strong>命令格式</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">nat address-group group-number start-address end-address</span><br><span class="line">undo nat address-group group-number</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>group-number</code></td>
+<td>地址池编号</td>
+<td>取值范围通常为 0~255，本地有效</td>
+</tr>
+<tr>
+<td><code>start-address</code></td>
+<td>起始公网地址</td>
+<td>必须是运营商分配&#x2F;路由可达的地址</td>
+</tr>
+<tr>
+<td><code>end-address</code></td>
+<td>结束公网地址</td>
+<td>与起始地址同网段，且不小于起始地址</td>
+</tr>
+</tbody></table>
+<p><strong>示例</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 定义 1 号地址池，包含 200.1.1.100 ~ 200.1.1.110 共 11 个公网地址</span></span><br><span class="line">[AR1] nat address-group 1 200.1.1.100 200.1.1.110</span><br></pre></td></tr></table></figure>
+
+<p>查看地址池：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;AR1&gt; display nat address-group</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">NAT Address Group Information:</span><br><span class="line">  Group Number: 1</span><br><span class="line">  Start Address: 200.1.1.100</span><br><span class="line">  End Address  : 200.1.1.110</span><br><span class="line">  Total Address: 11</span><br></pre></td></tr></table></figure>
+
+<h3 id="13-4-2-出方向转换命令-nat-outbound"><a href="#13-4-2-出方向转换命令-nat-outbound" class="headerlink" title="13.4.2 出方向转换命令 nat outbound"></a>13.4.2 出方向转换命令 nat outbound</h3><p><strong>命令格式</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">nat outbound [ acl-number ] [ address-group group-number [ no-pat ] ]</span><br><span class="line">undo nat outbound [ acl-number ]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>省略时的效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>acl-number</code></td>
+<td>基本 ACL 编号（2000~2999）</td>
+<td>匹配所有源地址</td>
+</tr>
+<tr>
+<td><code>address-group group-number</code></td>
+<td>引用公网地址池</td>
+<td>使用接口地址（Easy IP）</td>
+</tr>
+<tr>
+<td><code>no-pat</code></td>
+<td>不做端口转换</td>
+<td>做端口转换（NAPT）</td>
+</tr>
+</tbody></table>
+<p>四种典型写法与含义：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ① Easy IP：用接口地址做 NAPT，匹配 ACL 2000</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000</span><br><span class="line"></span><br><span class="line"><span class="comment"># ② NAPT：用 1 号地址池做端口复用</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000 address-group 1</span><br><span class="line"></span><br><span class="line"><span class="comment"># ③ 动态 NAT：用 1 号地址池做一对一，不转换端口</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000 address-group 1 no-pat</span><br><span class="line"></span><br><span class="line"><span class="comment"># ④ 不写 ACL：所有从该接口出去的流量都做 Easy IP（一般不推荐，容易误伤）</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>配置建议：生产环境一定要用 ACL 精确匹配内网网段，避免把设备自身管理流量、VPN 流量等也做转换。</p>
+</blockquote>
+<h3 id="13-4-3-静态-NAT-命令-nat-static"><a href="#13-4-3-静态-NAT-命令-nat-static" class="headerlink" title="13.4.3 静态 NAT 命令 nat static"></a>13.4.3 静态 NAT 命令 nat static</h3><p><strong>命令格式</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">nat static global global-address inside host-address</span><br><span class="line">nat static protocol &#123; tcp | udp &#125; global global-address global-port inside host-address host-port</span><br><span class="line">undo nat static global global-address inside host-address</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>global global-address</code></td>
+<td>对外呈现的公网地址（内部全局地址）</td>
+</tr>
+<tr>
+<td><code>inside host-address</code></td>
+<td>内网主机的真实地址（内部本地地址）</td>
+</tr>
+<tr>
+<td><code>protocol &#123; tcp | udp &#125;</code></td>
+<td>指定只转换某种协议的某个端口</td>
+</tr>
+<tr>
+<td><code>global-port</code></td>
+<td>公网侧端口号</td>
+</tr>
+<tr>
+<td><code>host-port</code></td>
+<td>内网主机端口号</td>
+</tr>
+</tbody></table>
+<p><strong>示例</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 整体地址一对一映射</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat static global 200.1.1.50 inside 192.168.1.50</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只映射 TCP 80 端口</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat static protocol tcp global 200.1.1.50 80 inside 192.168.1.50 80</span><br></pre></td></tr></table></figure>
+
+<p><strong>删除</strong>时把 <code>nat</code> 换成 <code>undo nat</code>，参数保持一致即可。</p>
+<h3 id="13-4-4-NAT-Server-命令-nat-server"><a href="#13-4-4-NAT-Server-命令-nat-server" class="headerlink" title="13.4.4 NAT Server 命令 nat server"></a>13.4.4 NAT Server 命令 nat server</h3><p><strong>命令格式</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">nat server [ protocol &#123; tcp | udp | icmp &#125; ] global global-address [ global-port ] inside host-address [ host-port ]</span><br><span class="line">nat server protocol &#123; tcp | udp &#125; global current-interface global-port inside host-address host-port</span><br><span class="line">undo nat server ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>protocol tcp/udp/icmp</code></td>
+<td>指定协议</td>
+<td>不写表示所有协议</td>
+</tr>
+<tr>
+<td><code>global global-address</code></td>
+<td>公网地址</td>
+<td>也可用 <code>current-interface</code> 表示接口地址</td>
+</tr>
+<tr>
+<td><code>global-port</code></td>
+<td>公网端口</td>
+<td>不写表示该协议所有端口</td>
+</tr>
+<tr>
+<td><code>inside host-address</code></td>
+<td>内网服务器地址</td>
+<td>必须是路由可达的私网地址</td>
+</tr>
+<tr>
+<td><code>host-port</code></td>
+<td>内网服务器端口</td>
+<td>可与公网端口不同，实现端口转换</td>
+</tr>
+</tbody></table>
+<p><strong>示例</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Web 服务器：公网 200.1.1.100:80 → 内网 192.168.1.100:80</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat server protocol tcp global 200.1.1.100 80 inside 192.168.1.100 80</span><br><span class="line"></span><br><span class="line"><span class="comment"># 公网 8080 → 内网 80</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat server protocol tcp global 200.1.1.100 8080 inside 192.168.1.100 80</span><br><span class="line"></span><br><span class="line"><span class="comment"># 所有协议整体映射</span></span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat server global 200.1.1.100 inside 192.168.1.100</span><br></pre></td></tr></table></figure>
+
+<h3 id="13-4-5-ACL-通配符掩码复习"><a href="#13-4-5-ACL-通配符掩码复习" class="headerlink" title="13.4.5 ACL 通配符掩码复习"></a>13.4.5 ACL 通配符掩码复习</h3><p>NAT 使用<strong>基本 ACL</strong>（编号 2000~2999）匹配源地址。配置时容易把子网掩码和通配符掩码写混：</p>
+<ul>
+<li>子网掩码：1 表示网络位，0 表示主机位，如 255.255.255.0。</li>
+<li>通配符掩码（反掩码）：0 表示”必须匹配”，1 表示”忽略”，如 0.0.0.255。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>子网掩码写法</th>
+<th>ACL 通配符写法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配 192.168.1.0&#x2F;24</td>
+<td>255.255.255.0</td>
+<td><code>source 192.168.1.0 0.0.0.255</code></td>
+</tr>
+<tr>
+<td>匹配单台主机 192.168.1.10</td>
+<td>255.255.255.255</td>
+<td><code>source 192.168.1.10 0</code></td>
+</tr>
+<tr>
+<td>匹配所有地址</td>
+<td>—</td>
+<td><code>source 0.0.0.0 255.255.255.255</code> 或 <code>rule permit</code></td>
+</tr>
+</tbody></table>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">[AR1] acl number 2000</span><br><span class="line">[AR1-acl-basic-2000] rule 5 deny <span class="built_in">source</span> 192.168.1.50 0</span><br><span class="line">[AR1-acl-basic-2000] rule 10 deny <span class="built_in">source</span> 192.168.1.100 0</span><br><span class="line">[AR1-acl-basic-2000] rule 15 permit <span class="built_in">source</span> 192.168.1.0 0.0.0.255</span><br><span class="line">[AR1-acl-basic-2000] quit</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>ACL 按 rule 编号从小到大匹配，命中即停止。上面的写法先把需要静态映射的两台主机排除，再放行其余网段，避免同一地址既做静态 NAT 又做 NAPT 造成冲突。</p>
+</blockquote>
+<h3 id="13-4-6-验证与维护命令"><a href="#13-4-6-验证与维护命令" class="headerlink" title="13.4.6 验证与维护命令"></a>13.4.6 验证与维护命令</h3><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>display nat outbound</code></td>
+<td>查看接口上的出方向 NAT 策略</td>
+</tr>
+<tr>
+<td><code>display nat static</code></td>
+<td>查看静态 NAT 映射表</td>
+</tr>
+<tr>
+<td><code>display nat server</code></td>
+<td>查看 NAT Server 映射表</td>
+</tr>
+<tr>
+<td><code>display nat address-group</code></td>
+<td>查看地址池</td>
+</tr>
+<tr>
+<td><code>display nat session all</code></td>
+<td>查看当前所有 NAT 会话</td>
+</tr>
+<tr>
+<td><code>display nat statistics</code></td>
+<td>查看 NAT 统计信息</td>
+</tr>
+<tr>
+<td><code>reset nat session</code></td>
+<td>清除 NAT 会话（会中断连接，慎用）</td>
+</tr>
+</tbody></table>
+<p><strong>display nat outbound 输出示例</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&lt;AR1&gt; display nat outbound</span><br><span class="line">NAT Outbound Information:</span><br><span class="line">  Interface: GigabitEthernet0/0/0</span><br><span class="line">  ACL: 2000</span><br><span class="line">  Address-group: 1</span><br><span class="line">  No-pat: NO</span><br><span class="line">  Total: 1</span><br></pre></td></tr></table></figure>
+
+<p><strong>display nat server 输出示例</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&lt;AR1&gt; display nat server</span><br><span class="line">NAT Server Information:</span><br><span class="line">  Interface: GigabitEthernet0/0/0</span><br><span class="line">  Protocol: TCP</span><br><span class="line">  Global IP/Port: 200.1.1.100/80</span><br><span class="line">  Inside IP/Port: 192.168.1.100/80</span><br><span class="line">  Total: 1</span><br></pre></td></tr></table></figure>
+
+<p><strong>display nat session all 输出示例</strong>（不同 VRP 版本字段略有差异）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&lt;AR1&gt; display nat session all</span><br><span class="line">  NAT Session Table Information:</span><br><span class="line"></span><br><span class="line">  Protocol          : ICMP(1)</span><br><span class="line">  SrcAddr   Port  DestAddr   Port  TimeLeft  LeftTime</span><br><span class="line">  192.168.1.10  ---  202.1.1.100  ---  ---  ---</span><br><span class="line"></span><br><span class="line">  Protocol          : TCP(6)</span><br><span class="line">  SrcAddr   Port  DestAddr   Port  TimeLeft  LeftTime</span><br><span class="line">  192.168.1.10  50000  202.1.1.100  80  00:00:50  00:00:50</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>排错时先看会话表：<strong>有会话说明 NAT 已经生效</strong>，问题多半在路由或对端；<strong>没有会话说明报文没到 NAT、ACL 没匹配、或路由不对</strong>。</p>
+</blockquote>
+<h2 id="13-5-综合实验案例一：企业出口-Easy-IP-共享上网"><a href="#13-5-综合实验案例一：企业出口-Easy-IP-共享上网" class="headerlink" title="13.5 综合实验案例一：企业出口 Easy IP 共享上网"></a>13.5 综合实验案例一：企业出口 Easy IP 共享上网</h2><h3 id="13-5-1-拓扑说明与-IP-规划"><a href="#13-5-1-拓扑说明与-IP-规划" class="headerlink" title="13.5.1 拓扑说明与 IP 规划"></a>13.5.1 拓扑说明与 IP 规划</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">PC1 192.168.1.10/24 ┐</span><br><span class="line">                    ├── LSW1 ── GE0/0/1  AR1  GE0/0/0 ────── GE0/0/0  AR2  GE0/0/1 ── Server1</span><br><span class="line">PC2 192.168.1.11/24 ┘          192.168.1.1/24   200.1.1.1/24   200.1.1.2/24   202.1.1.1/24</span><br><span class="line">                                                                      └── LoopBack0 8.8.8.8/32</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址&#x2F;掩码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AR1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>192.168.1.1&#x2F;24</td>
+<td>内网网关</td>
+</tr>
+<tr>
+<td>AR1</td>
+<td>GE0&#x2F;0&#x2F;0</td>
+<td>200.1.1.1&#x2F;24</td>
+<td>公网出口（模拟运营商）</td>
+</tr>
+<tr>
+<td>AR2</td>
+<td>GE0&#x2F;0&#x2F;0</td>
+<td>200.1.1.2&#x2F;24</td>
+<td>运营商侧接口</td>
+</tr>
+<tr>
+<td>AR2</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>202.1.1.1&#x2F;24</td>
+<td>模拟 Internet 服务器网段</td>
+</tr>
+<tr>
+<td>AR2</td>
+<td>LoopBack0</td>
+<td>8.8.8.8&#x2F;32</td>
+<td>模拟公网目标地址</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>以太网</td>
+<td>192.168.1.10&#x2F;24，网关 192.168.1.1</td>
+<td>内网终端</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>以太网</td>
+<td>192.168.1.11&#x2F;24，网关 192.168.1.1</td>
+<td>内网终端</td>
+</tr>
+<tr>
+<td>Server1</td>
+<td>以太网</td>
+<td>202.1.1.100&#x2F;24，网关 202.1.1.1</td>
+<td>模拟公网服务器</td>
+</tr>
+</tbody></table>
+<p><strong>实验目标</strong>：内网 PC1、PC2 通过 AR1 的 Easy IP 访问 Server1 和 8.8.8.8，公网只看到 AR1 的接口地址 200.1.1.1。</p>
+<h3 id="13-5-2-配置思路"><a href="#13-5-2-配置思路" class="headerlink" title="13.5.2 配置思路"></a>13.5.2 配置思路</h3><ol>
+<li>先配通底层：各接口 IP 地址、PC 的 IP&#x2F;网关。</li>
+<li>配路由：AR1 写默认路由指向 AR2；AR2 直连 202.1.1.0&#x2F;24，无需额外路由。</li>
+<li>配 NAT：AR1 定义 ACL 匹配 192.168.1.0&#x2F;24，在 GE0&#x2F;0&#x2F;0 上执行 <code>nat outbound 2000</code>（Easy IP）。</li>
+<li>验证：PC ping 公网地址，AR1 查看会话表，确认源地址已被转换为 200.1.1.1。</li>
+</ol>
+<h3 id="13-5-3-逐台设备完整配置"><a href="#13-5-3-逐台设备完整配置" class="headerlink" title="13.5.3 逐台设备完整配置"></a>13.5.3 逐台设备完整配置</h3><p><strong>AR1（企业出口路由器）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname AR1</span><br><span class="line"><span class="comment"># 内网接口</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/1</span><br><span class="line">[AR1-GigabitEthernet0/0/1] ip address 192.168.1.1 24</span><br><span class="line">[AR1-GigabitEthernet0/0/1] quit</span><br><span class="line"><span class="comment"># 公网接口</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] ip address 200.1.1.1 24</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br><span class="line"><span class="comment"># 默认路由指向运营商</span></span><br><span class="line">[AR1] ip route-static 0.0.0.0 0.0.0.0 200.1.1.2</span><br><span class="line"><span class="comment"># 定义需要 NAT 的内网网段</span></span><br><span class="line">[AR1] acl number 2000</span><br><span class="line">[AR1-acl-basic-2000] rule 5 permit <span class="built_in">source</span> 192.168.1.0 0.0.0.255</span><br><span class="line">[AR1-acl-basic-2000] quit</span><br><span class="line"><span class="comment"># 在公网出接口配置 Easy IP（不引用地址池，直接复用接口地址）</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br><span class="line">[AR1] save</span><br></pre></td></tr></table></figure>
+
+<p><strong>AR2（模拟运营商&#x2F;Internet）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname AR2</span><br><span class="line">[AR2] interface GigabitEthernet0/0/0</span><br><span class="line">[AR2-GigabitEthernet0/0/0] ip address 200.1.1.2 24</span><br><span class="line">[AR2-GigabitEthernet0/0/0] quit</span><br><span class="line">[AR2] interface GigabitEthernet0/0/1</span><br><span class="line">[AR2-GigabitEthernet0/0/1] ip address 202.1.1.1 24</span><br><span class="line">[AR2-GigabitEthernet0/0/1] quit</span><br><span class="line"><span class="comment"># 用 LoopBack 模拟公网上的 8.8.8.8</span></span><br><span class="line">[AR2] interface LoopBack0</span><br><span class="line">[AR2-LoopBack0] ip address 8.8.8.8 32</span><br><span class="line">[AR2-LoopBack0] quit</span><br><span class="line">[AR2] save</span><br></pre></td></tr></table></figure>
+
+<p><strong>LSW1（接入交换机，可保持默认配置）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname LSW1</span><br><span class="line"><span class="comment"># 本实验所有端口使用默认 VLAN 1，无需额外配置</span></span><br><span class="line">[LSW1] save</span><br></pre></td></tr></table></figure>
+
+<p><strong>PC1 &#x2F; PC2</strong>：在 eNSP 中双击 PC，配置 IPv4 地址 192.168.1.10&#x2F;11，子网掩码 255.255.255.0，网关 192.168.1.1。</p>
+<p><strong>Server1</strong>：配置 IP 202.1.1.100，掩码 255.255.255.0，网关 202.1.1.1，并在”服务器信息”中启动 HTTP 服务。</p>
+<h3 id="13-5-4-验证命令与预期输出"><a href="#13-5-4-验证命令与预期输出" class="headerlink" title="13.5.4 验证命令与预期输出"></a>13.5.4 验证命令与预期输出</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ① 在 PC1 上检查地址</span></span><br><span class="line">PC1&gt; ipconfig</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">IPv4 Address: 192.168.1.10</span><br><span class="line">Subnet Mask : 255.255.255.0</span><br><span class="line">Gateway     : 192.168.1.1</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ② PC1 ping 公网服务器与 8.8.8.8</span></span><br><span class="line">PC1&gt; ping 202.1.1.100</span><br><span class="line">PC1&gt; ping 8.8.8.8</span><br></pre></td></tr></table></figure>
+
+<p>预期均能 ping 通，说明私网经 NAT 访问公网成功。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ③ 在 AR1 上查看到 NAT 策略与会话</span></span><br><span class="line">&lt;AR1&gt; display nat outbound</span><br><span class="line">&lt;AR1&gt; display nat session all</span><br></pre></td></tr></table></figure>
+
+<p><code>display nat outbound</code> 应显示接口 GE0&#x2F;0&#x2F;0、ACL 2000、使用接口地址；<code>display nat session all</code> 中应出现类似：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Protocol : ICMP(1)</span><br><span class="line">SrcAddr  Port  DestAddr  Port  TimeLeft  LeftTime</span><br><span class="line">192.168.1.10  ---  8.8.8.8  ---  ---  ---</span><br></pre></td></tr></table></figure>
+
+<p>说明 PC1 的私网地址已被转换为 200.1.1.1 后发往公网。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ④ 在 AR2 上抓包或查看接口统计，确认看到的源地址是 200.1.1.1</span></span><br><span class="line">&lt;AR2&gt; display interface GigabitEthernet0/0/0</span><br></pre></td></tr></table></figure>
+
+<p>也可以在 AR2 的 GE0&#x2F;0&#x2F;0 上使用抓包工具（eNSP 右键接口 → 抓包），观察 ICMP 报文的源 IP 为 200.1.1.1，而不是 192.168.1.10。</p>
+<h3 id="13-5-5-排错思路"><a href="#13-5-5-排错思路" class="headerlink" title="13.5.5 排错思路"></a>13.5.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC ping 不通网关</td>
+<td>PC IP&#x2F;掩码&#x2F;网关错、交换机端口异常</td>
+<td><code>ipconfig</code> 检查；查看 LSW1 接口状态</td>
+</tr>
+<tr>
+<td>PC 能 ping 网关，ping 不通公网</td>
+<td>AR1 缺少默认路由</td>
+<td><code>display ip routing-table</code> 查看是否有 0.0.0.0&#x2F;0</td>
+</tr>
+<tr>
+<td>AR1 能 ping 通公网，PC 不行</td>
+<td>NAT 未配置或 ACL 不匹配</td>
+<td><code>display nat outbound</code>、<code>display nat session all</code></td>
+</tr>
+<tr>
+<td>会话表为空</td>
+<td>报文未触发 NAT、ACL 写错网段</td>
+<td>核对 ACL 通配符；确认 NAT 配在出接口</td>
+</tr>
+<tr>
+<td>ping 通但 HTTP 打不开</td>
+<td>服务器服务未启动、防火墙</td>
+<td>检查 Server1 的 HTTP 服务状态</td>
+</tr>
+<tr>
+<td>部分网段能上网、部分不能</td>
+<td>ACL 只匹配了部分地址</td>
+<td>检查 ACL rule 与掩码</td>
+</tr>
+</tbody></table>
+<h2 id="13-6-综合实验案例二：静态-NAT-NAT-Server-发布内网服务器"><a href="#13-6-综合实验案例二：静态-NAT-NAT-Server-发布内网服务器" class="headerlink" title="13.6 综合实验案例二：静态 NAT + NAT Server 发布内网服务器"></a>13.6 综合实验案例二：静态 NAT + NAT Server 发布内网服务器</h2><h3 id="13-6-1-拓扑说明与-IP-规划"><a href="#13-6-1-拓扑说明与-IP-规划" class="headerlink" title="13.6.1 拓扑说明与 IP 规划"></a>13.6.1 拓扑说明与 IP 规划</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">PC1 192.168.1.10/24 ┐</span><br><span class="line">                    ├── LSW1 ── GE0/0/1  AR1  GE0/0/0 ────── GE0/0/0  AR2  GE0/0/1 ── PC2(公网)</span><br><span class="line">Web Server 192.168.1.100/24 ┘     192.168.1.1/24   200.1.1.1/24   200.1.1.2/24   202.1.1.1/24</span><br><span class="line">管理主机 192.168.1.50/24</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址&#x2F;掩码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AR1</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>192.168.1.1&#x2F;24</td>
+<td>内网网关</td>
+</tr>
+<tr>
+<td>AR1</td>
+<td>GE0&#x2F;0&#x2F;0</td>
+<td>200.1.1.1&#x2F;24</td>
+<td>公网出口</td>
+</tr>
+<tr>
+<td>AR2</td>
+<td>GE0&#x2F;0&#x2F;0</td>
+<td>200.1.1.2&#x2F;24</td>
+<td>运营商侧</td>
+</tr>
+<tr>
+<td>AR2</td>
+<td>GE0&#x2F;0&#x2F;1</td>
+<td>202.1.1.1&#x2F;24</td>
+<td>公网用户网段</td>
+</tr>
+<tr>
+<td>PC1</td>
+<td>以太网</td>
+<td>192.168.1.10&#x2F;24，网关 192.168.1.1</td>
+<td>内网普通终端</td>
+</tr>
+<tr>
+<td>管理主机</td>
+<td>以太网</td>
+<td>192.168.1.50&#x2F;24，网关 192.168.1.1</td>
+<td>需要固定公网映射 200.1.1.50</td>
+</tr>
+<tr>
+<td>Web Server</td>
+<td>以太网</td>
+<td>192.168.1.100&#x2F;24，网关 192.168.1.1</td>
+<td>内网 Web 服务器</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>以太网</td>
+<td>202.1.1.10&#x2F;24，网关 202.1.1.1</td>
+<td>模拟公网用户</td>
+</tr>
+</tbody></table>
+<p><strong>实验目标</strong>：</p>
+<ol>
+<li>内网 192.168.1.0&#x2F;24 通过地址池 200.1.1.60~200.1.1.70 做 NAPT 上网（管理主机、Web 服务器除外）。</li>
+<li>内网管理主机 192.168.1.50 固定映射为公网 200.1.1.50（静态 NAT）。</li>
+<li>公网用户通过 <a target="_blank" rel="noopener" href="http://200.1.1.100/">http://200.1.1.100</a> 访问内网 Web 服务器（NAT Server）。</li>
+<li>公网用户 ping 200.1.1.50 能到达内网管理主机。</li>
+</ol>
+<h3 id="13-6-2-配置思路"><a href="#13-6-2-配置思路" class="headerlink" title="13.6.2 配置思路"></a>13.6.2 配置思路</h3><ol>
+<li>配置接口 IP 与默认路由，保证底层互通。</li>
+<li>配 ACL 2000：先 deny 192.168.1.50 和 192.168.1.100，再 permit 192.168.1.0&#x2F;24。</li>
+<li>配地址池 1（200.1.1.60~200.1.1.70），在 GE0&#x2F;0&#x2F;0 上执行 <code>nat outbound 2000 address-group 1</code>（NAPT）。</li>
+<li>在同一接口配置 <code>nat static</code> 与 <code>nat server</code>。</li>
+<li>验证内网访问公网、公网访问映射地址、公网访问 Web。</li>
+</ol>
+<h3 id="13-6-3-逐台设备完整配置"><a href="#13-6-3-逐台设备完整配置" class="headerlink" title="13.6.3 逐台设备完整配置"></a>13.6.3 逐台设备完整配置</h3><p><strong>AR1（企业出口路由器）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname AR1</span><br><span class="line"><span class="comment"># 内网接口</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/1</span><br><span class="line">[AR1-GigabitEthernet0/0/1] ip address 192.168.1.1 24</span><br><span class="line">[AR1-GigabitEthernet0/0/1] quit</span><br><span class="line"><span class="comment"># 公网接口</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] ip address 200.1.1.1 24</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br><span class="line"><span class="comment"># 默认路由</span></span><br><span class="line">[AR1] ip route-static 0.0.0.0 0.0.0.0 200.1.1.2</span><br><span class="line"><span class="comment"># ACL：排除静态映射的两台主机，其余内网主机做 NAPT</span></span><br><span class="line">[AR1] acl number 2000</span><br><span class="line">[AR1-acl-basic-2000] rule 5 deny <span class="built_in">source</span> 192.168.1.50 0</span><br><span class="line">[AR1-acl-basic-2000] rule 10 deny <span class="built_in">source</span> 192.168.1.100 0</span><br><span class="line">[AR1-acl-basic-2000] rule 15 permit <span class="built_in">source</span> 192.168.1.0 0.0.0.255</span><br><span class="line">[AR1-acl-basic-2000] quit</span><br><span class="line"><span class="comment"># 公网地址池</span></span><br><span class="line">[AR1] nat address-group 1 200.1.1.60 200.1.1.70</span><br><span class="line"><span class="comment"># 在公网接口配置 NAPT、静态 NAT、NAT Server</span></span><br><span class="line">[AR1] interface GigabitEthernet0/0/0</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat outbound 2000 address-group 1</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat static global 200.1.1.50 inside 192.168.1.50</span><br><span class="line">[AR1-GigabitEthernet0/0/0] nat server protocol tcp global 200.1.1.100 80 inside 192.168.1.100 80</span><br><span class="line">[AR1-GigabitEthernet0/0/0] quit</span><br><span class="line">[AR1] save</span><br></pre></td></tr></table></figure>
+
+<p><strong>AR2（模拟运营商）</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&lt;Huawei&gt; system-view</span><br><span class="line">[Huawei] sysname AR2</span><br><span class="line">[AR2] interface GigabitEthernet0/0/0</span><br><span class="line">[AR2-GigabitEthernet0/0/0] ip address 200.1.1.2 24</span><br><span class="line">[AR2-GigabitEthernet0/0/0] quit</span><br><span class="line">[AR2] interface GigabitEthernet0/0/1</span><br><span class="line">[AR2-GigabitEthernet0/0/1] ip address 202.1.1.1 24</span><br><span class="line">[AR2-GigabitEthernet0/0/1] quit</span><br><span class="line">[AR2] save</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>由于 AR1 的公网地址池 200.1.1.60~70 与 AR2 的 GE0&#x2F;0&#x2F;0 处于同一 200.1.1.0&#x2F;24 网段，AR2 直连路由即可到达，无需额外静态路由。如果实际环境中公网地址段与接口地址不同网段，需要在运营商侧增加指向该地址段的静态路由。</p>
+</blockquote>
+<p><strong>LSW1</strong>：保持默认配置即可。</p>
+<p><strong>PC1</strong>：192.168.1.10&#x2F;24，网关 192.168.1.1。<br><strong>管理主机</strong>：192.168.1.50&#x2F;24，网关 192.168.1.1。<br><strong>Web Server</strong>：192.168.1.100&#x2F;24，网关 192.168.1.1，启动 HTTP 服务（eNSP 中”服务器信息”页签勾选 HTTP）。<br><strong>PC2</strong>：202.1.1.10&#x2F;24，网关 202.1.1.1。</p>
+<h3 id="13-6-4-验证命令与预期输出"><a href="#13-6-4-验证命令与预期输出" class="headerlink" title="13.6.4 验证命令与预期输出"></a>13.6.4 验证命令与预期输出</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ① 内网 PC1 访问公网（应被 NAPT 转换为 200.1.1.60~70 中的地址）</span></span><br><span class="line">PC1&gt; ping 202.1.1.10</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ② 在 AR1 查看 NAT 配置与会话</span></span><br><span class="line">&lt;AR1&gt; display nat outbound</span><br><span class="line">&lt;AR1&gt; display nat address-group</span><br><span class="line">&lt;AR1&gt; display nat static</span><br><span class="line">&lt;AR1&gt; display nat server</span><br><span class="line">&lt;AR1&gt; display nat session all</span><br></pre></td></tr></table></figure>
+
+<p><code>display nat static</code> 预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Static NAT Information:</span><br><span class="line">  Interface: GigabitEthernet0/0/0</span><br><span class="line">  Global IP/Port: 200.1.1.50/---</span><br><span class="line">  Inside IP/Port: 192.168.1.50/---</span><br></pre></td></tr></table></figure>
+
+<p><code>display nat server</code> 预期：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">NAT Server Information:</span><br><span class="line">  Interface: GigabitEthernet0/0/0</span><br><span class="line">  Protocol: TCP</span><br><span class="line">  Global IP/Port: 200.1.1.100/80</span><br><span class="line">  Inside IP/Port: 192.168.1.100/80</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ③ 公网 PC2 ping 管理主机的静态映射地址</span></span><br><span class="line">PC2&gt; ping 200.1.1.50</span><br></pre></td></tr></table></figure>
+
+<p>应能 ping 通，且在 AR1 上 <code>display nat session all</code> 能看到 192.168.1.50 与 200.1.1.50 的对应关系。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ④ 公网 PC2 用浏览器访问 Web 服务器</span></span><br><span class="line">PC2&gt; http://200.1.1.100</span><br></pre></td></tr></table></figure>
+
+<p>预期打开内网 Web Server 的默认页面。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ⑤ 内网 PC1 直接访问服务器私网地址（推荐方式）</span></span><br><span class="line">PC1&gt; http://192.168.1.100</span><br></pre></td></tr></table></figure>
+
+<h3 id="13-6-5-排错思路"><a href="#13-6-5-排错思路" class="headerlink" title="13.6.5 排错思路"></a>13.6.5 排错思路</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>公网 ping 200.1.1.50 不通</td>
+<td>静态 NAT 未配在出接口、AR2 无回程路由</td>
+<td><code>display nat static</code>；检查 AR2 路由表</td>
+</tr>
+<tr>
+<td>公网访问 200.1.1.100 打不开</td>
+<td>NAT Server 端口&#x2F;协议写错、服务器未启 HTTP</td>
+<td><code>display nat server</code>；服务器本地访问测试</td>
+</tr>
+<tr>
+<td>内网 PC 上网正常，但服务器不能上网</td>
+<td>ACL 中 deny 了服务器且未配静态 NAT</td>
+<td>这是正常设计；如需服务器上网，单独为其配 Easy IP 或静态 NAT</td>
+</tr>
+<tr>
+<td>内网 PC 通过 200.1.1.100 访问服务器失败</td>
+<td>缺少 Hairpin 回流</td>
+<td>在接口下 <code>nat hairpin enable</code>，或直接用私网地址访问</td>
+</tr>
+<tr>
+<td>会话表有记录但业务不通</td>
+<td>服务器网关未指向 AR1，回包丢失</td>
+<td>检查服务器默认网关</td>
+</tr>
+<tr>
+<td>同一公网端口被占用</td>
+<td>多个 <code>nat server</code> 使用同一地址同一端口</td>
+<td><code>display nat server</code> 检查冲突</td>
+</tr>
+</tbody></table>
+<h2 id="13-7-本章小结"><a href="#13-7-本章小结" class="headerlink" title="13.7 本章小结"></a>13.7 本章小结</h2><p>本章围绕”为什么需要 NAT → NAT 如何工作 → NAT 怎么配置 → NAT 怎么排错”这条主线展开，核心要点如下：</p>
+<ol>
+<li>IPv4 地址枯竭是 NAT 产生的根本原因；私有地址只能在内部使用，必须通过 NAT 才能在公网通信。</li>
+<li>NAT 的四个术语中，最重要的是<strong>内部本地地址</strong>（内网真实地址）与<strong>内部全局地址</strong>（公网呈现地址）；HCIA 场景中通常认为外部本地等于外部全局。</li>
+<li>出方向 NAT 转换源地址，遵循”先路由后 NAT”；入方向 NAT 转换目的地址，遵循”先 NAT 后路由”。</li>
+<li>五种 NAT 形态的判别方法是看”映射关系”和”是否转换端口”：<ul>
+<li>静态 NAT：1:1 固定，不转换端口；</li>
+<li>动态 NAT：1:1 动态，<code>no-pat</code>；</li>
+<li>NAPT：N:1，地址池 + 端口复用；</li>
+<li>Easy IP：N:1，直接复用接口地址；</li>
+<li>NAT Server：公网地址端口 → 内网服务器地址端口。</li>
+</ul>
+</li>
+<li>配置时先 ACL 定义感兴趣流，再在<strong>公网出接口</strong>上应用 <code>nat outbound</code>；静态 NAT 与 NAT Server 同样配置在公网接口。</li>
+<li>验证 NAT 的核心命令是 <code>display nat session all</code>：有会话说明转换已发生，无会话说明报文未触发 NAT。</li>
+</ol>
+<h2 id="13-8-考点提示与常见问题"><a href="#13-8-考点提示与常见问题" class="headerlink" title="13.8 考点提示与常见问题"></a>13.8 考点提示与常见问题</h2><h3 id="13-8-1-高频考点"><a href="#13-8-1-高频考点" class="headerlink" title="13.8.1 高频考点"></a>13.8.1 高频考点</h3><ul>
+<li><strong>术语辨析</strong>：给出拓扑，判断某地址属于内部本地、内部全局、外部本地还是外部全局。</li>
+<li><strong>类型判断</strong>：给出 <code>nat outbound</code> 的不同写法，判断属于 Easy IP、NAPT、动态 NAT 中的哪一种。</li>
+<li><strong>配置补全</strong>：在拓扑中补全 ACL、地址池、<code>nat outbound</code>、<code>nat server</code> 命令。</li>
+<li><strong>NAT Server 方向</strong>：明确 <code>global</code> 是公网侧、<code>inside</code> 是内网侧，不要写反。</li>
+<li><strong>验证命令</strong>：<code>display nat session all</code>、<code>display nat outbound</code>、<code>display nat server</code>、<code>display nat static</code> 的用途区分。</li>
+<li><strong>NAT 与路由顺序</strong>：出方向先路由后 NAT，入方向先 NAT 后路由。</li>
+</ul>
+<h3 id="13-8-2-常见问题-FAQ"><a href="#13-8-2-常见问题-FAQ" class="headerlink" title="13.8.2 常见问题 FAQ"></a>13.8.2 常见问题 FAQ</h3><p><strong>Q1：为什么配置了 NAT，PC 还是上不了网？</strong></p>
+<p>按顺序排查：PC 网关是否正确 → AR1 是否有默认路由 → ACL 是否匹配源网段 → <code>nat outbound</code> 是否配在公网出接口 → <code>display nat session all</code> 是否有会话 → 运营商侧是否有回程路由。任何一环缺失都会导致失败。</p>
+<p><strong>Q2：<code>nat outbound 2000</code> 和 <code>nat outbound 2000 address-group 1</code> 有什么区别？</strong></p>
+<p>前者是 Easy IP，直接使用接口地址做转换；后者使用地址池做 NAPT。两者都会转换端口，都属于多对一。若地址池只配了一个地址，效果与 Easy IP 类似，但地址来源不同。</p>
+<p><strong>Q3：静态 NAT 和 NAT Server 都能让公网访问内网，应该用哪个？</strong></p>
+<p>如果希望公网访问内网服务器的<strong>某个服务端口</strong>（如 80、443），用 NAT Server，粒度细、可做端口转换；如果希望内网主机拥有一个<strong>完整的固定公网身份</strong>（所有协议、所有端口），用静态 NAT。</p>
+<p><strong>Q4：为什么公网能 ping 通映射地址，但打不开网页？</strong></p>
+<p>可能原因：NAT Server 只映射了 ICMP 或端口写错；服务器 HTTP 服务未启动；服务器网关未指向出口路由器导致回包丢失；中间防火墙拦截。用 <code>display nat server</code> 核对协议与端口，在服务器上本地访问测试。</p>
+<p><strong>Q5：一个公网地址最多能支持多少内网主机上网？</strong></p>
+<p>NAPT 使用”公网 IP + 端口”区分会话，理论上一个公网地址可支持约 6 万个端口，实际受设备会话规格、端口分配策略、老化时间影响。企业规模较大时应使用多个公网地址组成地址池。</p>
+<p><strong>Q6：NAT 会影响 IPsec VPN 吗？</strong></p>
+<p>会。NAT 会修改 IP 头，导致 IPsec 的 AH 校验失败；ESP 在 NAT 环境下需要 NAT-T 封装。考试中若遇到”IPsec over NAT”场景，记住需要启用 NAT 穿越。</p>
+<p><strong>Q7：<code>display nat session all</code> 没有输出，但 ping 是通的，为什么？</strong></p>
+<p>可能 ping 的源地址是路由器自身（例如从 AR1 上 ping 公网），而 NAT ACL 只匹配了 192.168.1.0&#x2F;24，路由器自身地址未匹配，因此没有 NAT 会话。也可能 ICMP 会话老化很快，查看时已删除。建议从 PC 发起测试并立即查看。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2">伟伟超人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://github.com/Wrysmile2/2026/12/31/HCIA%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/">https://github.com/Wrysmile2/2026/12/31/HCIA%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://github.com/Wrysmile2" target="_blank">伟伟超人Blog`</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/">网络地址转换</a></div><div class="post-share"><div class="social-share" data-image="/img/HCIA.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/29/HCIA%E7%AC%AC12%E7%AB%A0-ACL%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第12章-ACL原理与配置"><img class="cover" src="/img/HCIA.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HCIA第12章-ACL原理与配置</div></div><div class="info-2"><div class="info-item-1">第12章 ACL原理与配置本章学习目标 理解 ACL（Access Control List，访问控制列表）的作用：包过滤、NAT 匹配、QoS 分类、路由策略四大应用场景。 掌握 ACL 的四类编号范围：基本 ACL（2000-2999）、高级 ACL（3000-3999）、二层 ACL（4000-4999）、用户 ACL（6000-6999），以及各自的匹配要素。 吃透 ACL 的匹配原则：从上到下逐条匹配、命中即停止、未命中默认放行。 掌握通配符掩码（反掩码） 与子网掩码的区别、换算与特殊用法（0 精确匹配、255 任意）。 理解规则步长（step） 的作用与插入规则的技巧。 掌握 ACL 在接口上的应用方向（inbound&#x2F;outbound） 与部署位置原则（基本 ACL 靠近目的、高级 ACL 靠近源）。 能够编写基本 ACL、高级 ACL，并通过 traffic-filter 在接口应用、通过 acl 在 VTY 限制登录源。 会用 display acl all、display traffic-filter applied-record 验证，并能独立排查...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">伟伟超人</div><div class="author-info-description">欢迎来到我的博客，这里是我的个人空间，记录我的学习、生活和思考。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">22</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">22</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" href="https://github.com/Wrysmile2"><i class="fas fa-hand-sparkles"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Wrysmile2" target="_blank" title="icon-github"><i class="Github" style="color: faa-tada;"></i></a><a class="social-icon" href="https://space.bilibili.com/453420722?spm_id_from=333.337.0.0" target="_blank" title="icon-bilibili"><i class="B站" style="color: faa-tada;"></i></a><a class="social-icon" href="/13363234574@163.com" target="_blank" title="icon-youxiang"><i class="邮箱" style="color: faa-tada;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2"><span class="toc-number">1.</span> <span class="toc-text">第13章 网络地址转换</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.</span> <span class="toc-text">本章学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-1-NAT-%E4%BA%A7%E7%94%9F%E7%9A%84%E8%83%8C%E6%99%AF%E4%B8%8E%E4%BD%9C%E7%94%A8"><span class="toc-number">1.2.</span> <span class="toc-text">13.1 NAT 产生的背景与作用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#13-1-1-IPv4-%E5%9C%B0%E5%9D%80%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E4%B8%8D%E5%A4%9F%E7%94%A8"><span class="toc-number">1.2.1.</span> <span class="toc-text">13.1.1 IPv4 地址为什么会不够用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-1-2-%E7%A7%81%E6%9C%89%E5%9C%B0%E5%9D%80%E4%B8%8E-NAT-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">1.2.2.</span> <span class="toc-text">13.1.2 私有地址与 NAT 的关系</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-1-3-NAT-%E7%9A%84%E4%B8%BB%E8%A6%81%E4%BD%9C%E7%94%A8"><span class="toc-number">1.2.3.</span> <span class="toc-text">13.1.3 NAT 的主要作用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-1-4-NAT-%E7%9A%84%E4%BB%A3%E4%BB%B7%E4%B8%8E%E5%B1%80%E9%99%90"><span class="toc-number">1.2.4.</span> <span class="toc-text">13.1.4 NAT 的代价与局限</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-1-5-NAT-%E8%AE%BE%E5%A4%87%E7%9A%84%E9%83%A8%E7%BD%B2%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.2.5.</span> <span class="toc-text">13.1.5 NAT 设备的部署位置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-2-NAT-%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%BD%AC%E6%8D%A2%E5%8E%9F%E7%90%86"><span class="toc-number">1.3.</span> <span class="toc-text">13.2 NAT 术语与转换原理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#13-2-1-%E5%9B%9B%E4%B8%AA%E5%9F%BA%E6%9C%AC%E6%9C%AF%E8%AF%AD"><span class="toc-number">1.3.1.</span> <span class="toc-text">13.2.1 四个基本术语</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-2-2-NAT-%E7%9A%84%E8%BD%AC%E6%8D%A2%E6%96%B9%E5%90%91"><span class="toc-number">1.3.2.</span> <span class="toc-text">13.2.2 NAT 的转换方向</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-2-3-%E6%8A%A5%E6%96%87%E5%A4%84%E7%90%86%E9%A1%BA%E5%BA%8F%EF%BC%9A%E5%85%88%E8%B7%AF%E7%94%B1%E8%BF%98%E6%98%AF%E5%85%88-NAT"><span class="toc-number">1.3.3.</span> <span class="toc-text">13.2.3 报文处理顺序：先路由还是先 NAT</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-2-4-NAT-%E4%BC%9A%E8%AF%9D%E8%A1%A8"><span class="toc-number">1.3.4.</span> <span class="toc-text">13.2.4 NAT 会话表</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-3-NAT-%E7%9A%84%E5%88%86%E7%B1%BB"><span class="toc-number">1.4.</span> <span class="toc-text">13.3 NAT 的分类</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#13-3-1-%E9%9D%99%E6%80%81-NAT%EF%BC%88Static-NAT%EF%BC%89"><span class="toc-number">1.4.1.</span> <span class="toc-text">13.3.1 静态 NAT（Static NAT）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-3-2-%E5%8A%A8%E6%80%81-NAT%EF%BC%88Dynamic-NAT%EF%BC%89"><span class="toc-number">1.4.2.</span> <span class="toc-text">13.3.2 动态 NAT（Dynamic NAT）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-3-3-NAPT%EF%BC%88%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E7%AB%AF%E5%8F%A3%E8%BD%AC%E6%8D%A2%EF%BC%89"><span class="toc-number">1.4.3.</span> <span class="toc-text">13.3.3 NAPT（网络地址端口转换）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-3-4-Easy-IP"><span class="toc-number">1.4.4.</span> <span class="toc-text">13.3.4 Easy IP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-3-5-NAT-Server%EF%BC%88%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%98%A0%E5%B0%84%EF%BC%89"><span class="toc-number">1.4.5.</span> <span class="toc-text">13.3.5 NAT Server（服务器映射）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-3-6-NAT-ALG-%E4%B8%8E-Hairpin%EF%BC%88%E4%BA%86%E8%A7%A3%EF%BC%89"><span class="toc-number">1.4.6.</span> <span class="toc-text">13.3.6 NAT ALG 与 Hairpin（了解）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-4-%E5%B8%B8%E7%94%A8%E9%85%8D%E7%BD%AE%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3"><span class="toc-number">1.5.</span> <span class="toc-text">13.4 常用配置命令详解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#13-4-1-%E5%9C%B0%E5%9D%80%E6%B1%A0%E5%91%BD%E4%BB%A4-nat-address-group"><span class="toc-number">1.5.1.</span> <span class="toc-text">13.4.1 地址池命令 nat address-group</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-4-2-%E5%87%BA%E6%96%B9%E5%90%91%E8%BD%AC%E6%8D%A2%E5%91%BD%E4%BB%A4-nat-outbound"><span class="toc-number">1.5.2.</span> <span class="toc-text">13.4.2 出方向转换命令 nat outbound</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-4-3-%E9%9D%99%E6%80%81-NAT-%E5%91%BD%E4%BB%A4-nat-static"><span class="toc-number">1.5.3.</span> <span class="toc-text">13.4.3 静态 NAT 命令 nat static</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-4-4-NAT-Server-%E5%91%BD%E4%BB%A4-nat-server"><span class="toc-number">1.5.4.</span> <span class="toc-text">13.4.4 NAT Server 命令 nat server</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-4-5-ACL-%E9%80%9A%E9%85%8D%E7%AC%A6%E6%8E%A9%E7%A0%81%E5%A4%8D%E4%B9%A0"><span class="toc-number">1.5.5.</span> <span class="toc-text">13.4.5 ACL 通配符掩码复习</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-4-6-%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%BB%B4%E6%8A%A4%E5%91%BD%E4%BB%A4"><span class="toc-number">1.5.6.</span> <span class="toc-text">13.4.6 验证与维护命令</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-5-%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%B8%80%EF%BC%9A%E4%BC%81%E4%B8%9A%E5%87%BA%E5%8F%A3-Easy-IP-%E5%85%B1%E4%BA%AB%E4%B8%8A%E7%BD%91"><span class="toc-number">1.6.</span> <span class="toc-text">13.5 综合实验案例一：企业出口 Easy IP 共享上网</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#13-5-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E%E4%B8%8E-IP-%E8%A7%84%E5%88%92"><span class="toc-number">1.6.1.</span> <span class="toc-text">13.5.1 拓扑说明与 IP 规划</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-5-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.6.2.</span> <span class="toc-text">13.5.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-5-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.6.3.</span> <span class="toc-text">13.5.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-5-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E4%B8%8E%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.6.4.</span> <span class="toc-text">13.5.4 验证命令与预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-5-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.6.5.</span> <span class="toc-text">13.5.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-6-%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C%E6%A1%88%E4%BE%8B%E4%BA%8C%EF%BC%9A%E9%9D%99%E6%80%81-NAT-NAT-Server-%E5%8F%91%E5%B8%83%E5%86%85%E7%BD%91%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-number">1.7.</span> <span class="toc-text">13.6 综合实验案例二：静态 NAT + NAT Server 发布内网服务器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#13-6-1-%E6%8B%93%E6%89%91%E8%AF%B4%E6%98%8E%E4%B8%8E-IP-%E8%A7%84%E5%88%92"><span class="toc-number">1.7.1.</span> <span class="toc-text">13.6.1 拓扑说明与 IP 规划</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-6-2-%E9%85%8D%E7%BD%AE%E6%80%9D%E8%B7%AF"><span class="toc-number">1.7.2.</span> <span class="toc-text">13.6.2 配置思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-6-3-%E9%80%90%E5%8F%B0%E8%AE%BE%E5%A4%87%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE"><span class="toc-number">1.7.3.</span> <span class="toc-text">13.6.3 逐台设备完整配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-6-4-%E9%AA%8C%E8%AF%81%E5%91%BD%E4%BB%A4%E4%B8%8E%E9%A2%84%E6%9C%9F%E8%BE%93%E5%87%BA"><span class="toc-number">1.7.4.</span> <span class="toc-text">13.6.4 验证命令与预期输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-6-5-%E6%8E%92%E9%94%99%E6%80%9D%E8%B7%AF"><span class="toc-number">1.7.5.</span> <span class="toc-text">13.6.5 排错思路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-7-%E6%9C%AC%E7%AB%A0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.8.</span> <span class="toc-text">13.7 本章小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-8-%E8%80%83%E7%82%B9%E6%8F%90%E7%A4%BA%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">1.9.</span> <span class="toc-text">13.8 考点提示与常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#13-8-1-%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9"><span class="toc-number">1.9.1.</span> <span class="toc-text">13.8.1 高频考点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#13-8-2-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-FAQ"><span class="toc-number">1.9.2.</span> <span class="toc-text">13.8.2 常见问题 FAQ</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/HCIA%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/" title="HCIA第13章-网络地址转换"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第13章-网络地址转换"/></a><div class="content"><a class="title" href="/2026/12/31/HCIA%E7%AC%AC13%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/" title="HCIA第13章-网络地址转换">HCIA第13章-网络地址转换</a><time datetime="2026-12-31T14:30:37.000Z" title="发表于 2026-12-31 22:30:37">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/29/HCIA%E7%AC%AC12%E7%AB%A0-ACL%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第12章-ACL原理与配置"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第12章-ACL原理与配置"/></a><div class="content"><a class="title" href="/2026/12/29/HCIA%E7%AC%AC12%E7%AB%A0-ACL%E5%8E%9F%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE/" title="HCIA第12章-ACL原理与配置">HCIA第12章-ACL原理与配置</a><time datetime="2026-12-29T14:08:59.000Z" title="发表于 2026-12-29 22:08:59">2026-12-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/29/HCIA%E7%AC%AC11%E7%AB%A0-%E9%93%BE%E8%B7%AF%E8%81%9A%E5%90%88/" title="HCIA第11章-链路聚合"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第11章-链路聚合"/></a><div class="content"><a class="title" href="/2026/12/29/HCIA%E7%AC%AC11%E7%AB%A0-%E9%93%BE%E8%B7%AF%E8%81%9A%E5%90%88/" title="HCIA第11章-链路聚合">HCIA第11章-链路聚合</a><time datetime="2026-12-29T14:05:26.000Z" title="发表于 2026-12-29 22:05:26">2026-12-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/" title="HCIA第十章-实现VLAN间通信"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第十章-实现VLAN间通信"/></a><div class="content"><a class="title" href="/2026/12/28/HCIA%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%AE%9E%E7%8E%B0VLAN%E9%97%B4%E9%80%9A%E4%BF%A1/" title="HCIA第十章-实现VLAN间通信">HCIA第十章-实现VLAN间通信</a><time datetime="2026-12-28T10:51:26.000Z" title="发表于 2026-12-28 18:51:26">2026-12-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/" title="HCIA第九章-生成树协议"><img src="/img/HCIA.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HCIA第九章-生成树协议"/></a><div class="content"><a class="title" href="/2026/12/28/HCIA%E7%AC%AC%E4%B9%9D%E7%AB%A0-%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/" title="HCIA第九章-生成树协议">HCIA第九章-生成树协议</a><time datetime="2026-12-28T10:45:37.000Z" title="发表于 2026-12-28 18:45:37">2026-12-28</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 伟伟超人</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div><div class="footer_custom_text"><p>由 Hexo 驱动 | Theme Butterfly</p></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Wrysmile2/wrysmile2.github.io',
+      'data-repo-id': 'R_kgDOVuCSnA',
+      'data-category-id': 'DIC_kwDOVuCSnM4DLHAh',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/sidebar-widgets.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="输入搜索内容..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    var item_html = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms;"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/rsync.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-07</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">数据同步服务</a><div class="blog-slider__text">网络服务-数据同步服务</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/07/数据同步服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/NFS和Samba.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">共享文件和目录服务</a><div class="blog-slider__text">网络服务-NFS&amp;&amp;Samba</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/共享文件和目录服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/ssh.png" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-06</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">ssh服务</a><div class="blog-slider__text">网络服务-SSH</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/06/ssh服务/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/posts/hello-world.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-04</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">Hello World</a><div class="blog-slider__text">我的第一篇博客文章，记录博客搭建和学习历程。</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/04/hello-world/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/../img/Linux基础命令详解/linux.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-05</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">Linux运维核心命令</a><div class="blog-slider__text">Linux运维核心命令</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/05/Linux基础命令详解/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt=""><img width="48" height="48" src="/img/FTP.jpg" alt="" onerror="this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;"/></a><div class="blog-slider__content"><span class="blog-slider__code">2026-12-10</span><a class="blog-slider__title" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">FTP与磁盘挂载</a><div class="blog-slider__text">网络服务-FTP</div><a class="blog-slider__button" onclick="pjax.loadUrl(&quot;2026/12/10/FTP与磁盘挂载/&quot;);" href="javascript:void(0);" alt="">详情       </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'undefined'.split(',');
+  var cpage = location.pathname;
+  var epage = '/';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper.min.js"></script><script defer data-pjax src="https://npm.elemecdn.com/hexo-butterfly-swiper/lib/swiper_init.js"></script><!-- hexo injector body_end end --></body></html>
